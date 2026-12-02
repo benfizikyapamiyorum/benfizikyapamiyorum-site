@@ -1,8 +1,8 @@
 // Hoca Kiti DENEME yükleyici: /hoca-kiti/t<S>/<dosya> kabuğundan çağrılır.
 (function () {
   var VERI = 'https://benfizikyapamiyorum.github.io/hoca-kiti-veri'; // şifreli dosyalar ayrı depoda (site 1 GB sınırı)
-  var MAG = {"9":"https://www.shopier.com/47806607","10":"https://www.shopier.com/47980342","11":"https://www.shopier.com/51257681"}, FIY = { 9: '1.299', 10: '1.699', 11: '1.999' };
-  var m = location.pathname.match(/\/hoca-kiti\/t(9|10|11)\/(.*)$/);
+  var MAG = {"9":"https://www.shopier.com/47806607","10":"https://www.shopier.com/47980342","11":"https://www.shopier.com/51257681","12":"https://www.shopier.com/53728245"}, FIY = { 9: '1.299', 10: '1.699', 11: '1.999', 12: '1.499' };
+  var m = location.pathname.match(/\/hoca-kiti\/t(9|10|11|12)\/(.*)$/);
   var css = 'font:17px/1.6 Inter,system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 20px;color:#1a2233';
   function sayfa(h) { document.body.innerHTML = '<div style="' + css + '">' + h + '</div>'; }
   var btn = 'display:inline-block;margin:8px 8px 0 0;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;';
