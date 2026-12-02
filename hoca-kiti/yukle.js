@@ -2,7 +2,7 @@
 (function () {
   var VERI = 'https://benfizikyapamiyorum.github.io/hoca-kiti-veri'; // şifreli dosyalar ayrı depoda (site 1 GB sınırı)
   var IPTAL = [];
-  var m = location.pathname.match(/\/hoca-kiti\/k(9|10|11)\/(.*)$/);
+  var m = location.pathname.match(/\/hoca-kiti\/k(9|10|11|12)\/(.*)$/);
   function mesaj(h) { document.body.innerHTML = '<div style="font:17px/1.6 system-ui,sans-serif;max-width:560px;margin:60px auto;padding:0 20px;color:#1a2233">' + h + '</div>'; }
   if (!m) { mesaj('Sayfa bulunamadı.'); return; }
   var S = m[1], AD = decodeURIComponent(m[2] || '') || 'index.html';
