@@ -72,7 +72,9 @@
 
   /* ---------- tam ekran (tablet ve bilgisayar) ---------- */
   (function () {
-    var kok = document.documentElement, ac = kok.requestFullscreen || kok.webkitRequestFullscreen, kapat = document.exitFullscreen || document.webkitExitFullscreen, b = $("tam");
+    /* iPad ve iPhone'da Safari aşağı kaydırmayı tam ekrandan çıkış sayar; bu cihazlarda tarayıcı tam ekranı açılmaz, yalnızca sayfanın kendi sunum düzeni kullanılır. */
+    var ELMA = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var kok = document.documentElement, ac = ELMA ? null : (kok.requestFullscreen || kok.webkitRequestFullscreen), kapat = document.exitFullscreen || document.webkitExitFullscreen, b = $("tam");
     function acik() { return document.fullscreenElement || document.webkitFullscreenElement; }
     function lb() {
       var h = Math.min(window.innerWidth * 9 / 16, window.innerHeight), l = (window.innerHeight - h) / 2;

@@ -34,7 +34,12 @@ function ileri(){const A=adimlar(S[si]),k=A.find(a=>!a.classList.contains('acik'
   if(k){k.classList.add('acik');guncelle();if(k.scrollIntoView)0;return;} if(si<S.length-1)goster(si+1);}
 function geri(){const A=adimlar(S[si]),k=[...A].reverse().find(a=>a.classList.contains('acik'));
   if(k){k.classList.remove('acik');guncelle();return;} if(si>0){goster(si-1);adimlar(S[si]).forEach(a=>a.classList.add('acik'));guncelle();}}
-async function tamEkran(){const d=document,e=d.documentElement;try{if(!(d.fullscreenElement||d.webkitFullscreenElement)){(e.requestFullscreen?await e.requestFullscreen():e.webkitRequestFullscreen&&e.webkitRequestFullscreen());}else{(d.exitFullscreen?await d.exitFullscreen():d.webkitExitFullscreen&&d.webkitExitFullscreen());}}catch(x){}}
+// iPad ve iPhone'da Safari, aşağı doğru kaydırmayı (aşağı ok çizmeyi de) "tam ekrandan çık" sayar ve sayfa bunu engelleyemez.
+// Bu yüzden dokunmatik Apple cihazlarında tarayıcının tam ekranı hiç açılmaz. Çubuksuz görünüm için sayfa ana ekrandan (BFY Çekim) açılır.
+const ELMA=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const AYRI=!!navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function not(yazi){let n=document.getElementById('ipucu');if(!n){n=document.createElement('div');n.id='ipucu';document.body.appendChild(n);}n.textContent=yazi;n.style.opacity=1;clearTimeout(not.t);not.t=setTimeout(()=>{n.style.opacity=0;},6000);}
+async function tamEkran(){if(ELMA){if(!AYRI)not('Tablette tam ekran için dersi ana ekrandaki BFY Çekim simgesinden aç. Orada çubuk olmaz, çizerken de kapanmaz.');return;}const d=document,e=d.documentElement;try{if(!(d.fullscreenElement||d.webkitFullscreenElement)){(e.requestFullscreen?await e.requestFullscreen():e.webkitRequestFullscreen&&e.webkitRequestFullscreen());}else{(d.exitFullscreen?await d.exitFullscreen():d.webkitExitFullscreen&&d.webkitExitFullscreen());}}catch(x){}}
 // ---- Kalem: Apple Pencil (ya da ✎ açıkken fare) çizer, parmak dokunuşu ilerletir. Her slaytın çizimi ayrı saklanır. ----
 const ink=document.getElementById('ink'),cx=ink.getContext('2d'),CIZ={};let renk='#1d3b8f',silgi=false,fare=false,akt=null,yut=false;
 function inkCiz(){cx.clearRect(0,0,1920,1080);(CIZ[si]||[]).forEach(st=>{cx.globalCompositeOperation=st.s?'destination-out':'source-over';cx.strokeStyle=st.r;cx.lineWidth=st.s?28:st.w;cx.lineCap=cx.lineJoin='round';cx.beginPath();st.p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(st.p.length===1)cx.lineTo(st.p[0][0]+.1,st.p[0][1]);cx.stroke();});cx.globalCompositeOperation='source-over';}
@@ -67,4 +72,5 @@ addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes
 addEventListener('resize',olcek);
 olcek();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{document.body.classList.add('olcum');S.forEach(sigdir);document.body.classList.remove('olcum');goster(0);});
-setTimeout(()=>{const ip=document.getElementById('ipucu');ip.style.opacity=0;setTimeout(()=>ip.remove(),700);},5000);
+setTimeout(()=>{const ip=document.getElementById('ipucu');if(ip)ip.style.opacity=0;},5000);
+if(ELMA&&AYRI)document.getElementById('tam').style.display='none';
