@@ -1314,8 +1314,9 @@ body.kalem-acik .murekkep-host.dokunmatik-kalem{touch-action:none}
 .odev-kart a.btn,.odev-sayfa a.btn{text-decoration:none}.odev-sayfa>a.btn{display:inline-block;margin:4px 0 8px}
 
 /* Uygulama olarak yükle kartı ve kısa kod */
-.yukle-kart{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:14px 16px;border-radius:18px;background:var(--ui-card);border:1.5px dashed #244f40}
-.yk2-ik{font-size:28px;line-height:1}.yk2-g b{font-size:16px}.yk2-g p{margin:4px 0 10px;font-size:14px;line-height:1.5}.yk2-alt{display:flex;gap:8px;flex-wrap:wrap}
+.yukle-kart{color:#2a2420;margin:12px 0 16px;padding:18px 18px 16px;border-radius:20px;background:#fff8ec;border:2.5px solid #b4532a;box-shadow:0 6px 18px rgba(80,40,10,.12)}
+.yk2-bas{display:flex;align-items:center;gap:10px}.yk2-ik{font-size:34px;line-height:1}.yukle-kart h2{margin:0;font-size:24px;line-height:1.2;color:#7a2f12}
+.yk2-not{margin:8px 0 10px;font-size:15.5px;line-height:1.5}.yk2-adim{margin:0 0 14px;padding-left:24px;font-size:17px;line-height:1.55}.yk2-adim li{margin:6px 0}.yk2-alt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.yukle-kart [data-yukle]{font-size:17px;padding:12px 22px}
 .kisa-kod{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:1px;color:#244f40;white-space:nowrap}
 .ks-dip{display:block;font-size:12.5px;opacity:.75;margin-top:2px;line-height:1.4}
 
@@ -159244,12 +159245,11 @@ function anaEkran() {
   const sn = secSinif(), L = LISLER[sn];
   ust({ baslik: sn === U.sinif ? U.ad : 'Yapabilirim ' + sn, alt: 'Fizik yapamıyorum demeyi bırak.' }); navAktif('konular');
   const son = K.son && BANK[K.son.id] ? K.son : null;
-  let h = `<section class="hero">${L && L.ad ? `<div class="hero-ad">${esc(L.ad)} – ${lisansAdi(L)}</div>` : ''}<h1>${ilkAd() ? esc(ilkAd()) + ', bugün ne çalışıyoruz?' : 'Bugün ne çalışıyoruz?'}</h1><p>Notu oku, soruları çöz, kalemle üstüne yaz. Her doğru cevap XP kazandırır.</p>
+  let h = yukleKart() + `<section class="hero">${L && L.ad ? `<div class="hero-ad">${esc(L.ad)} – ${lisansAdi(L)}</div>` : ''}<h1>${ilkAd() ? esc(ilkAd()) + ', bugün ne çalışıyoruz?' : 'Bugün ne çalışıyoruz?'}</h1><p>Notu oku, soruları çöz, kalemle üstüne yaz. Her doğru cevap XP kazandırır.</p>
     <div class="hero-istat"><div><b>${K.xp}</b><span>XP</span></div><div><b>${seri()}</b><span>günlük seri</span></div><div><b>${cozulen()}</b><span>çözülen soru</span></div><div><b>${genelUnvan()}</b><span>unvan</span></div></div></section>`;
   if (son) { const sk = BANK[son.id]; h += `<a class="devam" href="#/soru/${son.id}/${son.idx}"><div><small>Kaldığın yerden devam et</small><b>${esc(sk.ad)}, ${son.idx + 1}. soru</b></div><span class="ok">→</span></a>`; }
   h += odevKart();
   h += ozelKart();
-  h += yukleKart();
   if (AYLIK) h += aylikAnaKart(sn);
   h += oyunKart(sn);
   h += yeniKart();
@@ -159349,9 +159349,15 @@ const yukleDurum = () => yuklu() ? '' : yukleOlay ? 'hazir' : iosMu() ? 'ios' : 
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); yukleOlay = e; if (!yolParca().length || yolParca()[0] === 'ilerleme') ciz(false); });
 window.addEventListener('appinstalled', () => { yukleOlay = null; K.ayar.yukleKapa = 1; kaydet(); $$('.yukle-kart').forEach(x => x.remove()); tost('Kitap yüklendi. Artık ana ekrandaki simgesinden açabilirsin.'); });
 function yukleKart() {
-  const d = yukleDurum(); if (!d || K.ayar.yukleKapa || !Object.values(LISLER).length) return '';
-  const metin = d === 'ios' ? 'Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokun, sonra <b>Ana Ekrana Ekle</b> de. Kitap uygulama gibi simgesinden açılır.' : 'Tek dokunuşla kitabı bu cihaza uygulama olarak kur. Simgesinden açılır, tam ekran ve internetsiz çalışır.';
-  return `<section class="yukle-kart"><div class="yk2-ik" aria-hidden="true">📲</div><div class="yk2-g"><b>Kitabı uygulama olarak yükle</b><p>${metin}</p><div class="yk2-alt">${d === 'hazir' ? '<button type="button" class="btn ana ince" data-yukle>Yükle</button>' : ''}<button type="button" class="btn cizgi ince" data-yukle-kapa>${d === 'ios' ? 'Tamam' : 'Sonra'}</button></div></div></section>`;
+  if (yuklu() || !Object.values(LISLER).length || (K.ayar.yukleKapa2 || 0) > Date.now()) return '';
+  const ua = navigator.userAgent, ios = iosMu(), andr = /Android/i.test(ua), mobil = ios || andr || /Mobi/i.test(ua);
+  if (!yukleOlay && !mobil) return '';
+  let adim;
+  if (yukleOlay) adim = ['Aşağıdaki <b>Kitabı yükle</b> düğmesine dokun.', 'Açılan pencerede <b>Yükle</b> de.', 'Kitap ana ekranında simgesiyle durur. Bundan sonra oradan aç.'];
+  else if (ios && /CriOS/.test(ua)) adim = ['Adres çubuğunun sağındaki <b>Paylaş</b> simgesine (kare ve yukarı ok) dokun.', 'Listede <b>Ana Ekrana Ekle</b> seçeneğine dokun.', 'Sağ üstte <b>Ekle</b> de. Kitap ana ekranında simgesiyle durur.'];
+  else if (ios) adim = ['Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokun.', 'Listeyi aşağı kaydır, <b>Ana Ekrana Ekle</b> seçeneğine dokun.', 'Sağ üstte <b>Ekle</b> de. Kitap ana ekranında simgesiyle durur.'];
+  else adim = ['Tarayıcının sağ üstündeki <b>üç noktaya</b> (⋮) dokun.', '<b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b> seçeneğine dokun.', '<b>Ekle</b> ya da <b>Yükle</b> de. Kitap ana ekranında simgesiyle durur.'];
+  return `<section class="yukle-kart"><div class="yk2-bas"><span class="yk2-ik" aria-hidden="true">📲</span><h2>Kitabını telefonuna kur</h2></div><p class="yk2-not">Bir kez kurarsan kitap uygulama gibi simgesinden açılır, internet olmadan da çalışır. Linki ya da kodu bir daha aramazsın.</p><ol class="yk2-adim">${adim.map(a => `<li>${a}</li>`).join('')}</ol><div class="yk2-alt">${yukleOlay ? '<button type="button" class="btn ana" data-yukle>Kitabı yükle</button>' : ''}<button type="button" class="btn cizgi ince" data-yukle-kapa>Sonra hatırlat</button></div></section>`;
 }
 async function yukleBaslat() {
   if (!yukleOlay) { if (iosMu()) tost('Safari’de Paylaş düğmesine dokun, sonra “Ana Ekrana Ekle” de.'); return; }
@@ -159361,7 +159367,7 @@ async function yukleBaslat() {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-yukle]')) { yukleBaslat(); return; }
-  if (e.target.closest('[data-yukle-kapa]')) { K.ayar.yukleKapa = 1; kaydet(); const k = e.target.closest('.yukle-kart'); if (k) k.remove(); }
+  if (e.target.closest('[data-yukle-kapa]')) { K.ayar.yukleKapa2 = Date.now() + 3 * 864e5; kaydet(); const k = e.target.closest('.yukle-kart'); if (k) k.remove(); }
 });
 let kisiselDeneme = 0;
 function kisiselMesaj() {
