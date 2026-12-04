@@ -5,9 +5,9 @@ const { head, RENK } = require('./lib');
 
 // Ürün bilgileri sınıfa göre. Görseller site deposundan (SITE env ya da ../benfizikyapamiyorum-site).
 const URUN = {
-  9: { ad: 'Yapabilirim 9', sayfa: '9-sinif-fizik-paketi.html', fiyat: '₺599', konu: 21, soru: 510, kart: 157, gorsel: ['img/fizik9/set.webp', 'img/fizik9/pdf-set.webp'] },
-  10: { ad: 'Yapabilirim 10', sayfa: '10-sinif-fizik-paketi.html', fiyat: '₺599', konu: 20, soru: 576, kart: 155, gorsel: ['img/fizik10/set.webp', 'img/fizik10/pdf-set.webp'] },
-  11: { ad: 'Yapabilirim 11', sayfa: '11-sinif-fizik-paketi.html', fiyat: '₺599', konu: 18, soru: 504, kart: 126, gorsel: ['img/fizik11/set.webp', 'img/fizik11/pdf-set.webp'] },
+  9: { ad: 'Yapabilirim 9', ek: 'da', sayfa: '9-sinif-fizik-paketi.html', fiyat: '₺599', konu: 21, soru: 510, kart: 157, gorsel: ['img/fizik9/set.webp', 'img/fizik9/pdf-set.webp'] },
+  10: { ad: 'Yapabilirim 10', ek: 'da', sayfa: '10-sinif-fizik-paketi.html', fiyat: '₺599', konu: 20, soru: 576, kart: 155, gorsel: ['img/fizik10/set.webp', 'img/fizik10/pdf-set.webp'] },
+  11: { ad: 'Yapabilirim 11', ek: 'de', sayfa: '11-sinif-fizik-paketi.html', fiyat: '₺599', konu: 18, soru: 504, kart: 126, gorsel: ['img/fizik11/set.webp', 'img/fizik11/pdf-set.webp'] },
 };
 
 // WhatsApp kanalı şeridi: her notun son sayfasının en altında, küçük QR ile.
@@ -51,7 +51,7 @@ async function promoHTML(N, site) {
 .bant{display:flex;justify-content:space-between;background:#1d2b53;color:#fff;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:8.8pt}.bant b{color:#fcd34d}`+KANAL_CSS;
   return head(`${U.ad} tanıtım`, R, extra) + `
 <div class="pb"><span>BEN FİZİK YAPAMIYORUM</span><span>BU NOTUN DEVAMI</span></div>
-<div class="ph"><div class="e">ÇALIŞMAYA DEVAM · ${N.sinif}. SINIF</div><h1>Okudun. Şimdi kendini dene.</h1><p>${N.promoKonu || N.konuKisa} ve ${N.sinif}. sınıfın bütün konuları ${U.ad}'da: konu notu, yeni nesil sorular, yanlışının nedenini söyleyen çözümler.</p></div>
+<div class="ph"><div class="e">ÇALIŞMAYA DEVAM · ${N.sinif}. SINIF</div><h1>Okudun. Şimdi kendini dene.</h1><p>${N.promoKonu || N.konuKisa} ve ${N.sinif}. sınıfın bütün konuları ${U.ad}'${U.ek}: konu notu, yeni nesil sorular, yanlışının nedenini söyleyen çözümler.</p></div>
 <div class="gr">
  <div class="kt"><div class="gs"><img src="${img(U.gorsel[0])}" style="height:104mm"><img src="${img(U.gorsel[1])}" style="height:104mm;margin-top:14mm"></div></div>
  <div class="kt"><h3>${U.ad}</h3>
