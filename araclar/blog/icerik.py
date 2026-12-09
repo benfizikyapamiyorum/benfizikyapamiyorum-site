@@ -424,12 +424,22 @@ EK = {
  'uzayda-yercekimi-var-mi': ('<p>Yerçekimi uzaklaştıkça azalır', SEKIL_UYDU2, 'İstasyon, Dünya’nın büyüklüğüne göre yüzeye yapışık sayılır.'),
  'mikrodalga-yemegi-nasil-isitir': ('<h2>Tabla neden dönüyor?</h2>', SEKIL_MIKRO2, 'Aynı ızgara büyük dalgaya duvar, küçük dalgaya pencere gibi davranır.'),
 }
-for _y in YAZILAR:
-    _a, _svg, _cap = EK[_y['slug']]
-    assert _y['govde'].count(_a) == 1, _y['slug']
-    _y['govde'] = _y['govde'].replace(_a, '<figure class="art-fig">%s<figcaption>%s</figcaption></figure>\n%s' % (_svg, _cap, _a))
-
-ESKI_SEKIL = {
- 'elektrikli-araclar-ve-rejenere-frenleme-fizigi': ('<h2>Lenz Yasası', SEKIL_FREN, 'Aynı kinetik enerji, iki farklı son.'),
- 'deprem-dalgalari-ve-rezonans-neden-bazi-binalar-yikilir': ('<div class="art-callout">', SEKIL_DEPREM, 'Hangi binanın ritminin uyacağı, zemin dalgasının frekansına bağlıdır.'),
+NASA='Fotoğraf: <a href="https://images.nasa.gov/details/%s" target="_blank" rel="noopener noreferrer">NASA</a>'
+FOTO = {
+ 'pil-enerjiyi-nerede-tutar': ('pil.jpg', 1024, 656, 'Üst üste dizilmiş kalem piller', 'Fotoğraf: <a href="https://www.flickr.com/photos/77585122@N00/55597777677" target="_blank" rel="noopener noreferrer">joka2000</a>, CC0'),
+ 'ucak-nasil-havada-kalir': ('ucak-747.jpg', 1400, 828, 'Sırtında uzay mekiği taşıyan Boeing 747 kalkış anında', 'NASA’nın Boeing 747’si, sırtında uzay mekiği Endeavour ile kalkıyor. ' + NASA % 'EC01-0129-17'),
+ 'gokyuzu-neden-mavi': ('gun-batimi-uzaydan.jpg', 1400, 603, 'Uzaydan gün batımı: ufukta turuncu, üstünde mavi katman', 'Uzay istasyonundan gün batımı. Ufka yakın katman kızıl, üstü mavi. ' + NASA % 'iss023e057948'),
+ 'uzayda-yercekimi-var-mi': ('uzay-istasyonu.jpg', 1400, 952, 'Dünya’nın üzerinde Uluslararası Uzay İstasyonu', 'Uluslararası Uzay İstasyonu, uzay mekiği Discovery’den görünüşü (2001). ' + NASA % 'sts105-713-037'),
 }
+FOTO_ESKI = {
+ 'elektrikli-araclar-ve-rejenere-frenleme-fizigi': ('elektrikli-arac-sarj.jpg', 1023, 640, 'Şarj kablosu takılı elektrikli araç', 'Fotoğraf: <a href="https://www.flickr.com/photos/26344495@N05/50981261653" target="_blank" rel="noopener noreferrer">Ivan Radic</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, kırpıldı'),
+}
+def foto_html(f, w, h, alt, cap, cls='art-foto'):
+    return '<figure class="%s"><img src="img/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (cls, f, w, h, alt, cap)
+_a = '<h2>Düşüyorlarsa neden yere çarpmıyorlar?</h2>'
+for _y in YAZILAR:
+    if _y['slug'] == 'uzayda-yercekimi-var-mi':
+        assert _y['govde'].count(_a) == 1
+        _y['govde'] = _y['govde'].replace(_a, foto_html('su-damlasi-uzayda.jpg', 1400, 829, 'Uzay mekiğinde havada asılı duran su damlası', 'Uzay mekiğinde havada duran su damlası (2008). Damla da mekik de aynı anda düştüğü için damla yerinde kalıyor. ' + NASA % 's123e006147') + '\n' + _a)
+
+ESKI_SEKIL = {}

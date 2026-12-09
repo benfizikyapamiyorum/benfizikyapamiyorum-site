@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import sys,re,json,os,html
 sys.path.insert(0,'/home/claude/blog')
-from icerik import YAZILAR, ESKI_SEKIL
-SITE='/home/claude/benfizikyapamiyorum-site'; V='20261209c'
+from icerik import YAZILAR, ESKI_SEKIL, FOTO, FOTO_ESKI, foto_html
+SITE='/home/claude/benfizikyapamiyorum-site'; V='20261209d'
 os.chdir(SITE)
 
 CSS='''/* BFY blog: yazı sayfası ve yorum alanı */
@@ -15,6 +15,11 @@ CSS='''/* BFY blog: yazı sayfası ve yorum alanı */
 .art-body h2{font-size:23px;letter-spacing:-.5px;margin:34px 0 12px}
 .art-body p{font-size:16.5px;line-height:1.8;color:var(--c-text);margin-bottom:16px}
 .art-body .art-hesap{background:#fff;border:1px solid var(--c-line);border-left:4px solid #173f36;border-radius:10px;padding:14px 18px;font-weight:700;color:#173f36}
+.art-foto{margin:0 0 30px}
+.art-body .art-foto{margin:26px 0}
+.art-foto img{display:block;width:100%;height:auto;border-radius:16px;background:#e6ebe3}
+.art-foto figcaption{font-size:13px;line-height:1.6;color:var(--c-muted);margin-top:8px}
+.art-foto figcaption a{text-decoration:underline}
 .art-fig{margin:28px 0}
 .art-fig svg{display:block;width:100%;height:auto;font-family:inherit}
 .art-fig figcaption{font-size:14px;line-height:1.6;color:var(--c-muted);margin-top:10px;text-align:center}
@@ -229,7 +234,7 @@ for i,y in enumerate(YAZILAR):
   <span class="art-tag">%s</span>
   <h1>%s</h1>
   <div class="art-meta">Timur Yıldırım · Fizik Öğretmeni · %d dk okuma</div>
-
+%s
   <article class="art-body">%s  </article>
 
   <aside class="art-cta">
@@ -248,7 +253,7 @@ for i,y in enumerate(YAZILAR):
 </main>
 </body>
 </html>
-'''%(html.escape(y['etiket']),html.escape(y['baslik']),y['sure'],y['govde'],cb,cp,
+'''%(html.escape(y['etiket']),html.escape(y['baslik']),y['sure'],('  '+foto_html(*FOTO[y['slug']])+'\n') if y['slug'] in FOTO else '',y['govde'],cb,cp,
      '\n'.join('      <a class="%s" href="%s">%s</a>'%c for c in cl),
      yorum_blok(y['slug'],y['baslik'],y['soru']),
      '\n'.join('    <a href="%s.html">%s →</a>'%(d['slug'],html.escape(d['baslik'])) for d in diger))
@@ -277,6 +282,15 @@ for slug,(anchor,svg,cap) in ESKI_SEKIL.items():
     assert s.count(anchor)==1,slug
     s=s.replace(anchor,'<figure class="art-fig">%s<figcaption>%s</figcaption></figure>\n\n    %s'%(svg,cap,anchor))
     open(p,'w',encoding='utf-8').write(s)
+
+for slug,f in FOTO_ESKI.items():
+    p='blog/%s.html'%slug; s=open(p,encoding='utf-8').read()
+    s=re.sub(r'<figure class="art-fig">[\s\S]*?</figure>\s*','',s)
+    if 'art-foto' not in s:
+        m=re.search(r'<div class="art-meta">.*?</div>\n',s); s=s[:m.end()]+'  '+foto_html(*f)+'\n'+s[m.end():]
+    open(p,'w',encoding='utf-8').write(s)
+p='blog/deprem-dalgalari-ve-rezonans-neden-bazi-binalar-yikilir.html'; s=open(p,encoding='utf-8').read()
+open(p,'w',encoding='utf-8').write(re.sub(r'<figure class="art-fig">[\s\S]*?</figure>\s*','',s))
 
 # blog.html kartları
 s=open('blog.html',encoding='utf-8').read()
