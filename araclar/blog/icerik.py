@@ -1,0 +1,293 @@
+# -*- coding: utf-8 -*-
+# Renkler: koyu yesil #173f36, altin #d9a53a, acik zemin #f4f6f0, kirmizi #c2553c, mavi #2f6f9f
+S = 'font-family="inherit"'
+
+SEKIL_PIL = '''<svg viewBox="0 0 720 360" role="img" aria-label="Pilin içi ve dış devre">
+<rect x="0" y="0" width="720" height="360" rx="18" fill="#f4f6f0"/>
+<!-- dis devre -->
+<path d="M190 150 V70 H530 V150" fill="none" stroke="#173f36" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="360" cy="70" r="26" fill="#fff6dc" stroke="#d9a53a" stroke-width="4"/>
+<path d="M342 52 L378 88 M378 52 L342 88" fill="none" stroke="#d9a53a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="360" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#173f36">Ampul: enerji burada ışığa döner</text>
+<!-- elektron oklari -->
+<g fill="#173f36"><path d="M250 70 l-12 -7 v14z"/><path d="M470 70 l-12 -7 v14z"/></g>
+<text x="262" y="104" text-anchor="middle" font-size="14" fill="#173f36">elektronlar</text>
+<text x="458" y="104" text-anchor="middle" font-size="14" fill="#173f36">dış telden gider</text>
+<!-- pil govdesi -->
+<rect x="130" y="150" width="460" height="150" rx="14" fill="#ffffff" stroke="#173f36" stroke-width="3"/>
+<rect x="130" y="150" width="170" height="150" rx="14" fill="#dfe8dc"/>
+<rect x="420" y="150" width="170" height="150" rx="14" fill="#f6e3b4"/>
+<rect x="352" y="150" width="16" height="150" fill="#9aa89e"/>
+<rect x="130" y="150" width="460" height="150" rx="14" fill="none" stroke="#173f36" stroke-width="3"/>
+<text x="215" y="200" text-anchor="middle" font-size="17" font-weight="800" fill="#173f36">Çinko (−)</text>
+<text x="215" y="224" text-anchor="middle" font-size="14" fill="#253d35">elektron vermeye</text>
+<text x="215" y="243" text-anchor="middle" font-size="14" fill="#253d35">hazır</text>
+<text x="505" y="200" text-anchor="middle" font-size="17" font-weight="800" fill="#173f36">Mangan dioksit (+)</text>
+<text x="505" y="224" text-anchor="middle" font-size="14" fill="#253d35">elektron almaya</text>
+<text x="505" y="243" text-anchor="middle" font-size="14" fill="#253d35">hazır</text>
+<!-- iyon oku -->
+<path d="M318 272 H398" stroke="#c2553c" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M318 272 l12 -7 v14z" fill="#c2553c"/>
+<text x="360" y="332" text-anchor="middle" font-size="14" fill="#c2553c" font-weight="700">Ayırıcı: iyonlar geçer, elektronlar geçemez</text>
+</svg>'''
+
+SEKIL_UCAK = '''<svg viewBox="0 0 720 350" role="img" aria-label="Kanat havayı aşağı saptırır">
+<defs><marker id="okm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6f9f"/></marker></defs>
+<rect width="720" height="350" rx="18" fill="#f4f6f0"/>
+<text x="360" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6f9f">Üstte hava hızlı, basınç düşük</text>
+<g fill="none" stroke="#2f6f9f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#okm)">
+<path d="M40 104 C190 104 250 70 350 74 S560 132 684 166"/>
+<path d="M40 136 C190 136 250 104 350 108 S560 162 684 196"/>
+<path d="M40 214 C200 214 300 214 400 224 S580 252 684 272"/>
+<path d="M40 246 C200 246 300 248 400 258 S580 284 684 302"/>
+</g>
+<path d="M214 172 C232 138 330 122 400 138 C450 150 500 176 534 202 C440 200 300 196 232 186 C216 184 208 180 214 172 Z" fill="#173f36"/>
+<path d="M360 128 V62" stroke="#c2553c" stroke-width="5"/><path d="M360 50 l-11 18 h22z" fill="#c2553c"/>
+<text x="376" y="60" font-size="16" font-weight="800" fill="#c2553c">Kaldırma kuvveti</text>
+<path d="M610 216 V292" stroke="#d9a53a" stroke-width="5"/><path d="M610 306 l-11 -18 h22z" fill="#d9a53a"/>
+<text x="610" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5a12">Hava aşağı itilir</text>
+<text x="250" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6f9f">Altta basınç daha yüksek</text>
+</svg>'''
+
+SEKIL_GOK = '''<svg viewBox="0 0 720 360" role="img" aria-label="Öğlen ve gün batımında ışığın atmosferde aldığı yol">
+<rect width="720" height="360" rx="18" fill="#f4f6f0"/>
+<!-- atmosfer ve yer -->
+<path d="M-40 520 A 520 520 0 0 1 760 520" transform="translate(0,-150)" fill="#cfe1ee"/>
+<path d="M-40 520 A 440 440 0 0 1 760 520" transform="translate(0,-70)" fill="#dfe8dc"/>
+<path d="M20 322 A 520 300 0 0 1 700 322" fill="none"/>
+<!-- gozlemci -->
+<circle cx="360" cy="262" r="7" fill="#173f36"/><path d="M360 269 V292" stroke="#173f36" stroke-width="4"/>
+<text x="360" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#173f36">Sen</text>
+<!-- oglen gunesi -->
+<circle cx="360" cy="34" r="17" fill="#f1ca75" stroke="#d9a53a" stroke-width="3"/>
+<path d="M360 54 V250" stroke="#d9a53a" stroke-width="4"/>
+<text x="386" y="150" font-size="15" font-weight="700" fill="#173f36">Öğlen: kısa yol</text>
+<text x="386" y="170" font-size="14" fill="#253d35">mavi her yöne saçılır,</text>
+<text x="386" y="188" font-size="14" fill="#253d35">gök mavi görünür</text>
+<!-- batan gunes -->
+<circle cx="52" cy="232" r="17" fill="#e58a4e" stroke="#c2553c" stroke-width="3"/>
+<path d="M72 235 L350 260" stroke="#c2553c" stroke-width="4"/>
+<text x="60" y="140" font-size="15" font-weight="700" fill="#173f36">Gün batımı: uzun yol</text>
+<text x="60" y="160" font-size="14" fill="#253d35">mavi yolda saçılıp ayrılır,</text>
+<text x="60" y="178" font-size="14" fill="#253d35">sana kızıl kalır</text>
+<text x="612" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6f9f">Atmosfer</text>
+</svg>'''
+
+SEKIL_UYDU = '''<svg viewBox="0 0 720 380" role="img" aria-label="Newton'ın topu: hız arttıkça mermi Dünya'nın çevresinde dolanır">
+<rect width="720" height="380" rx="18" fill="#f4f6f0"/>
+<circle cx="360" cy="220" r="120" fill="#cfe1ee" stroke="#2f6f9f" stroke-width="3"/>
+<text x="360" y="226" text-anchor="middle" font-size="18" font-weight="800" fill="#173f36">Dünya</text>
+<!-- dag ve top -->
+<path d="M346 102 L360 74 L374 102 Z" fill="#173f36"/>
+<circle cx="360" cy="70" r="5" fill="#c2553c"/>
+<!-- yorungeler -->
+<path d="M360 70 Q420 72 446 138" fill="none" stroke="#d9a53a" stroke-width="3"/>
+<path d="M360 70 Q470 66 492 196" fill="none" stroke="#d9a53a" stroke-width="3"/>
+<circle cx="360" cy="220" r="150" fill="none" stroke="#c2553c" stroke-width="3.5" stroke-dasharray="9 7"/>
+<path d="M210 208 l-9 18 h18z" fill="#c2553c"/>
+<text x="470" y="118" font-size="14" font-weight="700" fill="#7a5a12">Yavaş: yakına düşer</text>
+<text x="512" y="206" font-size="14" font-weight="700" fill="#7a5a12">Daha hızlı: uzağa düşer</text>
+<text x="40" y="84" font-size="15" font-weight="800" fill="#c2553c">Yeterince hızlı:</text>
+<text x="40" y="104" font-size="14" fill="#253d35">düşer ama yer de altından</text>
+<text x="40" y="122" font-size="14" fill="#253d35">kıvrılıp kaçar. Bu bir yörünge.</text>
+</svg>'''
+
+SEKIL_MIKRO = '''<svg viewBox="0 0 720 320" role="img" aria-label="Mikrodalga fırının içindeki duran dalga ve sıcak noktalar">
+<rect width="720" height="320" rx="18" fill="#f4f6f0"/>
+<rect x="60" y="70" width="600" height="170" rx="10" fill="#ffffff" stroke="#173f36" stroke-width="3"/>
+<path d="M60 155 C 110 75 160 75 210 155 S 310 235 360 155 S 460 75 510 155 S 610 235 660 155" fill="none" stroke="#2f6f9f" stroke-width="3.5"/>
+<path d="M60 155 C 110 235 160 235 210 155 S 310 75 360 155 S 460 235 510 155 S 610 75 660 155" fill="none" stroke="#2f6f9f" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+<g fill="#c2553c"><circle cx="135" cy="155" r="13"/><circle cx="285" cy="155" r="13"/><circle cx="435" cy="155" r="13"/><circle cx="585" cy="155" r="13"/></g>
+<g fill="#173f36"><circle cx="210" cy="155" r="5"/><circle cx="360" cy="155" r="5"/><circle cx="510" cy="155" r="5"/></g>
+<path d="M135 268 H285" stroke="#173f36" stroke-width="2.5"/><path d="M135 261 v14 M285 261 v14" stroke="#173f36" stroke-width="2.5"/>
+<text x="210" y="298" text-anchor="middle" font-size="15" font-weight="800" fill="#173f36">yaklaşık 6 cm (dalga boyunun yarısı)</text>
+<text x="360" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#173f36">Kırmızı noktalar: en çok ısınan yerler · Küçük noktalar: neredeyse hiç ısınmayan yerler</text>
+</svg>'''
+
+YAZILAR = [
+dict(slug='pil-enerjiyi-nerede-tutar', kat='merak', etiket='Merak Ettiren Sorular · 10. Sınıf Elektrik', alt='10. Sınıf · Elektrik',
+ baslik='Pil Enerjiyi Nerede Tutar?', sure=5,
+ desc='Pilin içinde elektrik mi var? Dolu pil boş pilden ağır mı? Bir kalem pilin enerjisi nerede durur, nasıl akıma dönüşür? 10. sınıf elektrik konusuna günlük hayattan bir bakış.',
+ ozet='Pilin içinde elektrik durmuyor. Dolu pille boş pilde aynı sayıda elektron var. O zaman biten ne?',
+ govde=f'''
+<p>Kumandanın pili bitti. Çıkardın, elinde tarttın. Dolu pille aynı ağırlıkta, aynı boyda, dışarıdan bakınca hiçbir farkı yok. Peki biten şey ne? İçinden ne çıktı da bu pil artık işe yaramıyor?</p>
+<p>Çoğumuz pili küçük bir elektrik deposu gibi düşünürüz. Sanki içi elektronla doluymuş, kullandıkça boşalıyormuş gibi. Bu yanlış. <strong>Dolu pilde de boş pilde de aynı sayıda elektron vardır.</strong> Pil elektron üretmez, elektron da harcamaz.</p>
+
+<h2>Pilin içinde elektrik yok, kimya var</h2>
+<p>Bir kalem pilin içinde iki farklı madde durur. Bir tarafta çinko, diğer tarafta mangan dioksit. Çinko atomları elektronlarını pek sıkı tutmaz, vermeye hazırdır. Mangan dioksit ise elektron almaya isteklidir. İkisini yan yana koysan elektronlar bir anda karşıya geçer, biraz ısı çıkar ve iş biter.</p>
+<p>Pilin bütün marifeti bu iki maddeyi birbirinden ayrı tutmasıdır. Aralarında bir ayırıcı vardır. Bu ayırıcı iyonların geçmesine izin verir ama elektronları geçirmez. Elektronların karşıya geçebilmesi için tek yol kalır: pilin dışındaki tel.</p>
+<figure class="art-fig">{SEKIL_PIL}<figcaption>Elektronlar kısa yoldan gidemez. Dışarıdaki telden dolaşmak zorunda kalır, yolda da ampulü yakar.</figcaption></figure>
+<p>Yani pilin tuttuğu şey elektrik değil, <strong>kimyasal enerjidir</strong>. Enerji, iki maddenin elektrona olan iştahındaki farkta saklıdır. Devreyi kapattığında elektronlar çinkodan çıkar, telden geçer, ampulde ya da motorda iş yapar ve mangan dioksite ulaşır.</p>
+
+<h2>O zaman pil nasıl biter?</h2>
+<p>Elektronlar geçtikçe çinko yavaş yavaş çinko okside, mangan dioksit de başka bir bileşiğe dönüşür. Verecek çinko ya da alacak mangan dioksit kalmayınca tepki durur. Pil boşalmamıştır, <strong>içindeki maddeler dönüşmüştür</strong>. Ağırlığının değişmemesinin sebebi de bu: hiçbir şey dışarı çıkmadı, sadece içerideki atomlar yer değiştirdi.</p>
+<p>Şarjlı piller aynı işi tersinden de yapabilir. Telefonunu prize taktığında dışarıdan verilen enerji tepkiyi geri çevirir, maddeler eski hâline döner. Kalem pildeki tepki ise kolay kolay geri dönmez, o yüzden atılır.</p>
+
+<h2>1,5 volt nereden geliyor?</h2>
+<p>İncecik kalem pil de 1,5 volttur, kalın büyük boy pil de. Çünkü voltajı pilin boyu değil, içindeki iki maddenin cinsi belirler. Çinko ile mangan dioksit arasındaki fark hep 1,5 volt eder. Büyük pilin farkı, içine daha çok madde sığmasıdır. Voltajı aynıdır ama daha uzun süre dayanır.</p>
+<p>Telefon pillerinde lityum kullanılır ve oradaki fark yaklaşık 3,7 volttur. Tek bir hücreden daha yüksek voltaj almanın yolu, daha iştahlı bir madde çifti seçmektir.</p>
+
+<h2>Bir kalem pilde ne kadar enerji var?</h2>
+<p>Bir alkalin kalem pil yaklaşık 10.000 joule enerji taşır. Bu sana az gelebilir, hesaplayalım. 1 kilogramlık bir şeker paketini 1 metre kaldırmak için yaklaşık 10 joule gerekir. Demek ki tek bir kalem pilin enerjisi, o paketi <strong>1 kilometre yukarı</strong> çıkarmaya yeter. Parmak kadar bir şey için hiç fena değil.</p>
+
+<div class="art-callout">
+  <b>Evde dene</b>
+  Dolu ve bitmiş birer alkalin kalem pili, düz ucu alta gelecek şekilde masaya 2-3 cm yukarıdan bırak. Dolu pil tok bir sesle yerinde kalır, bitmiş pil birkaç kez zıplar. Sebebi içerideki çinkonun dönüşünce sertleşmesi. Kesin bir ölçüm değildir ama pilin içinde bir şeylerin değiştiğini gözünle görürsün.
+</div>
+
+<div class="art-callout art-callout-sinav">
+  <b>Derste işine yarayacak</b>
+  Pil elektron üretmez, var olan elektronlara enerji verir. 10. sınıf elektrik konusunda “üreteç yük kaynağıdır” diye düşünmek en sık yapılan hatadır. Üreteç yük değil, <strong>enerji kaynağıdır</strong>. Devrede dolaşan yük miktarı korunur, harcanan şey enerjidir.
+</div>
+''',
+ soru='Sence telefon şarj olurken neden ısınır? Tahminini yaz, cevabını altına yazacağım.',
+ cta=('Devreyi kendin kur', 'Pili, ampulü ve direnci bağla, akımın ve gerilimin nasıl değiştiğini ücretsiz laboratuvarda gör.', [('p','../devre-laboratuvari.html','Devre Laboratuvarı →'),('s','../10-sinif-fizik-paketi.html','Yapabilirim 10 ↗')])),
+
+dict(slug='ucak-nasil-havada-kalir', kat='merak', etiket='Merak Ettiren Sorular · 9. Sınıf Akışkanlar', alt='9. Sınıf · Akışkanlar',
+ baslik='400 Tonluk Uçak Havada Nasıl Kalıyor?', sure=5,
+ desc='Uçağı havada tutan kuvvet nereden geliyor? Kanadın üstü ile altı arasındaki basınç farkı ne kadar? Bernoulli ve Newton ile 9. sınıf akışkanlar konusuna günlük hayattan bir bakış.',
+ ozet='Dolu bir yolcu uçağı 400 ton gelir. Onu havada tutan basınç farkı ise hava basıncının yüzde 7’si kadar.',
+ govde=f'''
+<p>Dolu bir Boeing 747 yaklaşık 400 ton gelir. Bu, 300 otomobilin üst üste konmuş hâli demek. Bu kütle on kilometre yukarıda, altında hiçbir şey yokken saatlerce duruyor. Onu tutan şey ne?</p>
+<p>Cevap kanatlarda. Ama internette en sık anlatılan açıklama yanlış, önce onu aradan çıkaralım.</p>
+
+<h2>Sık anlatılan ama yanlış olan açıklama</h2>
+<p>Şunu duymuşsundur: “Kanadın üstü kavisli olduğu için hava üstten daha uzun yol gider. Alttan giden havayla aynı anda arkaya varmak zorunda olduğu için hızlanır.” Kulağa mantıklı geliyor ama havanın karşı tarafla buluşmak gibi bir zorunluluğu yok. Rüzgâr tüneli deneylerinde üstten giden hava arkaya <strong>daha erken</strong> varıyor. Üstelik bu açıklama doğru olsaydı uçaklar ters uçamazdı, oysa gösteri uçakları baş aşağı uçabiliyor.</p>
+
+<h2>Doğrusu: kanat havayı aşağı iter</h2>
+<p>Arabada giderken elini camdan çıkarıp hafifçe yukarı eğdiğinde elinin yukarı itildiğini hissedersin. Kanat da aynı şeyi yapar. Hafif bir açıyla durur ve üzerinden geçen havayı aşağı doğru saptırır.</p>
+<p>Gerisi Newton’ın üçüncü yasası: kanat havayı aşağı iterse hava da kanadı yukarı iter. Uçak her saniye tonlarca havayı aşağı gönderir, karşılığında yukarı doğru bir kuvvet alır. Bu kuvvete <strong>kaldırma kuvveti</strong> denir.</p>
+<figure class="art-fig">{SEKIL_UCAK}<figcaption>Hava kanattan ayrılırken aşağı doğru yönelir. Kanadın üstünde basınç düşer, altında yükselir.</figcaption></figure>
+
+<h2>Bernoulli bu işin neresinde?</h2>
+<p>Bernoulli de doğru, sadece sık sık yanlış anlatılıyor. Kanat havayı saptırırken üst yüzeydeki hava hızlanır. Bernoulli ilkesine göre akışkanın hızlandığı yerde basıncı düşer. Sonuçta kanadın üstünde basınç azalır, altında biraz artar. Aradaki fark kanadı yukarı iter.</p>
+<p>“Hava aşağı itiliyor” ile “basınç farkı oluşuyor” iki ayrı açıklama değil. Aynı olayın iki farklı anlatımı. Biri kuvvet diliyle, diğeri basınç diliyle konuşuyor.</p>
+
+<h2>Peki fark ne kadar?</h2>
+<p>Hesabı birlikte yapalım. Uçağın ağırlığı 400.000 kg × 10 = 4.000.000 newton. Kanat alanı yaklaşık 540 metrekare. Uçağı taşımak için gereken basınç farkı:</p>
+<p class="art-hesap">4.000.000 N ÷ 540 m² ≈ 7.400 pascal</p>
+<p>Deniz seviyesindeki hava basıncı yaklaşık 100.000 pascal. Yani 400 tonu havada tutmak için kanadın altı ile üstü arasında hava basıncının <strong>sadece yüzde 7’si</strong> kadar bir fark yetiyor. Küçük bir fark, büyük bir yüzeye yayılınca devasa bir kuvvete dönüşüyor.</p>
+
+<div class="art-callout">
+  <b>Evde dene</b>
+  Bir kâğıt şeridin ucunu alt dudağının hemen altına tut, şerit aşağı sarksın. Şeridin üstünden kuvvetlice üfle. Kâğıt aşağı gitmek yerine yukarı kalkar. Üstteki hızlı hava basıncı düşürür, alttaki durgun hava kâğıdı yukarı iter.
+</div>
+
+<div class="art-callout art-callout-sinav">
+  <b>Derste işine yarayacak</b>
+  Basınç = kuvvet ÷ alan. Soruda küçük bir basınç farkı görürsen hemen “etkisi küçüktür” deme. Önce alanla çarp. 9. sınıf akışkanlar sorularında asıl istenen de çoğu zaman bu çarpımı kurabilmendir.
+</div>
+''',
+ soru='Uçaklar kalkarken neden rüzgârı karşıdan almak ister? Tahminini yaz.',
+ cta=('Basıncı ve kaldırma kuvvetini dene', 'Alanı, derinliği ve yoğunluğu değiştir, basıncın nasıl değiştiğini ücretsiz laboratuvarda gör.', [('p','../basinc-kaldirma-laboratuvari.html','Basınç ve Kaldırma Laboratuvarı →'),('s','../9-sinif-fizik-paketi.html','Yapabilirim 9 ↗')])),
+
+dict(slug='gokyuzu-neden-mavi', kat='merak', etiket='Merak Ettiren Sorular · Işık', alt='Işık · Saçılma',
+ baslik='Gökyüzü Neden Mavi, Gün Batımı Neden Kızıl?', sure=4,
+ desc='Güneş ışığı beyazken gökyüzü neden mavi görünür? Gün batımında aynı gök neden kızarır? Işığın saçılmasını günlük hayattan örneklerle anlatıyoruz.',
+ ozet='Güneş ışığı beyaz, uzay simsiyah. Aradaki hava ise mavi görünüyor. Aynı hava akşam olunca kızarıyor.',
+ govde=f'''
+<p>Güneş ışığı beyazdır. Uzay simsiyahtır. Hava da renksizdir. O zaman başını kaldırdığında gördüğün o mavi nereden geliyor?</p>
+<p>“Denizin rengi yansıyor” cevabını unutabilirsin. Çölün ortasında da gökyüzü mavi. Asıl sebep, ışığın havadaki moleküllere çarpınca ne yaptığıyla ilgili.</p>
+
+<h2>Beyaz ışık aslında bir karışım</h2>
+<p>Güneş ışığı bütün renklerin karışımıdır. Gökkuşağında ya da bir prizmada bu renklerin ayrıldığını görürsün. Her rengin dalga boyu farklıdır. Kırmızının dalga boyu uzun, mavinin kısadır.</p>
+<p>Işık atmosfere girince hava molekülleriyle karşılaşır. Moleküller ışığın dalga boyundan çok daha küçüktür ve ışığı her yöne dağıtır. Buna <strong>saçılma</strong> denir. İşin püf noktası şu: moleküller her rengi aynı ölçüde saçmaz. Dalga boyu kısaldıkça saçılma hızla artar.</p>
+<p class="art-hesap">Mavi ışık, kırmızı ışığa göre yaklaşık 6 kat fazla saçılır.</p>
+<p>Kırmızı ve sarı ışık atmosferden neredeyse dümdüz geçip gider. Mavi ışık ise moleküllerden sekerek her yöne dağılır. Sen göğün Güneş olmayan bir yerine baktığında, gözüne oradan buradan saçılıp gelen bu mavi ışık ulaşır. Gökyüzü o yüzden mavidir.</p>
+
+<h2>Gün batımında ne değişiyor?</h2>
+<p>Öğlen Güneş tepedeyken ışık atmosferi kısa yoldan geçer. Akşam Güneş ufka indiğinde ışık sana ulaşmak için atmosferin içinde çok daha uzun bir yol kat eder.</p>
+<figure class="art-fig">{SEKIL_GOK}<figcaption>Güneş alçaldıkça ışığın hava içindeki yolu uzar. Mavi yol boyunca saçılıp ışından ayrılır.</figcaption></figure>
+<p>Bu uzun yolda mavi ışık defalarca saçılır ve ışından ayrılır. Sana doğrudan ulaşan ışıkta geriye turuncu ve kırmızı kalır. Yani gün batımının kızıllığı ile gündüzün mavisi aynı olayın iki sonucu. Senin akşam kaybettiğin mavi, o sırada başka bir şehirde birinin öğlen göğünü boyuyor.</p>
+
+<h2>Mor daha kısa dalga boylu, gök neden mor değil?</h2>
+<p>Güzel soru, çünkü mor ışık maviden de fazla saçılır. Üç sebep var. Güneş ışığında mor, maviden daha azdır. Bir kısmı atmosferin üst katmanlarında tutulur. Gözümüz de mora maviye olduğundan daha az duyarlıdır. Üçü birleşince beynimiz gökyüzünü mavi olarak görür.</p>
+
+<div class="art-callout">
+  <b>Evde dene</b>
+  Bir bardak suya iki üç damla süt karıştır. Karanlık bir odada telefonunun fenerini bardağın yanından tut. Yandan bakınca su hafif mavimsi görünür. Fenere bardağın arkasından, suyun içinden bakınca ışık sarı turuncuya döner. Bardakta küçük bir gökyüzü ve gün batımı yapmış olursun.
+</div>
+
+<div class="art-callout art-callout-sinav">
+  <b>Derste işine yarayacak</b>
+  Işığın rengi dalga boyuyla ilgilidir. Bir olay dalga boyuna bağlıysa renklere göre farklı sonuç verir. Prizmada renklerin ayrılması da gökyüzünün mavisi de bu cümlenin birer örneği.
+</div>
+''',
+ soru='Ay’da gökyüzü gündüz bile siyah görünür. Sence neden? Tahminini yaz.',
+ cta=('Işığın yolunu kendin çiz', 'Aynayı, merceği ve ışının geliş açısını değiştir, ışığın nasıl yol aldığını ücretsiz laboratuvarda gör.', [('p','../optik-laboratuvari.html','Optik Laboratuvarı →'),('s','../simulasyonlar.html','Tüm simülasyonlar ↗')])),
+
+dict(slug='uzayda-yercekimi-var-mi', kat='merak', etiket='Merak Ettiren Sorular · Kütle Çekim', alt='Kuvvet ve Hareket · Kütle Çekim',
+ baslik='Uzayda Yerçekimi Yok mu? Astronotlar Neden Süzülüyor?', sure=4,
+ desc='Uzay istasyonunda yerçekimi sıfır mı? Astronotlar neden süzülür? Yörüngede olmanın aslında sürekli düşmek olduğunu günlük hayattan örneklerle anlatıyoruz.',
+ ozet='Uzay istasyonunun bulunduğu yükseklikte yerçekimi yeryüzündekinin yüzde 89’u kadar. Astronotlar yine de süzülüyor.',
+ govde=f'''
+<p>Uzay istasyonundan gelen görüntülerde astronotlar havada süzülür, su damlaları top olup dolaşır. Herkes aynı sonuca varır: uzayda yerçekimi yok.</p>
+<p>Oysa var. Hem de neredeyse yeryüzündeki kadar.</p>
+
+<h2>400 kilometre o kadar da uzak değil</h2>
+<p>Uluslararası Uzay İstasyonu yerden yaklaşık 400 kilometre yukarıda döner. Kulağa çok geliyor ama Dünya’nın yarıçapı 6.371 kilometre. Dünya bir basketbol topu olsaydı istasyon yüzeyinden yalnızca 7-8 milimetre yukarıda olurdu.</p>
+<p>Yerçekimi uzaklaştıkça azalır ama bu kadarcık uzaklaşmak pek bir şey değiştirmez. Hesaplayınca istasyonun bulunduğu yerde yerçekimi ivmesi yaklaşık 8,7 m/s² çıkar. Yeryüzünde bu değer 9,8 m/s². Yani yerçekimi orada hâlâ <strong>yüzde 89</strong> oranında duruyor.</p>
+<p>Merdiven dayayıp o yüksekliğe çıkabilseydin, tartıda 60 kilo yerine 53 kilo görürdün. Süzülmek şöyle dursun, gayet sağlam basardın.</p>
+
+<h2>O zaman neden süzülüyorlar?</h2>
+<p>Çünkü düşüyorlar. İstasyon da içindeki astronotlar da her an Dünya’ya doğru serbest düşme hâlinde.</p>
+<p>Asansörün halatı kopsa ve sen içinde olsan, asansörle birlikte aynı ivmeyle düşerdin. Ayakların zemine baskı yapmazdı, elinden bıraktığın telefon yanında asılı kalırdı. Ağırlığını hissetmezdin. Lunaparktaki kulelerde aşağı bırakıldığın o bir iki saniyede midenin boşalması da aynı his. Astronotlar o hissi aylarca yaşıyor.</p>
+
+<h2>Düşüyorlarsa neden yere çarpmıyorlar?</h2>
+<p>Bunu Newton 300 yıl önce bir düşünce deneyiyle anlatmış. Çok yüksek bir dağın tepesinden yatay bir top mermisi attığını düşün. Yavaş atarsan yakına düşer. Daha hızlı atarsan daha uzağa düşer. Yeterince hızlı atarsan mermi düşer ama Dünya yuvarlak olduğu için yer de altından kıvrılıp uzaklaşır. Mermi sürekli düşer ve yeri hiç yakalayamaz.</p>
+<figure class="art-fig">{SEKIL_UYDU}<figcaption>Yörünge, yeri sürekli ıskalayan bir düşüştür.</figcaption></figure>
+<p>Uzay istasyonu tam olarak bunu yapıyor. Saatte yaklaşık 27.600 kilometre hızla yatay gidiyor. Bu, saniyede 7,7 kilometre demek. İstanbul’dan Ankara’ya bir dakikadan kısa sürede varırdı. Bu hızla Dünya’nın çevresini 92 dakikada dolanıyor, astronotlar günde 16 kez gün doğumu görüyor.</p>
+
+<h2>Peki “yerçekimsiz ortam” demek yanlış mı?</h2>
+<p>Evet, doğrusu “ağırlıksızlık hissi” ya da “serbest düşme ortamı”. Yerçekimi olmasaydı istasyon Dünya’nın çevresinde dönemez, dümdüz uzaya savrulup giderdi. Onu yörüngede tutan şey tam da yerçekimi.</p>
+
+<div class="art-callout">
+  <b>Evde dene</b>
+  Plastik bir şişenin dibine yakın bir delik aç, suyla doldur. Su delikten fışkırır. Şimdi şişeyi yüksekçe bir yerden lavaboya ya da bahçeye bırak. Şişe düşerken su akmayı keser. Şişe ve su birlikte düştüğü için suyun artık “ağırlığı” yoktur, deliğe baskı yapmaz.
+</div>
+
+<div class="art-callout art-callout-sinav">
+  <b>Derste işine yarayacak</b>
+  Ağırlık ile tartıda okunan değer aynı şey değildir. Tartı sana yerçekimini değil, zeminin sana uyguladığı tepki kuvvetini gösterir. Asansör sorularının çoğu bu ayrımın üzerine kuruludur.
+</div>
+''',
+ soru='Uzay istasyonunda mum yansa alevi nasıl görünürdü? Tahminini yaz.',
+ cta=('Atış hızını kendin ayarla', 'Hızı ve açıyı değiştir, cismin ne kadar uzağa düştüğünü ücretsiz laboratuvarda gör.', [('p','../egik-atis-laboratuvari.html','Eğik Atış Laboratuvarı →'),('s','../simulasyonlar.html','Tüm simülasyonlar ↗')])),
+
+dict(slug='mikrodalga-yemegi-nasil-isitir', kat='merak', etiket='Merak Ettiren Sorular · 10. Sınıf Dalgalar', alt='10. Sınıf · Dalgalar',
+ baslik='Mikrodalga Yemeği Isıtıyor da Tabağı Neden Isıtmıyor?', sure=5,
+ desc='Mikrodalga fırın yemeği nasıl ısıtır? Tabak neden soğuk kalır, kapaktaki delikli ızgara ne işe yarar, tabla neden döner? 10. sınıf dalgalar konusuna mutfaktan bir bakış.',
+ ozet='İçinde ateş yok, rezistans yok. Yemek kaynar, tabak ılık kalır. Bir de çikolatayla ışık hızını ölçebilirsin.',
+ govde=f'''
+<p>Mikrodalganın içinde ateş yok, kızaran bir tel yok. Düğmeye basıyorsun, bir dakika sonra çorba fokurduyor. Tabağı tuttuğunda ise çoğu zaman sadece ılık. Fırın yemeği tabaktan nasıl ayırt ediyor?</p>
+
+<h2>Fırının içinde ne dolaşıyor?</h2>
+<p>Adı üstünde: mikrodalga. Işıkla aynı aileden bir elektromanyetik dalga, sadece dalga boyu çok daha uzun. Mutfaktaki fırınlar saniyede 2,45 milyar kez titreşen dalgalar üretir. Dalga boyu yaklaşık 12 santimetredir. Wi-Fi ile neredeyse aynı frekanstır, yalnızca binlerce kat daha güçlüdür.</p>
+
+<h2>Su molekülleri neden ısınıyor?</h2>
+<p>Su molekülünün bir ucu hafif artı, diğer ucu hafif eksi yüklüdür. Küçük bir pusula iğnesi gibi düşün. Mikrodalganın elektrik alanı saniyede milyarlarca kez yön değiştirir. Su molekülleri her seferinde bu alana göre dönmeye çalışır.</p>
+<p>Moleküller dönerken komşularına çarpar, sürtünür. Bu kargaşa moleküllerin hareket enerjisini artırır. Moleküllerin ortalama hareket enerjisinin artması demek, <strong>sıcaklığın artması</strong> demektir. Yemeğin içinde su olduğu sürece ısınır.</p>
+<p>Cam ve porselendeki moleküller böyle dönmez. Mikrodalga onların içinden, ışığın camdan geçtiği gibi geçer gider. Tabak ısınıyorsa sebebi mikrodalga değil, üstündeki sıcak yemektir.</p>
+
+<h2>Kapaktaki delikli ızgara ne işe yarıyor?</h2>
+<p>Kapağın camında küçük delikli metal bir ızgara vardır. Deliklerin çapı 1-2 milimetre. Mikrodalganın dalga boyu 12 santimetre olduğu için bu deliklerden geçemez, metale çarpıp geri yansır. Görünür ışığın dalga boyu ise milimetrenin binde biri bile değildir, deliklerden rahatça geçer. Böylece sen içeriyi görürsün ama mikrodalga dışarı çıkamaz.</p>
+
+<h2>Tabla neden dönüyor?</h2>
+<p>Dalgalar fırının metal duvarlarından yansıyıp üst üste biner ve <strong>duran dalga</strong> oluşturur. Bazı noktalarda dalga çok güçlüdür, bazı noktalarda neredeyse yoktur. Tabla dönmese yemeğin bir yeri kaynarken hemen yanı buz gibi kalırdı.</p>
+<figure class="art-fig">{SEKIL_MIKRO}<figcaption>Sıcak noktaların arası dalga boyunun yarısı kadardır. Tabla, yemeği bu noktaların üzerinden geçirir.</figcaption></figure>
+
+<div class="art-callout">
+  <b>Evde dene: çikolatayla ışık hızını ölç</b>
+  Döner tablayı çıkar. Düz bir tabağa büyük bir tablet çikolata koy ve 15-20 saniye çalıştır. Çikolatanın birkaç noktası erimiş olacak. Yan yana iki erimiş noktanın arasını cetvelle ölç, yaklaşık 6 cm bulursun. Bu, dalga boyunun yarısıdır.
+  <br><br>Dalga boyu = 2 × 6 cm = 0,12 m. Frekans fırının arkasındaki etikette yazar: 2.450.000.000 Hz. İkisini çarp: 0,12 × 2.450.000.000 ≈ 294.000.000 m/s. Işık hızı 300.000.000 m/s. Mutfakta, bir çikolatayla yüzde 2 hatayla ölçmüş oldun.
+  <br><br>Fırını boş çalıştırma ve içine metal koyma. Denemeyi bir büyüğünle birlikte yap.
+</div>
+
+<div class="art-callout art-callout-sinav">
+  <b>Derste işine yarayacak</b>
+  Hız = dalga boyu × frekans. Bu bağıntı su dalgası için de ses için de ışık için de aynıdır. 10. sınıf dalgalar sorularında üçünden ikisi verilir, üçüncüsü istenir. Çikolata deneyinde yaptığın şey tam olarak buydu.
+</div>
+''',
+ soru='Buz, mikrodalgada sudan çok daha yavaş ısınır. Sence neden? Tahminini yaz.',
+ cta=('Dalga boyunu ve frekansı dene', 'Frekansı değiştir, dalga boyunun nasıl değiştiğini ücretsiz laboratuvarda gör.', [('p','../dalga-laboratuvari.html','Dalga Laboratuvarı →'),('s','../10-sinif-fizik-paketi.html','Yapabilirim 10 ↗')])),
+]
