@@ -291,3 +291,145 @@ dict(slug='mikrodalga-yemegi-nasil-isitir', kat='merak', etiket='Merak Ettiren S
  soru='Buz, mikrodalgada sudan çok daha yavaş ısınır. Sence neden? Tahminini yaz.',
  cta=('Dalga boyunu ve frekansı dene', 'Frekansı değiştir, dalga boyunun nasıl değiştiğini ücretsiz laboratuvarda gör.', [('p','../dalga-laboratuvari.html','Dalga Laboratuvarı →'),('s','../10-sinif-fizik-paketi.html','Yapabilirim 10 ↗')])),
 ]
+
+# ---------- ek görseller ----------
+SEKIL_PIL2 = '''<svg viewBox="0 0 720 300" role="img" aria-label="İnce ve kalın pil: aynı voltaj, farklı kapasite">
+<rect width="720" height="300" rx="18" fill="#f4f6f0"/>
+<!-- ince pil -->
+<rect x="139" y="96" width="68" height="150" rx="8" fill="#ffffff" stroke="#173f36" stroke-width="3"/>
+<rect x="164" y="84" width="18" height="12" rx="3" fill="#173f36"/>
+<rect x="139" y="96" width="68" height="34" rx="8" fill="#f1ca75"/><rect x="139" y="96" width="68" height="150" rx="8" fill="none" stroke="#173f36" stroke-width="3"/>
+<text x="173" y="270" text-anchor="middle" font-size="15" font-weight="800" fill="#173f36">İnce kalem pil</text>
+<!-- kalin pil -->
+<rect x="470" y="66" width="110" height="180" rx="10" fill="#ffffff" stroke="#173f36" stroke-width="3"/>
+<rect x="508" y="52" width="34" height="14" rx="3" fill="#173f36"/>
+<rect x="470" y="66" width="110" height="40" rx="10" fill="#f1ca75"/><rect x="470" y="66" width="110" height="180" rx="10" fill="none" stroke="#173f36" stroke-width="3"/>
+<text x="525" y="270" text-anchor="middle" font-size="15" font-weight="800" fill="#173f36">Büyük boy pil</text>
+<!-- voltaj -->
+<text x="173" y="198" text-anchor="middle" font-size="18" font-weight="800" fill="#173f36">1,5 V</text>
+<text x="525" y="186" text-anchor="middle" font-size="24" font-weight="800" fill="#173f36">1,5 V</text>
+<text x="350" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#c2553c">Voltaj aynı</text>
+<text x="350" y="154" text-anchor="middle" font-size="14" fill="#253d35">çünkü içlerindeki</text>
+<text x="350" y="173" text-anchor="middle" font-size="14" fill="#253d35">maddeler aynı</text>
+<text x="350" y="214" text-anchor="middle" font-size="16" font-weight="800" fill="#2f6f9f">Süre farklı</text>
+<text x="350" y="238" text-anchor="middle" font-size="14" fill="#253d35">büyüğe daha çok</text>
+<text x="350" y="257" text-anchor="middle" font-size="14" fill="#253d35">madde sığar</text>
+</svg>'''
+
+SEKIL_UCAK2 = '''<svg viewBox="0 0 720 250" role="img" aria-label="Hava basıncı ile uçağı taşıyan basınç farkının karşılaştırması">
+<rect width="720" height="250" rx="18" fill="#f4f6f0"/>
+<text x="40" y="52" font-size="15" font-weight="700" fill="#173f36">Deniz seviyesinde hava basıncı</text>
+<rect x="40" y="64" width="560" height="38" rx="8" fill="#2f6f9f"/>
+<text x="612" y="89" font-size="16" font-weight="800" fill="#2f6f9f">100.000 Pa</text>
+<text x="40" y="150" font-size="15" font-weight="700" fill="#173f36">400 tonu taşımak için gereken fark</text>
+<rect x="40" y="162" width="41" height="38" rx="8" fill="#c2553c"/>
+<text x="93" y="187" font-size="16" font-weight="800" fill="#c2553c">7.400 Pa</text>
+<text x="40" y="228" font-size="14" fill="#253d35">Fark küçük, kanat alanı büyük: 7.400 Pa × 540 m² ≈ 4.000.000 N</text>
+</svg>'''
+
+SEKIL_GOK2 = '''<svg viewBox="0 0 720 300" role="img" aria-label="Renklere göre saçılma miktarı">
+<rect width="720" height="300" rx="18" fill="#f4f6f0"/>
+<text x="40" y="40" font-size="15" font-weight="700" fill="#173f36">Kırmızıya göre kaç kat fazla saçılıyor?</text>
+<path d="M60 250 H680" stroke="#9aa89e" stroke-width="2"/>
+<rect x="100" y="216" width="90" height="34" rx="6" fill="#c2553c"/>
+<rect x="245" y="178" width="90" height="72" rx="6" fill="#e0b23a"/>
+<rect x="390" y="147" width="90" height="103" rx="6" fill="#4f9a63"/>
+<rect x="535" y="49" width="90" height="201" rx="6" fill="#2f6f9f"/>
+<g font-size="17" font-weight="800" text-anchor="middle">
+<text x="145" y="206" fill="#c2553c">1 kat</text><text x="290" y="168" fill="#8a6a10">2 kat</text><text x="435" y="137" fill="#2f6b41">3 kat</text><text x="580" y="76" fill="#ffffff">6 kat</text></g>
+<g font-size="14" font-weight="700" text-anchor="middle" fill="#173f36">
+<text x="145" y="274">Kırmızı</text><text x="290" y="274">Sarı</text><text x="435" y="274">Yeşil</text><text x="580" y="274">Mavi</text></g>
+</svg>'''
+
+SEKIL_UYDU2 = '''<svg viewBox="0 0 720 330" role="img" aria-label="Gerçek ölçekte Dünya ve uzay istasyonunun yörüngesi">
+<rect width="720" height="330" rx="18" fill="#f4f6f0"/>
+<circle cx="250" cy="165" r="118" fill="#cfe1ee" stroke="#2f6f9f" stroke-width="3"/>
+<circle cx="250" cy="165" r="125.4" fill="none" stroke="#c2553c" stroke-width="2"/>
+<path d="M250 165 H368" stroke="#173f36" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="309" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#173f36">6.371 km</text>
+<path d="M352 84 L450 62" stroke="#c2553c" stroke-width="2"/>
+<circle cx="349" cy="87" r="4" fill="#c2553c"/>
+<text x="458" y="60" font-size="16" font-weight="800" fill="#c2553c">Uzay istasyonu</text>
+<text x="458" y="82" font-size="14" fill="#253d35">yerden 400 km yukarıda</text>
+<text x="458" y="150" font-size="15" font-weight="800" fill="#173f36">Çizim gerçek ölçekte.</text>
+<text x="458" y="174" font-size="14" fill="#253d35">Kırmızı çizgi yörünge.</text>
+<text x="458" y="194" font-size="14" fill="#253d35">Dünya’ya bu kadar yakın</text>
+<text x="458" y="214" font-size="14" fill="#253d35">bir yerde yerçekimi</text>
+<text x="458" y="234" font-size="14" fill="#253d35">kaybolmuş olamaz.</text>
+</svg>'''
+
+SEKIL_MIKRO2 = '''<svg viewBox="0 0 720 300" role="img" aria-label="Kapaktaki ızgara mikrodalgayı geçirmez, ışığı geçirir">
+<rect width="720" height="300" rx="18" fill="#f4f6f0"/>
+<!-- izgara -->
+<g fill="#173f36">''' + ''.join('<rect x="352" y="%d" width="16" height="16" rx="3"/>'%y for y in range(40,260,28)) + '''</g>
+<text x="360" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#173f36">Izgara: delikler 1-2 mm</text>
+<!-- mikrodalga: buyuk dalga, geri doner -->
+<path d="M40 100 C 90 20 140 20 190 100 S 290 180 340 100" fill="none" stroke="#c2553c" stroke-width="4"/>
+<path d="M300 150 C 250 190 200 190 150 150" fill="none" stroke="#c2553c" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M150 150 l16 0 l-9 13z" fill="#c2553c"/>
+<text x="40" y="216" font-size="16" font-weight="800" fill="#c2553c">Mikrodalga: 12 cm</text>
+<text x="40" y="238" font-size="14" fill="#253d35">deliğe sığmaz, geri yansır</text>
+<!-- isik: kucuk dalga, gecer -->
+<path d="M190 62 q4 -8 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#d9a53a" stroke-width="2.5"/>
+<path d="M640 62 l-14 -8 v16z" fill="#d9a53a"/>
+<text x="420" y="118" font-size="16" font-weight="800" fill="#7a5a12">Görünür ışık</text>
+<text x="420" y="140" font-size="14" fill="#253d35">dalga boyu çok küçük,</text>
+<text x="420" y="160" font-size="14" fill="#253d35">deliklerden geçer.</text>
+<text x="420" y="180" font-size="14" fill="#253d35">Sen de içeriyi görürsün.</text>
+</svg>'''
+
+SEKIL_FREN = '''<svg viewBox="0 0 720 300" role="img" aria-label="Benzinli ve elektrikli araçta fren enerjisinin gittiği yer">
+<rect width="720" height="300" rx="18" fill="#f4f6f0"/>
+<text x="40" y="46" font-size="15" font-weight="800" fill="#173f36">Benzinli araç frene basınca</text>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect x="40" y="62" width="180" height="56" rx="12" fill="#ffffff" stroke="#173f36" stroke-width="2.5"/><text x="130" y="96" fill="#173f36">Kinetik enerji</text>
+<rect x="290" y="62" width="180" height="56" rx="12" fill="#ffffff" stroke="#173f36" stroke-width="2.5"/><text x="380" y="96" fill="#173f36">Balatada sürtünme</text>
+<rect x="540" y="62" width="140" height="56" rx="12" fill="#f3d9d1" stroke="#c2553c" stroke-width="2.5"/><text x="610" y="86" fill="#c2553c">Isı</text><text x="610" y="106" font-size="13" fill="#c2553c">havaya gider</text>
+</g>
+<g stroke="#173f36" stroke-width="3"><path d="M224 90 H276"/><path d="M474 90 H526"/></g>
+<g fill="#173f36"><path d="M288 90 l-14 -8 v16z"/><path d="M538 90 l-14 -8 v16z"/></g>
+<text x="40" y="186" font-size="15" font-weight="800" fill="#173f36">Elektrikli araç frene basınca</text>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect x="40" y="202" width="180" height="56" rx="12" fill="#ffffff" stroke="#173f36" stroke-width="2.5"/><text x="130" y="236" fill="#173f36">Kinetik enerji</text>
+<rect x="290" y="202" width="180" height="56" rx="12" fill="#ffffff" stroke="#173f36" stroke-width="2.5"/><text x="380" y="226" fill="#173f36">Motor jeneratör</text><text x="380" y="246" font-size="13" fill="#173f36">gibi çalışır</text>
+<rect x="540" y="202" width="140" height="56" rx="12" fill="#dfe8dc" stroke="#17663f" stroke-width="2.5"/><text x="610" y="226" fill="#17663f">Batarya</text><text x="610" y="246" font-size="13" fill="#17663f">enerji geri döner</text>
+</g>
+<g stroke="#173f36" stroke-width="3"><path d="M224 230 H276"/><path d="M474 230 H526"/></g>
+<g fill="#173f36"><path d="M288 230 l-14 -8 v16z"/><path d="M538 230 l-14 -8 v16z"/></g>
+</svg>'''
+
+SEKIL_DEPREM = '''<svg viewBox="0 0 720 330" role="img" aria-label="Aynı zemin dalgasında frekansı uyan bina daha çok sallanır">
+<rect width="720" height="330" rx="18" fill="#f4f6f0"/>
+<!-- zemin dalgasi -->
+<path d="M30 262 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t20 0" fill="none" stroke="#c2553c" stroke-width="3"/>
+<text x="360" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#c2553c">Zemin ikisini de aynı ritimle sallıyor</text>
+<!-- kisa bina: az sallanir -->
+<rect x="170" y="170" width="90" height="84" rx="4" fill="#dfe8dc" stroke="#173f36" stroke-width="3"/>
+<g fill="#173f36"><rect x="186" y="186" width="16" height="16"/><rect x="228" y="186" width="16" height="16"/><rect x="186" y="220" width="16" height="16"/><rect x="228" y="220" width="16" height="16"/></g>
+<text x="215" y="128" text-anchor="middle" font-size="15" font-weight="800" fill="#173f36">Ritmi uymuyor</text>
+<text x="215" y="150" text-anchor="middle" font-size="14" fill="#253d35">az sallanır</text>
+<!-- uzun bina: cok sallanir (hayalet konumlar) -->
+<path d="M470 254 L436 60 L508 52 L550 254 Z" fill="none" stroke="#173f36" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>
+<path d="M470 254 L512 52 L584 60 L550 254 Z" fill="#f6e3b4" stroke="#173f36" stroke-width="3"/>
+<path d="M448 40 H572" stroke="#c2553c" stroke-width="3"/><path d="M436 40 l14 -8 v16z M584 40 l-14 -8 v16z" fill="#c2553c"/>
+<text x="640" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#c2553c">Ritmi uyuyor</text>
+<text x="640" y="172" text-anchor="middle" font-size="14" fill="#253d35">her dalgada</text>
+<text x="640" y="191" text-anchor="middle" font-size="14" fill="#253d35">daha çok açılır</text>
+</svg>'''
+
+EK = {
+ 'pil-enerjiyi-nerede-tutar': ('<p>Telefon pillerinde lityum', SEKIL_PIL2, 'Pilin boyu voltajı değiştirmez, ne kadar süre dayanacağını değiştirir.'),
+ 'ucak-nasil-havada-kalir': ('<p>Deniz seviyesindeki hava basıncı', SEKIL_UCAK2, 'Çubuklar aynı ölçekte çizildi.'),
+ 'gokyuzu-neden-mavi': ('<p>Kırmızı ve sarı ışık atmosferden', SEKIL_GOK2, 'Dalga boyu kısaldıkça saçılma hızla artar.'),
+ 'uzayda-yercekimi-var-mi': ('<p>Yerçekimi uzaklaştıkça azalır', SEKIL_UYDU2, 'İstasyon, Dünya’nın büyüklüğüne göre yüzeye yapışık sayılır.'),
+ 'mikrodalga-yemegi-nasil-isitir': ('<h2>Tabla neden dönüyor?</h2>', SEKIL_MIKRO2, 'Aynı ızgara büyük dalgaya duvar, küçük dalgaya pencere gibi davranır.'),
+}
+for _y in YAZILAR:
+    _a, _svg, _cap = EK[_y['slug']]
+    assert _y['govde'].count(_a) == 1, _y['slug']
+    _y['govde'] = _y['govde'].replace(_a, '<figure class="art-fig">%s<figcaption>%s</figcaption></figure>\n%s' % (_svg, _cap, _a))
+
+ESKI_SEKIL = {
+ 'elektrikli-araclar-ve-rejenere-frenleme-fizigi': ('<h2>Lenz Yasası', SEKIL_FREN, 'Aynı kinetik enerji, iki farklı son.'),
+ 'deprem-dalgalari-ve-rezonans-neden-bazi-binalar-yikilir': ('<div class="art-callout">', SEKIL_DEPREM, 'Hangi binanın ritminin uyacağı, zemin dalgasının frekansına bağlıdır.'),
+}

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import sys,re,json,os,html
 sys.path.insert(0,'/home/claude/blog')
-from icerik import YAZILAR
-SITE='/home/claude/benfizikyapamiyorum-site'; V='20261209b'
+from icerik import YAZILAR, ESKI_SEKIL
+SITE='/home/claude/benfizikyapamiyorum-site'; V='20261209c'
 os.chdir(SITE)
 
 CSS='''/* BFY blog: yazı sayfası ve yorum alanı */
@@ -269,6 +269,13 @@ for slug,soru in ESKI.items():
     t=re.search(r'<h1>(.*?)</h1>',s).group(1)
     s=s.replace('</main>',yorum_blok(slug,html.unescape(t),soru)+'</main>',1)
     s=s.replace('</style>','  .by{margin-top:44px}\n</style>\n<link rel="stylesheet" href="bfy-blog.css?v=%s">\n<script defer src="bfy-blog-yorum.js?v=%s"></script>'%(V,V),1)
+    open(p,'w',encoding='utf-8').write(s)
+
+for slug,(anchor,svg,cap) in ESKI_SEKIL.items():
+    p='blog/%s.html'%slug; s=open(p,encoding='utf-8').read()
+    if 'art-fig' in s: continue
+    assert s.count(anchor)==1,slug
+    s=s.replace(anchor,'<figure class="art-fig">%s<figcaption>%s</figcaption></figure>\n\n    %s'%(svg,cap,anchor))
     open(p,'w',encoding='utf-8').write(s)
 
 # blog.html kartları
