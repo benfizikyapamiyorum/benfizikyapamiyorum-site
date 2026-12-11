@@ -4,6 +4,20 @@
 import re, json, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from veri import D, YT
+from sekil import SEKIL
+# Çözümlü örnekler: (sınıf, konu sırası) -> (soru, [adımlar])
+ORNEK = {
+    ('9', 0): ('Ali bir sandığı 3 N’lık kuvvetle doğuya, Veli aynı sandığı 4 N’lık kuvvetle kuzeye çekiyor. Bileşke kuvvet nedir?', ['İki kuvvet birbirine diktir. Uç uca eklenince dik üçgen oluşur.', 'Büyüklük: 3, 4, 5 üçgeninden 5 N.', 'Yön: doğu ile kuzey arasında, kuzeye daha yakın. Cevap: 5 N, kuzeydoğu.']),
+    ('9', 2): ('Bir öğrenci 20 s’de 60 m doğuya, sonra 20 s’de 20 m batıya yürüyor. Ortalama sürati ve ortalama hızı nedir?', ['Alınan yol: 60 + 20 = 80 m. Geçen süre: 40 s.', 'Ortalama sürat: 80 / 40 = 2 m/s.', 'Yer değiştirme: 60 − 20 = 40 m, doğu.', 'Ortalama hız: 40 / 40 = 1 m/s, doğu.']),
+    ('10', 0): ('Yukarıdaki grafikte kuvvet 0 ile 4 m arasında 30 N, 4 m ile 8 m arasında 30 N’dan sıfıra iniyor, 8 m ile 10 m arasında −10 N’dır. Toplam iş kaç J’dür?', ['0 ile 4 m: dikdörtgen, 30 × 4 = 120 J.', '4 m ile 8 m: üçgen, 4 × 30 / 2 = 60 J.', '8 m ile 10 m: eksenin altında, −10 × 2 = −20 J.', 'Toplam: 120 + 60 − 20 = 160 J.']),
+    ('10', 1): ('1000 W’lık elektrikli süpürge haftada 3 saat çalışıyor. 4 haftada faturaya kaç TL yansır? (1 kWh 3 TL)', ['Güç: 1000 W = 1 kW.', 'Süre: 4 × 3 = 12 saat.', 'Enerji: 1 kW × 12 h = 12 kWh.', 'Fatura: 12 × 3 = 36 TL.']),
+    ('10', 3): ('Kütlesi 3 kg olan kutu, sürtünmesiz rampanın 5 m yüksekliğindeki noktasından ilk hızsız kaymaya başlıyor. Zemine kaç m/s hızla ulaşır? (g = 10 m/s²)', ['Sürtünme yok, mekanik enerji korunur: üstteki potansiyel enerji, alttaki kinetik enerjiye eşittir.', 'm g h = (1/2) m ϑ². Kütleler sadeleşir.', '10 × 5 = ϑ² / 2, ϑ² = 100.', 'ϑ = 10 m/s. Sonuç kütleye bağlı değildir.']),
+    ('11', 0): ('Yatay zemindeki 2 kg kütleli kutu için k<sub>s</sub> = 0,6 ve k<sub>k</sub> = 0,5’tir. Kutuya 16 N’lık yatay kuvvet uygulanıyor. İvmesi kaç m/s²’dir? (g = 10 m/s²)', ['N = m g = 20 N.', 'En büyük statik sürtünme: 0,6 × 20 = 12 N. 16 N daha büyük, kutu kayar.', 'Kinetik sürtünme: 0,5 × 20 = 10 N.', '16 − 10 = 2 × a, a = 3 m/s².']),
+    ('11', 1): ('Bir paraşütün kesit alanı ve taşıdığı yükün kütlesi aynı anda 4 katına çıkarılıyor. Limit hız nasıl değişir?', ['ϑ = √(m g / k A).', 'Kütle 4 katı: pay 4 katına çıkar. Alan 4 katı: payda 4 katına çıkar.', 'Oran değişmez. Limit hız aynı kalır.']),
+    ('11', 2): ('Kütlesi 2 kg olan cisim 3 m yarıçaplı yörüngede 6 s’de bir tur atıyor. Çizgisel süratini, merkezcil ivmesini ve merkezcil kuvveti bul. (π = 3)', ['ϑ = 2 π r / T = 2 × 3 × 3 / 6 = 3 m/s.', 'a = ϑ² / r = 9 / 3 = 3 m/s².', 'F = m a = 2 × 3 = 6 N, merkeze doğru.']),
+    ('11', 3): ('Aralarında d uzaklığı olan iki yük birbirini 40 N’lık kuvvetle itiyor. Yüklerden biri 2 katına, uzaklık 2 katına çıkarılırsa kuvvet kaç N olur?', ['F = k q<sub>1</sub> q<sub>2</sub> / d².', 'Yük 2 katı: kuvvet 2 katına çıkar.', 'Uzaklık 2 katı: kuvvet dörtte birine iner.', '40 × 2 / 4 = 20 N.']),
+    ('11', 4): ('Noktasal bir yükten d uzaklıktaki elektrik alan 36 N/C’dir. 3d uzaklıktaki elektrik alan kaç N/C’dir?', ['E = k q / d². Elektrik alan uzaklığın karesiyle ters orantılıdır.', 'Uzaklık 3 katı: alan dokuzda birine iner.', '36 / 9 = 4 N/C.']),
+}
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = 'https://benfizikyapamiyorum.com/'
 CSS = '''<style>
@@ -27,6 +41,12 @@ CSS = '''<style>
 .kk-kutu h3{margin:0 0 10px;font-size:18px}
 .kk-kutu ul{margin:0;padding-left:20px}.kk-kutu li{margin:0 0 9px;line-height:1.55;font-size:16px}
 .kk-dikkat{background:#fbf3ea;border-color:#e6c8ac}.kk-dikkat h3{color:#8a4a1f}
+.kk-sekiller{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0 0}
+.kk-sekiller figure{margin:0;background:#fbfaf5;border:1px solid var(--kk-cizgi);border-radius:14px;padding:14px 14px 10px;text-align:center}
+.kk-sekiller svg{width:100%;height:auto;max-width:560px;max-height:290px}
+.kk-sekiller figcaption{font-size:14px;color:#55635b;margin-top:6px;line-height:1.45}
+.kk-ornek{margin-top:16px;border-left:5px solid var(--kk-bakir)}
+.kk-ornek p{margin:0 0 8px;font-weight:700;line-height:1.5;max-width:none}.kk-ornek ol{margin:0;padding-left:22px}.kk-ornek li{margin-bottom:6px;line-height:1.55}
 .kk-video{font-size:14px;margin:12px 0 0}.kk-video a{font-weight:700}
 .kk-baslik3{font-size:20px;margin:26px 0 6px}.kk-ipucu{font-size:14px;color:#55635b;margin:0 0 12px}
 .kk-kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -50,7 +70,7 @@ CSS = '''<style>
 .kk-takip a.ik{background:none;color:#fff;border:1px solid #ffffff88}
 .kk-ek ul{padding-left:20px}.kk-ek li{margin-bottom:8px;line-height:1.55}
 @media(max-width:860px){.kk-iki{grid-template-columns:1fr}.kk-kartlar{grid-template-columns:repeat(2,minmax(0,1fr))}.kk-adim{grid-template-columns:1fr}}
-@media(max-width:520px){.kk-kartlar{grid-template-columns:1fr}.kk-konu h2{font-size:25px}.kk-kart{min-height:0}}
+@media(max-width:520px){.kk-sekiller{grid-template-columns:minmax(0,1fr)}.kk-sekiller figure{overflow-x:auto;padding:12px 10px 10px}.kk-sekiller figure.genis svg{min-width:470px;max-width:none}.kk-kartlar{grid-template-columns:1fr}.kk-konu h2{font-size:25px}.kk-kart{min-height:0}}
 @media print{.kk-ilerleme,.kk-takip,.kk-icindekiler{display:none}.kk-kart{min-height:0;break-inside:avoid;padding-bottom:16px}.kk-kart::after{content:""}.kk-kart .kk-arka{display:block;margin-top:6px;font-weight:500}.kk-dene details p{display:block}.kk-konu{break-inside:avoid-page}}
 </style>'''
 JS = '''<script>
@@ -72,6 +92,10 @@ def ns(t):
     # sayı ile birimi ve formüllerin içini satır sonunda bölme
     t = re.sub(r'(\d) (?=(?:kWh|kW|m/s²|m/s|N/C|kg|TL|W|J|N|m|s|h|C|kare|birim|saat|tur)(?![A-Za-zçğıöşüÇĞİÖŞÜ]))', r'\1' + NB, t)
     t = re.sub(r' ([×=+−/→]) ', NB + r'\1' + NB, t)
+    # formüllerde yan yana duran semboller: m g h, k A ϑ², m ω² r, T f, F Δx, q E, 2 π r ...
+    sem = r'(?:[A-Za-zϑωπΔ](?:<sub>[^<]*</sub>)?[²]?|\d+|\(1/2\))'
+    for _ in range(3):
+        t = re.sub(r'(?<![A-Za-zçğıöşüÇĞİÖŞÜ’\'])(' + sem + r') (?=(?:[a-zA-Zϑωπ](?:<sub>[^<]*</sub>)?[²]?)(?![A-Za-zçğıöşüÇĞİÖŞÜ’\']))', r'\1' + NB, t)
     return t
 def gez(x):
     if isinstance(x, str): return ns(x)
@@ -111,6 +135,10 @@ def sayfa(c):
             vid = '<p class="kk-video">Bu konunun dersi: ' + ', '.join(f'<a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{a}</a>' if v else a for a, v in k['video']) + f'. <a href="{YT}" target="_blank" rel="noopener">Kanalda izle</a></p>'
         m.append(f'<section class="kk-konu" id="k{i+1}" aria-labelledby="kb{i+1}"><header><p class="kk-ust">{k["kod"]}</p><h2 id="kb{i+1}">{k["ad"]}</h2><p class="kk-sik">{k["sik"]}</p></header>')
         m.append('<div class="kk-iki"><div class="kk-kutu"><h3>Kısa not</h3><ul>' + ''.join(f'<li>{x}</li>' for x in k['nott']) + f'</ul>{vid}</div><div class="kk-kutu kk-dikkat"><h3>Sınavda dikkat</h3><ul>' + ''.join(f'<li>{x}</li>' for x in k['dikkat']) + '</ul></div></div>')
+        m.append('<div class="kk-sekiller">' + ''.join((lambda r: f'<figure{" class=\"genis\"" if int(re.search(r"viewBox=.0 0 (\d+)", r[0]).group(1)) > 480 else ""}>{r[0]}<figcaption>{ns(r[1])}</figcaption></figure>')(f()) for f in SEKIL[c][i]) + '</div>')
+        if (c, i) in ORNEK:
+            q, ad = gez(ORNEK[(c, i)])
+            m.append(f'<div class="kk-kutu kk-ornek"><h3>Çözümlü örnek</h3><p>{q}</p><ol>' + ''.join(f'<li>{x}</li>' for x in ad) + '</ol></div>')
         m.append('<h3 class="kk-baslik3">Kavram kartları</h3><p class="kk-ipucu">Karta dokun, cevabı gör. Baktığın kartlar işaretlenir.</p><div class="kk-kartlar">' + ''.join(f'<button type="button" class="kk-kart" id="k{c}-{i+1}-{j+1}" aria-pressed="false"><span class="kk-on">{q}</span><span class="kk-arka">{a}</span></button>' for j, (q, a) in enumerate(k['kart'])) + '</div>')
         m.append('<h3 class="kk-baslik3">Kendini dene</h3><div class="kk-dene">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in k['dene']) + '</div></section>')
         if i == 0: m.append(takip(c))
