@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""ucretsiz/index.html sayfasını üretir (ücretsiz fizik notları ana sayfası).
+"""ucretsiz/pdf.html sayfasını üretir: ücretsiz fizik notlarının TEK sayfası (Instagram bio linki).
+ucretsiz/index.html yalnızca bu sayfaya yönlendirir.
+Haftalık not kartı (article.pdf-hafta#not-<s>) ve okul takvimi (section.tk#takvim-<s>) mevcut pdf.html'den
+aynen alınır; bunları _haftalik/hub.py günceller, sonra bu betiği çalıştırır.
 Kaynaklar: notlar/arsiv.json (haftalık notlar; _haftalik/hub.py her yayında günceller),
 _haftalik/out/dosya-<s>/meta.json ve senaryo-<s>/meta.json yoksa aşağıdaki DOSYA/SENARYO sabitleri.
-Üst menü ve alt bölüm mevcut sayfadan alınır. Kullanım: python3 araclar/ucretsiz/uret.py"""
+Üst menü ve alt bölüm araclar/ucretsiz/ust.html ve alt.html dosyalarındadır. Kullanım: python3 araclar/ucretsiz/uret.py"""
 import json, os, re, html
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-HEDEF = os.path.join(KOK, 'ucretsiz', 'index.html')
+BURA = os.path.dirname(os.path.abspath(__file__))
+HEDEF = os.path.join(KOK, 'ucretsiz', 'pdf.html')
 eski = open(HEDEF, encoding='utf-8').read()
-ust = re.search(r'<header class="clarity-header">.*?</header>', eski, re.S).group(0)
-alt = re.search(r'<footer class="bfy-alt">.*?</footer>', eski, re.S).group(0)
+ust = open(os.path.join(BURA, 'ust.html'), encoding='utf-8').read()
+alt = open(os.path.join(BURA, 'alt.html'), encoding='utf-8').read()
+TKCSS = re.search(r'<style id="tk-css">.*?</style>', eski, re.S).group(0)
+TKJS = re.search(r'<script id="tk-js">.*?</script>', eski, re.S).group(0)
+KART = {g: re.search(r'<article class="pdf-hafta" id="not-%d">.*?</article>' % g, eski, re.S).group(0) for g in (9, 10, 11)}
+TAKVIM = {g: re.search(r'<section class="tk" id="takvim-%d".*?</section>' % g, eski, re.S).group(0) for g in (9, 10, 11)}
 A = json.load(open(os.path.join(KOK, 'notlar', 'arsiv.json'), encoding='utf-8'))['notlar']
 
 RENK = {9: '#0e7490', 10: '#b45309', 11: '#7e22ce'}
@@ -31,16 +39,16 @@ for g in (9, 10, 11):
             else:
                 hedef[g] = [s['soru'] for s in m['senaryolar']]
 EK = {
-    9: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/9-Sinif-MEB-Senaryolari.pdf', '9 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-9-sinif-MEBI-cozum-rehberi.pdf', '9 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/9-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa')],
-    10: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/10-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-10-sinif-MEBI-cozum-rehberi.pdf', '11 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/10-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa')],
-    11: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/11-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/11-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa')],
+    9: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/9-Sinif-MEB-Senaryolari.pdf', '9 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-9-sinif-MEBI-cozum-rehberi.pdf', '9 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/9-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/9-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
+    10: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/10-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-10-sinif-MEBI-cozum-rehberi.pdf', '11 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/10-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/10-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
+    11: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/11-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/11-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/11-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
 }
 e = html.escape
 
 
 def sinif(g):
     D, notlar = DOSYA[g], sorted([a for a in A if a['sinif'] == g], key=lambda a: a['tarih'], reverse=True)
-    son, digerleri = notlar[0], notlar[1:]
+    digerleri = [a for a in notlar if '/notlar/%s.pdf' % a['slug'] not in KART[g]]
     sen = ''.join(f'<a class="un-sen" href="/ucretsiz/senaryo/{g}-sinif-fizik-2-yazili-senaryo-{k}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{k}"><b>Senaryo {k}</b><span>{n} soru · 100 puan</span><i>PDF ↓</i></a>' for k, n in enumerate(SENARYO[g], 1))
     satir = ''.join(f'<li><span class="un-no">#{a["no"]}</span><span class="un-ad">{e(a["baslik"])}</span><span class="un-sf">{a["sayfa"]} sayfa</span><a href="/notlar/{a["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="arsiv_{g}_{a["no"]}">İndir ↓</a></li>' for a in digerleri)
     ek = ''.join(f'<a class="un-ek" href="{u}" download data-bfy-event="free_pdf_download"><b>{e(b)}</b><span>{e(t)}</span><i>{s} · PDF ↓</i></a>' for b, t, u, s in EK[g])
@@ -54,14 +62,14 @@ def sinif(g):
 <a class="button un-ana" href="/ucretsiz/{g}-sinif-fizik-2-yazili-dosyasi.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="dosya_{g}">Dosyayı indir (PDF) ↓</a><span class="un-not">Ücretsiz. Üyelik ya da e-posta gerekmez.</span></div></article>
 <div class="un-blok"><h3>Senaryona göre çalışma soruları</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulun hangisini seçtiyse o kâğıdı indir: hangi öğrenme çıktısından kaç soru varsa kâğıtta da o kadar soru var. Çözümler ve puanlama içinde.</p>
 <div class="un-senler">{sen}</div><p class="un-kucuk">Senaryonu bilmiyorsan fizik öğretmenine sor. Dağılım tablosu aşağıdaki “MEB senaryoları” dosyasında.</p></div>
+<div class="un-blok"><h3>Haftalık notlar</h3><p>Her {GUN[g]} yeni not: konu özeti, sık yapılan 5 hata, 2 çözümlü örnek, 10 soru ve çözümleri.</p>
+{KART[g]}
+<ul class="un-liste">{satir}</ul>
+<details class="un-tk"><summary>Okul takvimi: hangi hafta hangi konu, hangi not?</summary>{TAKVIM[g]}</details></div>
 <div class="un-blok"><h3>Tekrar et, sonra kendini dene</h3><div class="un-uc">
 <a href="/{g}-sinif-fizik-2-yazili-kavram-kartlari.html"><b>Dokunmalı kavram kartları</b><span>Karta dokun, cevabı gör. Baktığın kartlar işaretlenir.</span><i>Sayfayı aç →</i></a>
 <a href="/{g}-sinif-fizik-1-donem-2-yazili-sorulari.html"><b>Çözümlü sorular ve mini test</b><span>Soruları sayfada çöz, çözümü aç, 3 soruluk testle bitir.</span><i>Sayfayı aç →</i></a>
 <a href="/prova/"><b>Türkiye geneli yazılı provası</b><span>Süreli çöz, puanını ve sıralamanı gör.</span><i>Provaya gir →</i></a></div></div>
-<div class="un-blok"><h3>Haftalık notlar</h3><p>Her {GUN[g]} yeni not: konu özeti, sık yapılan 5 hata, 2 çözümlü örnek, 10 soru ve çözümleri.</p>
-<a class="un-son" href="/notlar/{son["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="son_{g}"><img src="/notlar/{son["slug"]}.webp" alt="" width="560" height="347" loading="lazy"><div><p class="un-tag">SON NOT · #{son["no"]}</p><b>{e(son["baslik"])}</b><span>{e(son["aciklama"])}</span><i>{son["sayfa"]} sayfa · PDF’i indir ↓</i></div></a>
-<ul class="un-liste">{satir}</ul>
-<a class="un-link" href="/ucretsiz/pdf#takvim-{g}">Okul takvimi: bu hafta hangi konu işleniyor? →</a></div>
 <div class="un-blok"><h3>Diğer ücretsiz PDF’ler</h3><div class="un-ekler">{ek}</div></div>
 <a class="un-devam" href="/{g}-sinif-fizik-paketi.html" data-bfy-event="ucretsiz_upsell" data-bfy-lab="yapabilirim_{g}"><span>Bütün yılın konuları, soruları ve adım adım çözümleri tek yerde isteyenler için: <b>Yapabilirim {g}</b></span><i>İncele →</i></a>
 </section>'''
@@ -106,7 +114,7 @@ CSS = '''
 .un-uc a,.un-ek{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,box-shadow .15s}
 .un-uc b,.un-ek b{font-size:1.02rem;line-height:1.3}.un-uc span,.un-ek span{font-size:.88rem;color:var(--muted);line-height:1.5}
 .un-uc i,.un-ek i{font-style:normal;font-weight:800;font-size:.84rem;color:var(--rk);margin-top:auto;padding-top:8px}
-.un-son{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center;background:var(--ra);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+/*eski*/.un-son{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center;background:var(--ra);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .un-son img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .un-son b{display:block;font-size:1.2rem;line-height:1.3;margin-bottom:4px}.un-son span{display:block;font-size:.92rem;color:var(--muted);line-height:1.55}
 .un-son i{display:inline-block;font-style:normal;font-weight:800;font-size:.9rem;margin-top:12px;background:var(--green);color:#fff;border-radius:8px;padding:9px 16px}
@@ -115,7 +123,20 @@ CSS = '''
 .un-liste li:first-child{border-top:0}
 .un-no{font-weight:800;color:var(--rk)}.un-ad{font-weight:600;line-height:1.35}.un-sf{font-size:.8rem;color:var(--muted);white-space:nowrap}
 .un-liste a{font-weight:800;font-size:.86rem;color:var(--rk);white-space:nowrap;padding:8px 0}
-.un-link{display:inline-block;margin-top:12px;font-weight:700;font-size:.92rem;border-bottom:1px solid currentColor}
+.un-tk{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.un-tk summary{cursor:pointer;font-weight:800;font-size:.96rem;padding:14px 0;list-style-position:inside}
+.un-tk[open]{padding-bottom:16px}.un-tk .tk{margin-top:0}
+.pdf-hafta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;background:var(--white);border:2px solid #e9be64;border-radius:var(--radius);overflow:hidden;margin-top:14px;box-shadow:0 14px 34px rgba(233,190,100,.22)}
+.pdf-hafta .ph-img{background:#f3f1ea;display:flex;align-items:center;justify-content:center;padding:14px}.pdf-hafta .ph-img img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 22px rgba(15,42,36,.16)}
+.pdf-hafta .ph-body{padding:18px 22px 20px;display:flex;flex-direction:column;gap:8px}
+.pdf-hafta .ph-tag{display:inline-block;align-self:flex-start;background:#e9be64;color:#1c2522;font-weight:800;font-size:.72rem;letter-spacing:.12em;border-radius:99px;padding:4px 10px}
+.pdf-hafta h3{margin:0;font-size:1.25rem;line-height:1.3}.pdf-hafta p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.55}
+.pdf-hafta .yk-grade{font-weight:800;font-size:.78rem;letter-spacing:.12em}
+.pdf-hafta .yk-meta{display:flex;flex-wrap:wrap;gap:8px}.pdf-hafta .yk-meta span{background:var(--paper);border-radius:8px;padding:2px 10px;font-size:.82rem;font-weight:700}
+.pdf-hafta .ph-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;align-items:center}
+.ph-devam{display:flex;gap:12px;align-items:center;background:#f6f4ee;border:1px dashed #c9b27a;border-radius:14px;padding:10px 12px;margin-top:6px;text-decoration:none;color:inherit}
+.ph-devam img{width:52px;height:auto;border-radius:6px;flex:0 0 auto}.ph-devam b{display:block;font-size:.98rem}.ph-devam span{font-size:.88rem;color:var(--muted)}.ph-devam em{font-style:normal;font-weight:800;color:#173a30;margin-left:auto;white-space:nowrap}
+@media(max-width:860px){.pdf-hafta{grid-template-columns:1fr}.pdf-hafta .ph-img{padding:12px 12px 0}}
 .un-devam{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:30px;border:1px dashed #b9c6bb;border-radius:14px;padding:14px 18px;font-size:.94rem;color:var(--muted)}
 .un-devam b{color:var(--ink)}.un-devam i{font-style:normal;font-weight:800;white-space:nowrap;color:var(--ink)}
 .un-nasil{margin:44px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -148,14 +169,14 @@ sayfa = f'''<!DOCTYPE html>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://benfizikyapamiyorum.com/ucretsiz/">
+<link rel="canonical" href="https://benfizikyapamiyorum.com/ucretsiz/pdf">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Ben Fizik Yapamıyorum">
 <meta property="og:title" content="Ücretsiz Fizik Notları ve 2. Yazılı Dosyası — 9, 10, 11. Sınıf">
 <meta property="og:description" content="2. yazılı dosyası, senaryona göre çalışma soruları ve haftalık notlar. Hepsi ücretsiz PDF.">
-<meta property="og:url" content="https://benfizikyapamiyorum.com/ucretsiz/">
+<meta property="og:url" content="https://benfizikyapamiyorum.com/ucretsiz/pdf">
 <meta property="og:image" content="https://benfizikyapamiyorum.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,23 +189,33 @@ sayfa = f'''<!DOCTYPE html>
 <script defer src="/bfy-header.js?v=20261117b"></script>
 <link rel="stylesheet" href="/bfy-skin.css?v=20261116">
 <style>{CSS}</style>
+{TKCSS}
 <script defer src="/bfy-kanal.js?v=2"></script>
 </head>
 <body id="top" class="home-simple"><a class="skip-link" href="#main">İçeriğe geç</a>{ust}
 <main id="main" class="container">
 <section class="un-hero"><p class="eyebrow">ÜCRETSİZ FİZİK NOTLARI · MAARİF MODELİ · 2026–2027</p>
 <h1>2. yazılıya kadar lazım olan her şey. <em>Hepsi ücretsiz.</em></h1>
-<p class="lead">Sınıfını seç: yazılı dosyanı, okulunun senaryosuna göre çalışma sorularını ve dönemin bütün haftalık notlarını indir. Üyelik ya da e-posta gerekmez.</p>
+<p class="lead">Sınıfını seç, PDF’ni indir: yazılı dosyası, okulunun senaryosuna göre çalışma soruları ve dönemin bütün haftalık notları. Üyelik ya da e-posta gerekmez.</p>
 <ul class="un-rozet"><li>3 yazılı dosyası</li><li>15 senaryo çalışma kâğıdı</li><li>{toplam} haftalık not</li><li>Her hafta yenisi</li></ul></section>
 <nav class="un-sec" aria-label="Sınıf seç"><span>Sınıfını seç</span><button type="button" data-g="9" aria-pressed="false">9. sınıf</button><button type="button" data-g="10" aria-pressed="false">10. sınıf</button><button type="button" data-g="11" aria-pressed="false">11. sınıf</button></nav>
 {sinif(9)}
 {sinif(10)}
 {sinif(11)}
-<section class="un-nasil" aria-label="Nasıl çalışılır"><div><b>1. ADIM</b><h3>Oku</h3><p>Dosyadaki kısa notu ve “Sınavda dikkat” kutusunu oku. Şekle bakarak kendi cümlenle tekrar et.</p></div><div><b>2. ADIM</b><h3>Yokla</h3><p>Kavram kartlarında cevabı kapat, içinden söyle, sonra kontrol et.</p></div><div><b>3. ADIM</b><h3>Yaz</h3><p>Senaryo kâğıdını 40 dakikada kâğıda çöz, sonra çözümlerle puanını hesapla.</p></div></section>
 <div data-bfy-kanal style="margin:28px 0 0"></div>
 <aside class="un-ig"><div><h2>Yeni notu kaçırma</h2><p>Pazartesi 9, Çarşamba 10, Cuma 11. sınıf. Her not önce Instagram’da duyurulur.</p></div><a class="button" href="https://instagram.com/benfizikyapamiyorum" target="_blank" rel="noopener noreferrer">@benfizikyapamiyorum ↗</a></aside>
 </main>{alt}
+{TKJS}
 <script>{JS}</script>
 </body></html>'''
 open(HEDEF, 'w', encoding='utf-8').write(sayfa)
-print('ucretsiz/index.html yazıldı:', len(sayfa), 'bayt,', toplam, 'not')
+yon = '''<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ücretsiz Fizik Notları | Ben Fizik Yapamıyorum</title>
+<link rel="canonical" href="https://benfizikyapamiyorum.com/ucretsiz/pdf">
+<meta name="robots" content="noindex, follow">
+<script>location.replace('/ucretsiz/pdf' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=/ucretsiz/pdf">
+</head><body><p><a href="/ucretsiz/pdf">Ücretsiz fizik notları sayfasına git →</a></p></body></html>'''
+open(os.path.join(KOK, 'ucretsiz', 'index.html'), 'w', encoding='utf-8').write(yon)
+print('ucretsiz/pdf.html yazıldı:', len(sayfa), 'bayt,', toplam, 'not; ucretsiz/index.html yönlendirme')
