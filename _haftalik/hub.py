@@ -48,3 +48,13 @@ blok2 = blok.replace(li.group(0), yeni_li)
 s = s.replace(blok, blok2)
 open(f, 'w', encoding='utf-8').write(s)
 print('hub güncellendi:', slug, lab)
+
+# 3) Not arşivi (notlar/arsiv.json) ve ücretsiz notlar ana sayfası (ucretsiz/index.html)
+import subprocess
+ap = os.path.join(site, 'notlar', 'arsiv.json')
+A = json.load(open(ap, encoding='utf-8'))
+A['notlar'] = [a for a in A['notlar'] if a['slug'] != slug] + [{'sinif': n, 'no': M['no'], 'slug': slug, 'baslik': H['baslik'], 'aciklama': H['aciklama'], 'tarih': H['tarih'], 'sayfa': M['sayfa'] - 1}]
+A['notlar'].sort(key=lambda a: (a['sinif'], a['no']))
+A['guncel'] = H['tarih']
+json.dump(A, open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+subprocess.run([sys.executable, os.path.join(site, 'araclar', 'ucretsiz', 'uret.py')], check=True)
