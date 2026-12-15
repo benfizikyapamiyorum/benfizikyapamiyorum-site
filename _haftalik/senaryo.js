@@ -252,13 +252,16 @@ const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: 
   const BANK = {};
   SAYFA[G].forEach(([kod, w], i) => { if (kod) (BANK[kod] = BANK[kod] || []).push({ ...Q[i], w, p: 2, hazir: true }); });
   Object.entries(YENI[G]).forEach(([kod, l]) => { BANK[kod] = (BANK[kod] || []).concat(l); });
+  const EK = require('./banka-ek')({ kare, grafik, tablo, C });
+  Object.entries(EK[G]).forEach(([kod, l]) => { BANK[kod] = (BANK[kod] || []).concat(l); });
+  const kul = {}; // senaryolar arasında soru tekrarı olmasın: her soru bir kez kullanılır
 
   const harf = 'abcdefg';
   const meta = [];
   for (let k = 1; k <= SEN[G].length; k++) {
     const S = SEN[G][k - 1];
     const liste = [];
-    Object.keys(CIKTI[G]).forEach(kod => { for (let j = 0; j < (S[kod] || 0); j++) { if (!BANK[kod] || !BANK[kod][j]) throw new Error('bankada soru yok: ' + kod + ' #' + j); liste.push({ kod, q: BANK[kod][j] }); } });
+    Object.keys(CIKTI[G]).forEach(kod => { for (let j = 0; j < (S[kod] || 0); j++) { const n = kul[kod] = (kul[kod] || 0) + 1; if (!BANK[kod] || !BANK[kod][n - 1]) throw new Error('bankada soru yok: ' + kod + ' #' + n); liste.push({ kod, q: BANK[kod][n - 1] }); } });
     const n = liste.length, puanlar = PUAN[n];
     if (!puanlar) throw new Error('puan dağılımı yok: ' + n);
     const sira = liste.map((x, i) => i).sort((a, c) => liste[c].q.p - liste[a].q.p || a - c);
@@ -310,6 +313,7 @@ w.write(sys.argv[3])
     meta.push({ k, slug, soru: n, sayfa: sayfa - 1, konular: Object.keys(S).map(kod => CIKTI[G][kod]) });
     console.log('OK', slug, 'soru', n, 'sayfa', sayfa, liste.map(x => x.kod + ':' + x.puan).join(' '));
   }
+  Object.keys(BANK).forEach(kod => { if ((kul[kod] || 0) !== BANK[kod].length) console.log('UYARI kullanılmayan soru', kod, kul[kod] || 0, '/', BANK[kod].length); });
   await b.close();
   fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify({ sinif: G, senaryolar: meta }, null, 1));
 })();
