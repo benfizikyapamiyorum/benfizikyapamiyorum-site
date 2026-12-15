@@ -33,7 +33,7 @@ const SEN = {
 const SAYFA = {
   9: [['9.2.4', [8, 12, 10]], ['9.2.5', [4, 4, 4, 4, 9]], ['9.2.6', [8, 10, 7]], ['9.2.7', [5, 5, 5, 5]]],
   10: [['10.2.1', [15, 7, 8]], ['10.2.2', [8, 9, 8]], ['10.2.4', [7, 8, 10]], ['10.2.5', [8, 6, 6]]],
-  11: [['11.1.7', [9, 9, 7]], ['11.1.10', [6, 9, 9, 6]], ['11.2.1', [8, 11, 6]], ['11.1.8', [5, 5, 6, 4]]],
+  11: [['11.1.7', [9, 9, 7]], ['11.1.10', [6, 9, 9, 6]], [null, [8, 11, 6]], ['11.1.8', [5, 5, 6, 4]]],
 };
 
 // ---------- şekiller ----------
@@ -82,6 +82,12 @@ const sek1119 = () => {
   b += `<path d="M ${sx} ${sy} A ${RR} ${RR} 0 0 0 ${ex} ${ey}" fill="none" stroke="${C.y}" stroke-width="2.8"/><polygon points="${ex + tx * 13},${ey + ty * 13} ${ex + nx * 6.5},${ey + ny * 6.5} ${ex - nx * 6.5},${ey - ny * 6.5}" fill="${C.y}"/>`;
   b += txt(cx + RR + 4, cy - 78, 'dönme yönü', { size: 14, c: C.y, a: 'start' });
   return `<svg class="sk" viewBox="70 22 400 262" style="width:98mm;max-width:100%">${b}</svg>`;
+};
+const sek1121 = () => {
+  let b = '<line x1="80" y1="80" x2="360" y2="80" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  [[80, 'q₁ = +3 µC', 'A'], [360, 'q₂ = +4 µC', 'B']].forEach(([x, t, n]) => { b += `<circle cx="${x}" cy="80" r="24" fill="#fdecec" stroke="#c0262d" stroke-width="2.5"/>` + txt(x, 88, '+', { size: 26, c: '#c0262d' }) + txt(x, 36, t, { size: 17, c: '#c0262d' }) + txt(x, 126, n, { size: 17 }); });
+  b += ok(110, 148, 330, 148, C.g, 1.8, 9) + ok(330, 148, 110, 148, C.g, 1.8, 9) + txt(220, 172, '0,3 m', { size: 16, c: C.g });
+  return svg(b, 440, 182, 98);
 };
 const sek1122 = () => {
   let b = '<line x1="80" y1="80" x2="360" y2="80" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>';
@@ -184,6 +190,10 @@ const YENI = {
       ['Çocuğun çizgisel süratini bulunuz.', 'v = 2 π r / T = 2 × 3 × 4 / 8 = <b>3 m/s</b>.', 3],
       ['Çocuğun merkezcil ivmesini bulunuz.', 'a = v² / r = 9 / 4 = <b>2,25 m/s²</b>, merkeze doğru.', 3],
       ['Çocuğa etki eden merkezcil kuvvet kaç newtondur?', 'F = m a = 40 × 2,25 = <b>90 N</b>, merkeze doğru.', 2]] }],
+    '11.2.1': [{ b: 'İki artı yük arasındaki kuvvet', p: 2, g: 'Havada, aralarında 0,3 m uzaklık bulunan A ve B noktalarına q₁ = +3 µC ve q₂ = +4 µC yüklü noktasal cisimler sabitleniyor. (k = 9 · 10⁹ N · m²/C², 1 µC = 10⁻⁶ C alınız.)', sekil: sek1121, s: [
+      ['Yükler arasındaki elektriksel kuvvetin büyüklüğünü bulunuz. Kuvvet itme midir, çekme midir?', 'F = k q₁ q₂ / d² = 9 · 10⁹ × 3 · 10⁻⁶ × 4 · 10⁻⁶ / (0,3)² = 0,108 / 0,09 = <b>1,2 N</b>. Yükler aynı cins olduğundan kuvvet <b>itmedir</b>.', 4],
+      ['q₁ yüküne ve q₂ yüküne etki eden kuvvetleri büyüklük ve yön bakımından karşılaştırınız.', 'Büyüklükleri <b>eşittir</b> (ikisi de 1,2 N), yönleri <b>zıttır</b>. q₁’e etki eden kuvvet B’den uzağa, q₂’ye etki eden kuvvet A’dan uzağa doğrudur. Yüklerin farklı büyüklükte olması bunu değiştirmez.', 3],
+      ['Yükler arasındaki uzaklık 0,6 m yapılırsa kuvvet kaç newton olur?', 'Kuvvet uzaklığın karesiyle ters orantılıdır. Uzaklık 2 katına çıkınca kuvvet dörtte birine iner: 1,2 / 4 = <b>0,3 N</b>.', 3]] }],
     '11.2.2': [{ b: 'Noktasal yükün elektrik alanı', p: 2, g: 'Havada sabit duran q = +4 µC yüklü noktasal cisimden 0,2 m uzakta P noktası bulunuyor. (k = 9 · 10⁹ N · m²/C², 1 µC = 10⁻⁶ C alınız.)', sekil: sek1122, s: [
       ['P noktasındaki elektrik alanın büyüklüğünü ve yönünü bulunuz.', 'E = k q / d² = 9 · 10⁹ × 4 · 10⁻⁶ / (0,2)² = 36 000 / 0,04 = <b>9 · 10⁵ N/C</b>. Yük artı olduğundan alan <b>yükten dışarı</b>, yani q’dan P’ye doğrudur.', 4],
       ['P noktasına −2 µC yüklü bir cisim konuluyor. Bu cisme etki eden elektriksel kuvvetin büyüklüğünü ve yönünü bulunuz.', 'F = q E = 2 · 10⁻⁶ × 9 · 10⁵ = <b>1,8 N</b>. Eksi yüke etki eden kuvvet alana zıt yöndedir: <b>q yüküne doğru</b> (çekme).', 3],
@@ -240,7 +250,7 @@ const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: 
   if (Q.length !== 4) throw new Error('soru sayfası okunamadı');
   // banka: çıktı kodu → soru listesi
   const BANK = {};
-  SAYFA[G].forEach(([kod, w], i) => { (BANK[kod] = BANK[kod] || []).push({ ...Q[i], w, p: 2, hazir: true }); });
+  SAYFA[G].forEach(([kod, w], i) => { if (kod) (BANK[kod] = BANK[kod] || []).push({ ...Q[i], w, p: 2, hazir: true }); });
   Object.entries(YENI[G]).forEach(([kod, l]) => { BANK[kod] = (BANK[kod] || []).concat(l); });
 
   const harf = 'abcdefg';
