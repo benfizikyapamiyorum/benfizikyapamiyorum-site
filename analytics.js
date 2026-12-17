@@ -57,8 +57,11 @@
     } catch (e) { /* gizli mod vb. — sadece görüntüleme sayılır */ }
 
     // Keep only a fixed channel label; no raw referrer URLs or personal identifiers.
+    var TAGGED = ['instagram','youtube','tiktok','ogretmen','paylasim','whatsapp'];
+    function etiketli() { var q = new URLSearchParams(location.search); return q.has('wa') || TAGGED.indexOf(q.get('utm_source')) !== -1; }
     function channel() {
       var utm = new URLSearchParams(location.search).get('utm_source');
+      if (utm === 'whatsapp' || new URLSearchParams(location.search).has('wa')) return 'whatsapp';
       if (utm === 'ogretmen' || utm === 'paylasim') return utm;
       if (utm === 'instagram' || utm === 'youtube' || utm === 'tiktok') return utm;
       var ref = '';
@@ -76,8 +79,7 @@
         returning = Boolean(localStorage.getItem('bfy_seen_v1'));
         localStorage.setItem('bfy_seen_v1', '1');
       } else {
-        var taggedSource = new URLSearchParams(location.search).get('utm_source');
-        if (['instagram','youtube','tiktok','ogretmen','paylasim'].indexOf(taggedSource) === -1) source = sessionStorage.getItem('bfy_source_v1') || source;
+        if (!etiketli()) source = sessionStorage.getItem('bfy_source_v1') || source;
         sessionStorage.setItem('bfy_source_v1', source);
       }
     } catch (_) {}
@@ -126,7 +128,7 @@
     var creatives = ['carpisma','kaldirma','atis','devre','vektor','hareket','optik','manyetik','enerji','dalga'];
     var query = new URLSearchParams(location.search), campaign='', creative='', paid=false, activeLab='';
     try {
-      if (yeniOturum || ['instagram','youtube','tiktok','ogretmen','paylasim'].indexOf(query.get('utm_source'))!==-1) ['bfy_lab_v1','bfy_campaign_v1','bfy_creative_v1','bfy_paid_v1'].forEach(function(k){ sessionStorage.removeItem(k); });
+      if (yeniOturum || etiketli()) ['bfy_lab_v1','bfy_campaign_v1','bfy_creative_v1','bfy_paid_v1'].forEach(function(k){ sessionStorage.removeItem(k); });
       var fromQuery=query.get('utm_campaign'), content=query.get('utm_content');
       if(campaigns.indexOf(fromQuery)!==-1) sessionStorage.setItem('bfy_campaign_v1',fromQuery);
       if(creatives.indexOf(content)!==-1) sessionStorage.setItem('bfy_creative_v1',content);
