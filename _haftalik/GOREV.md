@@ -33,6 +33,7 @@ Timur Hoca'nın (Ben Fizik Yapamıyorum) Instagram "BFY Fizik Notları" serisi v
 6. **Görsel denetim:** PDF'in her sayfasını (pdftoppm -r 110) ve her slaytı Read ile tek tek incele. Taşma, çakışan etiket, boş sayfa, sayfa sonunda yarım kalan soru olmasın. Düzelt, yeniden derle.
 7. Timur'a gönder (SendUserFile): PDF, kapak slaytı, tüm slaytlar (zip), açıklama metni ve ilk yorum. Kısa özet: konu, sayfa sayısı, mini sorunun cevabı. "Yayınlayayım mı?" diye sor.
 8. "yayınla" gelince: `python3 hub.py out/<slug>/meta.json ..` → `git add notlar/<slug>.* notlar/arsiv.json ucretsiz/pdf.html ucretsiz/index.html _haftalik/notlar/<dosya>.js` (hub.py not arşivini günceller ve araclar/ucretsiz/uret.py ile ucretsiz/pdf sayfasını yeniden üretir; ucretsiz/ artık bu sayfaya yönlendirir) → commit ("<sınıf>. sınıf haftalık not #<no>: <konu>") → push. 1–2 dakika sonra `curl https://benfizikyapamiyorum.com/ucretsiz/pdf` ile canlıda olduğunu doğrula ve Timur'a bildir.
+   - `hub.konu`: notun işlediği dijital kitap konu kimlikleri, ör. `konu: ['11.1.6']` (kimlikler `olustur/index.html` içindeki `BFY_KATALOG` ile aynı: 9.2.3, 10.2.4, 11.1.6 …). hub.py bunu `notlar/arsiv.json` içine yazar; YKS 2028 Takip sayfası (`yks-2028-takip.html`) notu o konunun "Konu" basamağına kendiliğinden bağlar. Yazılı tekrarı gibi tek konuya bağlı olmayan notlarda verme.
 
 ## Yazılı haftaları: takvim konusu yerine "yazılıya son tekrar" notu (Timur'un kararı)
 

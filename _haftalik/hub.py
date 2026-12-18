@@ -53,7 +53,13 @@ print('hub güncellendi:', slug, lab)
 import subprocess
 ap = os.path.join(site, 'notlar', 'arsiv.json')
 A = json.load(open(ap, encoding='utf-8'))
-A['notlar'] = [a for a in A['notlar'] if a['slug'] != slug] + [{'sinif': n, 'no': M['no'], 'slug': slug, 'baslik': H['baslik'], 'aciklama': H['aciklama'], 'tarih': H['tarih'], 'sayfa': M['sayfa'] - 1}]
+# 'konu': notun işlediği dijital kitap konu kimlikleri (ör. ['10.2.4']). YKS 2028 Takip sayfası notu bu konulara bağlar.
+# Not dosyasında H['konu'] verilmişse o, verilmemişse arşivdeki önceki değer korunur.
+_eski = next((a for a in A['notlar'] if a['slug'] == slug), {})
+_yeni = {'sinif': n, 'no': M['no'], 'slug': slug, 'baslik': H['baslik'], 'aciklama': H['aciklama'], 'tarih': H['tarih'], 'sayfa': M['sayfa'] - 1}
+_konu = H.get('konu') or _eski.get('konu')
+if _konu: _yeni['konu'] = list(_konu)
+A['notlar'] = [a for a in A['notlar'] if a['slug'] != slug] + [_yeni]
 A['notlar'].sort(key=lambda a: (a['sinif'], a['no']))
 A['guncel'] = H['tarih']
 json.dump(A, open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
