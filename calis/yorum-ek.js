@@ -6,7 +6,7 @@
    kendisi tanır; yorum "Doğrulanmış alıcı" olarak gider. Buradan hiçbir veri
    gönderilmez; yorum formda yazılır ve onaydan sonra yayımlanır.
    Yapabilirim 9-10-11 (/calis/) ile TYT, YKS 2027 TYT ve AYT kitaplarında çalışır.
-   Kitaba tek satırla bağlanır: <script defer src="/calis/yorum-ek.js?v=2"></script>
+   Kitaba tek satırla bağlanır: <script defer src="/calis/yorum-ek.js?v=3"></script>
    (Kitap yeniden derlenirse bu satır derleme şablonunda, build.js içinde durur.)
    =========================================================== */
 (function () {
