@@ -1,15 +1,19 @@
 /* ===========================================================
    Yapabilirim — Yorum isteği eki
    Kitabı satın almış ve bir süre kullanmış öğrenciye ana ekranda bir kez
-   "Kitap işine yaradı mı?" kartı gösterir. Kart sitedeki yorum formunu, ürün adı
-   hazır yazılı olarak açar (/yorum/?urun=Yapabilirim 11). Buradan hiçbir veri
+   "Kitap işine yaradı mı?" kartı gösterir. Kart sitedeki yorum formunu o ürün
+   seçili olarak açar (/yorum/?urun=Yapabilirim 11&s=11). Form, bu cihazdaki lisansı
+   kendisi tanır; yorum "Doğrulanmış alıcı" olarak gider. Buradan hiçbir veri
    gönderilmez; yorum formda yazılır ve onaydan sonra yayımlanır.
-   Kitaba tek satırla bağlanır: <script defer src="/calis/yorum-ek.js?v=1"></script>
+   Yapabilirim 9-10-11 (/calis/) ile TYT, YKS 2027 TYT ve AYT kitaplarında çalışır.
+   Kitaba tek satırla bağlanır: <script defer src="/calis/yorum-ek.js?v=2"></script>
    (Kitap yeniden derlenirse bu satır derleme şablonunda, build.js içinde durur.)
    =========================================================== */
 (function () {
   'use strict';
-  var DEPO = 'bfy_yorum_v1', GUN = 864e5, EN_AZ_SORU = 30, EN_AZ_KONU = 2;
+  var UR = window.BFY_URUN || null; // TYT / YKS 2027 kitaplarında tanımlı; Yapabilirim 9-10-11'de yok
+  var UR_AD = { 20: 'Yapabilirim TYT', 21: 'Yapabilirim AYT', 22: 'YKS 2027 TYT', 23: 'YKS 2027 AYT' };
+  var DEPO = 'bfy_yorum_v1' + (UR && UR.kod ? '_' + UR.kod : ''), GUN = 864e5, EN_AZ_SORU = 30, EN_AZ_KONU = 2;
   function oku() { try { return JSON.parse(localStorage.getItem(DEPO)) || {}; } catch (e) { return {}; } }
   function yaz(o) { try { localStorage.setItem(DEPO, JSON.stringify(o)); } catch (e) { } }
   function tumSorular(konu) { return (konu.sorular || []).concat((konu.setler || []).reduce(function (a, st) { return a.concat(st.sorular || []); }, [])); }
@@ -18,6 +22,13 @@
   function uygunSinif() {
     var DJ = window.BFY_DIJITAL, K = DJ && DJ.K, BANK = window.BFY_BANK, ORTAK = window.BFY_ORTAK;
     if (!K || !BANK || !K.q || !ORTAK || typeof ORTAK.sinifSeviye !== 'function') return null;
+    if (UR) { // tek ürünlü kitap: bütün konular bu ürüne aittir
+      if (!UR_AD[UR.sinif]) return null;
+      var top = 0, konu = 0;
+      Object.keys(BANK).forEach(function (kid) { var c = 0; tumSorular(BANK[kid]).forEach(function (q) { if (K.q[q.id]) c++; }); top += c; if (c) konu++; });
+      if (top < EN_AZ_SORU || konu < EN_AZ_KONU) return null;
+      try { return ORTAK.sinifSeviye(+UR.sinif) > 0 ? String(UR.sinif) : null; } catch (e) { return null; }
+    }
     var say = {};
     Object.keys(BANK).forEach(function (kid) {
       var m = /^(9|10|11)\./.exec(kid); if (!m) return;
@@ -36,12 +47,12 @@
   }
 
   function kart(sn) {
-    var urun = 'Yapabilirim ' + sn;
+    var urun = UR_AD[sn] || ('Yapabilirim ' + sn);
     return '<section class="yeni-kart" id="yorumKart" aria-label="Yorum yaz"><div class="yk-ust"><span class="yk-rozet">1 dakika</span><b>Kitap işine yaradı mı?</b>' +
       '<button type="button" class="yk-kapat" data-yorum-kapat aria-label="Kapat">✕</button></div>' +
       '<div class="yk-ozellik"><span class="yk-ik" aria-hidden="true">💬</span><div><b>Bir iki cümleyle yaz</b>' +
       '<p>Almayı düşünen arkadaşlarına yol gösterir. Beğenmediğin bir yer varsa onu da yaz, düzeltelim. Soyadın sitede görünmez, yalnızca baş harfi çıkar.</p></div></div>' +
-      '<div class="yk-alt"><a class="btn yesil ince" href="/yorum/?urun=' + encodeURIComponent(urun) + '" target="_blank" rel="noopener" data-yorum-yaz>Yorum yaz</a></div></section>';
+      '<div class="yk-alt"><a class="btn yesil ince" href="/yorum/?urun=' + encodeURIComponent(urun) + '&s=' + encodeURIComponent(sn) + '" target="_blank" rel="noopener" data-yorum-yaz>Yorum yaz</a></div></section>';
   }
 
   function yerlestir() {

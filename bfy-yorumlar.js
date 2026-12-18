@@ -24,6 +24,55 @@
   // Formdan gelen ad + soyad: "zeynep", "arslan kaya" -> "Zeynep A."
   const gorunenAd = (ad, soyad) => (buyukBas(ad) + ' ' + basHarf(soyad)).trim();
 
+  /* ---- Satın alma doğrulaması ----
+     Dijital kitap lisansı imzalı bir koddur (ECDSA P-256); kitabı açan cihazda tarayıcı deposunda durur.
+     Ürün yorumu yalnızca geçerli lisansla gönderilir. Buradaki kontrol kolaylık içindir; asıl kontrol,
+     yorum yayımlanmadan önce araclar/yorum/dogrula.js ile yeniden yapılır. */
+  const LISANS_PUB = [
+    { kty: 'EC', crv: 'P-256', x: '_TaTTBflkNhET_aI5hsfW9UGRrxkG8CSUZ6NuZht-TQ', y: 'qBWA-eJwvUagRLMiCF_HbuHx-L_uPfA1FRcHd0hwDUU' },
+    { kty: 'EC', crv: 'P-256', x: 'vmG6TPdeE0BDMUH0-KXeZpGziz15ZXnV4HluaZ1R8a4', y: 'nAUayVW3k26LUy5pjX9EcNgqKx0-jNVwF9F1qx6-H0g' },
+    { kty: 'EC', crv: 'P-256', x: 'A8g56joCkHa8ofk4AssLijcRWEl_n1s9hvi15ytbigA', y: 'mZ1-1ultGhMPqNZcnqsf0vP63Fhhd_I_mZy60SXlIgM' }
+  ];
+  const URUN_AD = { 9: 'Yapabilirim 9', 10: 'Yapabilirim 10', 11: 'Yapabilirim 11', 12: 'Yapabilirim 12', 20: 'Yapabilirim TYT (Maarif)', 21: 'Yapabilirim AYT (Maarif)', 22: 'YKS 2027 TYT', 23: 'YKS 2027 AYT', 24: 'YKS 2027 TYT Deneme Paketi', 25: 'YKS 2027 AYT Deneme Paketi', 26: 'TYT Deneme Paketi' };
+  const SAYFA_SINIF = { y9: [9], y10: [10], y11: [11], tyt: [20, 26], yks2027: [22, 23, 24, 25] };
+  const KOD_API = 'https://bfy-geri.netlify.app/api/kod?k=';
+  const b64uBayt = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return Uint8Array.from(atob(t), c => c.charCodeAt(0)); };
+  async function lisansCoz(metin) {
+    const m = String(metin || '').match(/([A-Za-z0-9_-]{8,})\.([A-Za-z0-9_-]{80,90})/);
+    if (!m || !window.crypto || !crypto.subtle) return null;
+    try {
+      const veri = b64uBayt(m[1]), imza = b64uBayt(m[2]);
+      let p = new TextDecoder().decode(veri).split('|'), sinif;
+      if (p[0] === 'B1' && p.length >= 4) sinif = 11;
+      else if (p[0] === 'B2' && p.length >= 5 && URUN_AD[p[1]]) { sinif = +p[1]; p = p.slice(1); }
+      else return null;
+      for (const jwk of [].concat(window.BFY_LISANS_PUB || LISANS_PUB)) {
+        const anahtar = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+        if (await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, anahtar, imza, veri))
+          return { tur: 'lisans', sinif, seviye: p[1] === '2' ? 2 : 1, no: p[2], jeton: m[0], urun: URUN_AD[sinif] + (p[1] === '2' ? ' (öğretmen)' : '') };
+      }
+    } catch (e) { }
+    return null;
+  }
+  // Bu cihazda kayıtlı lisanslar: dijital kitaplar (imzalı kod) ve Hoca Kiti (yalnız lisans numarası okunur).
+  async function cihazLisanslari() {
+    const liste = [], gor = {};
+    const ekle = l => { if (l && !gor[l.tur + l.sinif]) { gor[l.tur + l.sinif] = 1; liste.push(l); } };
+    try {
+      const o = JSON.parse(localStorage.getItem('bfy_lisanslar') || '{}') || {};
+      for (const k of Object.keys(o)) ekle(await lisansCoz(o[k]));
+      ekle(await lisansCoz(localStorage.getItem('bfy_lisans') || ''));
+    } catch (e) { }
+    try {
+      const h = JSON.parse(localStorage.getItem('bfy_hoca_kiti') || '{}') || {};
+      Object.keys(h).forEach(S => { if (/^(9|10|11|12)$/.test(S) && h[S] && h[S].a && h[S].no) ekle({ tur: 'hocakiti', sinif: +S, seviye: 2, no: String(h[S].no).slice(0, 40), urun: 'Hoca Kiti ' + S }); });
+    } catch (e) { }
+    return liste;
+  }
+  let lisanslar = [];          // bu cihazda ya da kodla doğrulanan lisanslar
+  let lisansHazir = null;      // cihaz taramasının sözü (bir kez)
+  let konuElle = false;        // "Ne hakkında" seçimini kullanıcı değiştirdi mi
+
   let modalEl = null;
   let pickedStar = 5;
   let activePage = 'ana';
@@ -45,6 +94,37 @@
         <p>Yorumun Timur Yıldırım’ın onayından sonra sitede yayınlanır. Soyadın sitede görünmez, yalnızca baş harfi yazılır.</p>
         <form id="bfy-rev-form" action="${FORM_ENDPOINT}" method="POST">
           <div class="bfy-rev-field">
+            <label for="bfy-r-konu">Ne hakkında yazıyorsun?</label>
+            <select id="bfy-r-konu" name="konu">
+              <option value="urun">Satın aldığım dijital kitap ya da Hoca Kiti</option>
+              <option value="pdf">Satın aldığım PDF ürünü (Yazılıya 3 Gün Kala, Konu Soru Paketi)</option>
+              <option value="site">Ücretsiz içerikler: notlar, simülasyonlar, testler</option>
+            </select>
+          </div>
+          <div class="bfy-rev-dg" id="bfy-r-dg">
+            <div class="bfy-rev-dg-var" id="bfy-r-dg-var" hidden>
+              <b><span aria-hidden="true">✓</span> Satın aldığın doğrulandı</b>
+              <label for="bfy-r-lisans" class="bfy-rev-dg-et">Yorum yazdığın ürün</label>
+              <select id="bfy-r-lisans"></select>
+              <small>Yorumun sitede “Doğrulanmış alıcı” rozetiyle görünür.</small>
+            </div>
+            <div class="bfy-rev-dg-yok" id="bfy-r-dg-yok">
+              <b>Ürün yorumunu yalnızca satın alanlar yazabilir</b>
+              <label for="bfy-r-kod" class="bfy-rev-dg-et">8 haneli kodun ya da lisans linkin</label>
+              <div class="bfy-rev-dg-satir">
+                <input id="bfy-r-kod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="400" placeholder="ABCD-EFGH">
+                <button type="button" id="bfy-r-kod-btn">Doğrula</button>
+              </div>
+              <small id="bfy-r-dg-msg" role="status" aria-live="polite">Kodun, satın aldıktan sonra gelen “Kitabın hazır” e-postasında yazar. Kitabı bu cihazda açtıysan kendiliğinden tanınır.</small>
+              <small>Kodunu bulamıyor musun? <a href="/kod/" target="_blank" rel="noopener">Sipariş numaranla öğren</a></small>
+            </div>
+          </div>
+          <div class="bfy-rev-field" id="bfy-r-siparis-kutu" hidden>
+            <label for="bfy-r-siparis">Shopier sipariş numaran</label>
+            <input id="bfy-r-siparis" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Örn. 316350204">
+            <small class="bfy-rev-onizle">Sipariş e-postanda yazar. Yalnızca satın aldığını doğrulamak için kullanılır, sitede görünmez.</small>
+          </div>
+          <div class="bfy-rev-field">
             <label for="bfy-r-ad">Adın</label>
             <input id="bfy-r-ad" name="ad" required maxlength="30" autocomplete="given-name" placeholder="Örn. Zeynep">
           </div>
@@ -62,8 +142,8 @@
             </select>
           </div>
           <div class="bfy-rev-field">
-            <label for="bfy-r-urun">Hangi kaynak veya sınıf?</label>
-            <input id="bfy-r-urun" name="etiket" maxlength="60" placeholder="Örn. 10. Sınıf · Yapabilirim TYT Maarif">
+            <label for="bfy-r-urun" id="bfy-r-urun-et">Sınıfın (isteğe bağlı)</label>
+            <input id="bfy-r-urun" name="etiket" maxlength="60" placeholder="Örn. 11. sınıf, mezun">
           </div>
           <div class="bfy-rev-field">
             <label>Puanın</label>
@@ -77,7 +157,7 @@
           </div>
           <div class="bfy-rev-honey" aria-hidden="true"><label>Bu alanı boş bırak<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
           <button type="submit" class="bfy-rev-submit">Yorumu gönder</button>
-          <p class="bfy-rev-note">Yorumun, adın ve soyadının baş harfi onaylandıktan sonra sitede görünür. Soyadının tamamı gönderilmez.</p>
+          <p class="bfy-rev-note">Yorumun, adın ve soyadının baş harfi onaylandıktan sonra sitede görünür. Soyadının tamamı gönderilmez. Lisans kodun ya da sipariş numaran yalnızca satın aldığını doğrulamak için iletilir, sitede görünmez.</p>
         </form>
         <div class="bfy-rev-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </div>`;
@@ -96,6 +176,56 @@
         else if (!e.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) { e.preventDefault(); first.focus(); }
       }
     });
+
+    const $m = q => modalEl.querySelector(q);
+    const konuEl = $m('#bfy-r-konu'), dgKutu = $m('#bfy-r-dg'), dgVar = $m('#bfy-r-dg-var'), dgYok = $m('#bfy-r-dg-yok');
+    const lisansSec = $m('#bfy-r-lisans'), kodEl = $m('#bfy-r-kod'), kodBtn = $m('#bfy-r-kod-btn'), dgMsg = $m('#bfy-r-dg-msg');
+    const sipKutu = $m('#bfy-r-siparis-kutu'), sipEl = $m('#bfy-r-siparis'), urunEt = $m('#bfy-r-urun-et'), urunEl = $m('#bfy-r-urun'), metinEl = $m('#bfy-r-metin');
+    const lisansCiz = () => {
+      const onceki = lisansSec.value;
+      lisansSec.innerHTML = lisanslar.map((l, i) => `<option value="${i}">${esc(l.urun)}</option>`).join('');
+      let sec = lisanslar.findIndex((l, i) => String(i) === onceki);
+      const ist = modalEl._istenen || [];
+      if (sec < 0) sec = lisanslar.findIndex(l => (ist.tur ? l.tur === ist.tur : true) && (ist.sinif || []).includes(l.sinif));
+      if (sec < 0 && ist.tur) sec = lisanslar.findIndex(l => l.tur === ist.tur);
+      lisansSec.value = String(Math.max(sec, 0));
+    };
+    const konuCiz = () => {
+      const k = konuEl.value, var_ = lisanslar.length > 0;
+      dgKutu.hidden = k !== 'urun';
+      dgVar.hidden = !var_; dgYok.hidden = var_;
+      if (var_) lisansCiz();
+      sipKutu.hidden = k !== 'pdf'; sipEl.required = k === 'pdf';
+      urunEl.required = k === 'pdf';
+      urunEt.textContent = k === 'pdf' ? 'Hangi ürün ve sınıf?' : k === 'urun' ? 'Sınıfın (isteğe bağlı)' : 'Sınıfın ya da branşın (isteğe bağlı)';
+      urunEl.placeholder = k === 'pdf' ? 'Örn. 10. sınıf · Yazılıya 3 Gün Kala' : 'Örn. 11. sınıf, mezun';
+      metinEl.placeholder = k === 'site' ? 'Sitedeki notlar, simülasyonlar veya testler sana nasıl yardımcı oldu?' : 'Bu kaynak sana ne kattı? Beğenmediğin bir yer varsa onu da yaz.';
+    };
+    modalEl._konuCiz = konuCiz;
+    konuEl.addEventListener('change', () => { konuElle = true; konuCiz(); });
+    const kodDogrula = async () => {
+      const ham = kodEl.value.trim();
+      if (!ham || kodBtn.disabled) return;
+      const hata = t => { dgMsg.textContent = t; dgMsg.dataset.state = 'error'; };
+      kodBtn.disabled = true; kodBtn.textContent = 'Bakılıyor…'; dgMsg.dataset.state = ''; dgMsg.textContent = 'Kodun kontrol ediliyor…';
+      try {
+        let l = await lisansCoz(ham);
+        const kisa = ham.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!l && kisa.length === 8 && ham.length <= 12) {
+          const r = await fetch(KOD_API + kisa, { cache: 'no-store' });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.link) { hata(r.status >= 500 ? 'Şu an kontrol edilemedi. Biraz sonra yeniden dene.' : 'Bu kod bulunamadı. Harfleri kontrol edip yeniden dene.'); return; }
+          l = await lisansCoz(d.link);
+          if (!l) { hata('Bu kod bir Hoca Kiti ya da PDF ürününe ait görünüyor. Kiti bu cihazda bir kez aç, sonra yorum yaz; PDF ürünleri için yukarıdan “Satın aldığım PDF ürünü”nü seç.'); return; }
+        }
+        if (!l) { hata('Bu kod ya da link geçerli değil. 8 haneli kodu (ör. ABCD-EFGH) ya da e-postadaki linkin tamamını yaz.'); return; }
+        lisanslar = lisanslar.filter(x => !(x.tur === l.tur && x.sinif === l.sinif)).concat(l);
+        kodEl.value = ''; konuCiz(); lisansSec.value = String(lisanslar.length - 1);
+      } catch (e) { hata('Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.'); }
+      finally { kodBtn.disabled = false; kodBtn.textContent = 'Doğrula'; }
+    };
+    kodBtn.addEventListener('click', kodDogrula);
+    kodEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kodDogrula(); } });
 
     const starBtns = [...modalEl.querySelectorAll('#bfy-r-stars button')];
     function updateStars() {
@@ -123,18 +253,28 @@
       if (sending || !form.reportValidity() || form.elements._gotcha.value) return;
       const ad = gorunenAd(modalEl.querySelector('#bfy-r-ad').value, modalEl.querySelector('#bfy-r-soyad').value);
       const rol = modalEl.querySelector('#bfy-r-rol').value;
-      const urun = modalEl.querySelector('#bfy-r-urun').value.trim() || ROL_AD[rol];
+      const konu = konuEl.value, ek = urunEl.value.trim();
+      const lis = konu === 'urun' ? lisanslar[Number(lisansSec.value)] || null : null;
+      const siparis = sipEl.value.replace(/\D/g, '');
       const metin = modalEl.querySelector('#bfy-r-metin').value.trim();
-      if (!ad || !metin) {
-        status.hidden = false; status.dataset.state = 'error';
-        status.textContent = 'Lütfen adını ve yorumunu yaz.'; status.focus(); return;
-      }
+      const uyar = (t, odak) => { status.hidden = false; status.dataset.state = 'error'; status.textContent = t; (odak || status).focus(); };
+      if (!ad || !metin) { uyar('Lütfen adını ve yorumunu yaz.'); return; }
+      if (konu === 'urun' && !lis) { uyar('Ürün yorumu için önce satın aldığını doğrula: yukarıya 8 haneli kodunu yazıp “Doğrula”ya bas. Ücretsiz içerikler için “Ne hakkında yazıyorsun?” bölümünden o seçeneği seç.', kodEl); return; }
+      if (konu === 'pdf' && (siparis.length < 6 || siparis.length > 12)) { uyar('Sipariş numaranı yaz. Shopier’in gönderdiği sipariş e-postasında yazar.', sipEl); return; }
+      const urun = konu === 'urun' ? [ek, lis.urun].filter(Boolean).join(' · ') : (ek || ROL_AD[rol]);
       const body = new FormData(form);
       body.set('ad', ad); body.set('metin', metin); body.set('etiket', urun);
+      body.set('konu', konu === 'urun' ? 'Satın alınan ürün (lisanslı)' : konu === 'pdf' ? 'Satın alınan PDF ürünü' : 'Ücretsiz içerikler');
+      if (lis) {
+        body.set('dogrulama', lis.tur === 'lisans' ? 'imzali-lisans' : 'hoca-kiti-cihaz-kaydi');
+        body.set('lisans_urun', lis.urun); body.set('lisans_sinif', String(lis.sinif)); body.set('lisans_no', lis.no);
+        if (lis.jeton) body.set('lisans_kodu', lis.jeton);
+      } else if (konu === 'pdf') { body.set('dogrulama', 'siparis-no'); body.set('siparis_no', siparis); }
+      else body.set('dogrulama', 'yok');
       body.set('puan', String(pickedStar)); body.set('rol_adi', ROL_AD[rol]);
       body.set('tur', 'site-yorumu'); body.set('sayfa', activePage);
       body.set('sayfa_url', location.origin + location.pathname);
-      body.set('_subject', 'BFY · Onay bekleyen site yorumu');
+      body.set('_subject', lis ? 'BFY · Onay bekleyen ürün yorumu (lisanslı alıcı)' : konu === 'pdf' ? 'BFY · Onay bekleyen ürün yorumu (sipariş no kontrol edilecek)' : 'BFY · Onay bekleyen site yorumu');
       const submit = form.querySelector('[type="submit"]');
       const controls = [...form.querySelectorAll('input,textarea,select,button')];
       sending = true; form.setAttribute('aria-busy', 'true');
@@ -146,7 +286,7 @@
         const response = await fetch(FORM_ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' }, signal: controller.signal });
         const result = await response.json();
         if (!response.ok || result.ok === false || result.error || (result.errors && result.errors.length)) throw new Error('submission-failed');
-        form.reset(); pickedStar = 5; updateStars(); form.hidden = true;
+        form.reset(); pickedStar = 5; updateStars(); konuEl.value = konu; konuCiz(); form.hidden = true;
         status.dataset.state = 'success';
         status.textContent = 'Teşekkürler! Yorumun inceleme için alındı. Onaylandıktan sonra sitede görünecek.';
       } catch (error) {
@@ -164,7 +304,8 @@
   }
 
   // Ürüne özel bağlantı: /yorum/?urun=Yapabilirim%2011 formu ürün adı yazılı açar (&rol=ogretmen: öğretmen seçili).
-  const linkten = (() => { try { const q = new URLSearchParams(location.search); return { urun: (q.get('urun') || '').replace(/[<>]/g, '').trim().slice(0, 60), rol: q.get('rol') === 'ogretmen' ? 'ogretmen' : '' }; } catch (e) { return { urun: '', rol: '' }; } })();
+  // &s=11: kitabın içinden gelen bağlantı, o sınıfın lisansını seçili açar.
+  const linkten = (() => { try { const q = new URLSearchParams(location.search); return { urun: (q.get('urun') || '').replace(/[<>]/g, '').trim().slice(0, 60), rol: q.get('rol') === 'ogretmen' ? 'ogretmen' : '', s: URUN_AD[q.get('s')] ? +q.get('s') : 0 }; } catch (e) { return { urun: '', rol: '', s: 0 }; } })();
   function openModal(event) {
     opener = event.currentTarget;
     if (!sending) activePage = opener.closest('[data-bfy-yorumlar]').dataset.sayfa || 'ana';
@@ -173,8 +314,20 @@
     if (form.hidden) { form.hidden = false; modal.querySelector('.bfy-rev-status').hidden = true; }
     if (!sending && activePage === 'hocakiti') modal.querySelector('#bfy-r-rol').value = 'ogretmen';
     if (!sending && linkten.rol) modal.querySelector('#bfy-r-rol').value = linkten.rol;
-    const urunKutu = modal.querySelector('#bfy-r-urun');
-    if (!sending && linkten.urun && !urunKutu.value) urunKutu.value = linkten.urun;
+    if (!sending) {
+      // Hangi ürün için açıldı: kitabın içinden gelen bağlantı ya da ürün sayfası.
+      const hoca = activePage === 'hocakiti' || /hoca kiti/i.test(linkten.urun);
+      modal._istenen = { tur: hoca ? 'hocakiti' : '', sinif: linkten.s ? [linkten.s] : (SAYFA_SINIF[activePage] || []) };
+      const urunSayfasi = hoca || !!linkten.urun || !!SAYFA_SINIF[activePage];
+      const konuEl = modal.querySelector('#bfy-r-konu');
+      if (!konuElle) konuEl.value = urunSayfasi ? 'urun' : (activePage === 'yazili' || activePage === 'paket') ? 'pdf' : (lisanslar.length ? 'urun' : 'site');
+      modal._konuCiz();
+      if (!lisansHazir) lisansHazir = cihazLisanslari().then(l => {
+        l.forEach(x => { if (!lisanslar.some(y => y.tur === x.tur && y.sinif === x.sinif)) lisanslar.push(x); });
+        if (lisanslar.length && !konuElle && konuEl.value === 'site' && !['yazili', 'paket'].includes(activePage)) konuEl.value = 'urun';
+        modal._konuCiz();
+      }).catch(() => { });
+    }
     modal.hidden = false;
     modal.querySelector(sending ? '.bfy-rev-close' : '#bfy-r-ad').focus();
   }
@@ -213,7 +366,7 @@
             <div>
               <p class="overline">GERÇEK KULLANICI YORUMLARI</p>
               <h2>Kullananlar ne diyor?</h2>
-              <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden doğrulanmış geri bildirimler.</p>
+              <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden gelen, onaylanarak yayımlanan yorumlar.${list.some(r => r.dogrulanmis) ? ' “Doğrulanmış alıcı” rozeti, yorumun ürünün lisansıyla gönderildiğini gösterir.' : ''}</p>
             </div>
             <div class="bfy-rev-actions">
               <span class="bfy-rev-avg"><b>★ ${avg}</b> / 5 · ${list.length} yorum</span>
@@ -238,6 +391,7 @@
                     <strong>${esc(maskAd(r.ad))}</strong>
                     <small>${esc(r.etiket || '')}</small>
                   </div>
+                  ${r.dogrulanmis ? '<span class="bfy-rev-dogru" title="Bu yorum, ürünün lisansıyla gönderildi."><span aria-hidden="true">✓</span> Doğrulanmış alıcı</span>' : ''}
                 </div>
               </article>`).join('')}
           </div>
@@ -268,14 +422,14 @@
       <a class="bfy-rev-ozet" href="#${esc(hedef.id)}">
         <span class="bfy-rev-ozet-ust"><span class="bfy-rev-stars" aria-hidden="true">${stars(Math.round(avg))}</span><b>${avg}</b><span>${list.length} yorum</span><span class="bfy-rev-ozet-oku">Yorumları oku ↓</span></span>
         <span class="bfy-rev-ozet-soz">“${esc(kisalt(r.metin, 120))}”</span>
-        <span class="bfy-rev-ozet-kim">${esc(maskAd(r.ad))} · ${esc(ROL_AD[r.rol] || 'Kullanıcı')}</span>
+        <span class="bfy-rev-ozet-kim">${esc(maskAd(r.ad))} · ${esc(ROL_AD[r.rol] || 'Kullanıcı')}${r.dogrulanmis ? ' · ✓ Doğrulanmış alıcı' : ''}</span>
       </a>`;
     el.hidden = false;
   }
 
   const jsonUrl = document.currentScript && document.currentScript.src
-    ? new URL('bfy-yorumlar.json?v=20261124', document.currentScript.src).href
-    : 'bfy-yorumlar.json?v=20261124';
+    ? new URL('bfy-yorumlar.json?v=20261218', document.currentScript.src).href
+    : 'bfy-yorumlar.json?v=20261218';
   const kendiligindenAc = () => {
     const ister = location.hash === '#yorum-yaz' || /[?&]yorum=1\b/.test(location.search) || document.body.hasAttribute('data-yorum-ac');
     const btn = ister && document.querySelector('[data-bfy-yorumlar] [data-open-rev]');
