@@ -34,12 +34,13 @@ m = re.search(r'<style>.*?</style>', sayfa, re.S); assert m
 sayfa = sayfa[:m.start()] + '<style>' + buradan('takip.css') + '</style>' + sayfa[m.end():]
 m = re.search(r'<main id="main">.*?</main>\n?', sayfa, re.S); assert m
 sayfa = sayfa[:m.start()] + buradan('takip.html') + sayfa[m.end():]
-betikler = list(re.finditer(r'<script>\s*\(\(\) => \{.*?</script>', sayfa, re.S)); assert len(betikler) == 1, len(betikler)
+betikler = list(re.finditer(r'<script>\s*(?:/\*.*?\*/\s*)?\(\(\) => \{.*?</script>', sayfa, re.S)); assert len(betikler) == 1, len(betikler)
 m = betikler[0]
 sayfa = sayfa[:m.start()] + '<script>\n' + js + '</script>' + sayfa[m.end():]
 ACIKLAMA = 'YKS 2028 fizik hazırlığını hafta hafta takip et: her konuda not, soru ve süreli test basamakları, zorlandığın konulardan PDF, deneme net takibi. Maarif Modeli 9, 10 ve 11. sınıf fizik konuları.'
 sayfa = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + ACIKLAMA + x.group(2), sayfa, count=1)
 if onizleme:
+    sayfa = re.sub(r'<meta name="robots"[^>]*>\n?', '', sayfa)
     sayfa = sayfa.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex,nofollow">', 1)
     sayfa = re.sub(r'<link rel="canonical"[^>]*>\n?', '', sayfa)
     hedef = os.path.join(kok, 'onizleme', 'yks-2028-takip.html')
