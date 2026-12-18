@@ -98,7 +98,6 @@
             <select id="bfy-r-konu" name="konu">
               <option value="urun">Satın aldığım dijital kitap ya da Hoca Kiti</option>
               <option value="pdf">Satın aldığım PDF ürünü (Yazılıya 3 Gün Kala, Konu Soru Paketi)</option>
-              <option value="site">Ücretsiz içerikler: notlar, simülasyonlar, testler</option>
             </select>
           </div>
           <div class="bfy-rev-dg" id="bfy-r-dg">
@@ -109,7 +108,7 @@
               <small>Yorumun sitede “Doğrulanmış alıcı” rozetiyle görünür.</small>
             </div>
             <div class="bfy-rev-dg-yok" id="bfy-r-dg-yok">
-              <b>Ürün yorumunu yalnızca satın alanlar yazabilir</b>
+              <b>Yorumu yalnızca ürünü satın alanlar yazabilir</b>
               <label for="bfy-r-kod" class="bfy-rev-dg-et">8 haneli kodun ya da lisans linkin</label>
               <div class="bfy-rev-dg-satir">
                 <input id="bfy-r-kod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="400" placeholder="ABCD-EFGH">
@@ -197,9 +196,9 @@
       if (var_) lisansCiz();
       sipKutu.hidden = k !== 'pdf'; sipEl.required = k === 'pdf';
       urunEl.required = k === 'pdf';
-      urunEt.textContent = k === 'pdf' ? 'Hangi ürün ve sınıf?' : k === 'urun' ? 'Sınıfın (isteğe bağlı)' : 'Sınıfın ya da branşın (isteğe bağlı)';
+      urunEt.textContent = k === 'pdf' ? 'Hangi ürün ve sınıf?' : 'Sınıfın (isteğe bağlı)';
       urunEl.placeholder = k === 'pdf' ? 'Örn. 10. sınıf · Yazılıya 3 Gün Kala' : 'Örn. 11. sınıf, mezun';
-      metinEl.placeholder = k === 'site' ? 'Sitedeki notlar, simülasyonlar veya testler sana nasıl yardımcı oldu?' : 'Bu kaynak sana ne kattı? Beğenmediğin bir yer varsa onu da yaz.';
+      metinEl.placeholder = 'Bu kaynak sana ne kattı? Beğenmediğin bir yer varsa onu da yaz.';
     };
     modalEl._konuCiz = konuCiz;
     konuEl.addEventListener('change', () => { konuElle = true; konuCiz(); });
@@ -259,22 +258,22 @@
       const metin = modalEl.querySelector('#bfy-r-metin').value.trim();
       const uyar = (t, odak) => { status.hidden = false; status.dataset.state = 'error'; status.textContent = t; (odak || status).focus(); };
       if (!ad || !metin) { uyar('Lütfen adını ve yorumunu yaz.'); return; }
-      if (konu === 'urun' && !lis) { uyar('Ürün yorumu için önce satın aldığını doğrula: yukarıya 8 haneli kodunu yazıp “Doğrula”ya bas. Ücretsiz içerikler için “Ne hakkında yazıyorsun?” bölümünden o seçeneği seç.', kodEl); return; }
+      if (konu === 'urun' && !lis) { uyar('Ürün yorumu için önce satın aldığını doğrula: yukarıya 8 haneli kodunu yazıp “Doğrula”ya bas.', kodEl); return; }
+      if (konu !== 'urun' && konu !== 'pdf') { uyar('Yorum yazabilmek için ürünü satın almış olman gerekir.'); return; }
       if (konu === 'pdf' && (siparis.length < 6 || siparis.length > 12)) { uyar('Sipariş numaranı yaz. Shopier’in gönderdiği sipariş e-postasında yazar.', sipEl); return; }
-      const urun = konu === 'urun' ? [ek, lis.urun].filter(Boolean).join(' · ') : (ek || ROL_AD[rol]);
+      const urun = konu === 'urun' ? [ek, lis.urun].filter(Boolean).join(' · ') : ek;
       const body = new FormData(form);
       body.set('ad', ad); body.set('metin', metin); body.set('etiket', urun);
-      body.set('konu', konu === 'urun' ? 'Satın alınan ürün (lisanslı)' : konu === 'pdf' ? 'Satın alınan PDF ürünü' : 'Ücretsiz içerikler');
+      body.set('konu', konu === 'urun' ? 'Satın alınan ürün (lisanslı)' : 'Satın alınan PDF ürünü');
       if (lis) {
         body.set('dogrulama', lis.tur === 'lisans' ? 'imzali-lisans' : 'hoca-kiti-cihaz-kaydi');
         body.set('lisans_urun', lis.urun); body.set('lisans_sinif', String(lis.sinif)); body.set('lisans_no', lis.no);
         if (lis.jeton) body.set('lisans_kodu', lis.jeton);
-      } else if (konu === 'pdf') { body.set('dogrulama', 'siparis-no'); body.set('siparis_no', siparis); }
-      else body.set('dogrulama', 'yok');
+      } else { body.set('dogrulama', 'siparis-no'); body.set('siparis_no', siparis); }
       body.set('puan', String(pickedStar)); body.set('rol_adi', ROL_AD[rol]);
       body.set('tur', 'site-yorumu'); body.set('sayfa', activePage);
       body.set('sayfa_url', location.origin + location.pathname);
-      body.set('_subject', lis ? 'BFY · Onay bekleyen ürün yorumu (lisanslı alıcı)' : konu === 'pdf' ? 'BFY · Onay bekleyen ürün yorumu (sipariş no kontrol edilecek)' : 'BFY · Onay bekleyen site yorumu');
+      body.set('_subject', lis ? 'BFY · Onay bekleyen ürün yorumu (lisanslı alıcı)' : 'BFY · Onay bekleyen ürün yorumu (sipariş no kontrol edilecek)');
       const submit = form.querySelector('[type="submit"]');
       const controls = [...form.querySelectorAll('input,textarea,select,button')];
       sending = true; form.setAttribute('aria-busy', 'true');
@@ -320,11 +319,10 @@
       modal._istenen = { tur: hoca ? 'hocakiti' : '', sinif: linkten.s ? [linkten.s] : (SAYFA_SINIF[activePage] || []) };
       const urunSayfasi = hoca || !!linkten.urun || !!SAYFA_SINIF[activePage];
       const konuEl = modal.querySelector('#bfy-r-konu');
-      if (!konuElle) konuEl.value = urunSayfasi ? 'urun' : (activePage === 'yazili' || activePage === 'paket') ? 'pdf' : (lisanslar.length ? 'urun' : 'site');
+      if (!konuElle) konuEl.value = (!urunSayfasi && (activePage === 'yazili' || activePage === 'paket')) ? 'pdf' : 'urun';
       modal._konuCiz();
       if (!lisansHazir) lisansHazir = cihazLisanslari().then(l => {
         l.forEach(x => { if (!lisanslar.some(y => y.tur === x.tur && y.sinif === x.sinif)) lisanslar.push(x); });
-        if (lisanslar.length && !konuElle && konuEl.value === 'site' && !['yazili', 'paket'].includes(activePage)) konuEl.value = 'urun';
         modal._konuCiz();
       }).catch(() => { });
     }
