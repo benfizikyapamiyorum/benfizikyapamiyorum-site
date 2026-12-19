@@ -46,10 +46,10 @@
   const KONU = {}; TUM.forEach(k => { KONU[k.id] = k; });
 
   /* ---------- durum ---------- */
-  let st = { profil: null, b: {}, zor: {}, hafta: null, net: [] };
+  let st = { profil: null, b: {}, zor: {}, hafta: null, net: [], t: {}, r: {} };
   try {
     const ham = localStorage.getItem(KEY);
-    if (ham) { const p = JSON.parse(ham); if (p && typeof p === 'object') st = { profil: p.profil || null, b: p.b || {}, zor: p.zor || {}, hafta: p.hafta || null, net: Array.isArray(p.net) ? p.net : [] }; }
+    if (ham) { const p = JSON.parse(ham); if (p && typeof p === 'object') st = { profil: p.profil || null, b: p.b || {}, zor: p.zor || {}, hafta: p.hafta || null, net: Array.isArray(p.net) ? p.net : [], t: p.t || {}, r: p.r || {} }; }
     else {
       const e = JSON.parse(localStorage.getItem(ESKI) || 'null');
       if (e && typeof e === 'object') {
@@ -73,6 +73,81 @@
   const sinavTarihi = yil => new Date(yil, 5, 15); // tahmini: haziran ortası
   const kalanHafta = yil => Math.max(0, Math.ceil((sinavTarihi(yil) - simdi()) / HAFTA_MS));
   const haftaAnahtari = () => { const d = simdi(), g = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = (g.getUTCDay() + 6) % 7; g.setUTCDate(g.getUTCDate() - n + 3); const y = new Date(Date.UTC(g.getUTCFullYear(), 0, 4)); return g.getUTCFullYear() + '-H' + (1 + Math.round(((g - y) / 864e5 - 3 + ((y.getUTCDay() + 6) % 7)) / 7)); };
+
+  /* ---------- tekrar takvimi ----------
+     Test basamağı bitince tarih tutulur (st.t, gün numarası). Konu 1 hafta sonra, 1 ay sonra ve sınava ~6 hafta
+     kala "Bu haftanın işi"ne tekrar olarak döner (st.r: yapılan tekrar sayısı, 0-3). Haftada en fazla 3 tekrar gösterilir. */
+  const GUN_MS = 864e5, gunNo = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / GUN_MS), bugun = () => gunNo(simdi());
+  const TEKRAR_EN_COK = 3, TEKRAR_AD = ['1. tekrar', '2. tekrar', 'Sınav öncesi tekrar'];
+  const tarihAd = g => { const d = new Date(g * GUN_MS); return d.getUTCDate() + ' ' + AYLAR[d.getUTCMonth()]; };
+  function tekrarVade(id) {
+    const t = st.t[id], r = st.r[id] || 0; if (t == null || bas(id) < 3 || r >= 3) return null;
+    if (r === 0) return t + 7; if (r === 1) return t + 30;
+    const sinav = st.profil ? gunNo(sinavTarihi(sinavYili(st.profil.sinif))) : t + 60;
+    return Math.max(t + 60, sinav - 42);
+  }
+  const tekrarlar = () => TUM.filter(k => kapsamda(k)).map(k => ({ k, v: tekrarVade(k.id) })).filter(x => x.v !== null && x.v <= bugun()).sort((a, b) => a.v - b.v).slice(0, TEKRAR_EN_COK);
+  function basAyarla(id, n) {
+    const once = bas(id); n = Math.max(0, Math.min(3, n));
+    if (n) st.b[id] = n; else delete st.b[id];
+    if (n >= 3 && once < 3) { st.t[id] = bugun(); st.r[id] = 0; }
+    if (n < 3) { delete st.t[id]; delete st.r[id]; }
+  }
+  // Takvimden önce bitirilmiş konular bugünden sayılır (tekrarlar haftada en fazla 3 olarak sıraya girer).
+  Object.keys(st.b).forEach(id => { if (st.b[id] >= 3 && st.t[id] == null) { st.t[id] = bugun(); st.r[id] = 0; } });
+  Object.keys(st.t).forEach(id => { if (!KONU[id] || bas(id) < 3) { delete st.t[id]; delete st.r[id]; } });
+
+  /* ---------- yedek kodu ----------
+     Kayıt sunucuya gitmez: bütün durum kısa bir koda sıkıştırılır, bağlantı ya da QR ile başka cihaza taşınır.
+     Kodda ad, e-posta gibi kişisel bilgi yoktur. Biçim (sürüm 1): [1][profil][konu sayısı][konu: sıra, durum, (gün)]…
+     [net sayısı][net: başlık, gün, değerler, ad]…[sağlama 2 bayt], base64url.
+     YEDEK_SIRA'nın sırası DEĞİŞMEZ: yeni konu eklenirse listenin SONUNA yazılır, yoksa eski kodlar yanlış çözülür. */
+  const YEDEK_SIRA = ["9.1.1", "9.1.2", "9.2.1", "9.2.2", "9.2.3", "9.2.4", "9.2.5", "9.2.6", "9.3.1", "9.3.2", "9.3.3", "9.3.4", "9.3.5", "9.3.6", "9.3.7", "9.4.1", "9.4.2", "9.4.3", "9.4.4", "9.4.5", "9.4.6", "10.1.1", "10.1.2", "10.1.3", "10.2.1", "10.2.2", "10.2.3", "10.2.4", "10.2.5", "10.3.1", "10.3.2", "10.3.3", "10.3.4", "10.3.5", "10.3.6", "10.4.1", "10.4.2", "10.4.3", "10.4.4", "10.4.5", "10.4.6", "11.1.1", "11.1.2", "11.1.3", "11.1.4", "11.1.5", "11.1.6", "11.2.1", "11.2.2", "11.2.3", "11.2.4", "11.3.1", "11.3.2", "11.3.3", "11.3.4", "11.3.5", "11.3.6", "11.3.7", "11.3.8", "T.1.1", "T.1.2", "T.1.3", "T.2.1", "T.2.2", "T.2.3", "T.2.4", "T.3.1", "T.3.2", "T.3.3", "T.4.1", "T.4.2", "T.4.3", "T.5.1", "T.5.2", "T.5.3", "T.5.4", "T.6.1", "T.6.2", "T.6.3", "T.7.1", "T.7.2", "T.7.3", "T.7.4"];
+  const YEDEK_EPOCH = 20089; // 2025-01-01 gün numarası
+  const NET_ALAN = { tyt: ['tr', 'sos', 'mat', 'fen', 'fiz'], ayt: ['mat', 'fiz', 'kim', 'biy'] };
+  const b64 = { yaz: a => btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), oku: s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '==='.slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); } };
+  const saglama = a => { let x = 0, y = 0; for (const v of a) { x = (x + v) % 255; y = (y + x) % 255; } return [x, y]; };
+  function yedekYaz() {
+    const o = [1], p = st.profil, u16 = v => { v = Math.max(0, Math.min(65535, v)); o.push(v >> 8, v & 255); };
+    o.push(p ? 128 | ((p.sinif - 9) << 5) | ((p.ayt ? 1 : 0) << 4) | ((p.hiz - 1) << 2) : 0);
+    const K = YEDEK_SIRA.map((id, i) => ({ id, i })).filter(x => bas(x.id) || st.zor[x.id]);
+    o.push(K.length);
+    K.forEach(({ id, i }) => { const t = st.t[id]; o.push(i, bas(id) | (st.zor[id] ? 4 : 0) | ((st.r[id] || 0) << 3) | (t != null ? 128 : 0)); if (t != null) u16(t - YEDEK_EPOCH); });
+    const N = st.net.slice(-200); o.push(N.length);
+    N.forEach(e => {
+      const al = NET_ALAN[e.tur] || NET_ALAN.tyt, fz = e.n.fiz !== undefined && e.n.fiz !== null && e.n.fiz !== '';
+      o.push((e.tur === 'ayt' ? 128 : 0) | (fz || e.tur === 'ayt' ? 64 : 0));
+      u16(gunNo(new Date(e.t + 'T12:00:00')) - YEDEK_EPOCH);
+      al.forEach(a => o.push(e.n[a] === undefined || e.n[a] === null || e.n[a] === '' ? 255 : Math.max(0, Math.min(200, Math.round(+e.n[a] * 4) + 40))));
+      let ad = new TextEncoder().encode(String(e.ad || '').slice(0, 24)); if (ad.length > 48) ad = ad.slice(0, 48); o.push(ad.length); ad.forEach(v => o.push(v));
+    });
+    o.push(...saglama(o));
+    return b64.yaz(Uint8Array.from(o));
+  }
+  function yedekOku(kod) {
+    const m = String(kod || '').match(/(?:yedek=)?([A-Za-z0-9_-]{4,})\s*$/); if (!m) throw new Error('bicim');
+    const a = b64.oku(m[1]); if (a.length < 6) throw new Error('kisa');
+    const [x, y] = saglama(a.slice(0, -2)); if (x !== a[a.length - 2] || y !== a[a.length - 1]) throw new Error('saglama');
+    if (a[0] !== 1) throw new Error('surum');
+    let i = 1; const al = () => { if (i >= a.length - 2) throw new Error('kisa'); return a[i++]; }, u16 = () => (al() << 8) | al();
+    const yeni = { profil: null, b: {}, zor: {}, hafta: null, net: [], t: {}, r: {} };
+    const pb = al(); if (pb & 128) yeni.profil = { sinif: 9 + ((pb >> 5) & 3), ayt: !!(pb & 16), hiz: Math.min(3, 1 + ((pb >> 2) & 3)) };
+    for (let n = al(); n > 0; n--) {
+      const id = YEDEK_SIRA[al()], d = al(), t = d & 128 ? u16() + YEDEK_EPOCH : null;
+      if (!id || !KONU[id]) continue;
+      if (d & 3) yeni.b[id] = d & 3; if (d & 4) yeni.zor[id] = 1;
+      if (t != null && (d & 3) === 3) { yeni.t[id] = t; yeni.r[id] = Math.min(3, (d >> 3) & 3); }
+    }
+    for (let n = al(), j = 0; n > 0; n--, j++) {
+      const h = al(), tur = h & 128 ? 'ayt' : 'tyt', g = u16() + YEDEK_EPOCH, e = { id: Date.now().toString(36) + j, tur, t: new Date(g * GUN_MS).toISOString().slice(0, 10), ad: '', n: {} };
+      NET_ALAN[tur].forEach(f => { const v = al(); if (v !== 255) e.n[f] = (v - 40) / 4; });
+      const L = al(), ad = []; for (let k = 0; k < L; k++) ad.push(al()); e.ad = new TextDecoder().decode(Uint8Array.from(ad)).slice(0, 40);
+      yeni.net.push(e);
+    }
+    return yeni;
+  }
+  const yedekOzet = y => [y.profil ? y.profil.sinif + '. sınıf planı' : 'plan kurulmamış', Object.keys(y.b).filter(id => y.b[id] >= 3).length + ' konu hazır', Object.keys(y.b).length + ' konuda işaret', y.net.length + ' deneme neti'].join(' · ');
+  const kayitVar = () => !!st.profil || Object.keys(st.b).length > 0 || st.net.length > 0;
 
   /* ---------- plan ---------- */
   // Aday (11 ve 12. sınıf) 9-10 konularını TYT kitabının 24 konusuyla tekrar eder; 9 ve 10. sınıf öğrencisi kendi sınıf kitabını görür.
@@ -139,7 +214,7 @@
         <fieldset><legend>AYT’de fizik çözecek misin?</legend><div class="tk-secler">${sec('ayt', 1, 'Evet (sayısal)', v.ayt)}${sec('ayt', 0, 'Hayır, yalnızca TYT', !v.ayt)}</div></fieldset>
         <fieldset><legend>Haftada fiziğe ne kadar vakit ayırabilirsin?</legend><div class="tk-secler">${sec('hiz', 1, '1 konu', v.hiz === 1)}${sec('hiz', 2, '2 konu', v.hiz === 2)}${sec('hiz', 3, '3 konu', v.hiz === 3)}</div><p class="tk-ipucu">Bir konu; notu, soruları ve süreli testiyle yaklaşık 2 saat tutar.</p></fieldset>
         <button type="submit" class="tk-ana">Planımı kur</button>
-        ${p ? '<button type="button" class="tk-vazgec" id="tk-vazgec">Vazgeç</button>' : '<p class="tk-ipucu">Kayıt yok. Seçimlerin ve işaretlerin yalnızca bu tarayıcıda saklanır.</p>'}
+        ${p ? '<button type="button" class="tk-vazgec" id="tk-vazgec">Vazgeç</button>' : '<p class="tk-ipucu">Kayıt yok. Seçimlerin ve işaretlerin yalnızca bu tarayıcıda saklanır. Başka cihazda planın varsa <button type="button" class="tk-link" id="tk-yedek">yedekten yükle</button>.</p>'}
       </form>`;
       return;
     }
@@ -160,7 +235,7 @@
       </div>
       ${t.metin ? `<p class="tk-tempo" data-durum="${t.durum}">${esc(t.metin)}</p>` : ''}
       <p class="tk-kapsam">Kapsam: ${p.sinif >= 11 ? (p.ayt ? '11. sınıf konuları ve TYT tekrarı (9 ve 10. sınıf konuları)' : 'TYT konuları (9 ve 10. sınıf; bugünkü TYT kapsamı)') : p.sinif + '. sınıfa kadar bütün konular'}${p.ayt && p.sinif === 11 ? '. 12. sınıf konuları seneye eklenir' : ''}.</p>
-      <div class="tk-sum-actions"><button type="button" id="tk-duzenle">Planı düzenle</button><button type="button" id="tk-print">Yazdır / PDF</button><button type="button" id="tk-reset" class="is-reset">Sıfırla</button></div>`;
+      <div class="tk-sum-actions"><button type="button" id="tk-yedek">Başka cihaza taşı</button><button type="button" id="tk-duzenle">Planı düzenle</button><button type="button" id="tk-print">Yazdır / PDF</button><button type="button" id="tk-reset" class="is-reset">Sıfırla</button></div>`;
   }
 
   /* ---------- çizim: bu hafta ---------- */
@@ -168,7 +243,7 @@
     const el = $('tk-hafta'), p = st.profil;
     if (!p) { el.innerHTML = ''; return; }
     haftaHazirla();
-    const ids = st.hafta.ids, hepsi = ids.length && ids.every(id => bas(id) >= 3);
+    const ids = st.hafta.ids, hepsi = ids.length && ids.every(id => bas(id) >= 3), TK = tekrarlar();
     const kalanVar = kapsam().some(k => bas(k.id) < 3 && !ids.includes(k.id));
     let h = `<section class="tk-hafta" aria-labelledby="tk-hafta-bas"><div class="tk-hafta-ust"><div><small class="tk-ust koyu">BU HAFTANIN İŞİ</small><h2 id="tk-hafta-bas">${!ids.length ? 'Kapsamındaki konular tamam.' : hepsi ? 'Bu haftanın işi tamam.' : ids.length === 1 ? 'Bu hafta tek konu, üç basamak.' : 'Bu hafta ' + ids.length + ' konu.'}</h2></div>${hepsi && kalanVar ? '<button type="button" class="tk-ana kucuk" id="tk-sonraki">Sıradaki konuyu aç</button>' : ''}</div>`;
     if (ids.length) h += '<ul class="tk-is">' + ids.map(id => {
@@ -179,6 +254,11 @@
         ${bitti ? '<span class="tk-tamam">Hazır ✓</span>' : `<div class="tk-is-btn"><a class="tk-git" href="${l.href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">${l.ad} →</a><button type="button" data-ileri="${id}" aria-label="${esc(k.ad)}: ${ISLER[b].toLowerCase()} basamağını bitirdim">Bitirdim ✓</button></div>`}
       </li>`;
     }).join('') + '</ul>';
+    if (TK.length) h += `<div class="tk-tekrar"><div class="tk-tekrar-bas"><b>Tekrar zamanı</b><span>Bitirdiğin konuyu unutmaman için kısa bir tekrar: süreli testi bir kez daha çöz.</span></div><ul class="tk-is">${TK.map(({ k }) => {
+      const r = st.r[k.id] || 0, g = bugun() - st.t[k.id];
+      return `<li class="tekrar"><div class="tk-is-ad"><small>${TEKRAR_AD[r]} · ${g < 1 ? 'bugün' : g + ' gün önce'} bitirdin</small><b>${esc(k.ad)}</b></div>
+        <div class="tk-is-btn"><a class="tk-git" href="${testLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Süreli testi çöz →</a><button type="button" data-tekrar="${k.id}" aria-label="${esc(k.ad)}: tekrarı bitirdim">Tekrar ettim ✓</button><button type="button" class="tk-tekrar-zor" data-tekrar="${k.id}" data-zorlandim="1" aria-label="${esc(k.ad)}: tekrarda zorlandım">Zorlandım</button></div></li>`;
+    }).join('')}</ul></div>`;
     el.innerHTML = h + '</section>';
   }
 
@@ -230,10 +310,11 @@
           <div class="tk-unit-head"><div><small>${s === 20 ? 'TYT · ÜNİTE ' + u.no : 'ÜNİTE ' + kod}</small><h3>${esc(u.ad)}</h3></div><span class="tk-unit-pct">${hazir}/${u.k.length} hazır</span></div>
           ${HOCA[kod] ? `<div class="tk-hoca"><img src="img/hoca-hero.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><p><b>Timur Hoca’nın notu</b>${esc(HOCA[kod])}</p></div>` : ''}
           <ul class="tk-list">${L.map(k => {
-            const b = bas(k.id), zor = !!st.zor[k.id], n = konuLink(k);
+            const b = bas(k.id), zor = !!st.zor[k.id], n = konuLink(k), v = tekrarVade(k.id), r = st.r[k.id] || 0;
             return `<li class="tk-item${b >= 3 ? ' is-done' : ''}${zor ? ' is-hard' : ''}">
               <div class="tk-item-ust"><span class="tk-item-ad">${esc(k.ad)}</span><button type="button" class="tk-hard-btn" data-zor="${k.id}" aria-pressed="${zor}">${zor ? '★' : '☆'} Zorlandım</button></div>
               <div class="tk-bas" role="group" aria-label="${esc(k.ad)}: basamaklar">${[1, 2, 3].map(i => `<button type="button" data-bas="${k.id}" data-n="${i}" aria-pressed="${b >= i}"><i aria-hidden="true">${b >= i ? '✓' : i}</i>${['Konu', 'Soru', 'Test'][i - 1]}</button>`).join('')}</div>
+              ${b >= 3 ? `<p class="tk-tekrar-bilgi">${r >= 3 ? '↻ Tekrarlar tamam ✓' : '↻ ' + TEKRAR_AD[r] + ': ' + (v <= bugun() ? 'zamanı geldi' : tarihAd(v))}</p>` : ''}
               <div class="tk-kaynak"><a href="${n.href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">${n.ad === 'Notu aç (PDF)' ? 'Not (PDF)' : 'Konu notu'}</a><a href="${soruLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Sorular</a><a href="${testLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Süreli test</a></div>
             </li>`;
           }).join('')}</ul>
@@ -315,8 +396,10 @@
   });
   document.addEventListener('click', e => {
     const t = e.target.closest('button,a'); if (!t) return;
-    if (t.dataset.bas) { const id = t.dataset.bas, n = +t.dataset.n; st.b[id] = bas(id) === n ? n - 1 : n; if (!st.b[id]) delete st.b[id]; kaydet(); ciz(); return; }
-    if (t.dataset.ileri) { const id = t.dataset.ileri; st.b[id] = Math.min(3, bas(id) + 1); kaydet(); ciz(); return; }
+    if (t.dataset.bas) { const id = t.dataset.bas, n = +t.dataset.n; basAyarla(id, bas(id) === n ? n - 1 : n); kaydet(); ciz(); return; }
+    if (t.dataset.ileri) { const id = t.dataset.ileri; basAyarla(id, bas(id) + 1); kaydet(); ciz(); return; }
+    if (t.dataset.tekrar) { const id = t.dataset.tekrar; st.r[id] = Math.min(3, (st.r[id] || 0) + 1); if (t.dataset.zorlandim) st.zor[id] = 1; kaydet(); ciz(); izle('takip_tekrar'); return; }
+    if (t.id === 'tk-yedek') { yedekAc(); return; }
     if (t.dataset.zor) { const id = t.dataset.zor; if (st.zor[id]) delete st.zor[id]; else st.zor[id] = 1; kaydet(); ciz(); return; }
     if (t.dataset.sinif) { aktifSinif = t.dataset.sinif; cizListe(); return; }
     if (t.dataset.status) { aktifDurum = t.dataset.status; document.querySelectorAll('.tk-filter').forEach(x => x.classList.toggle('is-active', x === t)); cizListe(); return; }
@@ -329,11 +412,61 @@
     if (t.id === 'tk-sonraki') { const h = {}; st.hafta.ids.forEach(id => { h[id] = 1; }); st.hafta.ids = st.hafta.ids.concat(siradakiler(st.profil.hiz, h)); kaydet(); ciz(); return; }
     if (t.id === 'tk-reset') {
       if (!t.dataset.onay) { t.dataset.onay = '1'; t.textContent = 'Emin misin? Tekrar dokun'; return; }
-      st = { profil: null, b: {}, zor: {}, hafta: null, net: st.net }; kaydet(); ciz();
+      st = { profil: null, b: {}, zor: {}, hafta: null, net: st.net, t: {}, r: {} }; kaydet(); ciz();
     }
   });
 
+  /* ---------- yedek paneli ---------- */
+  let qrYuk = null;
+  const qrHazir = () => qrYuk || (qrYuk = new Promise((ok, no) => { if (window.qrcode) return ok(); const sc = document.createElement('script'); sc.src = 'bfy-qrcode.js?v=1'; sc.onload = ok; sc.onerror = () => { qrYuk = null; no(); }; document.head.appendChild(sc); }));
+  function yedekAc(gelen) {
+    let m = $('tk-yedek-modal');
+    if (!m) { m = document.createElement('div'); m.id = 'tk-yedek-modal'; m.className = 'tk-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'tk-yedek-bas'); (document.getElementById('main') || document.body).appendChild(m);
+      m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-kapat]')) yedekKapat(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) yedekKapat(); }); }
+    m.hidden = false; document.body.classList.add('tk-modal-acik');
+    if (gelen) return yedekOnay(m, gelen);
+    const kod = yedekYaz(), link = location.origin + location.pathname + '#yedek=' + kod, ozet = yedekOzet(st);
+    m.innerHTML = `<div class="tk-modal-kutu"><button type="button" class="tk-modal-x" data-kapat aria-label="Kapat">✕</button>
+      <small class="tk-ust koyu">KAYDINI TAŞI</small><h2 id="tk-yedek-bas">Başka cihazda devam et</h2>
+      ${kayitVar() ? `<p>Bu bağlantıyı diğer cihazında aç: planın, işaretlerin ve deneme netlerin oraya taşınır. Bağlantıda adın ya da kişisel bilgin yok. <b>${esc(ozet)}</b></p>
+      <div class="tk-yedek-ust"><div class="tk-qr" id="tk-qr" aria-label="Yedek bağlantısının QR kodu"></div>
+        <div class="tk-yedek-sag"><p class="tk-ipucu">Telefonla taşımak için kamerayla QR’ı okut ya da bağlantıyı kendine gönder.</p>
+          <input class="tk-yedek-link" id="tk-yedek-link" readonly value="${esc(link)}" aria-label="Yedek bağlantısı">
+          <div class="tk-yedek-btn"><button type="button" class="tk-ana kucuk" id="tk-kopyala">Bağlantıyı kopyala</button>${navigator.share ? '<button type="button" class="tk-ana kucuk ikincil" id="tk-paylas">Paylaş</button>' : ''}</div>
+          <p class="tk-ipucu" id="tk-yedek-durum" role="status"></p></div></div>
+      <p class="tk-ipucu">Bağlantı o anki kaydının kopyasıdır. Bu cihazda ilerledikçe yeniden al.</p>` : '<p>Bu cihazda henüz kayıt yok. Önce planını kur ya da başka cihazından aldığın bağlantıyı aşağıya yapıştır.</p>'}
+      <form class="tk-yedek-yukle" id="tk-yedek-form"><label for="tk-yedek-giris"><b>Başka cihazdan bağlantı aldıysan</b> buraya yapıştır:</label>
+        <div><input id="tk-yedek-giris" autocomplete="off" spellcheck="false" placeholder="https://benfizikyapamiyorum.com/yks-2028-takip.html#yedek=…"><button type="submit" class="tk-ana kucuk">Yükle</button></div>
+        <p class="tk-ipucu" id="tk-yedek-hata" role="alert"></p></form></div>`;
+    if (kayitVar()) {
+      izle('takip_yedek');
+      if (link.length <= 1400) qrHazir().then(() => { const q = window.qrcode(0, 'L'); q.addData(link); q.make(); const k = $('tk-qr'); if (k) k.innerHTML = q.createSvgTag({ cellSize: 3, margin: 2, scalable: true }); }).catch(() => { const k = $('tk-qr'); if (k) k.hidden = true; });
+      else $('tk-qr').hidden = true;
+      $('tk-kopyala').onclick = () => { const i = $('tk-yedek-link'), d = $('tk-yedek-durum'); const bitti = () => { d.textContent = 'Kopyalandı. Diğer cihazında aç.'; }; (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(bitti, () => { i.select(); try { document.execCommand('copy'); bitti(); } catch (x) { d.textContent = 'Bağlantıyı seçip kopyala.'; } }); };
+      if ($('tk-paylas')) $('tk-paylas').onclick = () => navigator.share({ title: 'YKS 2028 Fizik Takip', text: 'Takip kaydımı bu cihazda açmak için:', url: link }).catch(() => { });
+    }
+    $('tk-yedek-form').onsubmit = e => { e.preventDefault(); const v = $('tk-yedek-giris').value.trim(); if (!v) return; try { yedekOnay(m, yedekOku(v)); } catch (x) { $('tk-yedek-hata').textContent = 'Bu bağlantı okunamadı. Bağlantının tamamını kopyaladığından emin ol.'; } };
+    const ilk = m.querySelector(kayitVar() ? '#tk-kopyala' : '#tk-yedek-giris'); if (ilk) ilk.focus({ preventScroll: true });
+  }
+  function yedekOnay(m, y) {
+    m.innerHTML = `<div class="tk-modal-kutu"><button type="button" class="tk-modal-x" data-kapat aria-label="Kapat">✕</button>
+      <small class="tk-ust koyu">YEDEKTEN YÜKLE</small><h2 id="tk-yedek-bas">Bu kayıt yüklensin mi?</h2>
+      <p class="tk-yedek-ozet"><b>Gelen kayıt:</b> ${esc(yedekOzet(y))}</p>
+      ${kayitVar() ? `<p class="tk-uyari">Bu cihazda da bir kayıt var (${esc(yedekOzet(st))}). Yüklersen <b>bu cihazdaki kaydın yerini alır.</b></p>` : ''}
+      <div class="tk-yedek-btn"><button type="button" class="tk-ana" id="tk-yukle-onay">Yükle</button><button type="button" class="tk-vazgec" data-kapat>Vazgeç</button></div></div>`;
+    $('tk-yukle-onay').onclick = () => { st = y; kaydet(); aktifSinif = 'sira'; duzenle = false; ciz(); izle('takip_yukle'); yedekKapat();
+      const d = $('tk-durum'); if (d) { const n = document.createElement('p'); n.className = 'tk-tempo'; n.dataset.durum = 'iyi'; n.textContent = 'Kaydın bu cihaza taşındı.'; d.prepend(n); setTimeout(() => n.remove(), 6000); } };
+    $('tk-yukle-onay').focus({ preventScroll: true });
+  }
+  function yedekKapat() { const m = $('tk-yedek-modal'); if (m) m.hidden = true; document.body.classList.remove('tk-modal-acik'); }
+
   ciz();
+  // Bağlantıyla gelen yedek: #yedek=… (adres çubuğundan hemen silinir; kod geçmişte kalmasın)
+  if (/^#yedek=/.test(location.hash)) {
+    const h = location.hash; try { history.replaceState(null, '', location.pathname + location.search); } catch (x) { }
+    try { yedekAc(yedekOku(h)); } catch (x) { yedekAc(); const e = $('tk-yedek-hata'); if (e) e.textContent = 'Açtığın yedek bağlantısı okunamadı. Bağlantının tamamını kopyaladığından emin ol.'; }
+  }
   // Haftalık notlar: notlar/arsiv.json içindeki "konu" alanı notu takipteki konuya bağlar.
   fetch('notlar/arsiv.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !Array.isArray(d.notlar)) return;
