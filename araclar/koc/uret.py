@@ -23,7 +23,7 @@ s = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") con
 s = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda x: x.group(1) + ADRES + x.group(2), s)
 s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)
 s = re.sub(r'<script defer src="bfy-yorumlar\.js[^"]*"></script>\n?|<link rel="stylesheet" href="bfy-yorumlar\.css[^"]*">\n?', '', s)
-s = re.sub(r'analytics\.js\?v=[^"]*', 'analytics.js?v=20261219', s)
+s = re.sub(r'analytics\.js\?v=[^"]*', 'analytics.js?v=20261219t', s)
 if onizleme:
     s = re.sub(r'<meta name="robots"[^>]*>\n?', '', s)
     s = s.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex,nofollow">', 1)
