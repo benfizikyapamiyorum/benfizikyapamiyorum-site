@@ -106,7 +106,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
    - Yedek kodu: kayıt sunucusuz bir koda sıkıştırılır, `yks-2028-takip.html#yedek=<kod>` bağlantısı ve QR ile taşınır (`bfy-qrcode.js`, qrcode-generator 1.4.4, MIT; yalnız panel açılınca yüklenir). Kodda kişisel bilgi yok. `takip.js` içindeki `YEDEK_SIRA` sırası ASLA değişmez; yeni konu listenin sonuna eklenir.
    - Tekrar takvimi: Test basamağı bitince tarih tutulur (`st.t`, `st.r`); konu +7 gün, +30 gün ve sınava ~6 hafta kala "Bu haftanın işi"ne döner, haftada en fazla 3.
    - Yeni sayaçlar: `takip_tekrar`, `takip_yedek`, `takip_yukle` (analytics.js izin listesinde, istatistik sayfasında; Firestore kabul ediyor).
-   - Hâlâ karar yok: diğer dersler için öğrencinin ekleyeceği konular.
+   - Diğer dersler için konu ekleme YAPILMAYACAK (Timur: "biz fizikçiyiz"); deneme netleri bütün dersleri zaten kapsıyor.
 7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
 8. **Okul akıllı tahtası testi:** Cloudflare proxy sonrası tahtada sitenin açılıp açılmadığını Timur bildirmedi.
 9. **HocaMeet / Fizo web:**
@@ -201,7 +201,7 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 - **App Store Connect:** iki uygulama yayında; metin güncellemeleri sonraki sürümle.
 - **Instagram:** "NOT/PDF" yazana otomatik mesaj kurulu olduğu söylendi; çalışıp çalışmadığı belirsiz.
 - **Fizo ve HocaMeet kodu:** Bu repoda değil. Fizo'nun kodu Aralık 2026'da Codex'ten Claude'a taşınıyor (ayrı bir sohbette); HocaMeet'in durumu belirsiz.
-- **Fizo ile birleşme (plan):** YKS 2028 Takip ve 2028 Soru Koçu ileride Fizo ile birleştirilecek; zamanı belirsiz. Bu yüzden takip ve koçtaki konular MEB kazanım kodlarıyla (`FİZ.10.2.3` biçimi) ve dijital kitap konu kimlikleriyle (`10.2.3`) tutulur; yeni içerikte de bu eşleme korunmalı.
+- **Fizo ile ilişki (karar, 19 Aralık):** YKS 2028 Takip ve 2028 Soru Koçu **sitede kalır** (Google'dan gelen öğrenci ve Shopier satışı sitede); Fizo bunların ücretli "devam" katmanıdır: bildirim, hesapla eşitleme, kişisel çalışma. Bağ: "Telefonda Fizo ile devam et" bağlantısı; Takip'in yedek kodu ileride Fizo'ya aktarılabilir. Bu yüzden takip ve koçtaki konular MEB kazanım kodlarıyla (`FİZ.10.2.3` biçimi) ve dijital kitap konu kimlikleriyle (`10.2.3`) tutulur; yeni içerikte de bu eşleme korunmalı.
 
 ## 9. Kurallar
 
@@ -251,6 +251,8 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 
 ## İlk yapılacaklar
 
-1. İlk gerçek ürün yorumu geldiğinde reCAPTCHA'lı formun çalıştığını teyit et (e-posta Timur'a düşmeli).
-2. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
+1. Önizlemede bekleyenler (Timur "yayınla" derse):
+   - Takip ↔ Soru Koçu bağlantısı (`onizleme/yks-2028-takip.html`): koçta sorusu olan konuda "2028 tipi soru" bağlantısı. Canlıya: `python3 araclar/takip/uret.py`.
+   - 3B Eğik Atış'ta çim zemin (`onizleme/egik-atis-3d.html`, `bfy-atis3d-onizleme.js`): uzak zeminde pus ve sönümlenen normal harita. Canlıya: `bfy-atis3d-onizleme.js`'in içeriğini (ilk açıklama satırı hariç) `bfy-atis3d.js`'e taşı, `egik-atis-3d.html`'de `?v=` artır, önizleme kopyasını sil.
+2. Fizo bağlantısının site tarafını önizlemede hazırla (Bölüm 6). Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
