@@ -29,6 +29,11 @@ kat, n = katalog()
 sayfa = open(os.path.join(kok, 'yks-2028-takip.html'), encoding='utf-8').read()
 js = buradan('takip.js').replace('/*KATALOG*/[]', json.dumps(kat, ensure_ascii=False, separators=(',', ':')))
 assert '/*KATALOG*/' not in js
+# 2028 Soru Koçu soruları: konu kimliği -> [soru kimliği, başlık] (koça soru eklenince takip bağlantıları kendiliğinden güncellenir)
+kocsrc = open(os.path.join(kok, 'araclar', 'koc', 'sorular.js'), encoding='utf-8').read()
+koc = [[m.group(2), m.group(1), m.group(3).replace("\\'", '’')] for m in re.finditer(r"id: '([a-z]+)', sinif: \d+, unite: '[^']*', kod: '[^']*', konu: '([^']+)', baslik: '((?:[^'\\]|\\.)+)'", kocsrc)]
+assert len(koc) >= 6, ('koç soruları okunamadı', len(koc))
+js = js.replace('/*KOC*/[]', json.dumps(koc, ensure_ascii=False, separators=(',', ':'))); assert '/*KOC*/' not in js
 # 1) stil  2) gövde  3) betik
 m = re.search(r'<style>.*?</style>', sayfa, re.S); assert m
 sayfa = sayfa[:m.start()] + '<style>' + buradan('takip.css') + '</style>' + sayfa[m.end():]
@@ -49,4 +54,4 @@ else:
     hedef = os.path.join(kok, 'yks-2028-takip.html')
 os.makedirs(os.path.dirname(hedef), exist_ok=True)
 open(hedef, 'w', encoding='utf-8').write(sayfa)
-print('yazıldı:', os.path.relpath(hedef, kok), '·', n, 'konu')
+print('yazıldı:', os.path.relpath(hedef, kok), '·', n, 'konu ·', len(koc), 'koç sorusu')

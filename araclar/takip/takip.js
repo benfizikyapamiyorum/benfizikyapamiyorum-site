@@ -5,6 +5,7 @@
   'use strict';
   const KEY = 'bfy_yks2028_takip_v2', ESKI = 'bfy_yks2028_takip_v1';
   const KATALOG = /*KATALOG*/[];
+  const KOC = /*KOC*/[]; // 2028 Soru Koçu: [konu kimliği, soru kimliği, başlık]
   // Ünite başındaki kısa notlar. Timur Yıldırım'ın onayıyla yayımlanır.
   const HOCA = {
     '9.1': 'Bu ünite bilgi ağırlıklıdır. Fiziğin alt dallarını günlük yaşamdan örneklerle eşleştirebiliyorsan tamamdır; asıl emeği ikinci üniteye sakla.',
@@ -199,6 +200,8 @@
   const soruLink = k => ({ href: kitap(k, 'konu/' + k.id + '/sorular'), ad: 'Soruları çöz' });
   const testLink = k => ({ href: kitap(k, 'kt/' + k.id), ad: 'Süreli testi çöz' });
   const sonraki = k => [konuLink, soruLink, testLink][Math.min(bas(k.id), 2)](k);
+  // Konunun 2028 tipi bağlam sorusu (Soru Koçu); TYT tekrarı konuları sınıf konularındaki soruyu gösterir.
+  const kocSoru = k => { const L = k.s === 20 ? (TYT_ES[k.id] || []) : [k.id]; const q = KOC.find(x => L.includes(x[0])); return q ? { href: '2028-soru-kocu.html#soru=' + q[1], ad: q[2] } : null; };
   const ISLER = ['Konuyu çalış', 'Sorularını çöz', 'Süreli testte dene'];
 
   /* ---------- çizim: durum kartı ---------- */
@@ -274,7 +277,7 @@
         const L = sinifa[s], u = URUN[s];
         return `<div class="tk-zor-sinif">
           <div class="tk-zor-bas"><b>${sinifAd(+s)} · ${L.length} konu</b><a class="tk-ana kucuk" href="${pdfLink(+s, L.map(k => k.id))}" target="_blank" rel="noopener" data-bfy-event="takip_pdf">Bu konulardan PDF hazırla</a></div>
-          <ul>${L.map(k => `<li><span>${esc(k.ad)}</span><span class="tk-zor-btn"><a href="${testLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Test çöz</a><a href="${soruLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Sorular</a><button type="button" data-zor="${k.id}" aria-label="${esc(k.ad)}: listeden çıkar">✕</button></span></li>`).join('')}</ul>
+          <ul>${L.map(k => { const kq = kocSoru(k); return `<li><span>${esc(k.ad)}</span><span class="tk-zor-btn"><a href="${testLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Test çöz</a><a href="${soruLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Sorular</a>${kq ? `<a class="tk-koc-link" href="${kq.href}" data-bfy-event="takip_koc" title="2028 tipi soru: ${esc(kq.ad)}">2028 tipi soru</a>` : ''}<button type="button" data-zor="${k.id}" aria-label="${esc(k.ad)}: listeden çıkar">✕</button></span></li>`; }).join('')}</ul>
           <p class="tk-ipucu">PDF; bu konuların notunu, sorularını ve çözümlerini tek kitapçıkta toplar (${u[0]} Not Oluşturucu). Ücretsiz sürümde örnek sayfalar açılır.</p>
         </div>`;
       }).join('')}
@@ -315,7 +318,7 @@
               <div class="tk-item-ust"><span class="tk-item-ad">${esc(k.ad)}</span><button type="button" class="tk-hard-btn" data-zor="${k.id}" aria-pressed="${zor}">${zor ? '★' : '☆'} Zorlandım</button></div>
               <div class="tk-bas" role="group" aria-label="${esc(k.ad)}: basamaklar">${[1, 2, 3].map(i => `<button type="button" data-bas="${k.id}" data-n="${i}" aria-pressed="${b >= i}"><i aria-hidden="true">${b >= i ? '✓' : i}</i>${['Konu', 'Soru', 'Test'][i - 1]}</button>`).join('')}</div>
               ${b >= 3 ? `<p class="tk-tekrar-bilgi">${r >= 3 ? '↻ Tekrarlar tamam ✓' : '↻ ' + TEKRAR_AD[r] + ': ' + (v <= bugun() ? 'zamanı geldi' : tarihAd(v))}</p>` : ''}
-              <div class="tk-kaynak"><a href="${n.href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">${n.ad === 'Notu aç (PDF)' ? 'Not (PDF)' : 'Konu notu'}</a><a href="${soruLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Sorular</a><a href="${testLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Süreli test</a></div>
+              <div class="tk-kaynak"><a href="${n.href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">${n.ad === 'Notu aç (PDF)' ? 'Not (PDF)' : 'Konu notu'}</a><a href="${soruLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Sorular</a><a href="${testLink(k).href}" target="_blank" rel="noopener" data-bfy-event="takip_kaynak">Süreli test</a>${(kq => kq ? `<a class="tk-koc-link" href="${kq.href}" data-bfy-event="takip_koc" title="${esc(kq.ad)}">2028 tipi soru</a>` : '')(kocSoru(k))}</div>
             </li>`;
           }).join('')}</ul>
         </article>`;
