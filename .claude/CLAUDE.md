@@ -113,9 +113,20 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 
 ## 5. Geri bildirimler (Timur'un sözleriyle)
 
-Bu bölüm devir notunda yarım geldi; kalanı belirsiz.
-
-- Site girişi: "ticarethane gibi olmasın", "paragöz gibi de gözükmeden"… (devamı eksik)
+- **Site girişi:** "ticarethane gibi olmasın", "paragöz gibi de gözükmeden şu karmaşayı hallet", "daha kolay bi ana sayfa istiyorum", "zamanın çok ötesinde". Yeni ana sayfa için: "böyle çok daha iyi oldu".
+- **Girişteki deney:** "daha pro bişey olsun istiyorum".
+- **YKS 2028:** "öyle hoşuna gitsin ki para harcamak zorunda kalsın", "kendini çok güvende ve prof kollarda hissetmeli", "simülasyona girtmeyelim… sınav odaklı", "tamam sadece fizik", "çocuk yapamadıklarından pdf ve test üretebilsin", "genel net takibi de olsun… ders ders", "tik koyabileceği konular bile olabilir düşünelim".
+- **Takip–ürün ilişkisi:** "koçluk kısmıyla bunların aslında bu kadar alakası olsun mu? yani süreç takibi gibi mi olcak" → sade süreç takibine dönüldü.
+- **Çalışma biçimi:** "önce bana neler planladığımızı anlatsaydın" → büyük işte önce plan anlatılır.
+- **Takip etiketi:** "Zor" etiketi yanlış anlaşıldı; "Zorlandım" yapıldı.
+- **Blog görselleri:** Şematik çizimler için "görseller çok uyduruk"; gerçek fotoğraf istendi.
+- **Tişört tasarımları:** "çok kötüler kaliteyi arttır ve tek tek göster", ardından iptal.
+- **Ücretsiz notlar:** "indirilebilir pdf lerimiz de çok kaliteli olmalı", "her şey aynı yerde olmalı ya tek bi link olmalı", "sorular kendini tekrarlamasın".
+- **Yorumlar:** "bu yorumları dijital ürünleri gerçekten alanlar yapabilmeli", "ürünün içinde de yorum yaz olabilir kolayca görebileceği".
+- **Reel (2. yazılı senaryoları):** Paylaşımdan sonra "Acaba erken mi paylaştık", "etkileşimi beğenmedim". Öneri: silme, sabitle, sınav haftasında ikinci reel. Rakamlar paylaşılmadı.
+- **Sahte form gönderimleri:** "o büyük ihtimalle ergen bi öğrencimdi".
+- **YKS 2028 sayfası ve 10 soruluk PDF:** "çok iyi bence yayına al".
+- **3B oyun ve simülasyonlar (bu oturum):** Takılma, "piksel piksel" görünen arka plan, sahneyi kapatan sonuç kartı ve tam ekranda ayarların kaybolması şikâyet edildi; "görenler vauv desin istiyorum". Giderildi: 8K arka planlar, sahne dışında sonuç kartı, panelli tam ekran.
 
 ## 6. Bekleyen metin: Fizo için Codex emri
 
