@@ -97,7 +97,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
    - Sonra `python3 araclar/koc/uret.py`. Cevap anahtarı PDF ile birebir tutmalı.
 2. **Fizo bağlantısı ("Telefonda Fizo ile devam et").**
    - Site tarafı: takipte konulara ve "Bu haftanın işi" kartına, MEB kazanım koduyla Fizo bağlantısı/QR.
-   - Fizo tarafı Codex'te; verilecek emir Bölüm 6'da. Fizo hazır olmadan site tarafını yayına alma.
+   - Fizo tarafı Fizo'nun kendi kodunda; verilecek emir Bölüm 6'da (Codex için yazıldı, Fizo Claude'a taşınınca oradaki oturuma verilir). Fizo hazır olmadan site tarafını yayına alma.
    - Timur'a "düğmeyi önizlemede hazırlayayım mı?" diye soruldu, yanıt gelmedi.
 3. **Mevcut 7 yoruma "Doğrulanmış alıcı" rozeti.** `bfy-yorumlar.json` içinde `"dogrulanmis": true`. Hangilerinin gerçek alıcı olduğunu Timur söylemeli; söylemeden ekleme.
 4. **Yorum akışını gerçek lisansla dene.** Testler üretilmiş deneme anahtarıyla yapıldı; gerçek müşteri lisansı ve Hoca Kiti'nin 8 haneli koduyla denenmedi.
@@ -196,7 +196,8 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 - **Google Play Console:** Fizo ve HocaMeet yayında. Satıcı (trader) beyanı bekliyor (son tarih 1 Şubat 2027). Yapay zekâ beyanı işaretli.
 - **App Store Connect:** iki uygulama yayında; metin güncellemeleri sonraki sürümle.
 - **Instagram:** "NOT/PDF" yazana otomatik mesaj kurulu olduğu söylendi; çalışıp çalışmadığı belirsiz.
-- **Fizo ve HocaMeet kodu:** Codex altyapısında; bu repoda değil.
+- **Fizo ve HocaMeet kodu:** Bu repoda değil. Fizo'nun kodu Aralık 2026'da Codex'ten Claude'a taşınıyor (ayrı bir sohbette); HocaMeet'in durumu belirsiz.
+- **Fizo ile birleşme (plan):** YKS 2028 Takip ve 2028 Soru Koçu ileride Fizo ile birleştirilecek; zamanı belirsiz. Bu yüzden takip ve koçtaki konular MEB kazanım kodlarıyla (`FİZ.10.2.3` biçimi) ve dijital kitap konu kimlikleriyle (`10.2.3`) tutulur; yeni içerikte de bu eşleme korunmalı.
 
 ## 9. Kurallar
 
@@ -247,7 +248,7 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 ## İlk yapılacaklar
 
 1. Soru Koçu'nun kalan 4 sorusunu ekle (`araclar/koc/sorular.js`, sonra `uret.py`). Adım metinlerini ve cevap anahtarını PDF ile karşılaştırarak denetle.
-2. Fizo bağlantısının site tarafını önizlemede hazırla. Codex emrinin (Bölüm 6) sonucunu Timur'dan al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
+2. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
 3. Yorum formunu spam'e karşı koru (Formspree reCAPTCHA) ve akışı gerçek bir müşteri lisansıyla dene.
 4. Mevcut 7 yorumdan hangilerinin gerçek alıcı olduğunu Timur'a sor; onayladıklarına "Doğrulanmış alıcı" rozetini ekle.
 5. İstatistik sayfasında "YKS 2028 Takip ve Soru Koçu" sayaçlarının arttığını doğrula (`bfy-istatistik.html`); artmıyorsa Firestore kurallarına yeni olay adlarını ekle.
