@@ -102,7 +102,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
    - Formda aynı tarayıcıdan sınır (açıldıktan sonra en az 4 sn, gönderimler arası 60 sn, günde en fazla 5) ve reCAPTCHA v2 kutusu (`RECAPTCHA_SITE_KEY` = `6LfzmksuAAAAAN8n4bOjwL8W_LxNOKJlhtXiWaJU`, herkese açık).
    - Ürün yorumları 19 Aralık'ta ayrı bir Formspree formuna taşındı: `xkjbvyko` ("Ürün yorumları"). 19 Aralık'ta Timur bu formda Custom reCAPTCHA'yı (v2, gizli anahtar onda) açtı; Formshield de açık. "Restrict to domain" yapılmadı (reCAPTCHA doğrudan istekleri zaten durdurduğu için gerekli değil). Gerçek bir gönderimle henüz denenmedi.
    - Eski form `xykqweby` blog yorumları, oyunlar, yıllık plan ve Hoca Kiti deneme formlarında kullanılıyor: **orada reCAPTCHA açma**, bütün bu formlar bozulur.
-6. **Takip: yedek kodu ve tekrar takvimi (önizlemede, 19 Aralık).** `onizleme/yks-2028-takip.html`; Timur "yayınla" deyince `python3 araclar/takip/uret.py` ile canlıya alınır.
+6. **Takip: yedek kodu ve tekrar takvimi: canlıda (19 Aralık).**
    - Yedek kodu: kayıt sunucusuz bir koda sıkıştırılır, `yks-2028-takip.html#yedek=<kod>` bağlantısı ve QR ile taşınır (`bfy-qrcode.js`, qrcode-generator 1.4.4, MIT; yalnız panel açılınca yüklenir). Kodda kişisel bilgi yok. `takip.js` içindeki `YEDEK_SIRA` sırası ASLA değişmez; yeni konu listenin sonuna eklenir.
    - Tekrar takvimi: Test basamağı bitince tarih tutulur (`st.t`, `st.r`); konu +7 gün, +30 gün ve sınava ~6 hafta kala "Bu haftanın işi"ne döner, haftada en fazla 3.
    - Yeni sayaçlar: `takip_tekrar`, `takip_yedek`, `takip_yukle` (analytics.js izin listesinde, istatistik sayfasında; Firestore kabul ediyor).
@@ -252,6 +252,5 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 ## İlk yapılacaklar
 
 1. İlk gerçek ürün yorumu geldiğinde reCAPTCHA'lı formun çalıştığını teyit et (e-posta Timur'a düşmeli).
-2. Takip yedek kodu + tekrar takvimi önizlemede; Timur "yayınla" derse canlıya al.
-3. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
-4. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
+2. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
+3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
