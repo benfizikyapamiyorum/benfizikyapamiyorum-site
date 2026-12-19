@@ -100,7 +100,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 4. **Yorum akışını gerçek lisansla dene.** Testler üretilmiş deneme anahtarıyla yapıldı; gerçek müşteri lisansı ve Hoca Kiti'nin 8 haneli koduyla denenmedi.
 5. **Formspree spam koruması.**
    - Formda aynı tarayıcıdan sınır (açıldıktan sonra en az 4 sn, gönderimler arası 60 sn, günde en fazla 5) ve reCAPTCHA v2 kutusu (`RECAPTCHA_SITE_KEY` = `6LfzmksuAAAAAN8n4bOjwL8W_LxNOKJlhtXiWaJU`, herkese açık).
-   - Ürün yorumları 19 Aralık'ta ayrı bir Formspree formuna taşındı: `xkjbvyko` ("Ürün yorumları"). Bu formda Custom reCAPTCHA (gizli anahtar Timur'da) ve "Restrict to domain" Timur tarafından açılacak; açıldığı ve gerçek bir gönderimle çalıştığı henüz DOĞRULANMADI.
+   - Ürün yorumları 19 Aralık'ta ayrı bir Formspree formuna taşındı: `xkjbvyko` ("Ürün yorumları"). 19 Aralık'ta Timur bu formda Custom reCAPTCHA'yı (v2, gizli anahtar onda) açtı; Formshield de açık. "Restrict to domain" yapılmadı (reCAPTCHA doğrudan istekleri zaten durdurduğu için gerekli değil). Gerçek bir gönderimle henüz denenmedi.
    - Eski form `xykqweby` blog yorumları, oyunlar, yıllık plan ve Hoca Kiti deneme formlarında kullanılıyor: **orada reCAPTCHA açma**, bütün bu formlar bozulur.
 6. **Takip için bekleyen fikirler (karar yok):** diğer dersler için öğrencinin ekleyip işaretleyeceği konular, tekrar takvimi, başka cihaza taşımak için yedek kodu.
 7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
@@ -247,6 +247,6 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 
 ## İlk yapılacaklar
 
-1. Ürün yorumu formunda (xkjbvyko) Formspree reCAPTCHA + alan adı ayarlarının açıldığını ve gerçek bir test gönderiminin Gmail'e düştüğünü doğrula.
+1. İlk gerçek ürün yorumu geldiğinde reCAPTCHA'lı formun çalıştığını teyit et (e-posta Timur'a düşmeli).
 2. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
