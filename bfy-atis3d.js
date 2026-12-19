@@ -198,14 +198,16 @@ function groundMaterial({ col, nor, arm, tile, tintA, tintB, stripe = 0, fade = 
   m.normalScale.set(normalScale, normalScale);
   const U = { uTile: { value: tile }, uNoise: { value: noiseTex }, uTintA: { value: new THREE.Color(tintA) }, uTintB: { value: new THREE.Color(tintB) },
     uStripe: { value: stripe }, uPit: { value: new THREE.Vector3(1e9, -1e9, 0) }, uCenter: { value: new THREE.Vector2() }, uFade: { value: new THREE.Vector2(fade ? fade[0] : 1e9, fade ? fade[1] : 2e9) },
-    uCorr: { value: new THREE.Vector3(CX0, CX1, CORR) } };
+    uCorr: { value: new THREE.Vector3(CX0, CX1, CORR) },
+    // hava perspektifi: zemin uzaklaştıkça manzara fotoğrafının ufuktaki rengine yaklaşır (birleşme çizgisi ve leke kaybolur)
+    uHaze: { value: new THREE.Color(0, 0, 0) }, uHazeK: { value: 0 }, uHazeD: { value: new THREE.Vector2(45, 520) } };
   m.userData.U = U;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vWPos; uniform float uTile, uStripe; uniform sampler2D uNoise; uniform vec3 uTintA, uTintB, uPit, uCorr; uniform vec2 uCenter, uFade;`)
+      varying vec3 vWPos; uniform float uTile, uStripe; uniform sampler2D uNoise; uniform vec3 uTintA, uTintB, uPit, uCorr, uHaze; uniform vec2 uCenter, uFade, uHazeD; uniform float uHazeK;`)
       .replace('void main() {', `void main() {
         if (vWPos.x > uPit.x && vWPos.x < uPit.y && abs(vWPos.z) < uPit.z) discard;
         vec2 wuv = vWPos.xz / uTile;
@@ -216,14 +218,18 @@ function groundMaterial({ col, nor, arm, tile, tintA, tintB, stripe = 0, fade = 
         vec4 c1 = texture2D(map, wuv), c2 = texture2D(map, uv2);
         vec4 texelColor = mix(c1, c2, smoothstep(.4, .6, nz2.r));
         texelColor.rgb *= mix(uTintA, uTintB, smoothstep(.3, .7, nz.g));
-        texelColor.rgb *= .92 + .16 * nz2.b;
+        texelColor.rgb *= .95 + .10 * nz2.b;
         float inC = step(uCorr.x, vWPos.x) * step(vWPos.x, uCorr.y) * step(abs(vWPos.z), uCorr.z);
         float stripe = smoothstep(.46, .54, fract(vWPos.x / 10.0)) - smoothstep(.96, 1.0, fract(vWPos.x / 10.0));
         texelColor.rgb *= 1.0 + inC * (stripe - .5) * uStripe;
         diffuseColor *= texelColor;`)
       .replace(/vNormalMapUv/g, 'wuv').replace(/vRoughnessMapUv/g, 'wuv')
+      // uzakta normal harita sönümlenir: sığ açıda koyu-açık çizgi üretmesin (uzak çim fotoğraftaki gibi düz görünür)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n        normal = normalize(mix(normal, nonPerturbedNormal, smoothstep(25.0, 220.0, length(vWPos.xz - uCenter))));')
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
-        gl_FragColor.a *= 1.0 - smoothstep(uFade.x, uFade.y, length(vWPos.xz - uCenter));`);
+        float uzak = length(vWPos.xz - uCenter);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, uHazeK * smoothstep(uHazeD.x, uHazeD.y, uzak));
+        gl_FragColor.a *= 1.0 - smoothstep(uFade.x, uFade.y, uzak);`);
   };
   return m;
 }
@@ -231,20 +237,29 @@ function groundMaterial({ col, nor, arm, tile, tintA, tintB, stripe = 0, fade = 
 /* ---------- Gezegen varlık kümeleri (tembel yükleme) ---------- */
 const PSET = {
   earth: { bg: 'env/earth_bg.jpg', hdr: 'env/earth_1k.hdr', sunUV: [.5967, .2598], rot: 2.45, exposure: .95, envI: 1, bgI: 1, sunI: 3.4, sunC: '#fff2dc', hemi: .5,
-           ground: { col: 'tex/grass_col.jpg', nor: 'tex/grass_nor.jpg', arm: 'tex/grass_rough.jpg', armIsRough: true, tile: 3.2, tintA: '#e2ecb4', tintB: '#b9c98a', stripe: .07, normalScale: .9 }, fog: null },
+           ground: { col: 'tex/grass_col.jpg', nor: 'tex/grass_nor.jpg', arm: 'tex/grass_rough.jpg', armIsRough: true, tile: 3.2, tintA: '#dde8b0', tintB: '#c8d69c', stripe: .07, normalScale: .9 }, fog: null },
   mars:  { bg: 'env/mars_bg.jpg', hdr: null, sunUV: [.6172, .2129], rot: 2.2, exposure: 1.0, envI: 1.1, bgI: 1, sunI: 2.8, sunC: '#ffe2c8', hemi: .45,
-           ground: { col: 'tex/mars_col.jpg', nor: 'tex/mars_nor.jpg', arm: 'tex/mars_arm.jpg', tile: 4.5, tintA: '#f0b48a', tintB: '#d6936a', stripe: 0, normalScale: 1.2 }, fog: ['#c79570', .00045] },
+           ground: { col: 'tex/mars_col.jpg', nor: 'tex/mars_nor.jpg', arm: 'tex/mars_arm.jpg', tile: 4.5, tintA: '#ecb088', tintB: '#dc9c72', stripe: 0, normalScale: 1.2 }, fog: ['#c79570', .00045] },
   moon:  { bg: null, hdr: null, sunDir: [-.55, .42, .72], exposure: 1.05, envI: .08, bgI: 1, sunI: 5.2, sunC: '#ffffff', hemi: .05,
            ground: { col: 'tex/moon_col.jpg', nor: 'tex/moon_nor.jpg', arm: 'tex/moon_arm.jpg', tile: 5, tintA: '#b9b9b6', tintB: '#9a9a98', stripe: 0, normalScale: 1.4 }, fog: null },
 };
 const loaded = {};
+// Eşdikdörtgen fotoğrafta ufkun hemen altındaki şeridin (v ≈ 0,50–0,56) ortalama rengi, doğrusal uzayda
+function ufukRengi(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, 128, 64); const d = g.getImageData(0, 32, 128, 4).data; let r = 0, gg = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+    return new THREE.Color().setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+  } catch (e) { return null; }
+}
 function loadPlanet(pl) {
   if (loaded[pl]) return loaded[pl];
   const P = PSET[pl];
   loaded[pl] = new Promise(res => {
     const out = {}; let pend = 0; const done = () => { if (--pend === 0) res(out); };
     const G = P.ground; out.gcol = tex(G.col); out.gnor = tex(G.nor, false); out.garm = tex(G.arm, false);
-    if (P.bg) { pend++; texL.load(A + P.bg, t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; out.bg = t; if (!P.hdr) out.env = pmrem.fromEquirectangular(t).texture; done(); }); }
+    if (P.bg) { pend++; texL.load(A + P.bg, t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; out.bg = t; out.ufuk = ufukRengi(t.image); if (!P.hdr) out.env = pmrem.fromEquirectangular(t).texture; done(); }); }
     if (P.hdr) { pend++; hdrL.load(A + P.hdr, t => { t.mapping = THREE.EquirectangularReflectionMapping; out.env = pmrem.fromEquirectangular(t).texture; done(); }); }
     if (!pend) { pend = 1; done(); }
   });
@@ -709,6 +724,7 @@ async function applyPlanet(pl) {
   const gm = groundMats[pl];
   if (!bermMats[pl]) bermMats[pl] = groundMaterial({ col: L.gcol, nor: L.gnor, arm: L.garm, tile: G.tile, tintA: G.tintA, tintB: G.tintB, stripe: G.stripe, normalScale: G.normalScale, useArm: !G.armIsRough, fade: null });
   bermKey = ''; buildBerm();
+  [gm, bermMats[pl]].forEach(m => { const U = m.userData.U; if (L.ufuk && pl !== 'moon') { U.uHaze.value.copy(L.ufuk).multiplyScalar(P.bgI); U.uHazeK.value = pl === 'mars' ? .55 : .7; } else U.uHazeK.value = 0; });
   if (pl === 'moon') { terrain.material = gm; terrain.visible = true; disk.visible = false; }
   else { disk.material = gm; disk.visible = true; terrain.visible = false; }
   scene.environment = L.env || null;
