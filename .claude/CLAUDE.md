@@ -100,7 +100,8 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 4. **Yorum akışını gerçek lisansla dene.** Testler üretilmiş deneme anahtarıyla yapıldı; gerçek müşteri lisansı ve Hoca Kiti'nin 8 haneli koduyla denenmedi.
 5. **Formspree spam koruması (yarım).**
    - Yapıldı: formda aynı tarayıcıdan sınır (açıldıktan sonra en az 4 sn, gönderimler arası 60 sn, günde en fazla 5) ve reCAPTCHA v2 altyapısı (`bfy-yorumlar.js` içinde `RECAPTCHA_SITE_KEY`; boşken kutu görünmez).
-   - Bekleyen: Timur Google reCAPTCHA v2 anahtarlarını alacak. Herkese açık "site key" `RECAPTCHA_SITE_KEY`'e yazılıp yayına alınacak; ANCAK ondan sonra Formspree → Settings → CAPTCHA → Custom reCAPTCHA'ya gizli anahtar girilecek ve "Restrict to domain" benfizikyapamiyorum.com yapılacak. Sıra ters olursa form bozulur (form arka planda fetch ile gönderiyor).
+   - 19 Aralık: site key (`6LfzmksuAAAAAN8n4bOjwL8W_LxNOKJlhtXiWaJU`, herkese açık) koda girildi ve yayında. Gizli anahtar Timur'da; repoya ve mesajlara yazılmaz.
+   - Bekleyen (eski plan): Herkese açık "site key" `RECAPTCHA_SITE_KEY`'e yazılıp yayına alınacak; ANCAK ondan sonra Formspree → Settings → CAPTCHA → Custom reCAPTCHA'ya gizli anahtar girilecek ve "Restrict to domain" benfizikyapamiyorum.com yapılacak. Sıra ters olursa form bozulur (form arka planda fetch ile gönderiyor).
 6. **Takip için bekleyen fikirler (karar yok):** diğer dersler için öğrencinin ekleyip işaretleyeceği konular, tekrar takvimi, başka cihaza taşımak için yedek kodu.
 7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
 8. **Okul akıllı tahtası testi:** Cloudflare proxy sonrası tahtada sitenin açılıp açılmadığını Timur bildirmedi.
