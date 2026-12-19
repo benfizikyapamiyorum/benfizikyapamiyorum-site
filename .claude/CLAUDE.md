@@ -251,6 +251,6 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 
 ## İlk yapılacaklar
 
-1. Önizlemede bekleyen iş yok. Takip ↔ Soru Koçu bağlantısı ve 3B Eğik Atış çim zemini 19 Aralık'ta yayına alındı (`bfy-atis3d.js?v=20261219-cim`).
+1. Önizlemede bekleyen: **Takip'te hedef bölüm** (`onizleme/yks-2028-takip.html`). Öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikli dersler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır; YÖK Atlas API: `yokatlas.yok.gov.tr/api/netler/search`, ortam ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1 yazılır). Yeni sayaç `takip_hedef`. Canlıya: `python3 araclar/takip/uret.py`.
 2. Fizo bağlantısının site tarafını önizlemede hazırla (Bölüm 6). Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
