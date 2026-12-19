@@ -1,0 +1,242 @@
+# benfizikyapamiyorum.com — proje notu
+
+Bu dosya, site sahibi Timur YILDIRIM ile normal sohbette yürütülen işlerin devir notudur (19 Aralık 2026).
+Nokta ile başlayan klasörde durur, çünkü GitHub Pages (Jekyll) bu klasörü yayınlamaz; kök dizindeki bir .md dosyası herkese açık olurdu.
+Fiyat, bağlantı ve sürüm numaralarını işlem yapmadan önce repodan doğrula. "Belirsiz" yazan yerler sohbette netleşmemiştir.
+
+Repo: `benfizikyapamiyorum/benfizikyapamiyorum-site`. GitHub Pages; `main`'e push edilince 2–3 dakikada yayına girer.
+
+## 1. Site ve marka
+
+- **Sahibi:** Timur YILDIRIM, 16 yıllık fizik öğretmeni (Sakarya). Marka: "Ben Fizik Yapamıyorum" (BFY). Instagram: @benfizikyapamiyorum. Ürün serisi "Yapabilirim" (slogan: "Fizik yapamıyorum demeyi bırak.").
+- **Amaç:** Maarif Modeli'ne uygun lise fiziği (9–12) ve YKS hazırlığı. Ücretsiz not, test, simülasyon ve yazılı provasıyla ziyaretçi çekmek; dijital kitap, Hoca Kiti ve PDF paketleri satmak.
+- **Hedef kitle:** Lise öğrencisi (ana kitle), fizik öğretmeni (Hoca Kitleri, öğretmen lisansı), veli (reklam sayfası `yapabilirim/`, Veli Karnesi).
+- **Ton:** Sade, sakin, güven veren Türkçe. Öğrenciye "sen" diye hitap edilir. Timur'un sözleriyle: giriş "ticarethane gibi" olmamalı, "paragöz gibi gözükmeden", "amatör olmasın", "zamanın çok ötesinde", büyük bir şirket gibi.
+- **Renkler:** `--c-ink:#173f36` (koyu yeşil), `--c-text:#253d35`, `--c-muted:#596a62`, `--c-line:#dbe3da`, `--c-paper:#f7f8f3`, `--c-gold:#f1ca75`. Jenerik "yapay zekâ mavisi" istenmiyor.
+- **Yazı tipi:** Tek font, Plus Jakarta Sans. Yapabilirim ürün sayfalarındaki italik başlıklar kaldırıldı. `styles.css` içinde eski sayfalar için Fraunces tanımları duruyor; hangi sayfaların hâlâ kullandığı belirsiz.
+- **Görseller:** Şematik, özensiz çizim istenmiyor ("çok uyduruk"). Blog yazılarında gerçek fotoğraf kullanılır. PDF ve soru şekilleri, Hoca Kiti'ndeki gerçekçi şekil kütüphanesi kalitesinde olmalı.
+- **Kaçınılacaklar:**
+  - "Yapay zekâ kokan" Türkçe, karışık fontlar, jenerik mavi.
+  - Dijital kitapları "yalnızca telefona kurulur" gibi sunmak (bilgisayar ve tablette de çalışır).
+  - Üründe olmayan özelliği yazmak, başarı garantisi vermek, YKS 2027 için doğrulanmamış müfredat iddiası.
+  - YKS 2028 için açıklanmamış bilgiyi kesinmiş gibi yazmak (soru sayısı, konu kapsamı ve sınav tarihi açıklanmadı).
+  - Takip sayfasında fiyat, lisans ya da satış dili.
+  - Öğrenciyi WhatsApp'tan Timur'a yönlendirmek (yalnızca Instagram).
+
+## 2. Ürünler ve fiyatlar
+
+Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier bağlantılarının tamamı bu sayfalardadır (`https://www.shopier.com/benfizikyapamiyorum/<ürün no>`); ürün–bağlantı eşlemesini oradan al, buradan ezbere kullanma.
+
+| Ürün | Fiyat | Not |
+|---|---|---|
+| Yapabilirim 9 / 10 / 11 (dijital kitap) | ₺599 (her biri) | Öğrenci ve öğretmen lisansı aynı fiyat. Tek ödeme, süresiz lisans, güncellemeler ücretsiz. Uygulama: `/calis/` |
+| Sınıf paketi (Yapabilirim + Yazılıya 3 Gün Kala) | ₺699 | Ayrı ayrı ₺898 |
+| Yapabilirim TYT Maarif | ₺799 | 24 konu, 31 deneme, 1.201 soru. Uygulama: `/tyt/` |
+| Ben Fizik Yapabilirim YKS 2027 TYT | ₺599 | Eski (2018) müfredat. Uygulama: `/yks2027-tyt/` |
+| Ben Fizik Yapabilirim YKS 2027 AYT | belirsiz (repodan doğrula) | Uygulama: `/yks2027-ayt/` |
+| Deneme Paketi (yalnız denemeler, dijital lisans) | ₺199 | Önce ₺149'du |
+| Yazılıya 3 Gün Kala | tek yazılı ₺199, 1.+2. yazılı ₺299 | Sınıf başına |
+| Kamp Föyü | ₺199 | İade güvencesi satırı bunda gösterilmez |
+| Konu Soru Paketi (konu başına) | ₺99 | Önce ₺59'du |
+| Basılı 9. sınıf fizik kitabı | ₺399 (kargo dahil) | Maarif dijital kitaplarıyla (9, 10, 11, TYT Maarif) birlikte alınırsa +₺100. YKS 2027 ürünlerinde bu ek yok |
+| Hoca Kitleri (9, 10, 11) | belirsiz: mağazada ₺1.299 "tek öğretmen lisansı" görünüyor | Repodan doğrula |
+| 12. sınıf Hoca Kiti | normal ₺2.999, 2026 sonuna kadar ₺1.499 | Lisans linkiyle, 7 günlük deneme |
+| Fizik Atölyesi | ₺459 | 30 Kasım'a kadar ₺249 tanışma fiyatıydı |
+| Diğer mağaza ürünleri | repodan oku | Sohbette ele alınmadı |
+
+- **İade:** Sitede "3 gün iade güvencesi" yazıyor (Kamp Föyü hariç).
+- **Yakında:** "Yapabilirim AYT" (Maarif) birkaç ay içinde TYT'nin yanına eklenecek. TYT + AYT paket fiyatı, ön satış ve 12. sınıf vaadi kararlaştırılmadı; AYT çıkana kadar ertelendi.
+- **Uygulamalar:**
+  - Fizo: App Store `apps.apple.com/tr/app/fizo-ben-fizik-yapam%C4%B1yorum/id6815309623`, Google Play `com.benfizikyapamiyorum.fizo`, web `fizo.benfizikyapamiyorum.com`
+  - HocaMeet: App Store `apps.apple.com/tr/app/hocameet/id6814831147`, Google Play `com.hocameet.app`
+- **Koleksiyon (kıyafet):** `lofux.com/benfizikyapamiyorum` adresine bağlı.
+- **Öğretmen İş Birliği Programı:** Hocalar Shopier indirim koduyla satış yapar; `?ref=` parametresi ve `bfy-ref.js` buna ayrılmıştır. Oranlar konuşulmadı.
+
+## 3. Alınmış kararlar
+
+**Yorumlar**
+- Yalnızca ürün sahibi yorum yazabilir. Ücretsiz içerik için yorum seçeneği kaldırıldı.
+- İki doğrulama yolu var:
+  - Dijital kitap ve Hoca Kiti: imzalı lisans. Cihazdaki lisans otomatik bulunur ya da 8 haneli kod veya lisans linki girilir.
+  - PDF ürünleri: Shopier sipariş numarası (6–12 hane) ve ürün adı.
+- Ürünün içinde "Yorum yaz" satırı var (`calis/yorum-ek.js`).
+- Her yorum Timur onaylamadan yayınlanmaz. Soyadı tam görünmez (ad + soyadın baş harfi). Yorumlar satın alma sayfalarında fiyatın yanında gösterilir.
+
+**Ana sayfa**
+- Girişteki deney alanı "tahmin sorusu + hedefli atış" görevi (`bfy-hero-gorev.js/css`), yayında.
+- Öğrenci sınıfını seçince önce dijital kitaplar, altında diğer bölümler görünür.
+
+**Ücretsiz notlar**
+- Bütün ücretsiz içerik tek adreste: `/ucretsiz/pdf`. Instagram linki ve otomatik mesaj oraya gider. Sayfa sade kalmalı.
+- Senaryo çalışma sorularında tekrar olmaz: bir sınıfın senaryoları arasında aynı soru, bir kâğıt içinde benzer soru olmaz.
+
+**YKS 2028 Takip (`yks-2028-takip.html`)**
+- Öğrenci "kendini çok güvende ve prof kollarda hissetmeli". Sınav odaklı, yalnızca fizik; simülasyona yönlendirme yok.
+- Saf süreç takibi: plan; her konuda üç basamak (Konu → Soru → Test); "Zorlandıkların" kutusundan PDF ve test; ders ders deneme net takibi.
+- Ürünlerle bağ gevşek: bağlantılar dijital kitabı açar, fiyat/lisans/satış cümlesi yok.
+- 11 ve 12. sınıf öğrencisi 9–10 konularını Yapabilirim TYT'nin 24 konusuyla ("TYT tekrarı") çalışır; 9 ve 10. sınıf kendi sınıf kitabını görür.
+- İletişim yalnızca Instagram, WhatsApp yok ("watsaptan bana bulaşmasın").
+- Eski `yks.html` takibe yönlendirildi.
+
+**2028 Soru Koçu (`2028-soru-kocu.html`)**
+- "2028 Tipi 10 Fizik Sorusu" PDF'inden üretilen dört adımlı çözüm koçu: soru ne istiyor → veri nerede → tuzak ne → şimdi çöz. 6 soru yayında.
+
+**İstatistik**
+- WhatsApp kanalı linkleri `?wa` ile biter ve "whatsapp" kaynağı sayılır. `?ref=` kullanılmaz.
+
+**Diğer**
+- Barındırma taşınmayacak ("başka yere taşıyamayız, bir sürü dosyamız var"). Okul akıllı tahtaları için Cloudflare proxy açıldı.
+- Koleksiyon için yeni tişört tasarımı işi o sohbette iptal edildi (başka sohbette ele alınmış olabilir: belirsiz).
+- Play Console satıcı beyanı ertelendi; son tarih 1 Şubat 2027.
+
+## 4. Yapılacaklar (öncelik sırasıyla)
+
+1. **Soru Koçu'na kalan 4 soruyu ekle.**
+   - Sorular `ucretsiz/BFY-2028-Tipi-10-Fizik-Sorusu.pdf` içinde: öz ısı grafiği, direnç grafiği, yay tablosu, havuz derinliği.
+   - Her soruya `araclar/koc/sorular.js` içinde 3 adım sorusu ve geri bildirim yazılır; şekiller `img/koc/` altına.
+   - Sonra `python3 araclar/koc/uret.py`. Cevap anahtarı PDF ile birebir tutmalı.
+2. **Fizo bağlantısı ("Telefonda Fizo ile devam et").**
+   - Site tarafı: takipte konulara ve "Bu haftanın işi" kartına, MEB kazanım koduyla Fizo bağlantısı/QR.
+   - Fizo tarafı Codex'te; verilecek emir Bölüm 6'da. Fizo hazır olmadan site tarafını yayına alma.
+   - Timur'a "düğmeyi önizlemede hazırlayayım mı?" diye soruldu, yanıt gelmedi.
+3. **Mevcut 7 yoruma "Doğrulanmış alıcı" rozeti.** `bfy-yorumlar.json` içinde `"dogrulanmis": true`. Hangilerinin gerçek alıcı olduğunu Timur söylemeli; söylemeden ekleme.
+4. **Yorum akışını gerçek lisansla dene.** Testler üretilmiş deneme anahtarıyla yapıldı; gerçek müşteri lisansı ve Hoca Kiti'nin 8 haneli koduyla denenmedi.
+5. **Formspree spam koruması.** Forma doğrudan istek atılarak ~16 sahte gönderim geldi ("SITE SILINDI n"). Formspree panelinde reCAPTCHA önerildi; karar yok.
+6. **Takip için bekleyen fikirler (karar yok):** diğer dersler için öğrencinin ekleyip işaretleyeceği konular, tekrar takvimi, başka cihaza taşımak için yedek kodu.
+7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
+8. **Okul akıllı tahtası testi:** Cloudflare proxy sonrası tahtada sitenin açılıp açılmadığını Timur bildirmedi.
+9. **HocaMeet / Fizo web:**
+   - HocaMeet web düzeltmesi Codex'te; ardından Search Console doğrulaması.
+   - Fizo web SEO'su ancak kaynak ve yayın hedefi doğrulandıktan sonra.
+   - App Store metinleri bir sonraki iOS sürümüyle güncellenecek. Play mağaza listeleme incelemeleri bekliyor.
+10. **Site boyutu:** GitHub Pages 1 GB sınırına karşı ilk çare eski kit9/kit10/kit11 PDF'lerini sıkıştırmak, ama "şimdilik dursun"; Timur söylemeden yapma.
+
+## 5. Geri bildirimler (Timur'un sözleriyle)
+
+Bu bölüm devir notunda yarım geldi; kalanı belirsiz.
+
+- Site girişi: "ticarethane gibi olmasın", "paragöz gibi de gözükmeden"… (devamı eksik)
+
+## 6. Bekleyen metin: Fizo için Codex emri
+
+Yayınlanmamış başka sayfa metni yok. Bu emir Timur'a iletildi; Codex'e verilip verilmediği belirsiz.
+
+```
+Fizo'ya "BFY takip sayfasından devam et" girişi ekle.
+
+1) Derin bağlantı: fizo.benfizikyapamiyorum.com/?konu=<MEB kazanım kodu>&kaynak=bfy-takip
+   adresi açıldığında (örnek: ?konu=FİZ.10.2.3) uygulama doğrudan o konunun çalışma
+   ekranını açsın. Kod tanınmıyorsa ana ekran açılsın, hata gösterilmesin.
+   Aynı bağlantı Android ve iOS uygulamasında da çalışsın (uygulama yüklüyse uygulama,
+   değilse web).
+2) Fizo'daki bütün fizik konularının listesini kazanım koduyla birlikte tek bir JSON
+   olarak dışa ver (kod, sınıf, ünite, konu adı). Dosyayı bana gönder; BFY sitesindeki
+   konu listesiyle karşılaştırılacak.
+3) Mevcut assetlinks.json, ödeme, mesajlaşma ve gizlilik ayarlarına dokunma.
+   Yayından önce güncel canlı kaynağı yeniden al, eski sürüm numarasını güncel sayma.
+   Gizli anahtarları mesajlara yazma.
+4) Bitince bana şunu yaz: bağlantı biçimi aynen çalışıyor mu, değiştiyse yeni biçim ne.
+```
+
+Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metinleri yok. Soru Koçu'nun kalan 4 sorusunun adım metinleri henüz yazılmadı.
+
+## 7. Dosyalar ve kaynaklar
+
+**Üretilen sayfalar: elle düzenleme**
+- `yks-2028-takip.html`:
+  - Kaynak `araclar/takip/` (`takip.html`, `takip.css`, `takip.js`, `uret.py`). Kaynağı değiştir, sonra `python3 araclar/takip/uret.py` çalıştır (`--onizleme` → `onizleme/yks-2028-takip.html`).
+  - Konu kataloğu `olustur/index.html` içinden okunur. TYT konuları `takip.js` içindeki `TYT` ve `TYT_ES` sabitlerinde.
+  - Tarayıcı kaydı: `bfy_yks2028_takip_v2`.
+- `2028-soru-kocu.html`:
+  - Kaynak `araclar/koc/` (`koc.html`, `koc.css`, `koc.js`, `sorular.js`, `uret.py`).
+  - Üst menü ve alt bilgi `yks-2028-takip.html` dosyasından alınır. Şekiller `img/koc/*.webp`.
+
+**Yorumlar**
+- `bfy-yorumlar.js`, `bfy-yorumlar.css`, `bfy-yorumlar.json` (yayındaki yorumlar, 7 kayıt).
+- `araclar/yorum/dogrula.js`: `node araclar/yorum/dogrula.js "<lisans_kodu>"` gelen yorumdaki lisans kodunun geçerliliğini söyler.
+- `calis/yorum-ek.js`: ürün içi "Yorum yaz" kartı. `calis/`, `tyt/`, `yks2027-tyt/`, `yks2027-ayt/` `index.html` dosyalarında `<script defer src="/calis/yorum-ek.js?v=4"></script>` satırı var. **Bu kitaplar başka yerde yeniden derlenirse satır şablona da eklenmeli, yoksa kaybolur.**
+
+**Diğer**
+- `bfy-hero-gorev.js/css`: ana sayfa giriş deneyi.
+- `analytics.js`, `bfy-istatistik.html`: sayaçlar ve istatistik sayfası.
+- `notlar/arsiv.json` (notlarda `konu` alanı var), `_haftalik/hub.py`, `_haftalik/GOREV.md`: haftalık not otomasyonu; `konu` alanı takipteki konuya not bağlar.
+- `yks.html`: yalnızca yönlendirme. `sitemap.xml`: takip ve koç ekli.
+- `2028-yks-fizik.html`, `ucretsiz/BFY-2028-Tipi-10-Fizik-Sorusu.pdf`: YKS 2028 bilgi sayfası ve 10 soruluk PDF.
+- `ucretsiz/`: 1. dönem 2. yazılı dosyaları ve sınıf başına 5 senaryo çalışma kâğıdı (18 PDF); üretim araçları `araclar/ucretsiz/`.
+- `onizleme/`: gizli önizleme sayfaları (noindex): `giris-deneyi.html`, `yks-2028-takip.html`, `soru-kocu.html`.
+- 3B oyun ve simülasyonlar: `sim3d/bfy3d-core.js` (ortak motor), `sim3d/bfy-sky.js` (keskin 360° arka plan), `bfy-atis3d.js` (3B Eğik Atış), `oyun3d/` (oyunlar). JS değişince çağıran sayfadaki `?v=` artırılır.
+
+**Repo dışında**
+- `BFY_2_yazili_senaryo_reels.mp4`: Timur'un Mac'inde, Filmler klasöründe.
+- Timur'un tasarım panosu (Main / İllüzyon / Baskılar çerçeveleri, koleksiyon tasarımları): içeriği belirsiz.
+
+## 8. Hesaplar ve entegrasyonlar
+
+- **GitHub Pages:** siteyi barındırır. Akış: `git pull --rebase` → commit → `main`'e push.
+- **Cloudflare:** alan adının önünde proxy açık (okul tahtaları için). Sürümlü dosyaları 4 saat önbelleğe alır (bkz. Kurallar).
+- **Shopier:** bütün satışlar. Lisans teslimi satış oldukça otomatik; günde bir kontrol.
+- **Netlify:** yalnızca lisans arka ucu (`bfy-geri.netlify.app/api/kod?k=<8 haneli kod>` → lisans linki). Site Netlify'da değil.
+- **Firebase / Firestore:** `analytics.js` sayaçlarını yazar.
+  - Güvenlik kuralları repoda değil.
+  - Yeni olay adlarının (`takip_*`, `koc_*`) kurallarca kabul edildiği canlıda sınandı; sayaçların arttığı ayrıca doğrulanmadı.
+- **Formspree:** yorum formu, Timur'un Gmail'ine düşer. reCAPTCHA bekliyor.
+- **Gmail:** yorum bildirimleri ve alıcılara yorum isteği e-postaları.
+- **Google Search Console:** site ekli.
+- **Google Play Console:** Fizo ve HocaMeet yayında. Satıcı (trader) beyanı bekliyor (son tarih 1 Şubat 2027). Yapay zekâ beyanı işaretli.
+- **App Store Connect:** iki uygulama yayında; metin güncellemeleri sonraki sürümle.
+- **Instagram:** "NOT/PDF" yazana otomatik mesaj kurulu olduğu söylendi; çalışıp çalışmadığı belirsiz.
+- **Fizo ve HocaMeet kodu:** Codex altyapısında; bu repoda değil.
+
+## 9. Kurallar
+
+**Timur'un kalıcı kuralları**
+- Yeni sayfa ve tasarım değişiklikleri önce `onizleme/` altında hazırlanır; Timur "yayınla" demeden canlıya alınmaz. Büyük işte önce plan anlatılır.
+- Yorumlar ve blog yorumları yalnızca onun sözüyle ("onayla") yayınlanır.
+- Barındırma taşınmaz.
+- Teslimden önce her şey denetlenir; ikinci bir düzeltme turu gerektirmeyecek kalite. Şekiller özellikle.
+- İşi baştan sona kendin yap; adımları ona geri verme.
+- Türkçe, kısa ve doğrudan yaz.
+- Soru yazarken: çoğu orta, az kısmı zor, çok azı çok zor. Küsuratlı sayı çok nadir.
+- Takipten WhatsApp'a yönlendirme yok; Instagram olabilir.
+- `?ref=` kullanma (hoca ortaklığına ayrılmış); kanal için `?wa`.
+- Uzun işler kaybolmamalı: çalışırken GitHub'a yedekle.
+
+**Güvenlik ve gizlilik**
+- Lisans kodu ve lisans numarası hiçbir zaman herkese açık JSON'a yazılmaz. Hoca Kiti'nin cihazdaki şifreleme anahtarı hiçbir yere gönderilmez.
+- Şifre, anahtar ve token mesajlara ve repoya yazılmaz.
+- Play satıcı beyanına yanlış ya da eksik adres yazılmaz.
+
+**Fizo / HocaMeet (Timur'un aynen verdiği kurallar)**
+- "work/hocam eski kaynak; buradan derleyip yayınlama."
+- "Yayın öncesinde mevcut canlı Sites kaynağını yeniden al ve yerel değişikliklerle karşılaştır. Eski sürüm numaralarını güncel kabul etme."
+- "Android assetlinks.json, ödeme, mesajlaşma ve öğretmen mahremiyeti değişikliklerini koru."
+- "Kontrollerden sonra build:sites kullan; npm run build çalıştırma ve yeni Sites projesi oluşturma."
+- "Fizo'nun güncel yayın hedefini ve kaynak klasörünü doğrulamadan yayın yapma."
+- "GitHub deposu kullanıldığını doğrulamadan varsayma."
+
+**Teknik tuzaklar**
+- **Cloudflare önbelleği:**
+  - Yeni bir `?v=` sürümünü yayına girmeden önce çağırma; eski içerik o sürüm adıyla önbelleğe alınır.
+  - Yayını HTML sayfasına `?x=<rastgele>` ekleyerek kontrol et.
+  - Bir JS/CSS değiştiyse onu çağıran sayfalardaki `?v=` değerini artır.
+- **CSS:** `.clarity-page button{font:inherit}` kuralı tek sınıflı buton yazı tipi kurallarını ezer; seçicinin başına `#main ` ekle. `font: … inherit` kısaltması geçersizdir.
+- **Önizleme sayfaları:** iki `robots` etiketi kalmasın; üreticiler eskisini siler.
+- **Lisans yapısı:**
+  - ECDSA P-256 imzalı belirteç; veri `B2|sinif|seviye|no|ad`.
+  - Sınıf kodları: 9, 10, 11, 12; 20 TYT Maarif; 21 AYT Maarif; 22 YKS 2027 TYT; 23 YKS 2027 AYT; 24–26 deneme paketleri. Seviye 2 öğretmen.
+  - Tarayıcı kayıtları: `bfy_lisanslar`, `bfy_lisans` (eski), `bfy_hoca_kiti`.
+- **Dijital kitap adresleri:**
+  - `/calis/?sinif=N#/konu/ID/not`, `…/sorular`, `#/kt/ID` (süreli test).
+  - TYT'de `/tyt/#/…`; konu kimlikleri `T.1.1`–`T.7.4`.
+  - Not Oluşturucu: `/olustur/#sinif=10&konu=10.2.3,10.2.4&icerik=tam`; TYT için `/tyt/olustur/#konu=T.3.1,T.3.2&icerik=tam`.
+  - Ücretsiz kullanımda konu başına 4 soru açık.
+- **Müfredat:** Serbest düşme ve atışlar 11. sınıftadır. 12. sınıf Maarif fiziği ilk kez 2027–2028'de okutulacak; ünite adları: Kuvvet ve Hareket, Enerji, Dalgalar, Madde ve Doğası.
+- **MEBİ:** Arka ucunu sayfa içi kodla yoklama girişimi engellendi; yeniden deneme.
+
+## İlk yapılacaklar
+
+1. Soru Koçu'nun kalan 4 sorusunu ekle (`araclar/koc/sorular.js`, sonra `uret.py`). Adım metinlerini ve cevap anahtarını PDF ile karşılaştırarak denetle.
+2. Fizo bağlantısının site tarafını önizlemede hazırla. Codex emrinin (Bölüm 6) sonucunu Timur'dan al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
+3. Yorum formunu spam'e karşı koru (Formspree reCAPTCHA) ve akışı gerçek bir müşteri lisansıyla dene.
+4. Mevcut 7 yorumdan hangilerinin gerçek alıcı olduğunu Timur'a sor; onayladıklarına "Doğrulanmış alıcı" rozetini ekle.
+5. İstatistik sayfasında "YKS 2028 Takip ve Soru Koçu" sayaçlarının arttığını doğrula (`bfy-istatistik.html`); artmıyorsa Firestore kurallarına yeni olay adlarını ekle.
