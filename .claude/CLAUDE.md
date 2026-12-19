@@ -251,8 +251,6 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 
 ## İlk yapılacaklar
 
-1. Önizlemede bekleyenler (Timur "yayınla" derse):
-   - Takip ↔ Soru Koçu bağlantısı (`onizleme/yks-2028-takip.html`): koçta sorusu olan konuda "2028 tipi soru" bağlantısı. Canlıya: `python3 araclar/takip/uret.py`.
-   - 3B Eğik Atış'ta çim zemin (`onizleme/egik-atis-3d.html`, `bfy-atis3d-onizleme.js`): uzak zeminde pus ve sönümlenen normal harita. Canlıya: `bfy-atis3d-onizleme.js`'in içeriğini (ilk açıklama satırı hariç) `bfy-atis3d.js`'e taşı, `egik-atis-3d.html`'de `?v=` artır, önizleme kopyasını sil.
+1. Önizlemede bekleyen iş yok. Takip ↔ Soru Koçu bağlantısı ve 3B Eğik Atış çim zemini 19 Aralık'ta yayına alındı (`bfy-atis3d.js?v=20261219-cim`).
 2. Fizo bağlantısının site tarafını önizlemede hazırla (Bölüm 6). Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
