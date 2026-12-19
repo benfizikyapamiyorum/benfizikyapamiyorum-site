@@ -91,17 +91,16 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 
 ## 4. Yapılacaklar (öncelik sırasıyla)
 
-1. **Soru Koçu'na kalan 4 soruyu ekle.**
-   - Sorular `ucretsiz/BFY-2028-Tipi-10-Fizik-Sorusu.pdf` içinde: öz ısı grafiği, direnç grafiği, yay tablosu, havuz derinliği.
-   - Her soruya `araclar/koc/sorular.js` içinde 3 adım sorusu ve geri bildirim yazılır; şekiller `img/koc/` altına.
-   - Sonra `python3 araclar/koc/uret.py`. Cevap anahtarı PDF ile birebir tutmalı.
+1. ~~Soru Koçu'na kalan 4 soru~~: yapıldı, 10 soru yayında (19 Aralık 2026).
 2. **Fizo bağlantısı ("Telefonda Fizo ile devam et").**
    - Site tarafı: takipte konulara ve "Bu haftanın işi" kartına, MEB kazanım koduyla Fizo bağlantısı/QR.
    - Fizo tarafı Fizo'nun kendi kodunda; verilecek emir Bölüm 6'da (Codex için yazıldı, Fizo Claude'a taşınınca oradaki oturuma verilir). Fizo hazır olmadan site tarafını yayına alma.
    - Timur'a "düğmeyi önizlemede hazırlayayım mı?" diye soruldu, yanıt gelmedi.
-3. **Mevcut 7 yoruma "Doğrulanmış alıcı" rozeti.** `bfy-yorumlar.json` içinde `"dogrulanmis": true`. Hangilerinin gerçek alıcı olduğunu Timur söylemeli; söylemeden ekleme.
+3. ~~7 yoruma "Doğrulanmış alıcı" rozeti~~: yapıldı; Timur hepsinin alıcı olduğunu doğruladı. Rozet açıklaması "yorumu yazanın ürünü satın aldığı doğrulandı" oldu (lisansla gönderilmeyenleri de kapsar).
 4. **Yorum akışını gerçek lisansla dene.** Testler üretilmiş deneme anahtarıyla yapıldı; gerçek müşteri lisansı ve Hoca Kiti'nin 8 haneli koduyla denenmedi.
-5. **Formspree spam koruması.** Forma doğrudan istek atılarak ~16 sahte gönderim geldi ("SITE SILINDI n"). Formspree panelinde reCAPTCHA önerildi; karar yok.
+5. **Formspree spam koruması (yarım).**
+   - Yapıldı: formda aynı tarayıcıdan sınır (açıldıktan sonra en az 4 sn, gönderimler arası 60 sn, günde en fazla 5) ve reCAPTCHA v2 altyapısı (`bfy-yorumlar.js` içinde `RECAPTCHA_SITE_KEY`; boşken kutu görünmez).
+   - Bekleyen: Timur Google reCAPTCHA v2 anahtarlarını alacak. Herkese açık "site key" `RECAPTCHA_SITE_KEY`'e yazılıp yayına alınacak; ANCAK ondan sonra Formspree → Settings → CAPTCHA → Custom reCAPTCHA'ya gizli anahtar girilecek ve "Restrict to domain" benfizikyapamiyorum.com yapılacak. Sıra ters olursa form bozulur (form arka planda fetch ile gönderiyor).
 6. **Takip için bekleyen fikirler (karar yok):** diğer dersler için öğrencinin ekleyip işaretleyeceği konular, tekrar takvimi, başka cihaza taşımak için yedek kodu.
 7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
 8. **Okul akıllı tahtası testi:** Cloudflare proxy sonrası tahtada sitenin açılıp açılmadığını Timur bildirmedi.
@@ -247,8 +246,6 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 
 ## İlk yapılacaklar
 
-1. Soru Koçu'nun kalan 4 sorusunu ekle (`araclar/koc/sorular.js`, sonra `uret.py`). Adım metinlerini ve cevap anahtarını PDF ile karşılaştırarak denetle.
+1. Yorum formu reCAPTCHA'sını tamamla (Bölüm 4, madde 5'teki sırayla): Timur'dan site key al, yayına al, sonra Formspree ayarları.
 2. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
-3. Yorum formunu spam'e karşı koru (Formspree reCAPTCHA) ve akışı gerçek bir müşteri lisansıyla dene.
-4. Mevcut 7 yorumdan hangilerinin gerçek alıcı olduğunu Timur'a sor; onayladıklarına "Doğrulanmış alıcı" rozetini ekle.
-5. İstatistik sayfasında "YKS 2028 Takip ve Soru Koçu" sayaçlarının arttığını doğrula (`bfy-istatistik.html`); artmıyorsa Firestore kurallarına yeni olay adlarını ekle.
+3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.

@@ -9,6 +9,23 @@
   const ROL_AD = { ogrenci: 'Öğrenci', veli: 'Veli', ogretmen: 'Öğretmen' };
   // Sitedeki deneme ve yıllık plan formlarıyla aynı, mevcut form gelen kutusu.
   const FORM_ENDPOINT = 'https://formspree.io/f/xykqweby';
+  // Spam koruması: Google reCAPTCHA v2 "site key" (herkese açık anahtar). Boşken kutu görünmez.
+  // Doldurulunca: Formspree → form → Settings → CAPTCHA → Custom reCAPTCHA alanına GİZLİ anahtarı gir.
+  // Sıra önemli: önce bu anahtarla site yayına girer, sonra Formspree'de açılır; tersi formu bozar.
+  const RECAPTCHA_SITE_KEY = '';
+  // Aynı tarayıcıdan gönderim sınırı: iki gönderim arası 60 sn, günde en fazla 5; form açıldıktan sonra en az 4 sn.
+  const SINIR = { ara: 60e3, gun: 5, enAz: 4e3 }, SINIR_KEY = 'bfy_yorum_gonderim';
+  const gonderimler = () => { try { return (JSON.parse(localStorage.getItem(SINIR_KEY) || '[]') || []).filter(t => Date.now() - t < 864e5); } catch (e) { return []; } };
+  const gonderimYaz = () => { try { localStorage.setItem(SINIR_KEY, JSON.stringify(gonderimler().concat(Date.now()))); } catch (e) { } };
+  let acilisAni = 0, rcId = null, rcYuk = null;
+  const rcHazirla = kutu => {
+    if (!RECAPTCHA_SITE_KEY || rcId !== null) return;
+    if (!rcYuk) rcYuk = new Promise((ok, no) => {
+      window.__bfyRc = ok; const sc = document.createElement('script');
+      sc.src = 'https://www.google.com/recaptcha/api.js?render=explicit&hl=tr&onload=__bfyRc'; sc.async = true; sc.onerror = no; document.head.appendChild(sc);
+    });
+    rcYuk.then(() => { if (rcId === null) { kutu.hidden = false; rcId = window.grecaptcha.render(kutu, { sitekey: RECAPTCHA_SITE_KEY }); } }).catch(() => { rcYuk = null; });
+  };
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const stars = n => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 5))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(n) || 5)));
 
@@ -155,6 +172,7 @@
             <textarea id="bfy-r-metin" name="metin" required maxlength="320" placeholder="Sitedeki simülasyonlar, notlar veya dijital kitap sana nasıl yardımcı oldu?"></textarea>
           </div>
           <div class="bfy-rev-honey" aria-hidden="true"><label>Bu alanı boş bırak<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div class="bfy-rev-rc" id="bfy-r-rc" hidden></div>
           <button type="submit" class="bfy-rev-submit">Yorumu gönder</button>
           <p class="bfy-rev-note">Yorumun, adın ve soyadının baş harfi onaylandıktan sonra sitede görünür. Soyadının tamamı gönderilmez. Lisans kodun ya da sipariş numaran yalnızca satın aldığını doğrulamak için iletilir, sitede görünmez.</p>
         </form>
@@ -261,8 +279,18 @@
       if (konu === 'urun' && !lis) { uyar('Ürün yorumu için önce satın aldığını doğrula: yukarıya 8 haneli kodunu yazıp “Doğrula”ya bas.', kodEl); return; }
       if (konu !== 'urun' && konu !== 'pdf') { uyar('Yorum yazabilmek için ürünü satın almış olman gerekir.'); return; }
       if (konu === 'pdf' && (siparis.length < 6 || siparis.length > 12)) { uyar('Sipariş numaranı yaz. Shopier’in gönderdiği sipariş e-postasında yazar.', sipEl); return; }
+      const gecmis = gonderimler(), simdi = Date.now();
+      if (simdi - acilisAni < SINIR.enAz) { uyar('Yorumunu bir kez daha gözden geçir, sonra gönder.'); return; }
+      if (gecmis.length && simdi - gecmis[gecmis.length - 1] < SINIR.ara) { uyar('Az önce bir yorum gönderdin. Bir dakika sonra yeniden deneyebilirsin.'); return; }
+      if (gecmis.length >= SINIR.gun) { uyar('Bugün için yorum gönderme sınırına ulaştın. Yarın yeniden deneyebilirsin.'); return; }
+      let rcCevap = '';
+      if (RECAPTCHA_SITE_KEY) {
+        rcCevap = rcId !== null && window.grecaptcha ? window.grecaptcha.getResponse(rcId) : '';
+        if (!rcCevap) { uyar(rcId === null ? 'Güvenlik kutusu yüklenemedi. Sayfayı yenileyip yeniden dene.' : '“Ben robot değilim” kutusunu işaretle, sonra gönder.'); return; }
+      }
       const urun = konu === 'urun' ? [ek, lis.urun].filter(Boolean).join(' · ') : ek;
       const body = new FormData(form);
+      if (rcCevap) body.set('g-recaptcha-response', rcCevap);
       body.set('ad', ad); body.set('metin', metin); body.set('etiket', urun);
       body.set('konu', konu === 'urun' ? 'Satın alınan ürün (lisanslı)' : 'Satın alınan PDF ürünü');
       if (lis) {
@@ -285,6 +313,7 @@
         const response = await fetch(FORM_ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' }, signal: controller.signal });
         const result = await response.json();
         if (!response.ok || result.ok === false || result.error || (result.errors && result.errors.length)) throw new Error('submission-failed');
+        gonderimYaz();
         form.reset(); pickedStar = 5; updateStars(); konuEl.value = konu; konuCiz(); form.hidden = true;
         status.dataset.state = 'success';
         status.textContent = 'Teşekkürler! Yorumun inceleme için alındı. Onaylandıktan sonra sitede görünecek.';
@@ -295,6 +324,7 @@
           : 'Yorum gönderilemedi. Yazdıkların korunuyor; bağlantını kontrol edip tekrar deneyebilirsin.';
       } finally {
         clearTimeout(timer); sending = false; form.removeAttribute('aria-busy');
+        if (rcId !== null && window.grecaptcha) window.grecaptcha.reset(rcId); // reCAPTCHA cevabı tek kullanımlık
         controls.forEach(x => { x.disabled = false; }); submit.textContent = 'Yorumu gönder';
         if (!modalEl.hidden) status.focus();
       }
@@ -327,6 +357,7 @@
       }).catch(() => { });
     }
     modal.hidden = false;
+    if (!sending) { acilisAni = Date.now(); rcHazirla(modal.querySelector('#bfy-r-rc')); }
     modal.querySelector(sending ? '.bfy-rev-close' : '#bfy-r-ad').focus();
   }
 
@@ -364,7 +395,7 @@
             <div>
               <p class="overline">GERÇEK KULLANICI YORUMLARI</p>
               <h2>Kullananlar ne diyor?</h2>
-              <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden gelen, onaylanarak yayımlanan yorumlar.${list.some(r => r.dogrulanmis) ? ' “Doğrulanmış alıcı” rozeti, yorumun ürünün lisansıyla gönderildiğini gösterir.' : ''}</p>
+              <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden gelen, onaylanarak yayımlanan yorumlar.${list.some(r => r.dogrulanmis) ? ' “Doğrulanmış alıcı” rozeti, yorumu yazanın ürünü satın aldığının doğrulandığını gösterir.' : ''}</p>
             </div>
             <div class="bfy-rev-actions">
               <span class="bfy-rev-avg"><b>★ ${avg}</b> / 5 · ${list.length} yorum</span>
@@ -389,7 +420,7 @@
                     <strong>${esc(maskAd(r.ad))}</strong>
                     <small>${esc(r.etiket || '')}</small>
                   </div>
-                  ${r.dogrulanmis ? '<span class="bfy-rev-dogru" title="Bu yorum, ürünün lisansıyla gönderildi."><span aria-hidden="true">✓</span> Doğrulanmış alıcı</span>' : ''}
+                  ${r.dogrulanmis ? '<span class="bfy-rev-dogru" title="Bu yorumu yazanın ürünü satın aldığı doğrulandı."><span aria-hidden="true">✓</span> Doğrulanmış alıcı</span>' : ''}
                 </div>
               </article>`).join('')}
           </div>
@@ -426,8 +457,8 @@
   }
 
   const jsonUrl = document.currentScript && document.currentScript.src
-    ? new URL('bfy-yorumlar.json?v=20261218', document.currentScript.src).href
-    : 'bfy-yorumlar.json?v=20261218';
+    ? new URL('bfy-yorumlar.json?v=20261219r', document.currentScript.src).href
+    : 'bfy-yorumlar.json?v=20261219r';
   const kendiligindenAc = () => {
     const ister = location.hash === '#yorum-yaz' || /[?&]yorum=1\b/.test(location.search) || document.body.hasAttribute('data-yorum-ac');
     const btn = ister && document.querySelector('[data-bfy-yorumlar] [data-open-rev]');
