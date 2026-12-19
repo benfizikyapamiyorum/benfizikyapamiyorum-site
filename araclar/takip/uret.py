@@ -39,6 +39,7 @@ m = betikler[0]
 sayfa = sayfa[:m.start()] + '<script>\n' + js + '</script>' + sayfa[m.end():]
 ACIKLAMA = 'YKS 2028 fizik hazırlığını hafta hafta takip et: her konuda not, soru ve süreli test basamakları, zorlandığın konulardan PDF, deneme net takibi. Maarif Modeli 9, 10 ve 11. sınıf fizik konuları.'
 sayfa = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + ACIKLAMA + x.group(2), sayfa, count=1)
+sayfa = re.sub(r'analytics\.js\?v=[^"]*', 'analytics.js?v=20261219', sayfa)
 if onizleme:
     sayfa = re.sub(r'<meta name="robots"[^>]*>\n?', '', sayfa)
     sayfa = sayfa.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex,nofollow">', 1)

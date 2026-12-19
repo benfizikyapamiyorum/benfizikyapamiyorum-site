@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="bfy-clarity.css?v=20261119">
 <link rel="stylesheet" href="bfy-header.css?v=20261117b">
-<script defer src="analytics.js?v=20261016-sales1"></script>
+<script defer src="analytics.js?v=20261219"></script>
 <script defer src="bfy-clarity.js?v=20261113"></script>
 <script defer src="bfy-header.js?v=20261117b"></script>
 <style>
@@ -350,6 +350,7 @@ const SORULAR = [
   let kayit = {}; try { kayit = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (x) { }
   const yaz = () => { try { localStorage.setItem(KEY, JSON.stringify(kayit)); } catch (x) { } };
   const karistir = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const izle = (olay) => { try { if (window.BFY && window.BFY.track) window.BFY.track(olay); } catch (x) { } };
   let S = null; // açık soru durumu: {q, i (soru sırası), adim, sira[3], ilk[3], secilen, bitti, cevap}
 
   function liste() {
@@ -363,6 +364,7 @@ const SORULAR = [
 
   function ac(i) {
     const q = SORULAR[i];
+    izle('koc_start');
     S = { q, i, adim: 0, sira: [karistir(3), karistir(3), karistir(3)], ilk: [null, null, null], yanlis: {}, bitti: false, cevap: null };
     ciz(); window.scrollTo({ top: kok.getBoundingClientRect().top + window.scrollY - 12, behavior: 'auto' });
   }
@@ -396,7 +398,7 @@ const SORULAR = [
           <div class="kc-karne">${S.ilk.map((x, j) => `<span class="${x ? 'ok' : ''}">${j + 1}. adım: ${x ? 'ilk seferde' : 'sonraki denemede'}</span>`).join('')}<span class="${ok ? 'ok' : ''}">Cevap: ${ok ? 'doğru' : 'yanlış'}</span></div>
           <div class="kc-cozum"><h3>Adım adım çözüm</h3>${q.cozum.map(p => `<p>${p}</p>`).join('')}<div class="kc-olculen"><b>Bu soruda ölçülen:</b> ${esc(q.olculen)}</div></div>
           <div class="kc-devam">${S.i < SORULAR.length - 1 ? `<button type="button" class="kc-btn" data-ac="${S.i + 1}">Sıradaki soru →</button>` : ''}<button type="button" class="kc-btn ikincil" id="kc-liste">Bütün sorular</button>${ok ? '' : `<button type="button" class="kc-btn ikincil" data-ac="${S.i}">Baştan dene</button>`}</div>
-          <p class="kc-kitap">${ilkSay < 3 || !ok ? 'Bu konuda biraz daha çalışmak iyi olur. ' : ''}Bu konunun bütün soruları ve çözümleri: <a href="calis/?sinif=${q.sinif}#/konu/${q.konu}/sorular" target="_blank" rel="noopener">Yapabilirim ${q.sinif} · konuyu aç</a>.</p>`;
+          <p class="kc-kitap">${ilkSay < 3 || !ok ? 'Bu konuda biraz daha çalışmak iyi olur. ' : ''}Bu konunun bütün soruları ve çözümleri: <a data-bfy-event="koc_kitap" href="calis/?sinif=${q.sinif}#/konu/${q.konu}/sorular" target="_blank" rel="noopener">Yapabilirim ${q.sinif} · konuyu aç</a>.</p>`;
       }
     }
     return h;
@@ -423,7 +425,7 @@ const SORULAR = [
     }
     if (t.id === 'kc-ileri') { S.adim++; S.gecti = false; S.gb = null; ciz(true); const k = document.getElementById('kc-koc'); if (window.innerWidth < 960) k.scrollIntoView({ block: 'start', behavior: 'auto' }); return; }
     if (t.dataset.cevap !== undefined && !S.bitti) {
-      S.cevap = +t.dataset.cevap; S.bitti = true;
+      S.cevap = +t.dataset.cevap; S.bitti = true; izle('koc_complete');
       const ok = S.cevap === S.q.dogru; kayit[S.q.id] = { ok: ok || !!(kayit[S.q.id] && kayit[S.q.id].ok), t: Date.now() }; yaz();
       ciz(true);
     }
