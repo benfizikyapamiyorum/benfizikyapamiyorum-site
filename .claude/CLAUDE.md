@@ -98,10 +98,10 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
    - Timur'a "düğmeyi önizlemede hazırlayayım mı?" diye soruldu, yanıt gelmedi.
 3. ~~7 yoruma "Doğrulanmış alıcı" rozeti~~: yapıldı; Timur hepsinin alıcı olduğunu doğruladı. Rozet açıklaması "yorumu yazanın ürünü satın aldığı doğrulandı" oldu (lisansla gönderilmeyenleri de kapsar).
 4. **Yorum akışını gerçek lisansla dene.** Testler üretilmiş deneme anahtarıyla yapıldı; gerçek müşteri lisansı ve Hoca Kiti'nin 8 haneli koduyla denenmedi.
-5. **Formspree spam koruması (yarım).**
-   - Yapıldı: formda aynı tarayıcıdan sınır (açıldıktan sonra en az 4 sn, gönderimler arası 60 sn, günde en fazla 5) ve reCAPTCHA v2 altyapısı (`bfy-yorumlar.js` içinde `RECAPTCHA_SITE_KEY`; boşken kutu görünmez).
-   - 19 Aralık: site key (`6LfzmksuAAAAAN8n4bOjwL8W_LxNOKJlhtXiWaJU`, herkese açık) koda girildi ve yayında. Gizli anahtar Timur'da; repoya ve mesajlara yazılmaz.
-   - Bekleyen (eski plan): Herkese açık "site key" `RECAPTCHA_SITE_KEY`'e yazılıp yayına alınacak; ANCAK ondan sonra Formspree → Settings → CAPTCHA → Custom reCAPTCHA'ya gizli anahtar girilecek ve "Restrict to domain" benfizikyapamiyorum.com yapılacak. Sıra ters olursa form bozulur (form arka planda fetch ile gönderiyor).
+5. **Formspree spam koruması.**
+   - Formda aynı tarayıcıdan sınır (açıldıktan sonra en az 4 sn, gönderimler arası 60 sn, günde en fazla 5) ve reCAPTCHA v2 kutusu (`RECAPTCHA_SITE_KEY` = `6LfzmksuAAAAAN8n4bOjwL8W_LxNOKJlhtXiWaJU`, herkese açık).
+   - Ürün yorumları 19 Aralık'ta ayrı bir Formspree formuna taşındı: `xkjbvyko` ("Ürün yorumları"). Bu formda Custom reCAPTCHA (gizli anahtar Timur'da) ve "Restrict to domain" açılacak/açıldı.
+   - Eski form `xykqweby` blog yorumları, oyunlar, yıllık plan ve Hoca Kiti deneme formlarında kullanılıyor: **orada reCAPTCHA açma**, bütün bu formlar bozulur.
 6. **Takip için bekleyen fikirler (karar yok):** diğer dersler için öğrencinin ekleyip işaretleyeceği konular, tekrar takvimi, başka cihaza taşımak için yedek kodu.
 7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
 8. **Okul akıllı tahtası testi:** Cloudflare proxy sonrası tahtada sitenin açılıp açılmadığını Timur bildirmedi.
@@ -190,7 +190,7 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 - **Firebase / Firestore:** `analytics.js` sayaçlarını yazar.
   - Güvenlik kuralları repoda değil.
   - Yeni olay adlarının (`takip_*`, `koc_*`) kurallarca kabul edildiği canlıda sınandı; sayaçların arttığı ayrıca doğrulanmadı.
-- **Formspree:** yorum formu, Timur'un Gmail'ine düşer. reCAPTCHA bekliyor.
+- **Formspree:** iki form, ikisi de Timur'un Gmail'ine düşer. `xkjbvyko`: ürün yorumları (reCAPTCHA'lı). `xykqweby`: blog yorumları, oyunlar, yıllık plan, Hoca Kiti deneme (reCAPTCHA'sız).
 - **Gmail:** yorum bildirimleri ve alıcılara yorum isteği e-postaları.
 - **Google Search Console:** site ekli.
 - **Google Play Console:** Fizo ve HocaMeet yayında. Satıcı (trader) beyanı bekliyor (son tarih 1 Şubat 2027). Yapay zekâ beyanı işaretli.
@@ -247,6 +247,6 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 
 ## İlk yapılacaklar
 
-1. Yorum formu reCAPTCHA'sını tamamla (Bölüm 4, madde 5'teki sırayla): Timur'dan site key al, yayına al, sonra Formspree ayarları.
+1. Ürün yorumu formunda reCAPTCHA'nın çalıştığını Timur'un test yorumuyla doğrula (e-postasına düşmeli).
 2. Fizo bağlantısının site tarafını önizlemede hazırla. Bölüm 6'daki emrin sonucunu Fizo tarafından al; Fizo'nun konu listesini sitedeki 59 konu ve 24 TYT konusuyla karşılaştır. Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
