@@ -7,11 +7,11 @@
   if (!slots.length) return;
 
   const ROL_AD = { ogrenci: 'Öğrenci', veli: 'Veli', ogretmen: 'Öğretmen' };
-  // Sitedeki deneme ve yıllık plan formlarıyla aynı, mevcut form gelen kutusu.
-  const FORM_ENDPOINT = 'https://formspree.io/f/xykqweby';
+  // Ürün yorumlarına ayrılmış Formspree formu ("Ürün yorumları"). reCAPTCHA ve alan adı kısıtı bu formda açık;
+  // blog, oyun, yıllık plan ve Hoca Kiti deneme formları eski formda (xykqweby) kalır, onlarda reCAPTCHA açılmamalı.
+  const FORM_ENDPOINT = 'https://formspree.io/f/xkjbvyko';
   // Spam koruması: Google reCAPTCHA v2 "site key" (herkese açık anahtar). Boşken kutu görünmez.
   // Doldurulunca: Formspree → form → Settings → CAPTCHA → Custom reCAPTCHA alanına GİZLİ anahtarı gir.
-  // Sıra önemli: önce bu anahtarla site yayına girer, sonra Formspree'de açılır; tersi formu bozar.
   const RECAPTCHA_SITE_KEY = '6LfzmksuAAAAAN8n4bOjwL8W_LxNOKJlhtXiWaJU';
   // Aynı tarayıcıdan gönderim sınırı: iki gönderim arası 60 sn, günde en fazla 5; form açıldıktan sonra en az 4 sn.
   const SINIR = { ara: 60e3, gun: 5, enAz: 4e3 }, SINIR_KEY = 'bfy_yorum_gonderim';
