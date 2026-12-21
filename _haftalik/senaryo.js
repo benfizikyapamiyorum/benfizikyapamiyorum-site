@@ -250,6 +250,9 @@ h2.bb span{display:inline-grid;place-items:center;width:23px;height:23px;border-
 .ck ul{margin:3px 0 3px 17px}.ck li{margin:1.5px 0}
 .ck .mini{border-left:3px solid var(--rozet);padding:2px 0 2px 10px;margin:6px 0}.ck .mini p{margin:1.5px 0}.ck .mc{color:#14532d}
 .ck .kacir{background:#fdecec;border-radius:7px;padding:5px 9px;margin-top:5px;font-size:9.6pt}.ck .kacir>b{color:#c0262d;font-size:7.8pt;letter-spacing:.12em;text-transform:uppercase}
+.isn{border:1.5px solid var(--rozet);border-radius:11px;padding:4px 14px 10px;margin:12px 0;break-inside:avoid}
+.isn ol{margin:4px 0 0 20px}.isn li{margin:4px 0;padding-left:3px}
+.isn.c{padding:8px 14px;background:var(--acik);border-color:transparent;font-size:9.6pt}.isn.c span{margin-right:10px}
 `;
 const dagit = (toplam, w) => { const s = w.reduce((a, b) => a + b, 0); const r = w.map(x => Math.round(toplam * x / s)); let f = toplam - r.reduce((a, b) => a + b, 0); const sira = w.map((x, i) => i).sort((a, b) => w[b] - w[a]); const tek = w.filter(x => x === w[sira[0]]).length === 1; for (let i = 0; f !== 0; i++) { r[sira[tek ? 0 : i % r.length]] += Math.sign(f); f -= Math.sign(f); } return r; };
 const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: [15, 15, 15, 15, 10, 10, 10, 10] };
@@ -275,6 +278,7 @@ const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: 
   // Senaryo Dosyası (zengin sürüm): 2. prova bankası (banka-b.js) ve öğrenme çıktısı notları (cikti-not.js) varsa
   const BANKB = require('./banka-b')({ kare, grafik, tablo, C })[G] || null;
   const NOT = require('./cikti-not')[G] || null;
+  const ISINMA = require('./isinma');
   const ZENGIN = !!(BANKB && NOT);
   const kulB = {};
 
@@ -300,7 +304,8 @@ const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: 
     const rub = (x, i) => 'Puanlama: ' + x.pp.map((p, j) => `${no(i, j)}: ${p} puan`).join(', ') + '.';
     const soruHTML = (x, i) => `<div class="sq${i === 0 ? ' ilk' : ''}"><div class="h"><b class="n">SORU ${i + 1}</b><h3>${x.q.b}</h3><u>FİZ.${x.kod}</u><i>${x.puan} puan</i></div>${x.q.hazir ? madde(x.q.govde, i) : `<p>${x.q.g}</p>${x.q.sekil ? `<div class="sek"><figure>${x.q.sekil()}</figure></div>` : ''}${x.q.s.map((s, j) => `<p><b>${no(i, j)}</b> ${s[0]} <span style="color:var(--ink2);font-size:8.6pt">(${x.pp[j]} puan)</span></p>`).join('')}`}<div class="alan"></div></div>`;
     const cozHTML = (x, i) => `<div class="sq c"><div class="h"><b class="n">ÇÖZÜM ${i + 1}</b><h3>${x.q.b}</h3><i>${x.puan} puan</i></div>${x.q.hazir ? madde(x.q.cozum, i) : x.q.s.map((s, j) => `<p><b>${no(i, j)}</b> ${s[1]}</p>${s[3] ? `<div class="sek"><figure>${s[3]()}</figure></div>` : ''}`).join('')}<div class="rb">${rub(x, i)}</div></div>`;
-    const slug = `${G}-sinif-fizik-2-yazili-senaryo-${k}`;
+    const slug = `${G}-sinif-fizik-2-yazili-senaryo-${k}` + (ZENGIN ? '-dosyasi' : '');
+    const isinma = kodlar => kodlar.map(kod => { if (!ISINMA[kod]) throw new Error('ısınma sorusu yok: ' + kod); return ISINMA[kod]; });
     const kodlar = Object.keys(CIKTI[G]).filter(kod => S[kod]);
     const BASLIK = ZENGIN ? `${G}. Sınıf Fizik 1. Dönem 2. Yazılı Senaryo ${k} Dosyası` : `${G}. Sınıf Fizik 1. Dönem 2. Yazılı Senaryo ${k} Çalışma Soruları`;
     const harita = `<table class="dg"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Senaryo ${k}’de soru</th><th>${ZENGIN ? 'Provalarda' : 'Bu kâğıtta'}</th></tr>
@@ -318,8 +323,8 @@ ${kodlar.map(kod => `<tr><td>FİZ.${kod}</td><td>${CIKTI[G][kod]}</td><td>${S[ko
 <div class="kap"><div class="ust"><span>${G}. SINIF FİZİK · 1. DÖNEM 2. YAZILI · 2026–2027</span><span>@benfizikyapamiyorum</span></div>
 <h1>Senaryo ${k}<br><em>Dosyası</em></h1>
 <p>MEB konu-soru dağılım tablosundaki ${k}. senaryoya göre hazırlandı. Önce her öğrenme çıktısından nasıl soru geldiğini gör, sonra aynı dağılımda iki ayrı yazılı provası çöz.</p>
-<div class="say"><div><b>${kodlar.length}</b><span>öğrenme çıktısı notu</span></div><div><b>2</b><span>yazılı provası</span></div><div><b>${2 * n}</b><span>çözümlü soru</span></div></div></div>
-<div class="icd"><span><b>1</b> Bu senaryoda ne çıkar?</span><span><b>2</b> 1. Prova</span><span><b>3</b> 2. Prova</span><span><b>4</b> Çözümler ve puanlama</span></div>
+<div class="say"><div><b>${kodlar.length}</b><span>öğrenme çıktısı notu</span></div><div><b>2</b><span>yazılı provası</span></div><div><b>${2 * n + kodlar.length}</b><span>soru ve çözümü</span></div></div></div>
+<div class="icd"><span><b>1</b> Bu senaryoda ne çıkar?</span><span><b>2</b> Isınma soruları</span><span><b>3</b> İki yazılı provası</span><span><b>4</b> Çözümler ve puanlama</span></div>
 ${harita}
 ${L.kutu('sari', 'Önce bunu kontrol et', `Okulunun hangi senaryoyu seçtiğini fizik öğretmenine sor. Okulun başka bir senaryo seçtiyse ${G}. sınıfın beş senaryosunun dosyaları da sitede: <b>benfizikyapamiyorum.com/ucretsiz</b>.`)}
 <div class="pn"><div class="et">AÇIK UÇLU SORUDA PUAN NEREDE GİDER?</div><p>Açık uçlu soruda puan yalnızca sonuca verilmez, adım adım verilir. Her maddede şu dördünü yaz:</p>
@@ -327,6 +332,9 @@ ${L.kutu('sari', 'Önce bunu kontrol et', `Okulunun hangi senaryoyu seçtiğini 
 <h2 class="bb"><span>1</span>Bu senaryoda ne çıkar?</h2>
 <p class="bba">Senaryo ${k}’deki ${kodlar.length} öğrenme çıktısının her biri için: sorunun nasıl geldiği, bilmen gereken kısa not, bir mini örnek ve en sık puan kaçıran hatalar.</p>
 ${kodlar.map(kart).join('\n')}
+<div class="isn"><h2 class="bb"><span>2</span>Isınma: önce kolay sorular</h2>
+<p class="bba">Provalara geçmeden önce her öğrenme çıktısından tek satırlık birer soru. Cevapları çözümler bölümünün başında.</p>
+<ol>${isinma(kodlar).map(x => `<li>${x[0]}</li>`).join('')}</ol></div>
 <div class="b2"><div class="u">SENARYO ${k} · 1. PROVA</div><h2>1. Prova: ${n} soru, 100 puan, 40 dakika</h2><p>Yazılıdaki gibi çöz: süre tut, notlara bakma. Çözümlere iki provayı da bitirince bak.</p></div>
 <div class="ad"><span>Ad Soyad:</span><span>Sınıf / No:</span><span>Puan:</span></div>
 ${liste.map(soruHTML).join('\n')}
@@ -334,6 +342,7 @@ ${liste.map(soruHTML).join('\n')}
 <div class="ad"><span>Ad Soyad:</span><span>Sınıf / No:</span><span>Puan:</span></div>
 ${listeB.map(soruHTML).join('\n')}
 ${cozBant('1. PROVA ÇÖZÜMLERİ')}
+<div class="isn c"><b>Isınma cevapları.</b> ${isinma(kodlar).map((x, i) => `<span><b>${i + 1}.</b> ${x[1]}</span>`).join(' ')}</div>
 ${liste.map(cozHTML).join('\n')}
 ${cozBant('2. PROVA ÇÖZÜMLERİ')}
 ${listeB.map(cozHTML).join('\n')}

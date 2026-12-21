@@ -72,12 +72,13 @@ def sinif(g):
     if g in ZENGIN:
         Z = ZENGIN[g]
         dugme = ''.join(f'<a class="un-sen" href="{SEN_KOK}{z["slug"]}.pdf" data-k="{z["k"]}" role="button" aria-pressed="false"><b>Senaryo {z["k"]}</b><span>{z["soru"]} soru · 100 puan</span><i>Seç →</i></a>' for z in Z)
-        panel = ''.join(f'''<div class="un-szk" data-k="{z["k"]}" hidden><p class="un-tag">{g}. SINIF · SENARYO {z["k"]}</p><h4>Senaryo {z["k"]} Dosyası</h4>
-<p>Bu senaryoda hangi öğrenme çıktısından kaç soru geldiği, her çıktı için kısa not ve mini örnek, aynı dağılımda iki ayrı yazılı provası ve adım adım çözümleri.</p>
-<ul class="un-say"><li><b>{z["cikti"]}</b> öğrenme çıktısı notu</li><li><b>2</b> yazılı provası</li><li><b>{2 * z["soru"]}</b> çözümlü soru</li><li><b>{z["sayfa"]}</b> sayfa</li></ul>
-<a class="button un-ana" href="{SEN_KOK}{z["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{z["k"]}">Senaryo {z["k"]} Dosyasını indir (PDF) ↓</a></div>''' for z in Z)
+        panel = ''.join(f'''<div class="un-szk" data-k="{z["k"]}" hidden><p class="un-tag">YENİ · EKSTRA · {g}. SINIF SENARYO {z["k"]}</p><h4>Senaryo {z["k"]} Dosyası</h4>
+<p>Bu senaryoda hangi öğrenme çıktısından kaç soru geldiği, her çıktı için kısa not ve mini örnek, kolay ısınma soruları, aynı dağılımda iki ayrı yazılı provası ve adım adım çözümleri.</p>
+<ul class="un-say"><li><b>{z["cikti"]}</b> öğrenme çıktısı notu</li><li><b>2</b> yazılı provası</li><li><b>{2 * z["soru"] + z["cikti"]}</b> soru ve çözümü</li><li><b>{z["sayfa"]}</b> sayfa</li></ul>
+<a class="button un-ana" href="{SEN_KOK}{z["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_dosya_{g}_{z["k"]}">Senaryo {z["k"]} Dosyasını indir (PDF) ↓</a>
+<a class="un-eski" href="/ucretsiz/senaryo/{g}-sinif-fizik-2-yazili-senaryo-{z["k"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{z["k"]}">Yalnızca çalışma soruları kâğıdı ({z["soru"]} soru) ↓</a></div>''' for z in Z)
         sg = f'''<a class="un-sg" href="{SG_KOK}{g}-sinif-fizik-2-yazili-son-gece.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="songece_{g}"><span><b>Son Gece Kâğıdı</b><em>Bütün formüller, tablolar ve en çok puan kaçıran hatalar tek sayfada. Her senaryo için geçerli.</em></span><i>Tek sayfa · PDF ↓</i></a>''' if SONGECE[g] else ''
-        senblok = f'''<div class="un-blok" data-sz><h3>Senaryonu seç, dosyanı al</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulunun seçtiği senaryoya dokun: o senaryoda neyin çıkacağını gör, aynı soru dağılımında iki yazılı provası çöz.</p>
+        senblok = f'''<div class="un-blok" data-sz><h3>Senaryonu seç, dosyanı al</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulunun seçtiği senaryoya dokun: çalışma soruları kâğıdının yanında yeni Senaryo Dosyası da var. O senaryoda neyin çıkacağını gör, aynı soru dağılımında iki yazılı provası çöz.</p>
 <div class="un-senler">{dugme}</div><div class="un-szp">{panel}</div>{sg}
 <p class="un-kucuk">Senaryonu bilmiyorsan fizik öğretmenine sor. Dağılım tablosu aşağıdaki “MEB senaryoları” dosyasında.</p></div>'''
     satir = ''.join(f'<li><span class="un-no">#{a["no"]}</span><span class="un-ad">{e(a["baslik"])}</span><span class="un-sf">{a["sayfa"]} sayfa</span><a href="/notlar/{a["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="arsiv_{g}_{a["no"]}">İndir ↓</a></li>' for a in digerleri)
@@ -145,6 +146,8 @@ CSS = '''
 .un-szk h4{font-size:1.5rem;margin:2px 0 8px;line-height:1.2}
 .un-szk>p{color:var(--muted);margin:0 0 12px;max-width:720px;line-height:1.6}
 .un-szk .un-ana{margin-top:14px}
+.un-eski{display:inline-block;margin:14px 0 0 18px;font-weight:700;font-size:.92rem;color:var(--rk);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.un-eski{display:block;margin:14px 0 0}}
 .un-szk .un-say{max-width:620px;margin:0}.un-szk .un-say li{background:var(--ra);border-color:transparent;color:var(--muted)}.un-szk .un-say b{color:var(--rk)}
 .un-sg{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none}
 .un-sg span{display:flex;flex-direction:column;gap:3px}.un-sg b{font-size:1.1rem}.un-sg em{font-style:normal;font-size:.9rem;color:rgba(255,255,255,.82);line-height:1.45}
@@ -226,7 +229,7 @@ sayfa = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script defer src="/analytics.js?v=20261003-growth1"></script>
+<script defer src="/analytics.js?v=20261221"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/bfy-studio.css?v=20261004-type1">
 <link rel="stylesheet" href="/bfy-student.css?v=20261003-growth1"><link rel="stylesheet" href="/bfy-navigation.css?v=20261004-type1"><script defer src="/bfy-home-navigation.js?v=20261004-simple1"></script>
@@ -242,7 +245,7 @@ sayfa = f'''<!DOCTYPE html>
 <section class="un-hero"><p class="eyebrow">ÜCRETSİZ FİZİK NOTLARI · MAARİF MODELİ · 2026–2027</p>
 <h1>2. yazılıya kadar lazım olan her şey. <em>Hepsi ücretsiz.</em></h1>
 <p class="lead">Sınıfını seç, PDF’ni indir: yazılı dosyası, okulunun senaryosuna göre çalışma soruları ve dönemin bütün haftalık notları. Üyelik ya da e-posta gerekmez.</p>
-<ul class="un-rozet"><li>3 yazılı dosyası</li><li>15 senaryo çalışma kâğıdı</li><li>{toplam} haftalık not</li><li>Her hafta yenisi</li></ul></section>
+<ul class="un-rozet"><li>3 yazılı dosyası</li><li>15 senaryo çalışma kâğıdı</li>{"<li>Yeni: %d Senaryo Dosyası</li>" % (5 * len(ZENGIN)) if ZENGIN else ""}{"<li>Son Gece Kâğıtları</li>" if any(SONGECE.values()) else ""}<li>{toplam} haftalık not</li><li>Her hafta yenisi</li></ul></section>
 <nav class="un-sec" aria-label="Sınıf seç"><span>Sınıfını seç</span><button type="button" data-g="9" aria-pressed="false">9. sınıf</button><button type="button" data-g="10" aria-pressed="false">10. sınıf</button><button type="button" data-g="11" aria-pressed="false">11. sınıf</button></nav>
 {sinif(9)}
 {sinif(10)}

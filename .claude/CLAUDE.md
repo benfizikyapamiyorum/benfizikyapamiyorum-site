@@ -249,14 +249,15 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 - **Müfredat:** Serbest düşme ve atışlar 11. sınıftadır. 12. sınıf Maarif fiziği ilk kez 2027–2028'de okutulacak; ünite adları: Kuvvet ve Hareket, Enerji, Dalgalar, Madde ve Doğası.
 - **MEBİ:** Arka ucunu sayfa içi kodla yoklama girişimi engellendi; yeniden deneme.
 
-## Süren iş: Senaryo Dosyaları (21 Aralık 2026, normal sohbette yürüyor)
+## Senaryo Dosyaları ve Son Gece Kâğıtları: canlıda (21 Aralık 2026)
 
 Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi; yeni haftada "takip et, NOT yaz" reels'i çekecek.
-- **Senaryo Dosyası:** her senaryo PDF'i artık çıktı notları ("nasıl soru gelir", mini örnek, puan kaçıran hatalar) + 1. prova (eski sorular) + 2. prova (tekrar etmeyen yeni sorular) + çözümler. Dosya adları aynı kalır (`…-2-yazili-senaryo-<k>.pdf`).
-- **Kaynak:** `_haftalik/senaryo.js` (üretici), `_haftalik/banka-b.js` (2. prova bankası), `_haftalik/cikti-not.js` (çıktı notları), `_haftalik/songece.js` (tek sayfalık Son Gece Kâğıdı). `node senaryo.js 9`, `node songece.js 9`.
-- **Sayfa:** `araclar/ucretsiz/uret.py --onizleme` → `onizleme/ucretsiz-pdf.html` ("Senaryonu seç, dosyanı al"). Canlıda bir sınıf ancak `araclar/ucretsiz/senaryo-<s>.json` içinde `"yayinda": true` ise zengin görünür.
-- **Durum (21 Aralık gece):** 9, 10 ve 11. sınıf önizlemede (`onizleme/senaryo/`: 15 Senaryo Dosyası + 3 Son Gece Kâğıdı; 108 yeni soru `banka-b.js`, `banka-b10.js`, `banka-b11.js`). Timur'un "yayınla" onayı bekleniyor.
-- **Yayın adımı (Timur "yayınla" deyince):** `onizleme/senaryo/` içindeki PDF'leri `ucretsiz/senaryo/` (son gece kâğıdını `ucretsiz/`) altına taşı, json'da `yayinda: true` yap, `analytics.js` izin listesine `senaryo_sec` ekle, `python3 araclar/ucretsiz/uret.py` çalıştır.
+- **Karar:** eski senaryo çalışma kâğıtları yerinde durur (`ucretsiz/senaryo/<s>-sinif-fizik-2-yazili-senaryo-<k>.pdf`); yeniler **ekstra** olarak yanına eklendi (`…-senaryo-<k>-dosyasi.pdf`). Timur zor soruları çıkarttı, kolay "ısınma" soruları ekletti ("zorları kaldır… daha kolay şeyler ekle", "eskileri dursun").
+- **Senaryo Dosyası:** soru haritası + öğrenme çıktısı kartları ("nasıl soru gelir", mini örnek, puan kaçıran hatalar) + ısınma soruları + 1. prova (eski kâğıt) + 2. prova (tekrar etmeyen 108 yeni soru) + çözümler.
+- **Son Gece Kâğıdı:** sınıf başına tek sayfa, `ucretsiz/<s>-sinif-fizik-2-yazili-son-gece.pdf`.
+- **Kaynak:** `_haftalik/senaryo.js` (üretici), `banka-b.js` + `banka-b10.js` + `banka-b11.js` (2. prova), `cikti-not.js`, `isinma.js`, `songece.js`. `node senaryo.js <s>` çıktıyı `_haftalik/out/` altına yazar; PDF'ler `ucretsiz/senaryo/` ve `ucretsiz/` altına elle kopyalanır.
+- **Sayfa:** `araclar/ucretsiz/uret.py` "Senaryonu seç, dosyanı al" kutusunu `araclar/ucretsiz/senaryo-<s>.json` dosyasından kurar (`"yayinda": true`). Bu json'lar silinirse sayfa eski düz bağlantılara döner. Sayaç: `senaryo_sec`.
+- **Denetim:** cevaplar elle, basit işlemler betikle kontrol edildi; bağımsız ikinci denetim yapılmadı.
 
 ## İlk yapılacaklar
 

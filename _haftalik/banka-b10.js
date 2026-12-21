@@ -33,7 +33,7 @@ module.exports = ({ g2, tablo, C }) => ({
     { b: 'İvme-zaman grafiğinden hıza', p: 2, g: 'Duruştan harekete geçen bir otomobilin ivme-zaman grafiği şekildeki gibidir.', sekil: () => g2({ ymax: 6, dy: 1, sy: 28, xlab: 't (s)', ylab: 'a (m/s²)', cizgi: [{ pts: [[0, 4], [5, 4]], c: C.m }, { pts: [[5, 0], [10, 0]], c: C.m, w: 4.5 }], kesik: [[5, 4]] }), s: [
       ['Otomobilin t = 5 s anındaki hızını bulunuz.', 'İvme-zaman grafiğinin altındaki alan hız değişimini verir: 4 × 5 = 20 m/s. İlk hız sıfır olduğundan <b>v = 20 m/s</b>.', 4],
       ['5–10 s aralığında otomobil nasıl hareket eder?', 'İvme sıfırdır. Otomobil <b>20 m/s sabit hızla</b> yoluna devam eder.', 3],
-      ['0–10 s aralığındaki yer değiştirmeyi bulunuz.', '0–5 s: ortalama hız 10 m/s, 10 × 5 = 50 m. 5–10 s: 20 × 5 = 100 m. Toplam <b>150 m</b>.', 3]] },
+      ['Otomobilin t = 3 s anındaki hızı kaç m/s’dir?', 'v = a t = 4 × 3 = <b>12 m/s</b>.', 3]] },
   ],
   '10.2.1': [
     { b: 'Düzgün artan kuvvet', p: 2, g: 'Bir sandık yatay zeminde hareket yönünde itiliyor. İtme kuvvetinin yer değiştirmeye bağlı grafiği şekildeki gibidir.', sekil: () => g2({ tmax: 8, dt: 2, sx: 36, ymax: 60, dy: 10, sy: 3.2, xlab: 'x (m)', ylab: 'F (N)', cizgi: [{ pts: [[0, 10], [8, 50]], c: C.m }], kesik: [[4, 30], [8, 50]] }), s: [
@@ -52,10 +52,10 @@ module.exports = ({ g2, tablo, C }) => ({
       ['Her işçinin yaptığı işi bulunuz.', 'Ahmet: 100 × 6 = <b>600 J</b>. Burak: 150 × 4 = <b>600 J</b>. Cem: 200 × 2 = <b>400 J</b>.', 4],
       ['En büyük kuvveti uygulayan işçi en çok işi yapmış mıdır? Açıklayınız.', '<b>Hayır.</b> En büyük kuvveti Cem uygulamıştır ama en az işi o yapmıştır. İş, kuvvetle birlikte yer değiştirmeye de bağlıdır.', 3],
       ['Dördüncü bir işçi 600 J’lük işi 12 m’lik yolda yapıyorsa uyguladığı kuvvet kaç newtondur?', 'F = W / Δx = 600 / 12 = <b>50 N</b>.', 3]] },
-    { b: 'Grafikten kinetik enerjiye', p: 2, g: 'Sürtünmesiz yatay düzlemde duran bir cisme hareket yönünde uygulanan kuvvetin yer değiştirmeye bağlı grafiği şekildeki gibidir.', sekil: () => g2({ tmax: 6, dt: 1, sx: 46, ymax: 10, dy: 2, sy: 19, xlab: 'x (m)', ylab: 'F (N)', cizgi: [{ pts: [[0, 8], [3, 8], [6, 0]], c: C.m }], kesik: [[3, 8]] }), s: [
-      ['0–3 m ve 3–6 m aralıklarında yapılan işi bulunuz.', '0–3 m: dikdörtgen, 8 × 3 = <b>24 J</b>. 3–6 m: üçgen, 3 × 8 / 2 = <b>12 J</b>.', 4],
-      ['6 m boyunca yapılan toplam iş kaç joule’dür?', '24 + 12 = <b>36 J</b>.', 2],
-      ['Cisim başlangıçta durduğuna göre 6 m sonunda kinetik enerjisi kaç joule’dür? Nedenini yazınız.', 'Sürtünme yoktur; yapılan işin tamamı cisme kinetik enerji olarak aktarılır: <b>36 J</b>.', 4]] },
+    { b: 'Birlikte itilen buzdolabı', p: 2, g: 'İki kardeş bir buzdolabını aynı yönde iterek yatay zeminde 3 m taşıyor. Abla 60 N, kardeşi 40 N büyüklüğünde yatay kuvvet uyguluyor.', s: [
+      ['Her birinin yaptığı işi bulunuz.', 'Abla: 60 × 3 = <b>180 J</b>. Kardeşi: 40 × 3 = <b>120 J</b>.', 4],
+      ['İkisinin birlikte yaptığı toplam iş kaç joule’dür?', '180 + 120 = <b>300 J</b>. (Toplam kuvvet 100 N: 100 × 3 = 300 J.)', 3],
+      ['Buzdolabı aynı kuvvetlerle 6 m taşınsaydı toplam iş kaç joule olurdu?', 'Yer değiştirme 2 katına çıkınca iş de 2 katına çıkar: <b>600 J</b>.', 3]] },
     { b: 'İş: doğru mu, yanlış mı?', p: 1, g: 'Aşağıdaki ifadelerin doğru ya da yanlış olduğunu yazınız. Yanlış olanların doğrusunu yazınız.', s: [
       ['“Bir cisme kuvvet uygulanan her durumda iş yapılır.”', '<b>Yanlış.</b> İş yapılması için cismin kuvvet doğrultusunda yer değiştirmesi gerekir. Duvarı iten biri iş yapmaz.', 2],
       ['“Kuvvet hareket yönüne zıtsa yaptığı iş eksi işaretlidir.”', '<b>Doğru.</b> Sürtünme kuvvetinin yaptığı iş buna örnektir.', 2],
@@ -87,9 +87,9 @@ module.exports = ({ g2, tablo, C }) => ({
       ['Merdivenin yolcu üzerinde yer çekimine karşı yaptığı işi bulunuz.', 'W = m g h = 60 × 10 × 5 = <b>3000 J</b>.', 3],
       ['Merdivenin bu yolcu için harcadığı gücü bulunuz.', 'P = 3000 / 10 = <b>300 W</b>.', 3],
       ['Merdivende aynı anda 60 kg kütleli 10 yolcu varsa gereken güç kaç kilowatt olur?', '10 × 300 = 3000 W = <b>3 kW</b>.', 4]] },
-    { b: 'Bekleme modundaki televizyon', p: 2, g: 'Bir televizyon kapalıyken bekleme modunda 5 W güç çekiyor ve günde 20 saat bu modda kalıyor. 1 kWh enerjinin bedeli 3 TL’dir.', s: [
-      ['Televizyonun bekleme modunda bir günde tükettiği enerjiyi kWh cinsinden bulunuz.', '5 W = 0,005 kW. E = 0,005 × 20 = <b>0,1 kWh</b>.', 4],
-      ['30 günde tükettiği enerji ve tutarı ne kadardır?', '30 × 0,1 = <b>3 kWh</b>. Tutar: 3 × 3 = <b>9 TL</b>.', 3],
+    { b: 'Bekleme modundaki televizyon', p: 2, g: 'Bir televizyon kapalıyken bekleme modunda 10 W güç çekiyor ve günde 20 saat bu modda kalıyor. 1 kWh enerjinin bedeli 3 TL’dir.', s: [
+      ['Televizyonun bekleme modunda bir günde tükettiği enerjiyi kWh cinsinden bulunuz.', '10 W = 0,01 kW. E = 0,01 × 20 = <b>0,2 kWh</b>.', 4],
+      ['30 günde tükettiği enerji ve tutarı ne kadardır?', '30 × 0,2 = <b>6 kWh</b>. Tutar: 6 × 3 = <b>18 TL</b>.', 3],
       ['Güç çok küçük olduğu hâlde tüketim neden göz ardı edilemez?', 'Enerji, güç ile sürenin çarpımıdır. Güç küçük olsa da <b>süre çok uzundur</b>. Cihazı fişten çekmek bu tüketimi sıfırlar.', 3]] },
     { b: 'Otomobil motorunun yaptığı iş', p: 2, g: 'Bir otomobilin motoru hızlanırken 10 s boyunca 60 kW güç üretiyor.', s: [
       ['Motorun bu sürede yaptığı işi joule ve kilojoule cinsinden bulunuz.', 'W = P t = 60 000 × 10 = <b>600 000 J = 600 kJ</b>.', 4],

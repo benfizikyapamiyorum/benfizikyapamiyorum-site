@@ -95,7 +95,7 @@ module.exports = ({ kare, grafik, tablo, C }) => {
         { b: 'Bileşkesi bilinen iki vektör', p: 2, g: 'Kareli düzlemde aynı noktadan başlayan A vektörü ile A ve B vektörlerinin bileşkesi olan R vektörü verilmiştir (R = A + B). B vektörü şekilde çizilmemiştir.', sekil: () => kare({ cols: 8, rows: 5, s: 34, olcek: true, width: 76, vecs: [{ x: 1, y: 1, dx: 2, dy: 3, lab: 'A', c: C.m, lp: 'l' }, { x: 1, y: 1, dx: 6, dy: 1, lab: 'R', c: C.t, lp: 'd' }] }), s: [
           ['A ve R vektörlerinin yatay ve düşey bileşenlerini yazınız.', 'A: yatay <b>+2</b>, düşey <b>+3</b>. R: yatay <b>+6</b>, düşey <b>+1</b>.', 3],
           ['B vektörünün bileşenlerini bulunuz.', 'B = R − A. Yatay: 6 − 2 = <b>+4</b>. Düşey: 1 − 3 = <b>−2</b>.', 4],
-          ['B vektörünü kelimelerle tarif ediniz ve uç uca ekleme yöntemiyle sonucu kontrol ediniz.', 'B, <b>4 birim sağa ve 2 birim aşağı</b> giden vektördür. A’nın ucundan (3, 4 noktasından) 4 sağa 2 aşağı gidilirse R’nin ucuna (7, 2) varılır.', 3]] },
+          ['B vektörünü kelimelerle tarif ediniz.', 'B, <b>4 birim sağa ve 2 birim aşağı</b> giden vektördür.', 3]] },
         { b: 'Okul gezisinde yürüyüş', p: 2, g: 'Bir öğrenci grubu kamp alanından çıkıp önce doğuya 12 m, sonra kuzeye 5 m yürüyor.', s: [
           ['Grubun yer değiştirmesinin büyüklüğünü bulunuz.', 'İki yer değiştirme birbirine diktir: 5, 12, 13 üçgeninden <b>13 m</b>.', 4],
           ['Bu yer değiştirme vektörünün doğu ve kuzey bileşenlerini yazınız.', 'Doğu bileşeni <b>12 m</b>, kuzey bileşeni <b>5 m</b>.', 2],

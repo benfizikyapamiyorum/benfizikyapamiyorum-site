@@ -25,14 +25,6 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
     b += txt(cx + RR - 8, cy - 112, 'dönme yönü', { size: 14, c: C.y, a: 'start' });
     return `<svg class="sk" viewBox="50 14 400 296" style="width:84mm;max-width:100%">${b}</svg>`;
   };
-  const ucYuk = () => {
-    const y = 78, X = { A: 70, B: 270, C: 370 };
-    let b = `<line x1="40" y1="${y}" x2="410" y2="${y}" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>`;
-    [['A', '+1 µC', '#c0262d', '#fdecec', '+'], ['B', '+4 µC', '#c0262d', '#fdecec', '+'], ['C', '−9 µC', '#1d4ed8', '#e8efff', '−']].forEach(([n, q, c, f, s]) => { b += `<circle cx="${X[n]}" cy="${y}" r="21" fill="${f}" stroke="${c}" stroke-width="2.5"/>` + txt(X[n], y + 8, s, { size: 25, c }) + txt(X[n], y - 34, q, { size: 16, c }) + txt(X[n], y + 46, n, { size: 18 }); });
-    b += ok(96, 146, 246, 146, C.g, 1.8, 9) + ok(246, 146, 96, 146, C.g, 1.8, 9) + txt(170, 168, '0,2 m', { size: 15, c: C.g });
-    b += ok(294, 146, 346, 146, C.g, 1.8, 9) + ok(346, 146, 294, 146, C.g, 1.8, 9) + txt(320, 168, '0,1 m', { size: 15, c: C.g });
-    return svg(b, 450, 178, 100);
-  };
   const K = '(k = 9 · 10⁹ N · m²/C², 1 µC = 10⁻⁶ C alınız.)';
   return {
     '11.1.1': [
@@ -92,10 +84,10 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
         ['Sandığa etki eden kinetik sürtünme kuvvetini bulunuz.', 'N = m g = 100 N. f = k N = 0,2 × 100 = <b>20 N</b>.', 3],
         ['Sandığın üzerine 30 kg kütleli bir çocuk oturuyor. Sürtünme kuvveti kaç newton olur?', 'Toplam kütle 40 kg, N = 400 N. f = 0,2 × 400 = <b>80 N</b>.', 4],
         ['Çocuk sandığın üzerindeyken sandığı sabit hızla çekmek için kaç newtonluk yatay kuvvet gerekir?', 'Sabit hızda net kuvvet sıfırdır: çekme kuvveti sürtünmeye eşittir, <b>80 N</b>.', 3]] },
-      { b: 'Kamyon kasasındaki sandık', p: 2, g: 'Düz yolda duran bir kamyonun yatay kasasında 50 kg kütleli bir sandık bulunuyor. Sandık ile kasa arasındaki statik sürtünme katsayısı 0,4’tür. Kamyon ileri doğru hızlanmaya başlıyor. (g = 10 m/s² alınız.)', s: [
-        ['Kamyon hızlanırken sandığın da kamyonla birlikte hızlanmasını sağlayan kuvvet hangisidir? Yönünü yazınız.', 'Kasanın sandığa uyguladığı <b>statik sürtünme kuvveti</b>. Yönü <b>ileri doğru</b>, kamyonun ivmesiyle aynıdır.', 3],
-        ['Kamyon 3 m/s² ivmeyle hızlanırsa sandığa etki eden sürtünme kuvveti kaç newtondur? Sandık kayar mı?', 'Gereken kuvvet F = m a = 50 × 3 = <b>150 N</b>. En büyük statik sürtünme 0,4 × 500 = 200 N’dır. 150 N < 200 N olduğundan sandık <b>kaymaz</b>.', 4],
-        ['Sandığın kaymadan kalabileceği en büyük ivme kaç m/s²’dir?', 'm a = k m g: a = k g = 0,4 × 10 = <b>4 m/s²</b>. Kamyon bundan büyük ivmeyle hızlanırsa sandık kasada geriye doğru kayar.', 3]] },
+      { b: 'Halıda çekilen koltuk', p: 2, g: 'Yatay halı zemindeki 20 kg kütleli koltuk yatay kuvvetle çekilerek kaydırılıyor. Koltuk ile halı arasındaki kinetik sürtünme katsayısı 0,3’tür. (g = 10 m/s² alınız.)', s: [
+        ['Koltuğa etki eden kinetik sürtünme kuvvetini bulunuz.', 'N = m g = 200 N. f = k N = 0,3 × 200 = <b>60 N</b>.', 3],
+        ['Koltuk 100 N’lık yatay kuvvetle çekilirse ivmesi kaç m/s² olur?', 'F<sub>net</sub> = 100 − 60 = 40 N. a = 40 / 20 = <b>2 m/s²</b>.', 4],
+        ['Koltuğu sabit hızla çekmek için kaç newtonluk yatay kuvvet gerekir?', 'Sabit hızda net kuvvet sıfırdır: çekme kuvveti sürtünmeye eşittir, <b>60 N</b>.', 3]] },
       { b: 'Buzda kayan disk', p: 2, g: 'Bir hokey diski yatay buz üzerinde 8 m/s hızla fırlatılıyor ve yalnızca sürtünmenin etkisiyle düzgün yavaşlayarak 4 s sonra duruyor. (g = 10 m/s² alınız.)', s: [
         ['Diskin ivmesinin büyüklüğünü bulunuz.', 'a = Δv / Δt = 8 / 4 = <b>2 m/s²</b>.', 3],
         ['Disk ile buz arasındaki kinetik sürtünme katsayısını bulunuz.', 'Net kuvvet sürtünmedir: m a = k m g, k = a / g = 2 / 10 = <b>0,2</b>.', 4],
@@ -113,7 +105,7 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
       { b: 'Paraşütün limit hızı', p: 2, g: 'Açık bir paraşüte etki eden hava direnci F = K · A · v² bağıntısıyla hesaplanıyor. Paraşütün kesit alanı A = 32 m², K = 1 N · s²/m⁴’tür. Paraşütçünün donanımıyla birlikte kütlesi 80 kg’dır. (g = 10 m/s² alınız.)', s: [
         ['Paraşütçü limit hıza ulaştığında ona etki eden hava direnci kaç newtondur?', 'Limit hızda hava direnci ağırlığa eşittir: 80 × 10 = <b>800 N</b>.', 3],
         ['Paraşütçünün limit hızını bulunuz.', '800 = 1 × 32 × v², v² = 25, <b>v = 5 m/s</b>.', 4],
-        ['Aynı paraşütle 20 kg kütleli bir yük bırakılsaydı limit hız kaç m/s olurdu?', '200 = 32 × v², v² = 6,25, <b>v = 2,5 m/s</b>. Kütle dörtte birine inince limit hız yarıya iner.', 3]] },
+        ['Daha geniş bir paraşüt kullanılsaydı limit hız nasıl değişirdi? Nedenini yazınız.', '<b>Küçülürdü.</b> Kesit alanı büyüdükçe hava direnci daha küçük bir hızda ağırlığa eşitlenir.', 3]] },
       { b: 'Atlayıştan limit hıza', p: 1, g: 'Bir paraşütçü uçaktan atlıyor ve paraşütünü açmadan bir süre düşüyor. Aşağıdaki üç an için paraşütçüye etki eden hava direncini ağırlığıyla karşılaştırınız ve ivmesi için ne söylenebileceğini yazınız.', s: [
         ['Uçaktan ayrıldığı an (düşey hızı sıfır).', 'Hava direnci <b>sıfırdır</b>. Net kuvvet ağırlıktır, ivme <b>g</b>’dir (en büyük değerinde).', 3],
         ['Hızlanarak düşerken.', 'Hava direnci <b>ağırlıktan küçüktür</b> ve hızla birlikte artar. İvme aşağı yönlüdür ve <b>giderek azalır</b>.', 3],
@@ -137,7 +129,7 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
       { b: 'Yarım tur sonra', p: 1, g: 'Bir bisikletli çembersel pistte 5 m/s sabit süratle dönüyor. Pistin en doğusundaki P noktasından geçerken hız vektörü kuzeye doğrudur.', s: [
         ['Bisikletli yarım tur sonra pistin en batısındaki R noktasından geçerken hız vektörünün büyüklüğü ve yönü nedir?', 'Büyüklüğü <b>5 m/s</b>, yönü <b>güneye</b> doğrudur.', 3],
         ['P’den R’ye giderken bisikletlinin sürati ne kadar değişmiştir?', 'Sürat <b>değişmemiştir</b> (0).', 2],
-        ['P’den R’ye giderken hız vektörü değişmiş midir? Hız değişiminin büyüklüğünü bulunuz.', '<b>Değişmiştir.</b> Hız 5 m/s kuzeyden 5 m/s güneye dönmüştür. Değişimin büyüklüğü 5 − (−5) = <b>10 m/s</b>’dir.', 3]] },
+        ['Bisikletlinin sürati sabit olduğuna göre ivmesi sıfır mıdır? Nedenini yazınız.', '<b>Değildir.</b> Hız vektörünün yönü sürekli değişmektedir. Hız değiştiği için ivme vardır ve pistin merkezine doğrudur.', 3]] },
       { b: 'Sapanla atılan taş', p: 1, g: 'Bir çoban, sapanına koyduğu taşı başının üzerinde yatay bir çember üzerinde döndürüyor ve uygun anda sapanın bir ucunu bırakarak taşı fırlatıyor.', s: [
         ['Taş sapandan ayrıldığı anda hangi doğrultuda hareket eder?', 'Ayrıldığı noktada <b>çembere teğet doğrultuda</b>, o andaki hız vektörünün yönünde.', 3],
         ['Taşın hedefe gitmesi için çoban sapanı hangi anda bırakmalıdır?', 'Taşın hız vektörünün, yani çemberin teğetinin <b>hedefi gösterdiği anda</b>. Taş hedefe en yakın noktadayken bırakılırsa hedefi tutturamaz.', 3],
@@ -164,7 +156,7 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
       { b: 'Deney verilerinden ilişki bulmak', p: 2, g: 'Bir deneyde 1 kg kütleli cisim sabit uzunluktaki ipin ucunda yatay düzlemde döndürülüyor. Farklı süratlerde ipteki gerilme kuvveti ölçülüyor.' + tablo(['v (m/s)', '1', '2', '3'], [['F (N)', '2', '8', '18']]), s: [
         ['Kuvvet ile sürat arasında nasıl bir ilişki vardır? Verilerle gösteriniz.', 'F / v² oranı sabittir: 2 / 1 = 8 / 4 = 18 / 9 = 2. Kuvvet <b>süratin karesiyle doğru orantılıdır</b>.', 4],
         ['Sürat 4 m/s yapılırsa ipteki gerilme kaç newton olur?', 'F = 2 × v² = 2 × 16 = <b>32 N</b>.', 3],
-        ['İpin uzunluğunu (yörünge yarıçapını) bulunuz.', 'F = m v² / r: m / r = 2, r = 1 / 2 = <b>0,5 m</b>.', 3]] },
+        ['Sürat 2 katına çıkarıldığında kuvvet kaç katına çıkmaktadır? Tablodan iki değerle gösteriniz.', '<b>4 katına.</b> Sürat 1 m/s’den 2 m/s’ye çıkınca kuvvet 2 N’dan 8 N’a çıkmıştır.', 3]] },
       { b: 'Hızlanan oyuncak araba', p: 2, g: 'Bir oyuncak araba yarıçapı 1 m olan çembersel pistte dönüyor. Arabanın periyodu önce 4 s’dir; hızı artırıldığında periyodu 2 s oluyor. (π = 3 alınız.)', s: [
         ['Arabanın iki durumdaki çizgisel süratini bulunuz.', 'v = 2 π r / T. Birinci: 2 × 3 × 1 / 4 = <b>1,5 m/s</b>. İkinci: 6 / 2 = <b>3 m/s</b>.', 4],
         ['Arabanın iki durumdaki merkezcil ivmesini bulunuz.', 'a = v² / r. Birinci: 2,25 / 1 = <b>2,25 m/s²</b>. İkinci: 9 / 1 = <b>9 m/s²</b>.', 4],
@@ -183,10 +175,10 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
         ['Yükler arasındaki elektriksel kuvvetin büyüklüğünü bulunuz. Kuvvet itme midir, çekme midir?', 'F = k q₁ q₂ / d² = 9 · 10⁹ × 1 · 10⁻⁶ × 4 · 10⁻⁶ / (0,1)² = 0,036 / 0,01 = <b>3,6 N</b>. Yükler zıt cins olduğundan kuvvet <b>çekmedir</b>.', 4],
         ['Yükler arasındaki uzaklık 0,2 m yapılırsa kuvvet kaç newton olur?', 'Uzaklık 2 katına çıkınca kuvvet dörtte birine iner: 3,6 / 4 = <b>0,9 N</b>.', 3],
         ['q₂ yükü +4 µC olsaydı ilk durumdaki kuvvetin büyüklüğü ve türü nasıl olurdu?', 'Büyüklük değişmezdi: <b>3,6 N</b>. Yükler aynı cins olacağından kuvvet <b>itme</b> olurdu.', 3]] },
-      { b: 'Doğru üzerinde üç yük', p: 2, g: `Havada aynı doğru üzerindeki A, B ve C noktalarına şekildeki yükler sabitlenmiştir. ${K}`, sekil: ucYuk, s: [
-        ['B’deki yükün A’daki yüke uyguladığı kuvvetin büyüklüğünü ve yönünü bulunuz.', 'F = 9 · 10⁹ × 1 · 10⁻⁶ × 4 · 10⁻⁶ / (0,2)² = 0,036 / 0,04 = <b>0,9 N</b>. Yükler aynı cins: itme, yönü <b>B’den uzağa (sola)</b>.', 4],
-        ['C’deki yükün A’daki yüke uyguladığı kuvvetin büyüklüğünü ve yönünü bulunuz.', 'Uzaklık 0,3 m’dir. F = 9 · 10⁹ × 1 · 10⁻⁶ × 9 · 10⁻⁶ / (0,3)² = 0,081 / 0,09 = <b>0,9 N</b>. Yükler zıt cins: çekme, yönü <b>C’ye doğru (sağa)</b>.', 4],
-        ['A’daki yüke etki eden bileşke kuvvet kaç newtondur?', 'İki kuvvet eşit büyüklükte ve zıt yönlüdür: bileşke <b>sıfırdır</b>.', 2]] },
+      { b: 'İter mi, çeker mi?', p: 1, g: 'X ve Y küreleri artı, Z küresi eksi yüklüdür. Küreler ikişer ikişer birbirine yaklaştırılıyor.', s: [
+        ['X ile Y, X ile Z ve Y ile Z küreleri birbirini iter mi, çeker mi?', 'X ile Y aynı cins: <b>iter</b>. X ile Z zıt cins: <b>çeker</b>. Y ile Z zıt cins: <b>çeker</b>.', 3],
+        ['X küresi Y küresine 2 N büyüklüğünde kuvvet uyguluyor. Y küresinin X küresine uyguladığı kuvvetin büyüklüğü ve yönü için ne söylenebilir?', 'Büyüklüğü de <b>2 N</b>’dur, yönü <b>zıttır</b>. İki yükün birbirine uyguladığı kuvvetler her zaman eşit büyüklüktedir.', 3],
+        ['X ile Y arasındaki uzaklık yarıya indirilirse aralarındaki kuvvet kaç newton olur?', 'Kuvvet uzaklığın karesiyle ters orantılıdır. Uzaklık yarıya inince kuvvet 4 katına çıkar: <b>8 N</b>.', 2]] },
       { b: 'Kuvvet-uzaklık tablosu', p: 2, g: 'İki noktasal yük arasındaki elektriksel kuvvet, farklı uzaklıklarda ölçülmüştür.' + tablo(['d (m)', '0,1', '0,2', '0,4'], [['F (N)', '16', '4', '1']]), s: [
         ['Uzaklık 2 katına çıktığında kuvvet nasıl değişmektedir? Verilerle gösteriniz.', '0,1 m’den 0,2 m’ye: 16 N’dan 4 N’a. 0,2 m’den 0,4 m’ye: 4 N’dan 1 N’a. Her seferinde <b>dörtte birine</b> inmektedir.', 3],
         ['Bu veriler kuvvet ile uzaklık arasında nasıl bir ilişki olduğunu gösterir?', 'Kuvvet <b>uzaklığın karesiyle ters orantılıdır</b>. F × d² her ölçümde aynıdır: 16 × 0,01 = 4 × 0,04 = 1 × 0,16 = 0,16.', 4],
@@ -195,10 +187,10 @@ module.exports = ({ tablo, C, svg, ok, txt }) => {
         ['İki kuvvetin uzaklığa bağlılığı bakımından ortak yanı nedir?', 'İkisi de <b>uzaklığın karesiyle ters orantılıdır</b> ve cisimler birbirine değmeden etki eder.', 3],
         ['İki kuvvet arasındaki temel fark nedir?', 'Kütle çekim <b>yalnızca çekicidir</b>. Elektriksel kuvvet yüklerin cinsine göre <b>itici ya da çekici</b> olabilir.', 3],
         ['Kütle çekim kütleye bağlıdır. Elektriksel kuvvet hangi niceliğe bağlıdır?', 'Cisimlerin <b>elektrik yüküne</b> bağlıdır.', 2]] },
-      { b: 'Kuvvetten uzaklığı bulmak', p: 2, g: `Havada her biri +1 µC yüklü iki noktasal cisim birbirine 10 N büyüklüğünde elektriksel kuvvet uyguluyor. ${K}`, s: [
-        ['Yükler arasındaki uzaklığı bulunuz.', 'd² = k q₁ q₂ / F = 9 · 10⁹ × 10⁻¹² / 10 = 9 · 10⁻⁴ m². <b>d = 3 · 10⁻² m = 3 cm</b>.', 4],
-        ['Uzaklık 6 cm yapılırsa kuvvet kaç newton olur?', 'Uzaklık 2 katına çıkınca kuvvet dörtte birine iner: <b>2,5 N</b>.', 3],
-        ['Kuvvet itme midir, çekme midir? Her yüke etki eden kuvvetin yönünü yazınız.', '<b>İtme.</b> Her yüke etki eden kuvvet, diğer yükten <b>uzağa doğrudur</b>.', 3]] },
+      { b: 'Özdeş iki yük', p: 2, g: `Havada, aralarında 0,2 m uzaklık bulunan iki noktaya her biri +2 µC yüklü noktasal cisimler sabitleniyor. ${K}`, s: [
+        ['Yükler arasındaki elektriksel kuvvetin büyüklüğünü bulunuz.', 'F = k q₁ q₂ / d² = 9 · 10⁹ × 2 · 10⁻⁶ × 2 · 10⁻⁶ / (0,2)² = 0,036 / 0,04 = <b>0,9 N</b>.', 4],
+        ['Kuvvet itme midir, çekme midir? Her yüke etki eden kuvvetin yönünü yazınız.', '<b>İtme.</b> Her yüke etki eden kuvvet, diğer yükten <b>uzağa doğrudur</b>.', 3],
+        ['Yüklerden birinin büyüklüğü 2 katına çıkarılırsa kuvvet kaç newton olur?', 'Kuvvet yüklerin çarpımıyla doğru orantılıdır: <b>1,8 N</b>.', 3]] },
     ],
     '11.2.2': [
       { b: 'Eksi yükün elektrik alanı', p: 2, g: `Havada sabit duran q = −8 µC yüklü noktasal cisimden 0,2 m uzakta P noktası bulunuyor. ${K}`, s: [
