@@ -249,6 +249,15 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 - **Müfredat:** Serbest düşme ve atışlar 11. sınıftadır. 12. sınıf Maarif fiziği ilk kez 2027–2028'de okutulacak; ünite adları: Kuvvet ve Hareket, Enerji, Dalgalar, Madde ve Doğası.
 - **MEBİ:** Arka ucunu sayfa içi kodla yoklama girişimi engellendi; yeniden deneme.
 
+## Süren iş: Senaryo Dosyaları (21 Aralık 2026, normal sohbette yürüyor)
+
+Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi; yeni haftada "takip et, NOT yaz" reels'i çekecek.
+- **Senaryo Dosyası:** her senaryo PDF'i artık çıktı notları ("nasıl soru gelir", mini örnek, puan kaçıran hatalar) + 1. prova (eski sorular) + 2. prova (tekrar etmeyen yeni sorular) + çözümler. Dosya adları aynı kalır (`…-2-yazili-senaryo-<k>.pdf`).
+- **Kaynak:** `_haftalik/senaryo.js` (üretici), `_haftalik/banka-b.js` (2. prova bankası), `_haftalik/cikti-not.js` (çıktı notları), `_haftalik/songece.js` (tek sayfalık Son Gece Kâğıdı). `node senaryo.js 9`, `node songece.js 9`.
+- **Sayfa:** `araclar/ucretsiz/uret.py --onizleme` → `onizleme/ucretsiz-pdf.html` ("Senaryonu seç, dosyanı al"). Canlıda bir sınıf ancak `araclar/ucretsiz/senaryo-<s>.json` içinde `"yayinda": true` ise zengin görünür.
+- **Durum:** 9. sınıf önizlemede (`onizleme/senaryo/`), Timur'un onayı bekleniyor. 10 ve 11. sınıf için banka-b.js ve cikti-not.js içerikleri henüz yazılmadı (36 + 37 yeni soru).
+- **Yayın adımı (Timur "yayınla" deyince):** `onizleme/senaryo/` içindeki PDF'leri `ucretsiz/senaryo/` (son gece kâğıdını `ucretsiz/`) altına taşı, json'da `yayinda: true` yap, `analytics.js` izin listesine `senaryo_sec` ekle, `python3 araclar/ucretsiz/uret.py` çalıştır.
+
 ## İlk yapılacaklar
 
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.
