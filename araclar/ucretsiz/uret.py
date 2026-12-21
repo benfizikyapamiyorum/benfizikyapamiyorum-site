@@ -6,7 +6,9 @@ aynen alınır; bunları _haftalik/hub.py günceller, sonra bu betiği çalışt
 Kaynaklar: notlar/arsiv.json (haftalık notlar; _haftalik/hub.py her yayında günceller),
 _haftalik/out/dosya-<s>/meta.json ve senaryo-<s>/meta.json yoksa aşağıdaki DOSYA/SENARYO sabitleri.
 Üst menü ve alt bölüm araclar/ucretsiz/ust.html ve alt.html dosyalarındadır. Kullanım: python3 araclar/ucretsiz/uret.py"""
-import json, os, re, html
+import json, os, re, html, sys
+
+ONIZ = '--onizleme' in sys.argv  # önizleme: onizleme/ucretsiz-pdf.html yazılır, canlı sayfaya dokunulmaz
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BURA = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +31,7 @@ DOSYA = {
     11: dict(sayfa=13, konu=5, kart=28, cozumlu=13, konular=['Sürtünme kuvveti', 'Limit hız', 'Düzgün çembersel hareket', 'Elektriksel kuvvet', 'Elektrik alan']),
 }
 SENARYO = {9: [6, 7, 7, 7, 8], 10: [7, 7, 7, 7, 8], 11: [8, 8, 8, 6, 7]}
+ZENGIN = {}  # sınıf → senaryo meta listesi (Senaryo Dosyası: çıktı notları + iki prova)
 for g in (9, 10, 11):
     for ad, hedef in (('dosya', DOSYA), ('senaryo', SENARYO)):
         p = os.path.join(KOK, '_haftalik', 'out', f'{ad}-{g}', 'meta.json')
@@ -38,6 +41,20 @@ for g in (9, 10, 11):
                 hedef[g] = dict(sayfa=m['sayfa'], konu=m['konu'], kart=m['kart'], cozumlu=m['cozumlu'], konular=m['konular'])
             else:
                 hedef[g] = [s['soru'] for s in m['senaryolar']]
+# Senaryo Dosyası (çıktı notları + iki prova): _haftalik/senaryo.js, araclar/ucretsiz/senaryo-<s>.json dosyasını yazar.
+# "yayinda": true olmadan canlı sayfada gösterilmez (PDF'ler önce onizleme/senaryo/ altında bekler); önizleme bayrağa bakmaz.
+# Önizlemede dosyalar onizleme/senaryo/ altından verilir; yayında aynı adlarla ucretsiz/senaryo/ ve ucretsiz/ altına kopyalanır.
+SEN_KOK = '/onizleme/senaryo/' if ONIZ else '/ucretsiz/senaryo/'
+SG_KOK = '/onizleme/senaryo/' if ONIZ else '/ucretsiz/'
+for g in (9, 10, 11):
+    p = os.path.join(BURA, f'senaryo-{g}.json')
+    if os.path.exists(p):
+        m = json.load(open(p, encoding='utf-8'))
+        if ONIZ or m.get('yayinda'):
+            ZENGIN[g] = m['senaryolar']
+            SENARYO[g] = [s['soru'] for s in m['senaryolar']]
+# Son Gece Kâğıdı (tek sayfa): _haftalik/songece.js üretir
+SONGECE = {g: os.path.exists(os.path.join(KOK, SG_KOK.strip('/'), f'{g}-sinif-fizik-2-yazili-son-gece.pdf')) for g in (9, 10, 11)}
 EK = {
     9: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/9-Sinif-MEB-Senaryolari.pdf', '9 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-9-sinif-MEBI-cozum-rehberi.pdf', '9 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/9-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/9-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
     10: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/10-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-10-sinif-MEBI-cozum-rehberi.pdf', '11 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/10-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/10-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
@@ -50,6 +67,19 @@ def sinif(g):
     D, notlar = DOSYA[g], sorted([a for a in A if a['sinif'] == g], key=lambda a: a['tarih'], reverse=True)
     digerleri = [a for a in notlar if '/notlar/%s.pdf' % a['slug'] not in KART[g]]
     sen = ''.join(f'<a class="un-sen" href="/ucretsiz/senaryo/{g}-sinif-fizik-2-yazili-senaryo-{k}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{k}"><b>Senaryo {k}</b><span>{n} soru · 100 puan</span><i>PDF ↓</i></a>' for k, n in enumerate(SENARYO[g], 1))
+    senblok = f'''<div class="un-blok"><h3>Senaryona göre çalışma soruları</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulun hangisini seçtiyse o kâğıdı indir: hangi öğrenme çıktısından kaç soru varsa kâğıtta da o kadar soru var. Çözümler ve puanlama içinde.</p>
+<div class="un-senler">{sen}</div><p class="un-kucuk">Senaryonu bilmiyorsan fizik öğretmenine sor. Dağılım tablosu aşağıdaki “MEB senaryoları” dosyasında.</p></div>'''
+    if g in ZENGIN:
+        Z = ZENGIN[g]
+        dugme = ''.join(f'<a class="un-sen" href="{SEN_KOK}{z["slug"]}.pdf" data-k="{z["k"]}" role="button" aria-pressed="false"><b>Senaryo {z["k"]}</b><span>{z["soru"]} soru · 100 puan</span><i>Seç →</i></a>' for z in Z)
+        panel = ''.join(f'''<div class="un-szk" data-k="{z["k"]}" hidden><p class="un-tag">{g}. SINIF · SENARYO {z["k"]}</p><h4>Senaryo {z["k"]} Dosyası</h4>
+<p>Bu senaryoda hangi öğrenme çıktısından kaç soru geldiği, her çıktı için kısa not ve mini örnek, aynı dağılımda iki ayrı yazılı provası ve adım adım çözümleri.</p>
+<ul class="un-say"><li><b>{z["cikti"]}</b> öğrenme çıktısı notu</li><li><b>2</b> yazılı provası</li><li><b>{2 * z["soru"]}</b> çözümlü soru</li><li><b>{z["sayfa"]}</b> sayfa</li></ul>
+<a class="button un-ana" href="{SEN_KOK}{z["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{z["k"]}">Senaryo {z["k"]} Dosyasını indir (PDF) ↓</a></div>''' for z in Z)
+        sg = f'''<a class="un-sg" href="{SG_KOK}{g}-sinif-fizik-2-yazili-son-gece.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="songece_{g}"><span><b>Son Gece Kâğıdı</b><em>Bütün formüller, tablolar ve en çok puan kaçıran hatalar tek sayfada. Her senaryo için geçerli.</em></span><i>Tek sayfa · PDF ↓</i></a>''' if SONGECE[g] else ''
+        senblok = f'''<div class="un-blok" data-sz><h3>Senaryonu seç, dosyanı al</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulunun seçtiği senaryoya dokun: o senaryoda neyin çıkacağını gör, aynı soru dağılımında iki yazılı provası çöz.</p>
+<div class="un-senler">{dugme}</div><div class="un-szp">{panel}</div>{sg}
+<p class="un-kucuk">Senaryonu bilmiyorsan fizik öğretmenine sor. Dağılım tablosu aşağıdaki “MEB senaryoları” dosyasında.</p></div>'''
     satir = ''.join(f'<li><span class="un-no">#{a["no"]}</span><span class="un-ad">{e(a["baslik"])}</span><span class="un-sf">{a["sayfa"]} sayfa</span><a href="/notlar/{a["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="arsiv_{g}_{a["no"]}">İndir ↓</a></li>' for a in digerleri)
     ek = ''.join(f'<a class="un-ek" href="{u}" download data-bfy-event="free_pdf_download"><b>{e(b)}</b><span>{e(t)}</span><i>{s} · PDF ↓</i></a>' for b, t, u, s in EK[g])
     return f'''<section class="un-s" id="sinif-{g}" data-g="{g}" style="--rk:{RENK[g]};--ra:{ACIK[g]}" aria-labelledby="h{g}">
@@ -60,8 +90,7 @@ def sinif(g):
 <ul class="un-say"><li><b>{D["konu"]}</b> konu özeti</li><li><b>{D["kart"]}</b> kavram kartı</li><li><b>{D["cozumlu"]}</b> çözümlü soru</li><li><b>{D["sayfa"]}</b> sayfa</li></ul>
 <p class="un-konu">{" · ".join(e(k) for k in D["konular"])}</p>
 <a class="button un-ana" href="/ucretsiz/{g}-sinif-fizik-2-yazili-dosyasi.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="dosya_{g}">Dosyayı indir (PDF) ↓</a><span class="un-not">Ücretsiz. Üyelik ya da e-posta gerekmez.</span></div></article>
-<div class="un-blok"><h3>Senaryona göre çalışma soruları</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulun hangisini seçtiyse o kâğıdı indir: hangi öğrenme çıktısından kaç soru varsa kâğıtta da o kadar soru var. Çözümler ve puanlama içinde.</p>
-<div class="un-senler">{sen}</div><p class="un-kucuk">Senaryonu bilmiyorsan fizik öğretmenine sor. Dağılım tablosu aşağıdaki “MEB senaryoları” dosyasında.</p></div>
+{senblok}
 <div class="un-blok"><h3>Haftalık notlar</h3><p>Her {GUN[g]} yeni not: konu özeti, sık yapılan 5 hata, 2 çözümlü örnek, 10 soru ve çözümleri.</p>
 {KART[g]}
 <ul class="un-liste">{satir}</ul>
@@ -110,6 +139,17 @@ CSS = '''
 .un-sen:hover,.un-uc a:hover,.un-ek:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,63,54,.09)}
 .un-sen b{font-size:1.05rem}.un-sen span{font-size:.82rem;color:var(--muted)}.un-sen i{font-style:normal;font-weight:800;font-size:.84rem;color:var(--rk);margin-top:8px}
 .un-kucuk{font-size:.86rem!important;margin-top:10px!important}
+.un-sen[aria-pressed="true"]{background:var(--ra);border-color:var(--rk);box-shadow:0 8px 20px rgba(23,63,54,.09)}
+.un-szp{margin-top:12px}
+.un-szk{background:var(--white);border:1.5px solid var(--rk);border-radius:18px;padding:22px 24px 24px}
+.un-szk h4{font-size:1.5rem;margin:2px 0 8px;line-height:1.2}
+.un-szk>p{color:var(--muted);margin:0 0 12px;max-width:720px;line-height:1.6}
+.un-szk .un-ana{margin-top:14px}
+.un-szk .un-say{max-width:620px;margin:0}.un-szk .un-say li{background:var(--ra);border-color:transparent;color:var(--muted)}.un-szk .un-say b{color:var(--rk)}
+.un-sg{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none}
+.un-sg span{display:flex;flex-direction:column;gap:3px}.un-sg b{font-size:1.1rem}.un-sg em{font-style:normal;font-size:.9rem;color:rgba(255,255,255,.82);line-height:1.45}
+.un-sg i{font-style:normal;font-weight:800;font-size:.9rem;color:var(--gold,#f1ca75);white-space:nowrap}
+@media(max-width:640px){.un-sg{flex-direction:column;align-items:flex-start}.un-szk{padding:18px 16px 20px}.un-szk h4{font-size:1.3rem}}
 .un-uc,.un-ekler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .un-uc a,.un-ek{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,box-shadow .15s}
 .un-uc b,.un-ek b{font-size:1.02rem;line-height:1.3}.un-uc span,.un-ek span{font-size:.88rem;color:var(--muted);line-height:1.5}
@@ -156,7 +196,12 @@ if(kaydir){var t=d.getElementById('sinif-'+g);if(t)t.scrollIntoView({behavior:'s
 var h=(location.hash.match(/sinif-(9|10|11)/)||[])[1],k=null;try{k=localStorage.getItem('bfy-sinif')}catch(e){}
 sec(h||(/^(9|10|11)$/.test(k||'')?k:'9'),!!h);
 b.forEach(function(x){x.addEventListener('click',function(){var g=x.getAttribute('data-g');sec(g,true);if(history.replaceState)history.replaceState(null,'','#sinif-'+g)})});
-window.addEventListener('hashchange',function(){var m=location.hash.match(/sinif-(9|10|11)/);if(m)sec(m[1],true)});})();'''
+window.addEventListener('hashchange',function(){var m=location.hash.match(/sinif-(9|10|11)/);if(m)sec(m[1],true)});
+[].slice.call(d.querySelectorAll('[data-sz]')).forEach(function(z){var dg=[].slice.call(z.querySelectorAll('.un-sen')),pn=[].slice.call(z.querySelectorAll('.un-szk'));
+dg.forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var k=a.getAttribute('data-k'),hedef=null;dg.forEach(function(x){x.setAttribute('aria-pressed',x===a?'true':'false')});
+pn.forEach(function(p){var ac=p.getAttribute('data-k')===k;p.hidden=!ac;if(ac)hedef=p});
+if(hedef&&hedef.scrollIntoView){var r=hedef.getBoundingClientRect();if(r.bottom>window.innerHeight||r.top<0)hedef.scrollIntoView({behavior:'smooth',block:'nearest'})}
+try{if(window.BFY&&window.BFY.track)window.BFY.track('senaryo_sec')}catch(e){}})})});})();'''
 
 toplam = len(A)
 sayfa = f'''<!DOCTYPE html>
@@ -208,6 +253,11 @@ sayfa = f'''<!DOCTYPE html>
 {TKJS}
 <script>{JS}</script>
 </body></html>'''
+if ONIZ:
+    sayfa = sayfa.replace('<link rel="canonical" href="https://benfizikyapamiyorum.com/ucretsiz/pdf">\n', '').replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex,nofollow">')
+    open(os.path.join(KOK, 'onizleme', 'ucretsiz-pdf.html'), 'w', encoding='utf-8').write(sayfa)
+    print('yazıldı: onizleme/ucretsiz-pdf.html · zengin sınıflar:', sorted(ZENGIN))
+    sys.exit(0)
 open(HEDEF, 'w', encoding='utf-8').write(sayfa)
 yon = '''<!DOCTYPE html>
 <html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">

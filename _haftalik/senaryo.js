@@ -233,6 +233,23 @@ table.dg td:nth-child(3),table.dg td:nth-child(4),table.dg th:nth-child(3),table
 .b2 .u{font-size:7.8pt;font-weight:800;letter-spacing:.16em;color:#c9d2ff}.b2 h2{font-size:18pt;font-weight:800;margin:3px 0}.b2 p{color:#e4e8ff;font-size:9.8pt}
 .dip{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#1d2b53;color:#fff;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:9.4pt;break-inside:avoid;text-decoration:none}
 .dip b{color:#fcd34d}
+.icd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px;font-size:8.8pt;font-weight:700;color:var(--ink2)}
+.icd span{border:1.2px solid var(--line);border-radius:8px;padding:5px 8px;display:flex;gap:6px;align-items:center}
+.icd b{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:5px;background:var(--rozet);color:#fff;font-size:8.4pt}
+.pn{border:1.5px solid #1d2b53;border-radius:11px;padding:9px 14px;margin:9px 0;break-inside:avoid}
+.pn .et{font-size:7.8pt;font-weight:800;letter-spacing:.14em;color:#1d2b53;margin-bottom:2px}
+.pn ol{margin:4px 0 0 18px}.pn li{margin:2px 0}
+h2.bb{display:flex;align-items:center;gap:9px;font-size:15pt;font-weight:800;margin:14px 0 2px;break-after:avoid}
+h2.bb span{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:6px;background:var(--rozet);color:#fff;font-size:10.5pt}
+.bba{color:var(--ink2);font-size:9.6pt;margin-bottom:6px;break-after:avoid}
+.ck{border:1.5px solid var(--line);border-radius:11px;padding:9px 14px 10px;margin:9px 0;break-inside:avoid}
+.ckh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}
+.ckh b{font-size:8pt;letter-spacing:.1em;color:var(--koyu);font-weight:800;white-space:nowrap}
+.ckh h3{font-size:12pt;font-weight:800;flex:1}.ckh i{font-style:normal;font-weight:800;font-size:9pt;background:var(--acik);color:var(--koyu);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ck .nasil{background:var(--acik);border-radius:7px;padding:5px 9px;margin:4px 0}
+.ck ul{margin:3px 0 3px 17px}.ck li{margin:1.5px 0}
+.ck .mini{border-left:3px solid var(--rozet);padding:2px 0 2px 10px;margin:6px 0}.ck .mini p{margin:1.5px 0}.ck .mc{color:#14532d}
+.ck .kacir{background:#fdecec;border-radius:7px;padding:5px 9px;margin-top:5px;font-size:9.6pt}.ck .kacir>b{color:#c0262d;font-size:7.8pt;letter-spacing:.12em;text-transform:uppercase}
 `;
 const dagit = (toplam, w) => { const s = w.reduce((a, b) => a + b, 0); const r = w.map(x => Math.round(toplam * x / s)); let f = toplam - r.reduce((a, b) => a + b, 0); const sira = w.map((x, i) => i).sort((a, b) => w[b] - w[a]); const tek = w.filter(x => x === w[sira[0]]).length === 1; for (let i = 0; f !== 0; i++) { r[sira[tek ? 0 : i % r.length]] += Math.sign(f); f -= Math.sign(f); } return r; };
 const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: [15, 15, 15, 15, 10, 10, 10, 10] };
@@ -255,46 +272,90 @@ const PUAN = { 6: [20, 20, 15, 15, 15, 15], 7: [15, 15, 15, 15, 15, 15, 10], 8: 
   const EK = require('./banka-ek')({ kare, grafik, tablo, C });
   Object.entries(EK[G]).forEach(([kod, l]) => { BANK[kod] = (BANK[kod] || []).concat(l); });
   const kul = {}; // senaryolar arasında soru tekrarı olmasın: her soru bir kez kullanılır
+  // Senaryo Dosyası (zengin sürüm): 2. prova bankası (banka-b.js) ve öğrenme çıktısı notları (cikti-not.js) varsa
+  const BANKB = require('./banka-b')({ kare, grafik, tablo, C })[G] || null;
+  const NOT = require('./cikti-not')[G] || null;
+  const ZENGIN = !!(BANKB && NOT);
+  const kulB = {};
 
   const harf = 'abcdefg';
   const meta = [];
   for (let k = 1; k <= SEN[G].length; k++) {
     const S = SEN[G][k - 1];
-    const liste = [];
-    Object.keys(CIKTI[G]).forEach(kod => { for (let j = 0; j < (S[kod] || 0); j++) { const n = kul[kod] = (kul[kod] || 0) + 1; if (!BANK[kod] || !BANK[kod][n - 1]) throw new Error('bankada soru yok: ' + kod + ' #' + n); liste.push({ kod, q: BANK[kod][n - 1] }); } });
-    const n = liste.length, puanlar = PUAN[n];
-    if (!puanlar) throw new Error('puan dağılımı yok: ' + n);
-    const sira = liste.map((x, i) => i).sort((a, c) => liste[c].q.p - liste[a].q.p || a - c);
-    sira.forEach((idx, r) => { liste[idx].puan = puanlar[r]; });
-    if (liste.reduce((a, x) => a + x.puan, 0) !== 100) throw new Error('toplam 100 değil');
-    liste.forEach(x => { x.pp = dagit(x.puan, x.q.hazir ? x.q.w : x.q.s.map(s => s[2])); });
+    const sec = (banka, sayac, ad) => { const l = []; Object.keys(CIKTI[G]).forEach(kod => { for (let j = 0; j < (S[kod] || 0); j++) { const n = sayac[kod] = (sayac[kod] || 0) + 1; if (!banka[kod] || !banka[kod][n - 1]) throw new Error(ad + ' bankasında soru yok: ' + kod + ' #' + n); l.push({ kod, q: banka[kod][n - 1] }); } }); return l; };
+    const puanla = (l) => {
+      const puanlar = PUAN[l.length];
+      if (!puanlar) throw new Error('puan dağılımı yok: ' + l.length);
+      const sira = l.map((x, i) => i).sort((a, c) => l[c].q.p - l[a].q.p || a - c);
+      sira.forEach((idx, r) => { l[idx].puan = puanlar[r]; });
+      if (l.reduce((a, x) => a + x.puan, 0) !== 100) throw new Error('toplam 100 değil');
+      l.forEach(x => { x.pp = dagit(x.puan, x.q.hazir ? x.q.w : x.q.s.map(s => s[2])); });
+      return l;
+    };
+    const liste = puanla(sec(BANK, kul, 'A'));
+    const listeB = ZENGIN ? puanla(sec(BANKB, kulB, 'B')) : null;
+    const n = liste.length;
     const no = (i, j) => `${i + 1}.${j + 1}`;
     const madde = (h, i) => h.replace(/<strong>([a-g])\)<\/strong>/g, (m, c) => `<strong>${no(i, harf.indexOf(c))}</strong>`);
     const rub = (x, i) => 'Puanlama: ' + x.pp.map((p, j) => `${no(i, j)}: ${p} puan`).join(', ') + '.';
     const soruHTML = (x, i) => `<div class="sq${i === 0 ? ' ilk' : ''}"><div class="h"><b class="n">SORU ${i + 1}</b><h3>${x.q.b}</h3><u>FİZ.${x.kod}</u><i>${x.puan} puan</i></div>${x.q.hazir ? madde(x.q.govde, i) : `<p>${x.q.g}</p>${x.q.sekil ? `<div class="sek"><figure>${x.q.sekil()}</figure></div>` : ''}${x.q.s.map((s, j) => `<p><b>${no(i, j)}</b> ${s[0]} <span style="color:var(--ink2);font-size:8.6pt">(${x.pp[j]} puan)</span></p>`).join('')}`}<div class="alan"></div></div>`;
     const cozHTML = (x, i) => `<div class="sq c"><div class="h"><b class="n">ÇÖZÜM ${i + 1}</b><h3>${x.q.b}</h3><i>${x.puan} puan</i></div>${x.q.hazir ? madde(x.q.cozum, i) : x.q.s.map((s, j) => `<p><b>${no(i, j)}</b> ${s[1]}</p>${s[3] ? `<div class="sek"><figure>${s[3]()}</figure></div>` : ''}`).join('')}<div class="rb">${rub(x, i)}</div></div>`;
     const slug = `${G}-sinif-fizik-2-yazili-senaryo-${k}`;
-    const html = L.head(`${G}. Sınıf Fizik 1. Dönem 2. Yazılı Senaryo ${k} Çalışma Soruları`, R, CSS) + `
+    const kodlar = Object.keys(CIKTI[G]).filter(kod => S[kod]);
+    const BASLIK = ZENGIN ? `${G}. Sınıf Fizik 1. Dönem 2. Yazılı Senaryo ${k} Dosyası` : `${G}. Sınıf Fizik 1. Dönem 2. Yazılı Senaryo ${k} Çalışma Soruları`;
+    const harita = `<table class="dg"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Senaryo ${k}’de soru</th><th>${ZENGIN ? 'Provalarda' : 'Bu kâğıtta'}</th></tr>
+${kodlar.map(kod => `<tr><td>FİZ.${kod}</td><td>${CIKTI[G][kod]}</td><td>${S[kod]}</td><td>${liste.map((x, i) => x.kod === kod ? i + 1 : 0).filter(Boolean).map(i => i + '. soru').join(', ')}</td></tr>`).join('')}
+<tr><td></td><td><b>Toplam</b></td><td><b>${n}</b></td><td><b>100 puan</b></td></tr></table>`;
+    const dip = `<a class="dip" href="https://benfizikyapamiyorum.com/ucretsiz/?utm_source=senaryo&utm_medium=pdf#sinif-${G}"><span>Takıldığın konu mu var? Kısa notlar ve kavram kartları <b>${G}. sınıf 2. Yazılı Dosyası</b>’nda, ücretsiz.</span><span style="white-space:nowrap"><b>benfizikyapamiyorum.com/ucretsiz</b></span></a>
+<p style="font-size:7.8pt;color:#6b7590;margin-top:8px">Kapsam kaynağı: MEB 2026-2027 ${G}. sınıf fizik konu-soru dağılım tablosu, 1. dönem 2. ortak yazılı, ${k}. senaryo. Sorular Ben Fizik Yapamıyorum için özgün hazırlanmıştır. Bu çalışma resmî sınav sorusu değildir.</p>`;
+    const cozBant = (et) => `<div class="b2"><div class="u">SENARYO ${k} · ${et}</div><h2>Adım adım çözümler ve puanlama</h2><p>Kendi çözümünü satır satır karşılaştır. Tam puan: doğru bağıntı, doğru işlem, doğru sonuç ve birim. Bağıntı ve işlem doğru, sonuç yanlışsa o maddenin yarısı. Birim ya da yön eksikse 1 puan düşülür.</p></div>`;
+    const kart = (kod) => { const c = NOT[kod]; if (!c) throw new Error('çıktı notu yok: ' + kod); return `<div class="ck"><div class="ckh"><b>FİZ.${kod}</b><h3>${CIKTI[G][kod]}</h3><i>${S[kod]} soru</i></div>
+<p class="nasil"><b>Nasıl soru gelir?</b> ${c.n}</p>
+<ul class="oz">${c.o.map(x => `<li>${x}</li>`).join('')}</ul>
+<div class="mini"><p><b>Mini örnek.</b> ${c.e[0]}</p><p class="mc"><b>Çözüm.</b> ${c.e[1]}</p></div>
+<div class="kacir"><b>Puan burada gider</b><ul>${c.p.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`; };
+    const html = L.head(BASLIK, R, CSS) + (ZENGIN ? `
+<div class="kap"><div class="ust"><span>${G}. SINIF FİZİK · 1. DÖNEM 2. YAZILI · 2026–2027</span><span>@benfizikyapamiyorum</span></div>
+<h1>Senaryo ${k}<br><em>Dosyası</em></h1>
+<p>MEB konu-soru dağılım tablosundaki ${k}. senaryoya göre hazırlandı. Önce her öğrenme çıktısından nasıl soru geldiğini gör, sonra aynı dağılımda iki ayrı yazılı provası çöz.</p>
+<div class="say"><div><b>${kodlar.length}</b><span>öğrenme çıktısı notu</span></div><div><b>2</b><span>yazılı provası</span></div><div><b>${2 * n}</b><span>çözümlü soru</span></div></div></div>
+<div class="icd"><span><b>1</b> Bu senaryoda ne çıkar?</span><span><b>2</b> 1. Prova</span><span><b>3</b> 2. Prova</span><span><b>4</b> Çözümler ve puanlama</span></div>
+${harita}
+${L.kutu('sari', 'Önce bunu kontrol et', `Okulunun hangi senaryoyu seçtiğini fizik öğretmenine sor. Okulun başka bir senaryo seçtiyse ${G}. sınıfın beş senaryosunun dosyaları da sitede: <b>benfizikyapamiyorum.com/ucretsiz</b>.`)}
+<div class="pn"><div class="et">AÇIK UÇLU SORUDA PUAN NEREDE GİDER?</div><p>Açık uçlu soruda puan yalnızca sonuca verilmez, adım adım verilir. Her maddede şu dördünü yaz:</p>
+<ol><li><b>Bağıntı ya da kural.</b> Hangi bilgiyi kullandığını yaz. Yazmazsan sonuç yanlış çıktığında o maddeden puan alamazsın.</li><li><b>İşlem.</b> Sayıları yerine koy, ara adımı göster.</li><li><b>Sonuç ve birim.</b> Birimsiz sonuç eksik sayılır.</li><li><b>Yön ya da gerekçe.</b> Vektörel nicelikte yönü, “nedenini yazınız” denen yerde gerekçeyi yaz.</li></ol></div>
+<h2 class="bb"><span>1</span>Bu senaryoda ne çıkar?</h2>
+<p class="bba">Senaryo ${k}’deki ${kodlar.length} öğrenme çıktısının her biri için: sorunun nasıl geldiği, bilmen gereken kısa not, bir mini örnek ve en sık puan kaçıran hatalar.</p>
+${kodlar.map(kart).join('\n')}
+<div class="b2"><div class="u">SENARYO ${k} · 1. PROVA</div><h2>1. Prova: ${n} soru, 100 puan, 40 dakika</h2><p>Yazılıdaki gibi çöz: süre tut, notlara bakma. Çözümlere iki provayı da bitirince bak.</p></div>
+<div class="ad"><span>Ad Soyad:</span><span>Sınıf / No:</span><span>Puan:</span></div>
+${liste.map(soruHTML).join('\n')}
+<div class="b2"><div class="u">SENARYO ${k} · 2. PROVA</div><h2>2. Prova: aynı dağılım, yeni sorular</h2><p>1. provada kaçırdığın puanları burada geri al. Soru dağılımı aynı, soruların hepsi farklı. Süre yine 40 dakika.</p></div>
+<div class="ad"><span>Ad Soyad:</span><span>Sınıf / No:</span><span>Puan:</span></div>
+${listeB.map(soruHTML).join('\n')}
+${cozBant('1. PROVA ÇÖZÜMLERİ')}
+${liste.map(cozHTML).join('\n')}
+${cozBant('2. PROVA ÇÖZÜMLERİ')}
+${listeB.map(cozHTML).join('\n')}
+${dip}
+</body></html>` : `
 <div class="kap"><div class="ust"><span>${G}. SINIF FİZİK · 1. DÖNEM 2. YAZILI · 2026–2027</span><span>@benfizikyapamiyorum</span></div>
 <h1>Senaryo ${k}<br><em>Çalışma Soruları</em></h1>
 <p>MEB konu-soru dağılım tablosundaki ${k}. senaryoya göre hazırlandı: hangi öğrenme çıktısından kaç soru varsa bu kâğıtta da o kadar soru var.</p>
 <div class="say"><div><b>${n}</b><span>açık uçlu soru</span></div><div><b>100</b><span>puan</span></div><div><b>40 dk</b><span>önerilen süre</span></div></div></div>
 <div class="ad"><span>Ad Soyad:</span><span>Sınıf / No:</span><span>Puan:</span></div>
-<table class="dg"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Senaryo ${k}’de soru</th><th>Bu kâğıtta</th></tr>
-${Object.keys(CIKTI[G]).filter(kod => S[kod]).map(kod => `<tr><td>FİZ.${kod}</td><td>${CIKTI[G][kod]}</td><td>${S[kod]}</td><td>${liste.map((x, i) => x.kod === kod ? i + 1 : 0).filter(Boolean).map(i => i + '. soru').join(', ')}</td></tr>`).join('')}
-<tr><td></td><td><b>Toplam</b></td><td><b>${n}</b></td><td><b>100 puan</b></td></tr></table>
+${harita}
 ${L.kutu('sari', 'Önce bunu kontrol et', `Okulunun hangi senaryoyu seçtiğini fizik öğretmenine sor. Okulun başka bir senaryo seçtiyse ${G}. sınıfın beş senaryosunun çalışma soruları da sitede: <b>benfizikyapamiyorum.com/ucretsiz</b>. Soruları yazılıdaki gibi çöz: bağıntıyı, işlemi, birimi ve gerekiyorsa yönü yaz. Çözümlere bütün soruları bitirince bak.`)}
 ${liste.map(soruHTML).join('\n')}
-<div class="b2"><div class="u">SENARYO ${k} · ÇÖZÜMLER</div><h2>Adım adım çözümler ve puanlama</h2><p>Kendi çözümünü satır satır karşılaştır. Tam puan: doğru bağıntı, doğru işlem, doğru sonuç ve birim. Bağıntı ve işlem doğru, sonuç yanlışsa o maddenin yarısı. Birim ya da yön eksikse 1 puan düşülür.</p></div>
+${cozBant('ÇÖZÜMLER')}
 ${liste.map(cozHTML).join('\n')}
-<a class="dip" href="https://benfizikyapamiyorum.com/ucretsiz/?utm_source=senaryo&utm_medium=pdf#sinif-${G}"><span>Takıldığın konu mu var? Kısa notlar ve kavram kartları <b>${G}. sınıf 2. Yazılı Dosyası</b>’nda, ücretsiz.</span><span style="white-space:nowrap"><b>benfizikyapamiyorum.com/ucretsiz</b></span></a>
-<p style="font-size:7.8pt;color:#6b7590;margin-top:8px">Kapsam kaynağı: MEB 2026-2027 ${G}. sınıf fizik konu-soru dağılım tablosu, 1. dönem 2. ortak yazılı, ${k}. senaryo. Sorular Ben Fizik Yapamıyorum için özgün hazırlanmıştır. Bu çalışma resmî sınav sorusu değildir.</p>
-</body></html>`;
+${dip}
+</body></html>`);
     const hp = path.join(out, slug + '.html');
     fs.writeFileSync(hp, html.replace(/font-family="[^"]*"/g, m => /Source Sans/.test(m) ? m : `font-family="Source Sans 3, sans-serif"`));
     await pg.goto('file://' + hp, { waitUntil: 'networkidle' });
     await pg.evaluate('document.fonts.ready');
-    const HEAD = `<div style="width:100%;font-family:Arial,sans-serif;font-size:7.4pt;font-weight:700;color:${R.ana};padding:0 14mm;display:flex;justify-content:space-between;letter-spacing:.05em"><span>BEN FİZİK YAPAMIYORUM</span><span>${G}. SINIF · 2. YAZILI · SENARYO ${k} ÇALIŞMA SORULARI</span></div>`;
+    const HEAD = `<div style="width:100%;font-family:Arial,sans-serif;font-size:7.4pt;font-weight:700;color:${R.ana};padding:0 14mm;display:flex;justify-content:space-between;letter-spacing:.05em"><span>BEN FİZİK YAPAMIYORUM</span><span>${G}. SINIF · 2. YAZILI · SENARYO ${k} ${ZENGIN ? 'DOSYASI' : 'ÇALIŞMA SORULARI'}</span></div>`;
     const FOOT = `<div style="width:100%;font-family:Arial,sans-serif;font-size:7.2pt;color:#6b7590;padding:0 14mm;display:flex;justify-content:space-between"><span>Ben Fizik Yapamıyorum | Timur Hoca</span><span>benfizikyapamiyorum.com/ucretsiz</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
     await pg.pdf({ path: path.join(out, 'on.pdf'), preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true, headerTemplate: HEAD, footerTemplate: FOOT });
     if (k === 1) { fs.writeFileSync(path.join(out, 'promo.html'), await promoHTML({ sinif: G, yazili: true, yaziliNo: 2 }, SITE)); await pg.goto('file://' + path.join(out, 'promo.html'), { waitUntil: 'networkidle' }); await pg.evaluate('document.fonts.ready'); await pg.pdf({ path: path.join(out, 'promo.pdf'), preferCSSPageSize: true, printBackground: true }); }
@@ -308,12 +369,18 @@ for f in sys.argv[1:3]:
 w.add_metadata({'/Title': sys.argv[4], '/Author': 'Timur Yıldırım · Ben Fizik Yapamıyorum'})
 w.compress_identical_objects()
 w.write(sys.argv[3])
-`, path.join(out, 'on.pdf'), path.join(out, 'promo.pdf'), pdf, `${G}. Sınıf Fizik 1. Dönem 2. Yazılı Senaryo ${k} Çalışma Soruları`]);
+`, path.join(out, 'on.pdf'), path.join(out, 'promo.pdf'), pdf, BASLIK]);
     const sayfa = parseInt(execFileSync('pdfinfo', [pdf]).toString().match(/Pages:\s+(\d+)/)[1]);
-    meta.push({ k, slug, soru: n, sayfa: sayfa - 1, konular: Object.keys(S).map(kod => CIKTI[G][kod]) });
+    meta.push({ k, slug, soru: n, zengin: ZENGIN, cikti: kodlar.length, sayfa: sayfa - 1, konular: Object.keys(S).map(kod => CIKTI[G][kod]) });
     console.log('OK', slug, 'soru', n, 'sayfa', sayfa, liste.map(x => x.kod + ':' + x.puan).join(' '));
   }
+  if (ZENGIN) Object.keys(BANKB).forEach(kod => { if ((kulB[kod] || 0) !== BANKB[kod].length) console.log('UYARI kullanılmayan B sorusu', kod, kulB[kod] || 0, '/', BANKB[kod].length); });
   Object.keys(BANK).forEach(kod => { if ((kul[kod] || 0) !== BANK[kod].length) console.log('UYARI kullanılmayan soru', kod, kul[kod] || 0, '/', BANK[kod].length); });
   await b.close();
   fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify({ sinif: G, senaryolar: meta }, null, 1));
+  if (ZENGIN) { // site sayfası (araclar/ucretsiz/uret.py) bu dosyayı okur; "yayinda" bayrağı yayın anında elle true yapılır ve korunur
+    const mp = path.join(SITE, 'araclar', 'ucretsiz', `senaryo-${G}.json`);
+    let yayinda = false; try { yayinda = !!JSON.parse(fs.readFileSync(mp, 'utf8')).yayinda; } catch (e) { }
+    fs.writeFileSync(mp, JSON.stringify({ sinif: G, yayinda, senaryolar: meta.map(({ k, slug, soru, cikti, sayfa }) => ({ k, slug, soru, cikti, sayfa })) }, null, 1) + '\n');
+  }
 })();
