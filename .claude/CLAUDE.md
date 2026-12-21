@@ -255,7 +255,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - **Senaryo Dosyası:** her senaryo PDF'i artık çıktı notları ("nasıl soru gelir", mini örnek, puan kaçıran hatalar) + 1. prova (eski sorular) + 2. prova (tekrar etmeyen yeni sorular) + çözümler. Dosya adları aynı kalır (`…-2-yazili-senaryo-<k>.pdf`).
 - **Kaynak:** `_haftalik/senaryo.js` (üretici), `_haftalik/banka-b.js` (2. prova bankası), `_haftalik/cikti-not.js` (çıktı notları), `_haftalik/songece.js` (tek sayfalık Son Gece Kâğıdı). `node senaryo.js 9`, `node songece.js 9`.
 - **Sayfa:** `araclar/ucretsiz/uret.py --onizleme` → `onizleme/ucretsiz-pdf.html` ("Senaryonu seç, dosyanı al"). Canlıda bir sınıf ancak `araclar/ucretsiz/senaryo-<s>.json` içinde `"yayinda": true` ise zengin görünür.
-- **Durum:** 9. sınıf önizlemede (`onizleme/senaryo/`), Timur'un onayı bekleniyor. 10 ve 11. sınıf için banka-b.js ve cikti-not.js içerikleri henüz yazılmadı (36 + 37 yeni soru).
+- **Durum (21 Aralık gece):** 9, 10 ve 11. sınıf önizlemede (`onizleme/senaryo/`: 15 Senaryo Dosyası + 3 Son Gece Kâğıdı; 108 yeni soru `banka-b.js`, `banka-b10.js`, `banka-b11.js`). Timur'un "yayınla" onayı bekleniyor.
 - **Yayın adımı (Timur "yayınla" deyince):** `onizleme/senaryo/` içindeki PDF'leri `ucretsiz/senaryo/` (son gece kâğıdını `ucretsiz/`) altına taşı, json'da `yayinda: true` yap, `analytics.js` izin listesine `senaryo_sec` ekle, `python3 araclar/ucretsiz/uret.py` çalıştır.
 
 ## İlk yapılacaklar

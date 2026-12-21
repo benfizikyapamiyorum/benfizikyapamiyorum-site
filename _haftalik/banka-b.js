@@ -14,7 +14,12 @@ module.exports = ({ kare, grafik, tablo, C }) => {
     b += txt(X(max) + 58, y + 25, birim, { size: 13, w: 600, c: '#475569', a: 'end' });
     return svg(b, W + 44, 100, 112);
   };
+  const g2 = (o) => grafik(Object.assign({ tmax: 10, dt: 2, sx: 30, width: 92 }, o));
+  const ctx = { kare, grafik, g2, tablo, C, svg, ok, txt, dogru };
+  const ek = (g) => { try { return require('./banka-b' + g)(ctx); } catch (e) { if (e.code === 'MODULE_NOT_FOUND' && /banka-b\d+/.test(e.message)) return undefined; throw e; } };
   return {
+    10: ek(10),
+    11: ek(11),
     9: {
       '9.1.2': [
         { b: 'Futbol maçındaki fizik', p: 1, g: 'Bir futbol maçında gözlenen aşağıdaki olayların her birinin fizik biliminin en çok hangi alt dalıyla ilgili olduğunu yazınız.', s: [
