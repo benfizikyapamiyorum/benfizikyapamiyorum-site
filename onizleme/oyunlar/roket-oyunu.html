@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<base href="/"><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Roket İnişi — Yerçekimi Oyunu (Fizik) | Ben Fizik Yapamıyorum</title>
+<meta name="description" content="Roketi farklı gezegenlere (Ay, Mars, Dünya, Jüpiter) güvenle indir. Gerçek yerçekimi fiziğiyle interaktif fizik oyunu — itki, yakıt, hız kontrolü. Ben Fizik Yapamıyorum.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ben Fizik Yapamıyorum">
+<meta property="og:title" content="Roket İnişi — Yerçekimi Fizik Oyunu">
+<meta property="og:description" content="Ay, Mars, Dünya, Jüpiter — her gezegenin yerçekimini hisset, roketi güvenle indir.">
+<meta property="og:url" content="https://benfizikyapamiyorum.com/roket-oyunu.html">
+<meta property="og:image" content="https://benfizikyapamiyorum.com/og-image.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{ --space1:#0a1030; --space2:#1b1040; --accent:#f2c66a; --good:#46d39a; --bad:#ff5d5d; --ink:#eaf0ff; }
+  .game-shell{max-width:980px;margin:0 auto;padding:0 14px;}
+  .game-head{text-align:center;margin:18px 0 10px}
+  .game-head h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px}
+  .game-head p{color:#7c7a86;margin:0;font-size:15px}
+  .stage-wrap{position:relative;width:100%;max-width:880px;margin:0 auto;border-radius:18px;overflow:hidden;
+    box-shadow:0 24px 70px rgba(10,16,48,.45);border:1px solid rgba(255,255,255,.08);background:#070b22;}
+  canvas#game{display:block;width:100%;height:auto;touch-action:none;}
+  #g3d{touch-action:none;}
+  #stage.stage-fs #g3d, #stage:fullscreen #g3d{position:fixed!important;inset:0;width:100vw!important;height:100vh!important}
+  /* HUD */
+  .hud{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;justify-content:space-between;
+    padding:12px 14px;pointer-events:none;font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+  .hud .panel{background:rgba(8,12,34,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5;min-width:96px}
+  .hud .panel b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9fb0d8;font-weight:700}
+  .hud .big{font-size:18px;font-weight:800}
+  .fuel-bar{height:7px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:5px;overflow:hidden}
+  .fuel-fill{height:100%;width:100%;background:linear-gradient(90deg,#46d39a,#f2c66a);transition:width .08s linear}
+  /* overlays */
+  .ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    text-align:center;background:rgba(6,10,28,.72);backdrop-filter:blur(4px);color:var(--ink);padding:24px;z-index:5;overflow:auto;gap:2px}
+  .ovl.hidden{display:none}
+  .ovl h2{font-size:clamp(26px,5vw,42px);margin:0 0 6px}
+  .ovl p{margin:4px 0;color:#cdd6ea;max-width:440px}
+  .ovl .stat{font-size:15px;margin:10px 0}
+  .planets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+  .planet-btn{cursor:pointer;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);
+    color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;min-width:92px;transition:.15s}
+  .planet-btn .g{display:block;font-size:11px;color:#9fb0d8;font-weight:600;margin-top:2px}
+  .planet-btn.sel{border-color:var(--accent);background:rgba(242,198,106,.16);box-shadow:0 0 0 3px rgba(242,198,106,.18)}
+  .planet-btn.done{border-color:var(--good)}
+  .btn-play{margin-top:8px;background:var(--accent);color:#10142b;border:none;border-radius:12px;
+    padding:14px 30px;font-weight:800;font-size:17px;cursor:pointer}
+  .btn-play.alt{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+  /* touch controls */
+  .touch{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:14px;z-index:4;
+    pointer-events:none}
+  .touch .side{display:flex;gap:12px}
+  .tbtn{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;
+    user-select:none;-webkit-user-select:none;backdrop-filter:blur(4px)}
+  .tbtn:active{background:rgba(242,198,106,.35)}
+  .tbtn.thrust{width:80px;height:80px;font-size:30px}
+  .topbtns{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:8px}
+  .hud .panel span:not(.big){display:block}
+  .mini{pointer-events:auto;cursor:pointer;background:rgba(8,12,34,.55);border:1px solid rgba(255,255,255,.15);
+    color:#cdd6ea;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700}
+  .hint{text-align:center;color:#7c7a86;font-size:13px;margin:12px auto;max-width:620px;line-height:1.6}
+  .hint kbd{background:#eee;border-radius:5px;padding:1px 7px;font-size:12px;color:#222;border:1px solid #ccc}
+  .bopt{cursor:pointer;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);color:#eaf0ff;border-radius:10px;padding:9px 12px;font-size:14px;text-align:left;transition:.12s;font-family:inherit;line-height:1.35}
+  .bopt:hover{border-color:var(--accent)}
+  .bopt:disabled{cursor:default;opacity:.95}
+  .bopt.correct{background:rgba(70,211,154,.22);border-color:#46d39a;color:#d6ffe9}
+  .bopt.wrong{background:rgba(255,93,93,.18);border-color:#ff5d5d;color:#ffd9d9}
+  @media (min-width:760px){ .touch{display:none} }
+  /* tam ekran (hem gerçek Fullscreen API hem her cihazda çalışan CSS modu) */
+  #stage.stage-fs{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;max-width:none;border-radius:0;
+    display:flex;align-items:center;justify-content:center;background:#05070f;}
+  #stage.stage-fs canvas{width:auto;height:auto;max-width:100%;max-height:100%;}
+  #stage:fullscreen, #stage:-webkit-full-screen{display:flex;align-items:center;justify-content:center;background:#05070f;}
+  #stage:fullscreen canvas, #stage:-webkit-full-screen canvas{width:auto;height:auto;max-width:100%;max-height:100%;}
+  /* küçük ekran: HUD daralsın */
+  @media (max-width:520px){
+    .hud{padding:8px 8px;gap:5px}
+    .hud .panel{min-width:0;padding:5px 7px;font-size:10px;border-radius:9px}
+    .hud .big{font-size:13px}
+    .topbtns{top:58px}
+    .topbtns .mini{padding:5px 8px;font-size:11px}
+    .tbtn{width:56px;height:56px;font-size:21px} .tbtn.thrust{width:70px;height:70px}
+  }
+  #stage:has(.ovl:not(.hidden)) .topbtns{display:none}
+</style>
+<!-- Firebase: global skor tablosu -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  // ⬇️⬇️ BURAYA Firebase config'ini yapıştır (Firebase Console > ⚙ Proje Ayarları > "Uygulamaların" > Web)
+  const firebaseConfig = {
+    apiKey: "AIzaSyAeX9tk4zgoa5c5y2pVH3V4r9ip2mrlMvg",
+    authDomain: "benfizikyapamiyorum-oyun.firebaseapp.com",
+    projectId: "benfizikyapamiyorum-oyun",
+    storageBucket: "benfizikyapamiyorum-oyun.firebasestorage.app",
+    messagingSenderId: "942775741325",
+    appId: "1:942775741325:web:85dca63d6a17e2822cebc4"
+  };
+  window.BFY_DB = null;
+  try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "BURAYA") {
+      firebase.initializeApp(firebaseConfig);
+      window.BFY_DB = firebase.firestore();
+    }
+  } catch (e) { console.warn('Firebase baslatilamadi:', e); }
+</script>
+  <script defer src="analytics.js?v=20261016-sales1"></script>
+<script type="importmap">{"imports":{"three":"./bfy-three.module.min.js"}}</script>
+
+<link rel="stylesheet" href="bfy-sales.css?v=20261016-sales1">
+<link rel="stylesheet" href="bfy-header.css?v=20261117b">
+<script defer src="bfy-header.js?v=20261117b"></script>
+<link rel="stylesheet" href="bfy-skin.css?v=20261116">
+<style>/* site teması oyunun koyu zeminindeki yazıyı koyulaştırmasın */#stage{--ink:#eaf0ff}#stage .ovl h2{color:inherit}</style>
+</head>
+<body>
+
+<header class="clarity-header"><div class="clarity-wrap header-row"><a class="clarity-brand" href="index.html" aria-label="Ben Fizik Yapamıyorum — Ana sayfa"><img src="bfy-logo-3d.webp" width="42" height="42" alt=""><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><button type="button" class="clarity-menu-button" aria-controls="clarity-nav" aria-expanded="false">Menü <span aria-hidden="true">☰</span></button><nav id="clarity-nav" aria-label="Ana menü"><span class="bfy-menu-sinif"><b>Sınıfını seç</b><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></span><a href="index.html#ucretsiz-kaynaklar">Ücretsiz çalış</a><a href="index.html#konular">Konular</a><a href="index.html#simulasyon-vitrini">Simülasyonlar</a><a href="kaynak-magazasi.html">Kitaplar ve paketler</a><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler</a><a href="kod/">Lisansım</a><a class="nav-help" href="index.html#yardim">Yardım <span aria-hidden="true">↗</span></a></nav></div><div class="bfy-sinif"><nav class="clarity-wrap" aria-label="Sınıfa göre içerikler"><span>Sınıfını seç</span><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></nav></div></header>
+
+<main>
+  <div class="game-head">
+    <h1>🚀 Roket İnişi — Yerçekimi Oyunu</h1>
+    <p>Her gezegenin yerçekimi farklı. Roketi yavaşça, dik ve yumuşak indir. Yakıtını idareli kullan!</p>
+  </div>
+
+  <div class="game-shell">
+    <div class="stage-wrap" id="stage">
+      <canvas id="game" width="880" height="620"></canvas>
+
+      <div class="hud" id="hud">
+        <div class="panel"><b>Gezegen</b><span class="big" id="hPlanet">Ay</span><span id="hG">g = 1.6 m/s²</span></div>
+        <div class="panel"><b>Dikey hız</b><span class="big" id="hVy">0</span><span style="font-size:11px;color:#9fb0d8">güvenli &lt; 7,9 m/s</span></div>
+        <div class="panel"><b>Yatay hız</b><span class="big" id="hVx">0</span><span style="font-size:11px;color:#9fb0d8">güvenli &lt; 5,0 m/s</span></div>
+        <div class="panel"><b>Yükseklik</b><span class="big" id="hAlt">0 m</span><span style="font-size:11px;color:#9fb0d8">pistten</span></div>
+        <div class="panel"><b>Yakıt</b><span class="big" id="hFuel">100%</span><div class="fuel-bar"><div class="fuel-fill" id="fuelFill"></div></div></div>
+      </div>
+
+      <div class="topbtns">
+        <button class="mini" id="btnFs">⛶ Tam ekran</button>
+        <button class="mini" id="btnSound">🔊 Ses</button>
+        <button class="mini" id="btnForce">➶ Kuvvetler</button>
+        <button class="mini" id="btnMenu">↺ Menü</button>
+      </div>
+
+      <!-- touch controls -->
+      <div class="touch" id="touch">
+        <div class="side">
+          <div class="tbtn" id="tLeft">◀</div>
+          <div class="tbtn" id="tRight">▶</div>
+        </div>
+        <div class="side">
+          <div class="tbtn thrust" id="tUp">▲</div>
+        </div>
+      </div>
+
+      <!-- START overlay -->
+      <div class="ovl" id="ovlStart">
+        <h2>🚀 Roket İnişi</h2>
+        <p>Adını yaz, gezegeni seç, roketi güvenle indir. Skorun "En Yüksek Skorlar" tablosuna yazılır!</p>
+        <div style="display:flex;flex-direction:column;gap:7px;width:100%;max-width:320px;margin:6px auto 2px">
+          <input id="plName" maxlength="20" placeholder="Adın (tabloda görünecek)" autocomplete="nickname" style="padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-family:inherit;text-align:center">
+          <input id="plMail" type="email" maxlength="60" placeholder="E-posta (isteğe bağlı)" autocomplete="email" style="padding:10px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-size:14px;font-family:inherit;text-align:center">
+        </div>
+        <div id="startStats" style="margin:4px 0 2px;font-size:14px;color:#cdd6ea"></div>
+        <div class="planets" id="planetPicker"></div>
+        <div id="planetInfo" style="max-width:440px;margin:-6px auto 8px;font-size:13.5px;color:#e8dcb8;line-height:1.5;min-height:40px"></div>
+        <button class="btn-play" id="btnStart">Başlat</button>
+        <div style="width:100%;max-width:340px;margin:14px auto 0;text-align:left">
+          <div style="font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;text-align:center">🏆 En Yüksek Skorlar</div>
+          <ol id="lbList" style="margin:0;padding:0;list-style:none;font-size:14px;color:#cdd6ea"></ol>
+        </div>
+        <p style="font-size:13px;margin-top:12px;color:#9fb0d8">Kontrol: <b>▲</b> ana itki · <b>◀ ▶</b> yana itki</p>
+      </div>
+
+      <!-- END overlay -->
+      <div class="ovl hidden" id="ovlEnd">
+        <h2 id="endTitle">İniş Başarılı!</h2>
+        <p id="endMsg"></p>
+        <div class="stat" id="endStat"></div>
+
+        <!-- bonus soru ödülü -->
+        <div id="bonusBox" style="display:none;margin-top:14px;width:100%;max-width:460px;background:rgba(8,12,34,.55);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;text-align:left">
+          <div style="font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">🧠 Bonus Soru · +150 puan</div>
+          <div id="bonusQ" style="font-size:15px;color:#eaf0ff;margin-bottom:10px;line-height:1.45"></div>
+          <div id="bonusOpts" style="display:flex;flex-direction:column;gap:7px"></div>
+          <div id="bonusExp" style="display:none;margin-top:10px;font-size:13px;color:#cdd6ea;line-height:1.5;background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+          <button class="btn-play" id="btnAgain">Tekrar Dene</button>
+          <button class="btn-play alt" id="btnShare">📸 Skor Kartı</button>
+          <button class="btn-play alt" id="btnPick">Gezegen Seç</button>
+        </div>
+<aside class="bfy-sales bfy-game-offer bfy-sales-dark" aria-label="Öğrenci ve öğretmen kaynakları"><p class="bfy-sales-kicker">ÖĞRENCİYE ÇALIŞMA · ÖĞRETMENE DERS KAYNAĞI</p><h3>Oyundaki fikri bir adım ileri taşı.</h3><p>Oyun ücretsiz. Konuyu çalışmak veya dersinde kullanmak için kaynaklarını seç.</p><div class="bfy-sales-actions"><a class="bfy-sales-button" href="https://www.shopier.com/benfizikyapamiyorum/51387941" target="_blank" rel="noopener noreferrer" data-bfy-event="game_student_offer">📘 Öğrenciyim: 11. Sınıf Dijital Kitap &amp; PDF Paketini Al</a><a class="bfy-sales-button bfy-sales-gold" href="https://shopier.com/benfizikyapamiyorum/47980639" target="_blank" rel="noopener noreferrer" data-bfy-event="game_teacher_offer">👨‍🏫 Öğretmenim: 11. Sınıf Hoca Kitini İncele</a></div><small>Diğer sınıflar: <a href="kaynak-magazasi.html#kitaplar">Öğrenci paketleri</a> · <a href="materyaller.html#paketler">Hoca Kitleri</a></small></aside>
+        <div id="shareMenu" style="display:none;margin-top:12px;font-size:14px;color:#cdd6ea;max-width:460px">
+          <span id="shareMsg"></span>
+          <div style="margin-top:6px">
+            <a id="shareIg" class="mini" target="_blank" rel="noopener" style="text-decoration:none;margin:0 4px">📸 Instagram'ı aç</a>
+            <a id="shareWa" class="mini" target="_blank" rel="noopener" style="text-decoration:none;margin:0 4px">WhatsApp</a>
+            <a id="shareX" class="mini" target="_blank" rel="noopener" style="text-decoration:none;margin:0 4px">X</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">
+      <b>Bilgisayar:</b> <kbd>↑</kbd>/<kbd>Boşluk</kbd> ana itki · <kbd>←</kbd> <kbd>→</kbd> yana itki &nbsp;|&nbsp;
+      <b>Telefon:</b> alttaki butonlar.<br>
+      Fizik: roket yalnızca yerçekimi (g) etkisinde düşer; itki uyguladığında ters yönde ivme kazanır.
+      Jüpiter'de g büyük olduğu için inmek çok daha zor!
+    </p>
+  </div>
+
+  <div class="game-shell" style="margin-top:18px;margin-bottom:40px;text-align:center">
+    <a href="simulasyonlar.html" class="btn btn-ghost">← Tüm simülasyonlar</a>
+    <a href="testler.html" class="btn btn-primary">Online test çöz →</a>
+  </div>
+</main>
+
+<footer class="bfy-alt"><div class="bfy-alt-ic"><div class="bfy-alt-grid"><div><a class="bfy-alt-marka" href="index.html"><img src="bfy-logo-3d.webp" alt="" width="42" height="42" loading="lazy"><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><p>Timur YILDIRIM · Fizik öğretmeni<br>Merakla başlar. Anlayarak ilerler.</p></div><div><h2>Sınıfına göre</h2><ul><li><a href="9-sinif-fizik-konulari.html">9. sınıf fizik</a></li><li><a href="10-sinif-fizik-konulari.html">10. sınıf fizik</a></li><li><a href="11-sinif-fizik-konulari.html">11. sınıf fizik</a></li><li><a href="12-sinif-fizik-konulari.html">12. sınıf fizik</a></li><li><a href="yks.html">YKS hazırlık</a></li></ul></div><div><h2>Ücretsiz çalış</h2><ul><li><a href="ucretsiz/">Fizik notları</a></li><li><a href="testler.html">Online testler</a></li><li><a href="simulasyonlar.html">Simülasyonlar</a></li><li><a href="prova/">Yazılı provası</a></li><li><a href="fizik-yazili-sorulari.html">Yazılı soruları</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="oyunlar.html">Oyunlar</a></li></ul></div><div><h2>Kitaplar ve paketler</h2><ul><li><a href="kaynak-magazasi.html?kime=ogrenci">Öğrenciler için</a></li><li><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler için</a></li><li><a href="dijital-kitap-nedir.html">Dijital kitap rehberi</a></li><li><a href="kod/">Kodunla kitabını aç</a></li><li><a href="igcse-fizik.html">IGCSE fizik (İngilizce)</a></li><li><a href="https://lofux.com/benfizikyapamiyorum" target="_blank" rel="noopener">BFY Koleksiyon</a></li><li><a href="fizo.html">Fizo uygulaması</a></li><li><a href="hocameet.html">HocaMeet uygulaması</a></li></ul></div><div><h2>Yardım</h2><ul><li><a href="https://wa.me/905425549386" target="_blank" rel="noopener noreferrer">WhatsApp’tan sor</a></li><li><a href="https://instagram.com/benfizikyapamiyorum" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="yorum/">Yorum yaz</a></li><li><a href="index.html#yardim">Sık sorulanlar</a></li><li><a href="hakkimda.html">Hakkında</a></li><li><a href="2028-yks-fizik.html">2028 YKS fizik</a></li><li><a href="maarif-modeli-fizik-degisiklikleri.html">Maarif Modeli fizik</a></li><li><a href="maarif.html">Maarif Modeli nedir?</a></li></ul></div></div><div class="bfy-alt-son"><span>© 2026 Ben Fizik Yapamıyorum</span><a href="#top" onclick="window.scrollTo(0,0);return false">Yukarı dön ↑</a></div></div></footer>
+
+<script>
+(function(){
+  const cv=document.getElementById('game'), ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  const PLANETS=[
+    {name:'Ay', g:1.6, sky:['#0a0f2a','#141a3a'], ground:'#9a9aa8', accent:'#cfd4e6'},
+    {name:'Mars', g:3.7, sky:['#2a1208','#3a1a10'], ground:'#b5562e', accent:'#e8916a'},
+    {name:'Dünya', g:9.8, sky:['#071a3a','#0d2b54'], ground:'#3b7d4f', accent:'#7fd0a0'},
+    {name:'Jüpiter', g:24.8, sky:['#2a1a06','#3c2a10'], ground:'#caa46a', accent:'#f0d49a'},
+    {name:'Titan', g:1.35, drag:.0094, sky:['#3a2410','#6a4420'], ground:'#6f5a44', accent:'#ffd27a'},
+  ];
+  // gezegen bilgi kartları (başlangıç ekranında gösterilir)
+  const INFO={
+    'Ay':"Hava yok, g Dünya'nınkinin altıda biri. Motoru kapatınca hiçbir şey seni frenlemez.",
+    'Mars':"g ≈ 3,7 m/s². Havası çok ince (Dünya'nın ~%1'i), paraşüt neredeyse işe yaramaz.",
+    'Dünya':"g = 9,8 m/s². Roket hızla ivmelenir; itkiyi erken ve kararlı kullan.",
+    'Jüpiter':"Katı yüzeyi yok! Bulutların üstünde yüzen bir istasyona iniyorsun. g ≈ 24,8 m/s², en zoru.",
+    'Titan':"Satürn'ün uydusu. Havası Dünya'nınkinden 4 kat yoğun: hava direnci düşüşü frenler, limit hıza ulaşırsın.",
+  };
+  const SCALE=7;            // m/s² -> px/s²
+  const THRUST=255, SIDE=115, ROT=0;
+  const SAFE_VY=55, SAFE_VX=35;
+  let showForces=true;
+  const FUEL_MAIN=20, FUEL_SIDE=11; // birim/sn
+  let planet=PLANETS[0], done=[false,false,false,false,false];
+  let state='start';        // start, play, end
+  // ---- puan / rekor / rozet (ödül) sistemi ----
+  const RANKS=[[0,'Çırak Pilot'],[500,'Pilot'],[1500,'Kıdemli Pilot'],[3500,'Uzman Pilot'],[7000,'Usta Pilot'],[12000,'Efsane Pilot 🏆']];
+  const BADGES=[
+    {id:'ay',icon:'🌙',name:"Ay'a İniş"},
+    {id:'mars',icon:'🔴',name:"Mars'a İniş"},
+    {id:'dunya',icon:'🌍',name:"Dünya'ya İniş"},
+    {id:'jupiter',icon:'🪐',name:'Jüpiter Ustası'},
+    {id:'bullseye',icon:'🎯',name:'Tam İsabet'},
+    {id:'feather',icon:'🪶',name:'Tüy Gibi İniş'},
+    {id:'fuel',icon:'⛽',name:'Yakıt Cimrisi'},
+    {id:'all',icon:'🏆',name:'Gezegen Fatihi'},
+    {id:'quiz',icon:'🧠',name:'Bilgili Pilot'},
+    {id:'titan',icon:'🟠',name:"Titan'a İniş"},
+    {id:'terminal',icon:'🪂',name:'Limit Hız Ustası'},
+  ];
+  let stats={best:0,total:0,badges:[],planets:[]};
+  function loadStats(){ try{ const s=JSON.parse(localStorage.getItem('bfy_roket_v1')); if(s){ stats.best=s.best||0; stats.total=s.total||0; stats.badges=s.badges||[]; stats.planets=s.planets||[]; } }catch(e){} }
+  function saveStats(){ try{ localStorage.setItem('bfy_roket_v1',JSON.stringify(stats)); }catch(e){} }
+  function rankFor(t){ let r=RANKS[0][1]; for(const x of RANKS){ if(t>=x[0]) r=x[1]; } return r; }
+  function badgeShelf(){ let h='<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px">';
+    for(const b of BADGES){ const got=stats.badges.includes(b.id);
+      h+='<span title="'+b.name+'" style="font-size:21px;opacity:'+(got?1:.22)+';filter:'+(got?'none':'grayscale(1)')+'">'+b.icon+'</span>'; }
+    return h+'</div><div style="font-size:11px;color:#9fb0d8;margin-top:3px">'+stats.badges.length+' / '+BADGES.length+' rozet</div>'; }
+  function updateStartStats(){ const el=document.getElementById('startStats'); if(!el) return;
+    el.innerHTML='🏅 Rekor: <b>'+stats.best+'</b> &nbsp;·&nbsp; Σ Toplam: <b>'+stats.total+'</b> &nbsp;·&nbsp; Rütbe: <b style="color:var(--accent)">'+rankFor(stats.total)+'</b>'+badgeShelf(); }
+  loadStats();
+  let rocket, particles, stars, pad, keys={up:0,left:0,right:0}, last=0, shake=0, soundOn=true;
+
+  // ---- stars ----
+  function makeStars(){ stars=[]; for(let i=0;i<130;i++){ stars.push({x:Math.random()*W,y:Math.random()*H*0.82,r:Math.random()*1.6+0.3,t:Math.random()*6.28,s:Math.random()*2+0.5}); } }
+  makeStars();
+  particles=[]; pad={x:(W-160)/2, w:160};   // başlangıç ekranı için varsayılanlar
+
+  // ---- audio ----
+  let actx=null;
+  function beep(type){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), gnode=actx.createGain(); o.connect(gnode); gnode.connect(actx.destination);
+    if(type==='win'){o.type='sine';o.frequency.setValueAtTime(440,actx.currentTime);o.frequency.exponentialRampToValueAtTime(880,actx.currentTime+0.25);gnode.gain.setValueAtTime(0.18,actx.currentTime);gnode.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.4);o.start();o.stop(actx.currentTime+0.42);}
+    else if(type==='boom'){o.type='sawtooth';o.frequency.setValueAtTime(160,actx.currentTime);o.frequency.exponentialRampToValueAtTime(40,actx.currentTime+0.4);gnode.gain.setValueAtTime(0.25,actx.currentTime);gnode.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.5);o.start();o.stop(actx.currentTime+0.5);}
+  }catch(e){} }
+  let thrustNode=null,thrustGain=null;
+  function thrustSound(on){ if(!soundOn){return;} try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(on&&!thrustNode){ thrustNode=actx.createOscillator(); thrustGain=actx.createGain(); thrustNode.type='triangle';
+      thrustNode.frequency.value=70; thrustGain.gain.value=0.06; thrustNode.connect(thrustGain); thrustGain.connect(actx.destination); thrustNode.start(); }
+    else if(!on&&thrustNode){ thrustNode.stop(); thrustNode=null; } }catch(e){} }
+
+  // 3B katmana olay bildir; oradaki bir hata oyun akışını (katmanlar, durum) asla kilitlemesin
+  function notify3d(type){ try{ if(window.BFY_GAME&&BFY_GAME.on) BFY_GAME.on(type); }catch(e){ console.error(e); } }
+  // ---- reset ----
+  function reset(){
+    pad={x: 120+Math.random()*(W-340), w:160};
+    rocket={x:W/2, y:90, vx:(Math.random()*40-20), vy:0, angle:0, fuel:100, alive:true};
+    particles=[]; shake=0; state='play'; notify3d('reset');
+    document.getElementById('ovlStart').classList.add('hidden');
+    document.getElementById('ovlEnd').classList.add('hidden');
+    document.getElementById('bonusBox').style.display='none';
+    document.getElementById('shareMenu').style.display='none';
+    syncPlanetHud();
+  }
+  function syncPlanetHud(){
+    document.getElementById('hPlanet').textContent=planet.name;
+    document.getElementById('hG').textContent='g = '+planet.g+' m/s²';
+  }
+
+  // ---- particles ----
+  function spawnExhaust(x,y,ang,spread,col){
+    for(let i=0;i<3;i++){ const a=ang+(Math.random()-0.5)*spread;
+      particles.push({x,y,vx:Math.cos(a)*(120+Math.random()*120),vy:Math.sin(a)*(120+Math.random()*120),
+        life:0.5+Math.random()*0.4,age:0,r:2+Math.random()*3,col:col||['#ffd36a','#ff8a3c','#ff5a2c'][Math.floor(Math.random()*3)]}); }
+  }
+  function explode(x,y){ notify3d('explode');
+    for(let i=0;i<70;i++){ const a=Math.random()*6.28, sp=60+Math.random()*320;
+      particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.6+Math.random()*0.8,age:0,r:2+Math.random()*4,
+        col:['#ffd36a','#ff8a3c','#ff4d3c','#9a9aa8','#6b6b6b'][Math.floor(Math.random()*5)]}); }
+    shake=22;
+  }
+  function sparkle(x,y){ notify3d('land'); for(let i=0;i<40;i++){ const a=Math.random()*6.28, sp=40+Math.random()*160;
+      particles.push({x,y,vx:Math.cos(a)*sp,vy:-Math.abs(Math.sin(a)*sp)-40,life:0.7+Math.random()*0.6,age:0,r:1.5+Math.random()*2.5,col:['#f2c66a','#46d39a','#ffffff'][Math.floor(Math.random()*3)]}); } }
+
+  // ---- input ----
+  function setKey(k,v){ keys[k]=v; if(state!=='play') return; thrustSound(keys.up>0); }
+  document.addEventListener('keydown',e=>{ if(['ArrowUp','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+    if(e.repeat) return;
+    if(e.key==='ArrowUp'||e.key===' ') setKey('up',1);
+    if(e.key==='ArrowLeft') setKey('left',1);
+    if(e.key==='ArrowRight') setKey('right',1);
+  });
+  document.addEventListener('keyup',e=>{
+    if(e.key==='ArrowUp'||e.key===' ') setKey('up',0);
+    if(e.key==='ArrowLeft') setKey('left',0);
+    if(e.key==='ArrowRight') setKey('right',0);
+  });
+  function bindTouch(id,k){ const el=document.getElementById(id);
+    const on=e=>{e.preventDefault();setKey(k,1);}, off=e=>{e.preventDefault();setKey(k,0);};
+    el.addEventListener('touchstart',on,{passive:false}); el.addEventListener('touchend',off); el.addEventListener('touchcancel',off);
+    el.addEventListener('mousedown',on); el.addEventListener('mouseup',off); el.addEventListener('mouseleave',off);
+  }
+  bindTouch('tUp','up'); bindTouch('tLeft','left'); bindTouch('tRight','right');
+  // sekme/pencere değişince keyup gelmez: motor açık kalmasın
+  function releaseKeys(){ keys.up=keys.left=keys.right=0; thrustSound(false); }
+  window.addEventListener('blur',releaseKeys);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) releaseKeys(); });
+
+  // ---- update ----
+  function update(dt){
+    if(state!=='play') return;
+    const r=rocket;
+    let ax=0, ay=planet.g*SCALE;
+    if(r.fuel>0){
+      if(keys.up){ ay-=THRUST; r.fuel-=FUEL_MAIN*dt; spawnExhaust(r.x-Math.sin(r.angle)*0, r.y+26, Math.PI/2 - r.angle, 0.5); }
+      if(keys.left){ ax+=SIDE; r.fuel-=FUEL_SIDE*dt; spawnExhaust(r.x+14, r.y+6, 0, 0.4, ['#bcd2ff','#ffffff']); }
+      if(keys.right){ ax-=SIDE; r.fuel-=FUEL_SIDE*dt; spawnExhaust(r.x-14, r.y+6, Math.PI, 0.4, ['#bcd2ff','#ffffff']); }
+      if(r.fuel<0) r.fuel=0;
+    }
+    // tilt visual toward horizontal motion / steering
+    const targetAngle=(keys.right?-0.22:0)+(keys.left?0.22:0)+Math.max(-0.3,Math.min(0.3,r.vx/400));
+    r.angle+=(targetAngle-r.angle)*Math.min(1,dt*6);
+    if(planet.drag){ const sp=Math.hypot(r.vx,r.vy); ax-=planet.drag*r.vx*sp/SCALE; ay-=planet.drag*r.vy*sp/SCALE; }
+    r.vx+=ax*dt; r.vy+=ay*dt;
+    r.x+=r.vx*dt; r.y+=r.vy*dt;
+    if(r.x<18){r.x=18;r.vx*=-0.4;} if(r.x>W-18){r.x=W-18;r.vx*=-0.4;}
+    if(r.y<30){ r.y=30; if(r.vy<0) r.vy=0; }   // üstten çıkmasın
+    // particles
+    for(const p of particles){ p.age+=dt; p.vy+=140*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; }
+    particles=particles.filter(p=>p.age<p.life);
+    if(shake>0) shake=Math.max(0,shake-dt*40);
+    // ground / landing
+    const groundY=H-70, footY=r.y+30;
+    if(footY>=groundY){
+      const onPad = (r.x>pad.x && r.x<pad.x+pad.w);
+      const soft = Math.abs(r.vy)<SAFE_VY && Math.abs(r.vx)<SAFE_VX && Math.abs(r.angle)<0.28;
+      r.y=groundY-30;
+      if(onPad && soft){ landed(true); } else { landed(false); }
+    }
+  }
+  function landed(ok){
+    state='end'; thrustSound(false); keys={up:0,left:0,right:0};
+    const r=rocket;
+    const end=document.getElementById('ovlEnd');
+    setTimeout(()=>end.classList.remove('hidden'), ok?500:700); // aşağıda bir hata olsa bile oyun bitiş ekranında takılmasın
+    try{
+    document.getElementById('bonusBox').style.display='none';
+    document.getElementById('shareMenu').style.display='none';
+    if(ok){
+      beep('win'); sparkle(r.x,r.y+20);
+      const idx=PLANETS.indexOf(planet); done[idx]=true;
+      const vy=Math.abs(r.vy), vx=Math.abs(r.vx);
+      // --- puan ---
+      const mult=[1,1.5,2.5,4,1.2][idx];
+      const soft=Math.round(Math.max(0,(SAFE_VY-vy)/SAFE_VY*100)+Math.max(0,(SAFE_VX-vx)/SAFE_VX*60));
+      const fuelB=Math.round(r.fuel*2);
+      const center=Math.abs(r.x-(pad.x+pad.w/2)); const acc=Math.round(Math.max(0,(pad.w/2-center)/(pad.w/2))*80);
+      const score=Math.round((100+soft+fuelB+acc)*mult);
+      // --- güncelle & ödüller ---
+      const oldRank=rankFor(stats.total); stats.total+=score; const newRank=rankFor(stats.total);
+      const record = score>stats.best; if(record) stats.best=score;
+      const rankUp = oldRank!==newRank;
+      let news=[];
+      function give(id){ if(!stats.badges.includes(id)){ stats.badges.push(id); const b=BADGES.find(x=>x.id===id); news.push(b.icon+' '+b.name); } }
+      if(!stats.planets.includes(idx)) stats.planets.push(idx);
+      give(['ay','mars','dunya','jupiter','titan'][idx]);
+      if([0,1,2,3].every(i=>stats.planets.includes(i))) give('all');
+      if(planet.drag && r.fuel>85) give('terminal');
+      if(acc>=72) give('bullseye');
+      if(vy<12) give('feather');
+      if(r.fuel>70) give('fuel');
+      saveStats();
+      submitScore(score);
+      lastShare={ok:true, score:score, planet:planet.name, record:record};
+      // --- ekran ---
+      document.getElementById('endTitle').textContent = record?'🏆 YENİ REKOR!':'✅ İniş Başarılı!';
+      document.getElementById('endTitle').style.color = record?'var(--accent)':'var(--good)';
+      document.getElementById('endMsg').textContent = planet.name+' yüzeyine yumuşak indin!'+(rankUp?(' 🎉 Yeni rütbe: '+newRank):'');
+      let h='<div style="font-size:30px;font-weight:900;color:var(--accent)">+'+score+' puan</div>';
+      h+='<div style="font-size:12px;color:#9fb0d8;margin:3px 0 10px">Zorluk ×'+mult+' · Yumuşaklık +'+soft+' · Yakıt +'+fuelB+' · İsabet +'+acc+'</div>';
+      h+='<div style="display:flex;gap:16px;justify-content:center;font-size:14px"><span>🏅 Rekor <b>'+stats.best+'</b></span><span>Σ <b>'+stats.total+'</b></span><span>Rütbe <b style="color:var(--accent)">'+newRank+'</b></span></div>';
+      if(DB) h+='<div style="font-size:12px;color:#46d39a;margin-top:8px">🏆 Skorun "En Yüksek Skorlar" tablosuna gönderildi!</div>';
+      if(news.length) h+='<div style="margin-top:10px;background:rgba(242,198,106,.15);border:1px solid rgba(242,198,106,.45);border-radius:10px;padding:8px 12px;font-size:14px">🎁 Yeni rozet: '+news.join(' &nbsp;·&nbsp; ')+'</div>';
+      h+=badgeShelf();
+      h+='<div style="margin-top:10px;font-size:13.5px"><a href="enerji-sarkac-laboratuvari.html" style="color:#46d39a;font-weight:800;text-decoration:none">🔬 Gezegenlerde g\'yi labda dene</a> &nbsp;·&nbsp; <a href="testler.html" style="color:#36c6ff;font-weight:800;text-decoration:none">📝 Konu testi</a></div>';
+      document.getElementById('endStat').innerHTML=h;
+      renderBonus();
+    } else {
+      beep('boom'); explode(r.x,r.y+10); r.alive=false;
+      lastShare={ok:false, score:0, planet:planet.name};
+      document.getElementById('endTitle').textContent='💥 Çakıldın!';
+      document.getElementById('endTitle').style.color='var(--bad)';
+      const vyM=(Math.abs(r.vy)/SCALE).toFixed(1), vxM=(Math.abs(r.vx)/SCALE).toFixed(1);
+      const limY=(SAFE_VY/SCALE).toFixed(1), limX=(SAFE_VX/SCALE).toFixed(1);
+      let why = (r.x<pad.x||r.x>pad.x+pad.w)?'Piste isabet etmedin.':(Math.abs(r.vy)>=SAFE_VY?'Çok hızlı indin: dikey hızın '+vyM+' m/s (güvenli sınır '+limY+').':(Math.abs(r.vx)>=SAFE_VX?'Yana kayıyordun: yatay hızın '+vxM+' m/s (sınır '+limX+').':'Roket çok eğikti.'));
+      document.getElementById('endMsg').textContent=why+(planet.drag?' 💡 Titan\'da hava direnci düşüşü frenler: motoru kapalı bıraksan bile hız bir limit değerde sabitlenir. Limit hızı güvenli sınırın altına indirmek için kısa itkiler yeter.':' 💡 Bu gezegende g = '+planet.g+' m/s² — alçalırken erken ve kısa itkiler, az yakıtla hızı sınırın altına çeker.');
+      document.getElementById('endStat').innerHTML='<div style="font-size:14px">🏅 Rekor: <b>'+stats.best+'</b> · Σ Toplam: <b>'+stats.total+'</b> · Rütbe: <b>'+rankFor(stats.total)+'</b></div>'+badgeShelf()
+        +'<div style="margin-top:10px;font-size:13.5px"><a href="enerji-sarkac-laboratuvari.html" style="color:#46d39a;font-weight:800;text-decoration:none">🔬 Gezegenlerde g\'yi labda dene</a> &nbsp;·&nbsp; <a href="testler.html" style="color:#36c6ff;font-weight:800;text-decoration:none">📝 Konu testi</a></div>';
+    }
+    }catch(e){ console.error(e); }
+  }
+
+  // ---- render ----
+  function roundedTerrain(){
+    ctx.fillStyle=planet.ground;
+    ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,H-70);
+    for(let x=0;x<=W;x+=40){ const y=H-70 + (Math.sin(x*0.05+planet.g)*6); ctx.lineTo(x,y); }
+    ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+    // pad
+    ctx.fillStyle='#11162e'; ctx.fillRect(pad.x,H-74,pad.w,10);
+    ctx.fillStyle=planet.accent;
+    for(let i=0;i<=pad.w;i+=22){ const bl=(Math.sin(Date.now()/250+i)>0); ctx.globalAlpha=bl?1:0.35; ctx.fillRect(pad.x+i,H-78,8,4);} ctx.globalAlpha=1;
+    ctx.fillStyle=planet.accent; ctx.font='bold 11px Arial'; ctx.textAlign='center'; ctx.fillText('İNİŞ PİSTİ',pad.x+pad.w/2,H-84);
+  }
+  function drawRocket(){
+    const r=rocket; ctx.save(); ctx.translate(r.x,r.y); ctx.rotate(r.angle);
+    // flame
+    if(keys.up&&r.fuel>0&&state==='play'){ const f=18+Math.random()*16;
+      const grd=ctx.createLinearGradient(0,20,0,20+f); grd.addColorStop(0,'#fff2b0'); grd.addColorStop(.5,'#ff9a3c'); grd.addColorStop(1,'rgba(255,80,40,0)');
+      ctx.fillStyle=grd; ctx.beginPath(); ctx.moveTo(-8,22); ctx.lineTo(8,22); ctx.lineTo(0,22+f); ctx.closePath(); ctx.fill(); }
+    if(keys.left&&r.fuel>0&&state==='play'){ ctx.fillStyle='#cfe0ff'; ctx.fillRect(11,2,10,4); }
+    if(keys.right&&r.fuel>0&&state==='play'){ ctx.fillStyle='#cfe0ff'; ctx.fillRect(-21,2,10,4); }
+    // body
+    const bg=ctx.createLinearGradient(-10,0,12,0); bg.addColorStop(0,'#cfd6ea'); bg.addColorStop(.5,'#ffffff'); bg.addColorStop(1,'#9aa3c4');
+    ctx.fillStyle=bg; ctx.beginPath();
+    ctx.moveTo(0,-30); ctx.quadraticCurveTo(11,-14,11,8); ctx.lineTo(11,22); ctx.lineTo(-11,22); ctx.lineTo(-11,8); ctx.quadraticCurveTo(-11,-14,0,-30); ctx.closePath(); ctx.fill();
+    // nose
+    ctx.fillStyle='#f2c66a'; ctx.beginPath(); ctx.moveTo(0,-30); ctx.quadraticCurveTo(8,-18,7,-8); ctx.lineTo(-7,-8); ctx.quadraticCurveTo(-8,-18,0,-30); ctx.fill();
+    // window
+    ctx.fillStyle='#2a4f7a'; ctx.beginPath(); ctx.arc(0,0,5,0,6.28); ctx.fill();
+    ctx.fillStyle='#9fd0ff'; ctx.beginPath(); ctx.arc(-1.4,-1.4,2,0,6.28); ctx.fill();
+    // fins
+    ctx.fillStyle='#d4576a'; ctx.beginPath(); ctx.moveTo(-11,12); ctx.lineTo(-18,24); ctx.lineTo(-11,22); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(11,12); ctx.lineTo(18,24); ctx.lineTo(11,22); ctx.fill();
+    ctx.restore();
+  }
+  function hud(){
+    if(!rocket) return;
+    const vy=Math.abs(rocket.vy)/SCALE, vx=Math.abs(rocket.vx)/SCALE;
+    const eVy=document.getElementById('hVy'), eVx=document.getElementById('hVx');
+    eVy.textContent=vy.toFixed(1).replace('.',',')+' m/s'; eVy.style.color=Math.abs(rocket.vy)<SAFE_VY?'var(--good)':'var(--bad)';
+    eVx.textContent=vx.toFixed(1).replace('.',',')+' m/s'; eVx.style.color=Math.abs(rocket.vx)<SAFE_VX?'var(--good)':'var(--bad)';
+    const alt=Math.max(0,(H-70-(rocket.y+30))/SCALE); const eA=document.getElementById('hAlt'); if(eA) eA.textContent=alt.toFixed(1).replace('.',',')+' m';
+    document.getElementById('hFuel').textContent=rocket.fuel.toFixed(0)+'%';
+    document.getElementById('fuelFill').style.width=rocket.fuel+'%';
+  }
+  let err3d=0;
+  function render(dt){
+    if(window.BFY_R3D && BFY_R3D.ready){
+      try{ BFY_R3D.frame(dt||0.016); err3d=0; }
+      catch(e){ console.error(e);
+        // tek seferlik hata 3B'yi kapatmasın; üst üste hata gelirse 2B çizime geç (3B tuval üstte kalıp donuk görüntü bırakmasın)
+        if(++err3d>=5){ BFY_R3D.ready=false; cv.style.visibility='visible'; const g3=document.getElementById('g3d'); if(g3) g3.style.display='none'; } }
+      hud(); return; }
+    ctx.save();
+    if(shake>0){ ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake); }
+    // sky
+    const sky=ctx.createLinearGradient(0,0,0,H); sky.addColorStop(0,planet.sky[0]); sky.addColorStop(1,planet.sky[1]);
+    ctx.fillStyle=sky; ctx.fillRect(-30,-30,W+60,H+60);
+    // stars
+    const tnow=Date.now()/1000;
+    for(const s of stars){ const tw=0.5+0.5*Math.sin(tnow*s.s+s.t); ctx.globalAlpha=0.3+0.7*tw; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.28); ctx.fill(); }
+    ctx.globalAlpha=1;
+    // distant planet glow
+    const pg=ctx.createRadialGradient(W-120,110,10,W-120,110,90); pg.addColorStop(0,planet.accent); pg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalAlpha=0.25; ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(W-120,110,90,0,6.28); ctx.fill(); ctx.globalAlpha=1;
+    roundedTerrain();
+    // particles
+    for(const p of particles){ ctx.globalAlpha=Math.max(0,1-p.age/p.life); ctx.fillStyle=p.col; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28); ctx.fill(); }
+    ctx.globalAlpha=1;
+    if(rocket && rocket.alive) drawRocket();
+    ctx.restore();
+    hud();
+  }
+  window.BFY_GAME={ W, H, SCALE, THRUST, canvas:cv, get rocket(){return rocket;}, get pad(){return pad;}, get planet(){return planet;}, get state(){return state;}, get keys(){return keys;}, get forces(){return showForces;},
+    dragAcc(){ if(!planet.drag||!rocket) return 0; const sp=Math.hypot(rocket.vx,rocket.vy); return -planet.drag*rocket.vy*sp/SCALE/SCALE; } };
+  // önce bir sonraki kare istenir: update/render içindeki bir hata döngüyü sonsuza dek dondurmasın
+  function loop(t){ requestAnimationFrame(loop); const dt=Math.min(0.033,(t-last)/1000||0); last=t;
+    try{ update(dt); }catch(e){ console.error(e); }
+    try{ render(dt); }catch(e){ console.error(e); } }
+  requestAnimationFrame(loop);
+
+  // ---- UI ----
+  function buildPicker(){
+    const pp=document.getElementById('planetPicker'); pp.innerHTML='';
+    PLANETS.forEach((p,i)=>{ const got=stats.planets.includes(i); const b=document.createElement('div'); b.className='planet-btn'+(p===planet?' sel':'')+(got?' done':'');
+      b.innerHTML=p.name+'<span class="g">g='+p.g+(got?' ✓':'')+'</span>';
+      b.onclick=()=>{ planet=p; buildPicker(); syncPlanetHud(); }; pp.appendChild(b); });
+    const inf=document.getElementById('planetInfo'); if(inf) inf.textContent=INFO[planet.name]||'';
+    updateStartStats();
+  }
+  buildPicker(); syncPlanetHud();
+  document.getElementById('fuelFill').style.width='100%';
+  document.getElementById('btnStart').onclick=()=>{ if(actx&&actx.state==='suspended')actx.resume(); capturePlayer(); reset(); };
+  document.getElementById('btnAgain').onclick=()=>reset();
+  document.getElementById('btnPick').onclick=()=>{ state='start'; document.getElementById('ovlEnd').classList.add('hidden'); buildPicker(); document.getElementById('ovlStart').classList.remove('hidden'); };
+  document.getElementById('btnMenu').onclick=()=>{ state='start'; thrustSound(false); buildPicker(); document.getElementById('ovlEnd').classList.add('hidden'); document.getElementById('ovlStart').classList.remove('hidden'); };
+  document.getElementById('btnForce').onclick=function(){ showForces=!showForces; this.textContent=showForces?'➶ Kuvvetler':'➶ Kuvvetler (kapalı)'; };
+  document.getElementById('btnSound').onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊 Ses':'🔇 Ses'; if(!soundOn)thrustSound(false); };
+  // ---- tam ekran ----
+  const stage=document.getElementById('stage');
+  function inFs(){ return !!(document.fullscreenElement||document.webkitFullscreenElement)||stage.classList.contains('stage-fs'); }
+  document.getElementById('btnFs').onclick=function(){
+    if(inFs()){
+      stage.classList.remove('stage-fs');
+      if(document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+      else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      this.textContent='⛶ Tam ekran';
+    } else {
+      stage.classList.add('stage-fs');               // iPhone dahil her cihazda çalışır
+      const rf=stage.requestFullscreen||stage.webkitRequestFullscreen;
+      if(rf){ try{ rf.call(stage); }catch(e){} }
+      try{ if(screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); }catch(e){}
+      this.textContent='✕ Çık';
+    }
+  };
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement){ stage.classList.remove('stage-fs'); document.getElementById('btnFs').textContent='⛶ Tam ekran'; } });
+
+  // ---- soru bankası (bonus ödül) ----
+  const QBANK=[
+    {q:"Bir gezegende yerçekimi ivmesi (g) büyüdükçe roketi indirmek neden zorlaşır?",opts:["Roket daha hızlı aşağı çekilir, frenlemek için daha çok itki gerekir","Roketin kütlesi artar","Yakıt daha çabuk biter çünkü hava yoğunlaşır","Roket yukarı itilir"],a:0,exp:"g büyükse aşağı yönlü ivme büyüktür; roket hızlı hızlanır, yumuşak inmek için daha fazla ters itki gerekir."},
+    {q:"Ay'da g≈1,6 m/s², Dünya'da≈9,8 m/s². Aynı cisim nerede daha az ağırlık hisseder?",opts:["Ay'da","Dünya'da","İkisinde de aynı","Kütlesi sıfır olur"],a:0,exp:"Ağırlık G=m·g. Kütle aynı kalır; g küçük olduğu için Ay'da ağırlık daha azdır."},
+    {q:"Hava direnci yokken ağır ve hafif iki cisim aynı yükseklikten bırakılırsa ne olur?",opts:["Aynı anda yere ulaşır","Ağır olan önce ulaşır","Hafif olan önce ulaşır","Hiçbiri düşmez"],a:0,exp:"Serbest düşmede tüm cisimler aynı g ile ivmelenir; kütleden bağımsız aynı anda inerler."},
+    {q:"Roket, gazı aşağı püskürterek nasıl yukarı itilir?",opts:["Etki-tepki (Newton 3. yasa)","Yerçekimi sayesinde","Hava direnciyle","Manyetik kuvvetle"],a:0,exp:"Gaz aşağı itilir (etki), roket yukarı itilir (tepki). Newton'ın 3. yasası."},
+    {q:"Kütle ile ağırlık arasındaki fark nedir?",opts:["Kütle madde miktarıdır; ağırlık ona etki eden yerçekimi kuvvetidir","Aynı şeydir","Ağırlık kg, kütle N ile ölçülür","Kütle gezegene göre değişir"],a:0,exp:"Kütle (kg) her yerde sabittir; ağırlık (N)=m·g gezegene göre değişir."},
+    {q:"Hız-zaman grafiğinde eğrinin altında kalan alan neyi verir?",opts:["Yer değiştirmeyi (alınan yolu)","İvmeyi","Kütleyi","Kuvveti"],a:0,exp:"v-t grafiğinde alan = yer değiştirme; eğim ise ivmeyi verir."},
+    {q:"Bir cisim sabit hızla gidiyorsa ona etki eden net kuvvet nedir?",opts:["Sıfır","İleri yönde sabit","Yerçekimine eşit","Sürekli artar"],a:0,exp:"Sabit hız → ivme sıfır. Newton 1. yasası: net kuvvet sıfırdır."},
+    {q:"İvme (a) neyi ifade eder?",opts:["Hızın zamanla değişimini","Alınan yolu","Konumu","Kütleyi"],a:0,exp:"a=Δv/Δt; hızın birim zamandaki değişimidir, birimi m/s²."},
+    {q:"Atmosferi olan gezegende düşen cismin hızı neden bir süre sonra sabitlenir (limit hız)?",opts:["Hava direnci ağırlığa eşitlenip net kuvvet sıfırlandığı için","Yerçekimi kaybolduğu için","Kütle azaldığı için","Cisim yukarı çıktığı için"],a:0,exp:"Hız arttıkça hava direnci büyür; ağırlığa eşit olunca net kuvvet sıfırlanır, hız sabitlenir."},
+    {q:"Güvenli iniş için roketin yatay hızını da küçük tutmak neden gerekir?",opts:["Pistten kaymadan dik inmek için","Yakıt üretmek için","Yerçekimini artırmak için","Ses çıkarmamak için"],a:0,exp:"Yatay hız büyükse roket pistten kayar; güvenli iniş için hem dikey hem yatay hız küçük olmalı."},
+    {q:"Jüpiter'de g, Dünya'nınkinin ~2,5 katıdır. Serbest düşen cismi nasıl etkiler?",opts:["Daha hızlı ivmelenir","Daha yavaş ivmelenir","Etkilemez","Havada durur"],a:0,exp:"g büyük → ivme büyük → her saniye daha çok hızlanır. Bu yüzden Jüpiter'e inmek zordur."},
+    {q:"SI birim sisteminde kuvvetin birimi nedir?",opts:["Newton (N)","Joule (J)","Watt (W)","Pascal (Pa)"],a:0,exp:"Kuvvet birimi Newton'dur: 1 N = 1 kg·m/s²."},
+    {q:"Titan'da motoru kapalı bırakınca roketin hızı neden sonsuza kadar artmaz?",opts:["Hava direnci hızla birlikte artar, ağırlığa eşitlenince net kuvvet sıfır olur","Titan'da yerçekimi yoktur","Roketin kütlesi azalır","Yakıt kendiliğinden yanar"],a:0,exp:"Yoğun atmosferde direnç kuvveti hızla büyür. Ağırlığa eşit olduğu anda ivme sıfırlanır: bu hıza limit hız denir."},
+    {q:"Roket motoru çalışırken roket yukarı doğru sabit hızla iniyorsa (yavaşlamıyor, hızlanmıyor) itki kuvveti için ne söylenebilir?",opts:["İtki, ağırlığa eşittir","İtki, ağırlıktan büyüktür","İtki sıfırdır","İtki, ağırlığın yarısıdır"],a:0,exp:"Sabit hız → ivme sıfır → net kuvvet sıfır. Yukarı itki ile aşağı ağırlık birbirini dengeler."},
+    {q:"Aşağı doğru inen roketi yavaşlatmak için net kuvvetin yönü ne olmalıdır?",opts:["Yukarı","Aşağı","Yatay","Sıfır"],a:0,exp:"Yavaşlamak, hareketin tersi yönünde ivme demektir. İnerken yavaşlamak için net kuvvet yukarı olmalı: itki > ağırlık."},
+    {q:"Kütlesi 1000 kg olan bir roketin Mars'taki ağırlığı yaklaşık kaç N'dur? (g ≈ 3,7 m/s²)",opts:["3700 N","1000 N","9800 N","370 N"],a:0,exp:"G = m·g = 1000 · 3,7 = 3700 N."},
+    {q:"Ay'da yumuşak iniş için neden paraşüt kullanılamaz?",opts:["Ay'da hava olmadığı için direnç oluşmaz","Ay'da yerçekimi çok büyük olduğu için","Paraşüt Ay'da donar","Ay yüzeyi çok yumuşak olduğu için"],a:0,exp:"Paraşüt hava direnciyle çalışır. Havası olmayan Ay'da direnç yoktur; frenleme yalnızca roket itkisiyle yapılabilir."},
+    {q:"Jüpiter'e 'inmek' neden aslında mümkün değildir?",opts:["Jüpiter bir gaz devidir, katı bir yüzeyi yoktur","Jüpiter çok soğuktur","Jüpiter'de yerçekimi yoktur","Jüpiter Güneş'e çok yakındır"],a:0,exp:"Jüpiter büyük oranda hidrojen ve helyumdan oluşur; basamak basamak yoğunlaşan gaz katmanlarından ibarettir. Oyunda bulutların üstünde yüzen bir istasyona iniyorsun."},
+    {q:"Serbest düşen bir cismin hızı her saniye ne kadar artar? (Dünya, hava direnci yok)",opts:["Yaklaşık 9,8 m/s","9,8 m","Hiç artmaz","1 m/s"],a:0,exp:"İvme 9,8 m/s² demek, hızın her saniye 9,8 m/s artması demektir."},
+    {q:"Yatay itki (◀ ▶) kullanmak roketin dikey hızını doğrudan değiştirir mi?",opts:["Hayır; yatay ve dikey hareket birbirinden bağımsızdır","Evet, dikey hızı iki katına çıkarır","Evet, roketi durdurur","Yalnızca Jüpiter'de değiştirir"],a:0,exp:"Dik doğrultulardaki hareketler bağımsızdır: yatay kuvvet yalnızca yatay hızı değiştirir."},
+    {q:"Roketin yakıtı azaldıkça kütlesi azalır. Aynı itki kuvvetiyle ivmesi nasıl değişir?",opts:["Artar","Azalır","Değişmez","Sıfır olur"],a:0,exp:"a = F / m. Kuvvet aynıyken kütle azalırsa ivme artar. Gerçek roketler yakıt yandıkça daha kolay hızlanır."},
+    {q:"Titan'ın havası çok yoğun ama g küçük. Limit hız neye bağlıdır?",opts:["Ağırlık ile hava direncinin eşitlendiği hıza","Yalnızca yakıt miktarına","Roketin rengine","Gezegenin Güneş'e uzaklığına"],a:0,exp:"Limit hızda m·g = direnç kuvveti olur. Havası yoğun ve g'si küçük Titan'da limit hız düşüktür; bu yüzden Titan'a inmek görece kolaydır."}
+  ];
+  let bonusUsed=false;
+  function renderBonus(){
+    bonusUsed=false;
+    const q=QBANK[Math.floor(Math.random()*QBANK.length)];
+    const order=q.opts.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+    const correctPos=order.indexOf(q.a);
+    document.getElementById('bonusQ').textContent=q.q;
+    const wrap=document.getElementById('bonusOpts'); wrap.innerHTML='';
+    const exp=document.getElementById('bonusExp'); exp.style.display='none';
+    order.forEach((k,pos)=>{
+      const btn=document.createElement('button'); btn.className='bopt'; btn.type='button'; btn.textContent=q.opts[k];
+      btn.onclick=function(){
+        if(bonusUsed) return; bonusUsed=true;
+        wrap.querySelectorAll('.bopt').forEach((b,p)=>{ b.disabled=true; if(p===correctPos)b.classList.add('correct'); else if(p===pos)b.classList.add('wrong'); });
+        if(pos===correctPos){
+          beep('win'); stats.total+=150; let gb=false;
+          if(!stats.badges.includes('quiz')){ stats.badges.push('quiz'); gb=true; }
+          saveStats();
+          exp.innerHTML='✅ Doğru! <b>+150 puan</b>'+(gb?' &nbsp;·&nbsp; 🎁 Yeni rozet: 🧠 Bilgili Pilot':'')+'<br>'+q.exp;
+        } else {
+          exp.innerHTML='❌ Doğru cevap: <b>'+q.opts[q.a]+'</b><br>'+q.exp;
+        }
+        exp.style.display='block';
+      };
+      wrap.appendChild(btn);
+    });
+    document.getElementById('bonusBox').style.display='block';
+  }
+
+  // ---- global skor tablosu (Firebase) ----
+  const DB = window.BFY_DB || null;
+  const FORM_ENDPOINT='https://formspree.io/f/xykqweby';
+  let playerName=(localStorage.getItem('bfy_roket_name')||'').slice(0,20);
+  let playerMail=(localStorage.getItem('bfy_roket_mail')||'');
+  let mailSent=false;
+  function initPlayerInputs(){ const n=document.getElementById('plName'),m=document.getElementById('plMail'); if(n)n.value=playerName; if(m)m.value=playerMail; }
+  function capturePlayer(){
+    const n=document.getElementById('plName'),m=document.getElementById('plMail');
+    playerName=((n&&n.value)||'').trim().slice(0,20)||'Misafir';
+    playerMail=((m&&m.value)||'').trim().slice(0,60);
+    try{ localStorage.setItem('bfy_roket_name',playerName); localStorage.setItem('bfy_roket_mail',playerMail); }catch(e){}
+    if(playerMail && !mailSent && /.+@.+\..+/.test(playerMail)){
+      mailSent=true;
+      try{ fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({ad:playerName,email:playerMail,_subject:'Roket Oyunu — yeni oyuncu 🎮',kaynak:'Roket Oyunu'})}); }catch(e){}
+    }
+  }
+  const SKOR_UST=2160;   // Firestore kuralındaki üst sınırla aynı olmalı
+  function submitScore(score){
+    if(!DB) return;
+    try{ DB.collection('roket_skorlar').add({ad:(playerName||'Misafir').slice(0,20), skor:Math.min(Math.round(score),SKOR_UST), gezegen:planet.name, ts:firebase.firestore.FieldValue.serverTimestamp()})
+      .then(()=>loadLeaderboard()).catch(e=>console.warn('skor gonderilemedi',e)); }catch(e){ console.warn(e); }
+  }
+  function esc(s){ return (s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
+  function loadLeaderboard(){
+    const list=document.getElementById('lbList'); if(!list) return;
+    if(!DB){ list.innerHTML='<li style="color:#9fb0d8;text-align:center;padding:6px">Tablo yakında aktif olacak.</li>'; return; }
+    DB.collection('roket_skorlar').where('skor','<=',SKOR_UST).orderBy('skor','desc').limit(10).get().then(snap=>{
+      let h='',i=0;
+      snap.forEach(d=>{ i++; const v=d.data(); const m=i===1?'🥇':i===2?'🥈':i===3?'🥉':(i+'.');
+        h+='<li style="display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.07)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+m+' '+esc(v.ad)+'</span><b style="color:var(--accent)">'+v.skor+'</b></li>'; });
+      list.innerHTML=h||'<li style="color:#9fb0d8;text-align:center;padding:6px">Henüz skor yok — ilk sen ol!</li>';
+    }).catch(e=>{ list.innerHTML='<li style="color:#9fb0d8;text-align:center;padding:6px">Tablo yüklenemedi.</li>'; console.warn(e); });
+  }
+  initPlayerInputs(); loadLeaderboard();
+
+  // ---- paylaş (skor kartı görseli + Instagram) ----
+  const GAME_URL='https://benfizikyapamiyorum.com/roket-oyunu.html';
+  const IG_URL='https://www.instagram.com/';
+  let lastShare={ok:false,score:0,planet:'',record:false};
+  function shareText(){ return lastShare.ok
+    ? '🚀 Roket İnişi oyununda '+lastShare.planet+"'e indim, +"+lastShare.score+' puan! Rekorum '+stats.best+', rütbem '+rankFor(stats.total)+'. Sen de fizikle dene 👇'
+    : '🚀 Roket İnişi — yerçekimi fizik oyunu! Rekorum '+stats.best+'. Sen de dene 👇'; }
+  function drawScoreCard(){
+    const c=document.createElement('canvas'); c.width=1080; c.height=1920; const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0a1030'); g.addColorStop(1,'#241a4a'); x.fillStyle=g; x.fillRect(0,0,1080,1920);
+    for(let i=0;i<160;i++){ x.globalAlpha=Math.random()*0.8+0.15; x.fillStyle='#fff'; x.beginPath(); x.arc(Math.random()*1080,Math.random()*1520,Math.random()*2.4+0.4,0,6.28); x.fill(); }
+    x.globalAlpha=1;
+    const cx=540, cy=1140, R=300;
+    const pg=x.createRadialGradient(cx-90,cy-90,40,cx,cy,R); pg.addColorStop(0,planet.accent); pg.addColorStop(1,planet.ground);
+    x.fillStyle=pg; x.beginPath(); x.arc(cx,cy,R,0,6.28); x.fill();
+    x.strokeStyle='rgba(255,255,255,.10)'; x.lineWidth=10; x.beginPath(); x.arc(cx,cy,R+26,0,6.28); x.stroke();
+    x.textAlign='center';
+    x.fillStyle='#f2c66a'; x.font='800 54px Arial, sans-serif'; x.fillText('BEN FİZİK YAPAMIYORUM', 540, 150);
+    x.fillStyle='#cdd6ea'; x.font='500 36px Arial, sans-serif'; x.fillText('ROKET İNİŞİ · Yerçekimi Oyunu', 540, 210);
+    x.fillStyle=lastShare.ok?'#46d39a':'#ff5d5d'; x.font='800 64px Arial, sans-serif';
+    x.fillText(lastShare.ok?(lastShare.record?'YENİ REKOR!':'İNİŞ BAŞARILI'):'ÇAKILDIN', 540, 340);
+    x.fillStyle='#10142b'; x.font='800 66px Arial, sans-serif'; x.fillText(planet.name, cx, cy-140);
+    x.fillStyle='rgba(16,20,43,.8)'; x.font='600 36px Arial, sans-serif'; x.fillText('g = '+planet.g+' m/s²', cx, cy-90);
+    const sc=String(lastShare.ok?lastShare.score:0); x.fillStyle='#ffffff'; x.font='900 '+(sc.length>=5?170:210)+'px Arial, sans-serif'; x.fillText(sc, cx, cy+70);
+    x.fillStyle='rgba(16,20,43,.85)'; x.font='700 50px Arial, sans-serif'; x.fillText('PUAN', cx, cy+150);
+    x.fillStyle='#cdd6ea'; x.font='600 42px Arial, sans-serif'; x.fillText('Rütbe: '+rankFor(stats.total), 540, 1600);
+    x.fillText('Rekor: '+stats.best+'    ·    Rozet: '+stats.badges.length+'/'+BADGES.length, 540, 1662);
+    x.fillStyle='#f2c66a'; x.font='800 48px Arial, sans-serif'; x.fillText('Sen de dene!', 540, 1772);
+    x.fillStyle='#9fb0d8'; x.font='600 38px Arial, sans-serif'; x.fillText('benfizikyapamiyorum.com/oyunlar.html', 540, 1828);
+    return c;
+  }
+  function downloadCanvas(c){ try{ const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='roket-skor.png'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){} }
+  function isMobile(){ return (navigator.userAgentData&&navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); }
+  async function shareImage(){
+    const c=drawScoreCard(); const cap=shareText()+' '+GAME_URL;
+    // Telefon: native paylaş menüsü → Instagram → Hikâye
+    if(isMobile() && navigator.canShare){
+      try{
+        const blob=await new Promise(res=>c.toBlob(res,'image/png'));
+        const file=new File([blob],'roket-skor.png',{type:'image/png'});
+        if(navigator.canShare({files:[file]})){ await navigator.share({files:[file], text:cap}); return; }
+        await navigator.share({text:cap, url:GAME_URL}); return;
+      }catch(e){ if(e&&e.name==='AbortError') return; }
+    }
+    // Bilgisayar: görseli indir + açıklamayı kopyala (Instagram Hikâye masaüstünden yüklenemez)
+    downloadCanvas(c);
+    try{ await navigator.clipboard.writeText(cap); }catch(e){}
+    const enc=encodeURIComponent(cap);
+    document.getElementById('shareMsg').innerHTML="📸 Skor kartın bilgisayarına indirildi, açıklama kopyalandı. <b>Instagram Hikâye yalnızca telefondan eklenebilir</b> — görseli telefonuna gönder (AirDrop/WhatsApp) ya da oyunu telefonda aç. Linki paylaş:";
+    document.getElementById('shareIg').href=IG_URL;
+    document.getElementById('shareWa').href='https://wa.me/?text='+enc;
+    document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+enc;
+    document.getElementById('shareMenu').style.display='block';
+  }
+  document.getElementById('btnShare').onclick=shareImage;
+})();
+</script>
+<script type="module" src="oyun3d/roket3d.js?v=4"></script>
+</body>
+</html>
