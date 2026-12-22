@@ -47142,6 +47142,273 @@ window.BFY_TYT_TEST[TEST.id] = TEST;
 </script>
 <script>
 /* ============================================================
+   BFY — Ben Fizik Yapabilirim TYT, TD40 (TYT Fizik Denemesi 40)
+   Şablon: 1. soru T.1/T.2, 2. soru T.2, 3–7. sorular T.3–T.7'den birer. Zorluk 2/3/2 (★/★★/★★★).
+   Kapsam: T.2.1, T.2.3, T.3.1, T.4.2, T.5.1, T.6.3, T.7.1.
+   Gerçek TYT fizik bölümü gibi 7 soru, 10 dakika. Metinler, sayılar ve şekiller özgündür;
+   ÖSYM sorularından yalnızca soru kalıbı (yapı) örnek alınmıştır (cikmis alanı).
+   Şekil anahtarları: TD40_ öneki. Soru kimlikleri: TD40_1 … TD40_7.
+   ============================================================ */
+(function () {
+const r = String.raw;
+
+/* ---------- Şekiller (düz 2B) ----------
+   Şekil kütüphanesi yoksa (QA betikleri yalnız metni okur) şekiller atlanır. */
+if (window.BFY_FIGLIB) {
+const { P, T, svg, dashLine } = window.BFY_FIGLIB;
+const f1 = v => (+v).toFixed(1);
+const INK = P.ink;
+// Ok uçlu eksen takımı: başlangıç (x0, yB), sağ uç xR, üst uç yT
+const eksen = (x0, yB, xR, yT, ady, adx) =>
+  `<line x1="${x0}" y1="${yB}" x2="${x0}" y2="${yT + 9}" stroke="${INK}" stroke-width="1.5"/><polygon points="${x0},${yT} ${x0 - 4},${yT + 10} ${x0 + 4},${yT + 10}" fill="${INK}"/>` +
+  `<line x1="${x0}" y1="${yB}" x2="${xR - 9}" y2="${yB}" stroke="${INK}" stroke-width="1.5"/><polygon points="${xR},${yB} ${xR - 10},${yB - 4} ${xR - 10},${yB + 4}" fill="${INK}"/>` +
+  T(x0 + 9, yT + 9, ady, { size: 12.5, weight: 800 }) + T(xR + 5, yB + 4.5, adx, { size: 12.5, weight: 800 });
+const centikX = (x, yB, lab) => `<line x1="${f1(x)}" y1="${yB - 3}" x2="${f1(x)}" y2="${yB + 3}" stroke="${INK}" stroke-width="1.2"/>` + T(x, yB + 17, lab, { size: 12, anchor: 'middle', fill: P.ink2 });
+const centikY = (x0, y, lab) => `<line x1="${x0 - 3}" y1="${f1(y)}" x2="${x0 + 3}" y2="${f1(y)}" stroke="${INK}" stroke-width="1.2"/>` + T(x0 - 7, y + 4.5, lab, { size: 12, anchor: 'end', fill: P.ink2 });
+
+// 3. soru: raylı sürgülü kapıya uygulanan kuvvetin kapının konumuna bağlı grafiği (F-x)
+BFY_FIG_EKLE('TD40_kapi', function (u) {
+  const W = 330, H = 224;
+  let s = `<rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#f6f9f7"/>`;
+  const x0 = 58, yB = 186, GW = 200, GH = 136;
+  const sx = x => x0 + x / 5.6 * GW, sy = F => yB - F / 280 * GH;
+  [1, 2, 3, 4, 5].forEach(x => { s += `<line x1="${f1(sx(x))}" y1="${yB}" x2="${f1(sx(x))}" y2="${f1(sy(272))}" stroke="#e1e8e3" stroke-width="1"/>`; });
+  [50, 100, 150, 200, 250].forEach(F => { s += `<line x1="${x0}" y1="${f1(sy(F))}" x2="${f1(sx(5.4))}" y2="${f1(sy(F))}" stroke="#e1e8e3" stroke-width="1"/>`; });
+  s += eksen(x0, yB, x0 + GW + 18, yB - GH - 22, 'F (N)', 'x (m)');
+  s += dashLine(f1(sx(2)), f1(sy(250)), f1(sx(2)), yB, '#8b9a91', '4 3', 1.2);
+  s += dashLine(f1(sx(4)), f1(sy(250)), f1(sx(4)), yB, '#8b9a91', '4 3', 1.2);
+  s += dashLine(f1(sx(5)), f1(sy(50)), f1(sx(5)), yB, '#8b9a91', '4 3', 1.2);
+  s += dashLine(x0, f1(sy(250)), f1(sx(2)), f1(sy(250)), '#8b9a91', '4 3', 1.2);
+  s += dashLine(x0, f1(sy(50)), f1(sx(5)), f1(sy(50)), '#8b9a91', '4 3', 1.2);
+  s += `<polyline points="${[[0, 0], [2, 250], [4, 250], [5, 50]].map(([x, F]) => f1(sx(x)) + ',' + f1(sy(F))).join(' ')}" fill="none" stroke="${P.coral}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += centikX(sx(2), yB, '2') + centikX(sx(4), yB, '4') + centikX(sx(5), yB, '5');
+  s += centikY(x0, sy(50), '50') + centikY(x0, sy(250), '250');
+  s += T(x0 - 7, yB + 4.5, '0', { size: 11.5, anchor: 'end', fill: P.ink2 });
+  return svg(W, H, s, u, 72);
+});
+
+// 4. soru: duvarları arasında hâl değiştiren madde bulunan termos kupa (kesit) ve kahvenin sıcaklık-zaman grafiği
+BFY_FIG_EKLE('TD40_kupa_genis', function (u) {
+  const W = 548, H = 236;
+  let s = `<rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#f7f9f7"/>`;
+  // --- kupa kesiti (sol) ---
+  const cx = 104, yUst = 62, yAlt = 196, dis = 58, ic = 42, taban = 14;
+  // dış gövde (paslanmaz çelik) ve iç duvar arasındaki madde katmanı
+  s += `<path d="M ${cx - dis} ${yUst} L ${cx - dis + 3} ${yAlt - 8} Q ${cx - dis + 4} ${yAlt} ${cx - dis + 12} ${yAlt} L ${cx + dis - 12} ${yAlt} Q ${cx + dis - 4} ${yAlt} ${cx + dis - 3} ${yAlt - 8} L ${cx + dis} ${yUst} Z" fill="#e7d9a8" stroke="#56636b" stroke-width="2.4" stroke-linejoin="round"/>`;
+  for (let k = 0; k < 9; k++) {
+    const y = yUst + 10 + k * 14;
+    s += `<line x1="${cx - dis + 6}" y1="${y + 8}" x2="${cx - ic - 4}" y2="${y}" stroke="#c4ae6a" stroke-width="1.1"/><line x1="${cx + ic + 4}" y1="${y + 8}" x2="${cx + dis - 6}" y2="${y}" stroke="#c4ae6a" stroke-width="1.1"/>`;
+  }
+  // iç kap ve kahve
+  s += `<path d="M ${cx - ic} ${yUst} L ${cx - ic} ${yAlt - taban - 6} Q ${cx - ic} ${yAlt - taban} ${cx - ic + 6} ${yAlt - taban} L ${cx + ic - 6} ${yAlt - taban} Q ${cx + ic} ${yAlt - taban} ${cx + ic} ${yAlt - taban - 6} L ${cx + ic} ${yUst} Z" fill="#f3efe6" stroke="#56636b" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const yK = yUst + 16;
+  s += `<path d="M ${cx - ic + 1.5} ${yK} L ${cx - ic + 1.5} ${yAlt - taban - 6} Q ${cx - ic + 1.5} ${yAlt - taban - 1.5} ${cx - ic + 6} ${yAlt - taban - 1.5} L ${cx + ic - 6} ${yAlt - taban - 1.5} Q ${cx + ic - 1.5} ${yAlt - taban - 1.5} ${cx + ic - 1.5} ${yAlt - taban - 6} L ${cx + ic - 1.5} ${yK} Z" fill="#7a4a2a"/>`;
+  s += `<line x1="${cx - ic + 2}" y1="${yK}" x2="${cx + ic - 2}" y2="${yK}" stroke="#b07a4f" stroke-width="1.6"/>`;
+  // kapak
+  s += `<rect x="${cx - dis - 5}" y="${yUst - 16}" width="${2 * dis + 10}" height="16" rx="5" fill="#4e5a61" stroke="#2f383d" stroke-width="1.4"/>`;
+  s += `<rect x="${cx - 16}" y="${yUst - 24}" width="32" height="9" rx="3" fill="#6b777e"/>`;
+  // kulp
+  s += `<path d="M ${cx + dis - 1} ${yUst + 30} C ${cx + dis + 30} ${yUst + 30} ${cx + dis + 30} ${yUst + 96} ${cx + dis + 2} ${yUst + 96}" fill="none" stroke="#56636b" stroke-width="7" stroke-linecap="round"/>`;
+  // etiketler
+  s += T(cx, yUst + 78, 'kahve', { size: 12.5, anchor: 'middle', weight: 800, fill: '#fff', halo: false });
+  s += `<line x1="${cx - dis + 8}" y1="${yUst + 104}" x2="16" y2="${yUst + 140}" stroke="${P.ink2}" stroke-width="1"/>`;
+  s += T(12, yUst + 154, 'madde', { size: 12, weight: 700 });
+  s += T(cx, yUst - 30, 'kapak', { size: 12, anchor: 'middle', weight: 700, fill: P.ink2 });
+  s += T(cx, H - 10, 'Kesit', { size: 11, anchor: 'middle', weight: 600, fill: P.ink2 });
+  // --- sıcaklık-zaman grafiği (sağ), ölçekli değil ---
+  const x0 = 266, yB = 192, xR = 494, yT = 24;
+  const sy = Tc => yB - Tc / 100 * 150;
+  const xa = x0 + 34, xb = x0 + 170, xc = x0 + 214; // t = 4, 50, 70 dk konumları
+  [60, 90].forEach(Tc => { s += `<line x1="${x0}" y1="${f1(sy(Tc))}" x2="${xc}" y2="${f1(sy(Tc))}" stroke="#e1e8e3" stroke-width="1"/>`; });
+  s += eksen(x0, yB, xR, yT, 'T (°C)', 't (dk)');
+  s += dashLine(x0, f1(sy(60)), xa, f1(sy(60)), '#8b9a91', '4 3', 1.2);
+  s += dashLine(xa, f1(sy(60)), xa, yB, '#8b9a91', '4 3', 1.2) + dashLine(xb, f1(sy(60)), xb, yB, '#8b9a91', '4 3', 1.2);
+  // eğri: 90 → 60 (0–4 dk), 60'ta yatay (4–50 dk), sonra yavaşça azalma
+  const y90 = sy(90), y60 = sy(60);
+  s += `<path d="M ${x0} ${f1(y90)} C ${x0 + 10} ${f1(y90 + 26)} ${xa - 14} ${f1(y60 - 2)} ${xa} ${f1(y60)} L ${xb} ${f1(y60)} C ${xb + 16} ${f1(y60 + 2)} ${xc - 18} ${f1(y60 + 18)} ${xc} ${f1(y60 + 24)}" fill="none" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += centikX(xa, yB, '4') + centikX(xb, yB, '50');
+  s += centikY(x0, sy(60), '60') + centikY(x0, sy(90), '90');
+  s += T(x0 - 7, yB + 4.5, '0', { size: 11.5, anchor: 'end', fill: P.ink2 });
+  s += T(xR, H - 10, '(Grafik ölçekli değildir.)', { size: 10.5, anchor: 'end', weight: 600, fill: P.ink2 });
+  return svg(W, H, s, u, 128);
+});
+
+// 7. soru: otomobil gövdesinin tümsekten sonraki düşey uzanım-zaman grafiği (sönümlü salınım)
+BFY_FIG_EKLE('TD40_salinim', function (u) {
+  const W = 334, H = 226;
+  let s = `<rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#f6f9f7"/>`;
+  const x0 = 52, yM = 116, GW = 236, A = 76; // 8 cm = 76 birim
+  const sx = t => x0 + t / 4.4 * GW, sy = y => yM - y / 8 * A;
+  [1, 2, 3, 4].forEach(t => { s += `<line x1="${f1(sx(t))}" y1="${f1(sy(8.6))}" x2="${f1(sx(t))}" y2="${f1(sy(-8.6))}" stroke="#e1e8e3" stroke-width="1"/>`; });
+  [-8, -4, 4, 8].forEach(y => { s += `<line x1="${x0}" y1="${f1(sy(y))}" x2="${f1(sx(4.2))}" y2="${f1(sy(y))}" stroke="#e1e8e3" stroke-width="1"/>`; });
+  // eksenler: düşey eksen aşağıya da uzanır, zaman ekseni denge konumunda
+  s += `<line x1="${x0}" y1="${f1(sy(-9.4))}" x2="${x0}" y2="${f1(sy(9.4))}" stroke="${INK}" stroke-width="1.5"/><polygon points="${x0},${f1(sy(10.4))} ${x0 - 4},${f1(sy(9.4))} ${x0 + 4},${f1(sy(9.4))}" fill="${INK}"/>`;
+  const xR = x0 + GW + 16;
+  s += `<line x1="${x0}" y1="${yM}" x2="${xR - 9}" y2="${yM}" stroke="${INK}" stroke-width="1.5"/><polygon points="${xR},${yM} ${xR - 10},${yM - 4} ${xR - 10},${yM + 4}" fill="${INK}"/>`;
+  s += T(x0 + 9, f1(sy(9.6)), 'y (cm)', { size: 12.5, weight: 800 }) + T(xR + 4, yM + 4.5, 't (s)', { size: 12.5, weight: 800 });
+  // kılavuz çizgileri (tepe noktaları)
+  [[0, 8], [1, 4], [2, 2], [3, 1]].forEach(([t, y]) => { if (t > 0) s += dashLine(f1(sx(t)), f1(sy(y)), f1(sx(t)), yM, '#8b9a91', '3 3', 1.1); });
+  s += dashLine(x0, f1(sy(4)), f1(sx(1)), f1(sy(4)), '#8b9a91', '3 3', 1.1);
+  // eğri: y = 8 × 2^(−t) × cos(2πt)
+  const pts = [];
+  for (let i = 0; i <= 400; i++) { const t = 4 * i / 400; pts.push(f1(sx(t)) + ',' + f1(sy(8 * Math.pow(2, -t) * Math.cos(2 * Math.PI * t)))); }
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#2f7fb8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  [1, 2, 3, 4].forEach(t => { s += `<line x1="${f1(sx(t))}" y1="${yM - 3}" x2="${f1(sx(t))}" y2="${yM + 3}" stroke="${INK}" stroke-width="1.2"/>` + T(sx(t), yM + 17, String(t), { size: 12, anchor: 'middle', fill: P.ink2 }); });
+  [[8, '8'], [4, '4'], [-4, '−4'], [-8, '−8']].forEach(([y, l]) => { s += centikY(x0, sy(y), l); });
+  s += T(x0 - 7, yM + 4.5, '0', { size: 11.5, anchor: 'end', fill: P.ink2 });
+  return svg(W, H, s, u, 72);
+});
+}
+
+/* ---------- Deneme ---------- */
+const TEST = {
+  id: 'TD40', ad: 'TYT Fizik Denemesi 40', tur: 'deneme', sure: 600,
+  aciklama: 'Birbirine yaklaşan Andromeda ve Samanyolu, tek hatlı demir yolunda bekleyen tren, deponun sürgülü kapısı, hâl değiştiren maddeli termos kupa, ayak tabanı basınç ölçümü, atık pil kutusunda ısınan piller ve tümsekten sonra salınan otomobil gövdesi.',
+  baglamlar: ['gökbilim kulübünde Ayten: Andromeda gökadasının Samanyolu\'na yaklaşması; kütle çekimi, uzak mesafede etkili olmanın nedeni şiddet sanılıyor (yanlış), yıldızlardaki helyum çekirdeğini güçlü nükleer kuvvetin tutması (I-II-III)',
+    'dağlık bölgede tek hatlı demir yolu: A–B 20 km, B–C 40 km, yan hat yalnız B\'de; 08.00\'de yolcu treni K A\'dan 80 km/h, yük treni L C\'den 40 km/h durmadan; K B\'de en az 45 dk bekler, C\'ye 09.30\'da varır (iki sütun)',
+    'deponun raylı sürgülü kapısını elle itme: F-x 0 → 250 N (0–2 m), 250 N (2–4 m), 250 → 50 N (4–5 m), iş 900 J (sayısal)',
+    'duvarları arasında erime sıcaklığı 60 °C olan saf madde bulunan termos kupa: oda sıcaklığındaki (22 °C) kupaya 90 °C kahve, 4. dk\'da 60 °C, 50. dk\'ya kadar sabit; ısının tamamı erimeye gitmez, 4. dk\'da tamamı erimiş mi bilinmez, sabit sıcaklıkta maddenin iç enerjisi azalır (kesinlikle)',
+    'ortopedi kliniğinde ayak tabanı basınç ölçüm platformu: K 300 cm² 3 N/cm², L (düz taban) 360 cm² 2 N/cm², M (çukur taban) 200 cm² 4 N/cm²; ağırlıklar 900, 720, 800 N (sıralama)',
+    'okulun atık pil toplama kutusunda ısınan piller, ataş ve alüminyum folyo: tek pilin uçlarına değen ataş ve folyoyla uçları birleşen seri iki pil kısa devre, yalnız (+) uçları değen iki pil akım geçirmez (olabilir)',
+    'amortisörleri yıpranmış otomobilin tümsekten sonra gövde salınımı: uzanım-zaman grafiği, genlik 8, 4, 2, 1 cm, periyot 1 s, frekans 1 Hz; periyot genliğe ve geçiş süratine bağlı değil, yük konunca uzar (tek seçim)'],
+  sorular: [
+    {
+      id: 'TD40_1', konu: 'T.2.1', yks: true, zorluk: 1, cikti: 'FİZ.9.2.5', beceri: 'Gökadalar ve çekirdek ölçeğinde etkili temel kuvvetleri ve özelliklerini belirleme',
+      metin: r`Gökbilim kulübünde sunum hazırlayan Ayten, Samanyolu'na en yakın büyük gökada olan Andromeda'nın milyonlarca ışık yılı uzakta olduğunu ve Samanyolu'na doğru yaklaştığını öğreniyor. Gökbilimcilere göre iki gökada milyarlarca yıl sonra birbirine çok yaklaşıp birleşebilir. Ayten sunumuna şu yargıları yazıyor:
+
+I. Andromeda ile Samanyolu'nu birbirine doğru çeken kuvvet kütle çekim kuvvetidir.
+II. Bu kuvvetin gökadalar arasındaki çok büyük uzaklıklarda etkili olmasının nedeni, dört temel kuvvet içinde şiddetinin en büyük olmasıdır.
+III. Yıldızlardaki helyum çekirdeklerinde protonlar birbirini elektriksel olarak iter. Çekirdeğin buna karşın dağılmamasını güçlü nükleer kuvvet sağlar.
+
+Ayten'in yazdığı yargılardan hangileri doğrudur?`,
+      secenekler: [r`Yalnız I`, r`Yalnız II`, r`Yalnız III`, r`I ve II`, r`I ve III`],
+      dogru: 4,
+      cozum: [
+        r`I. Gökadalar, yıldızlardan, gazdan ve tozdan oluşan, toplamda yüksüz dev kütlelerdir. Aralarındaki çekim kütle çekim kuvvetidir. Kütle çekiminin etki uzaklığı sonsuz kabul edilir. **Doğru.**`,
+        r`II. Kütle çekim kuvveti dört temel kuvvetin en zayıfıdır. Çok uzaklarda etkili olması şiddetinden değil, etki uzaklığının sonsuz olmasından ve hep çekme yönünde olduğu için gökadaların dev kütleleriyle büyümesinden kaynaklanır. **Yanlış.**`,
+        r`III. Helyum çekirdeğinde iki proton ve iki nötron vardır. Protonlar arasındaki elektriksel itmeye karşın çekirdeği bir arada tutan, etki uzaklığı çok kısa olan güçlü nükleer kuvvettir. **Doğru.**`,
+        r`{{S0}} çekirdeği bir arada tutan kuvvetin güçlü nükleer kuvvet olduğunu (III) atlar. {{S1}} uzak mesafede etkili olmayı şiddetle karıştırır ve doğru olan I ile III'ü dışarıda bırakır. {{S2}} gökadaları birbirine doğru çeken kuvvetin kütle çekimi olduğunu (I) gözden kaçırır. {{S3}} kütle çekimini temel kuvvetlerin en şiddetlisi sanır ve III'ü atlar. Oysa kütle çekimi temel kuvvetlerin en zayıfıdır.`
+      ]
+    },
+    {
+      id: 'TD40_2', konu: 'T.2.3', yks: true, zorluk: 3, cikti: 'FİZ.10.1.1', beceri: 'Sabit süratli iki trenin istasyona varış sürelerini karşılaştırıp bekleme süresini ve varış zamanını bulma',
+      metin: r`Dağlık bir bölgedeki tek hatlı bir demir yolunda A, B ve C istasyonları bu sırayla bulunur. Hat boyunca A ile B arası $20\ \text{km}$, B ile C arası $40\ \text{km}$'dir. Hat tek olduğu için karşı yönlerden gelen trenler yalnızca B istasyonundaki yan hatta birbirinin yanından geçebilir.
+
+Saat 08.00'de yolcu treni K, A'dan C'ye doğru, yük treni L de C'den A'ya doğru yola çıkıyor. L hiç durmadan $40\ \text{km/h}$ sabit süratle A'ya gidiyor. K ise hareket ettiği sürece $80\ \text{km/h}$ sabit süratle gidiyor ve gerekirse B'de bekliyor.
+
+Trenlerin hat üzerinde güvenle karşılaşabilmesi için K'nin B'de en az kaç dakika beklemesi gerektiği ve K'nin C'ye en erken varış saati sırasıyla aşağıdakilerden hangisidir? (Trenlerin boyları ile duruş ve kalkış süreleri önemsizdir.)`,
+      secenekler: [r`$30$ ve 09.15`, r`$45$ ve 09.30`, r`$45$ ve 10.00`, r`$60$ ve 09.45`, r`$75$ ve 10.00`],
+      dogru: 1,
+      cozum: [
+        r`K, B'ye $\dfrac{20\ \text{km}}{80\ \text{km/h}} = \dfrac{1}{4}\ \text{h} = 15$ dakikada, yani 08.15'te varır.`,
+        r`L, B'ye $\dfrac{40\ \text{km}}{40\ \text{km/h}} = 1\ \text{h}$'te, yani 09.00'da varır. L, B ile C arasındaki tek hatta bulunduğu sürece K bu kısma giremez. Bu yüzden K, 08.15'ten 09.00'a kadar B'deki yan hatta bekler. Bekleme süresi en az $45$ dakikadır.`,
+        r`L, B'den geçince B ile C arası boşalır ve K yola çıkar. Bu yolu $\dfrac{40\ \text{km}}{80\ \text{km/h}} = \dfrac{1}{2}\ \text{h} = 30$ dakikada alır. K, C'ye en erken 09.30'da varır.`,
+        r`{{S0}} trenlerin tek hatta yolda karşılaşabileceğini varsayar ve aynı anda yola çıkan trenlerin karşılaşma süresini ($30$ dakika) bekleme süresi sanır. {{S2}} beklemeyi doğru bulur ama B ile C arasını L'nin süratiyle ($40\ \text{km/h}$) hesaplar. {{S3}} L'nin B'ye varış süresini ($60$ dakika) bekleme süresi sanır, K'nin A ile B arasında geçirdiği $15$ dakikayı çıkarmaz. {{S4}} K'nin, L A'ya varana kadar (09.30) beklemesi gerektiğini sanır. Oysa L, B'yi geçtikten sonra B ile C arasında hiçbir tren kalmaz.`
+      ]
+    },
+    {
+      id: 'TD40_3', konu: 'T.3.1', yks: true, zorluk: 2, cikti: 'FİZ.10.2.1', beceri: 'Parçalı kuvvet-konum grafiğinin altındaki alandan işi bulma',
+      metin: r`Kerem, bir deponun raylı sürgülü kapısını açmak için kapıyı ray boyunca itiyor. Kapı harekete geçene kadar kuvvetini artırıyor, kapı rayda düzgünce kaymaya başlayınca bir süre aynı kuvvetle itiyor, rayın sonuna yaklaşınca kuvvetini azaltıyor. Kerem'in kapıya ray doğrultusunda uyguladığı kuvvetin büyüklüğünün, kapının konumuna bağlı grafiği şekildeki gibidir.
+
+{{sekil}}
+
+Kapı $0$ konumundan $5\ \text{m}$ konumuna gelene kadar Kerem'in uyguladığı kuvvetin yaptığı iş kaç J'dür?`,
+      sekil: 'TD40_kapi',
+      secenekler: [r`$250$`, r`$750$`, r`$800$`, r`$900$`, r`$1250$`],
+      dogru: 3,
+      cozum: [
+        r`Kuvvet-konum grafiğinin altında kalan alan, kuvvetin yaptığı işi verir. Grafiği üç parçaya ayıralım.`,
+        r`$0$–$2\ \text{m}$ (üçgen): $\dfrac{250 \times 2}{2} = 250\ \text{J}$. $2$–$4\ \text{m}$ (dikdörtgen): $250 \times 2 = 500\ \text{J}$. $4$–$5\ \text{m}$ (yamuk): $\dfrac{(250 + 50) \times 1}{2} = 150\ \text{J}$.`,
+        r`Toplam iş $250 + 500 + 150 = 900\ \text{J}$'dür. Kuvvetin sonda $50\ \text{N}$'a inmesi, yapılan işin az olduğu anlamına gelmez. İş, grafiğin altındaki bütün alana bağlıdır.`,
+        r`{{S0}} son konumdaki $50\ \text{N}$'luk kuvveti bütün yol boyunca etki ediyormuş gibi alır ($50 \times 5$). {{S1}} son $1\ \text{m}$'lik bölümdeki işi hesaba katmaz ($250 + 500$). {{S2}} $4$–$5\ \text{m}$ arasında kuvveti hep $50\ \text{N}$ sayar ($50 \times 1 = 50\ \text{J}$). {{S4}} en büyük kuvveti ($250\ \text{N}$) bütün yol boyunca etki ediyormuş gibi alır ($250 \times 5$).`
+      ]
+    },
+    {
+      id: 'TD40_4', konu: 'T.4.2', yks: true, zorluk: 3, cikti: 'FİZ.9.4.3', beceri: 'Hâl değişimiyle sabit kalan sıcaklığı yorumlayıp kesin ve olası çıkarımları ayırma', cikmis: { yil: 2026, kalip: 'Isı alışverişinde kesin olan ve olmayan yargılar (I-II-III, "kesinlikle")' },
+      metin: r`Bazı termos kupaların iç ve dış duvarları arasında, erime sıcaklığı $60\ {}^{\circ}\text{C}$ olan saf bir katı madde bulunur. Ebru, oda sıcaklığındaki ($22\ {}^{\circ}\text{C}$) böyle bir kupaya $90\ {}^{\circ}\text{C}$ sıcaklıktaki kahveyi doldurup kapağı kapatıyor. Kupa, çevresindeki havaya yavaş yavaş ısı kaybediyor. Kahvenin sıcaklığının zamana bağlı grafiği şekildeki gibidir.
+
+{{sekil}}
+
+Buna göre,
+
+I. 0–4. dakikalar arasında kahvenin verdiği ısının tamamı maddenin erimesi için harcanmıştır.
+II. 4. dakikada kupadaki maddenin tamamı sıvı hâldedir.
+III. Kahvenin sıcaklığı $60\ {}^{\circ}\text{C}$'de sabit kalırken maddenin iç enerjisi azalır.
+
+yargılarından hangileri kesinlikle doğrudur?`,
+      sekil: 'TD40_kupa_genis',
+      secenekler: [r`Yalnız III`, r`I ve II`, r`I ve III`, r`II ve III`, r`I, II ve III`],
+      dogru: 0,
+      cozum: [
+        r`I. Madde başlangıçta oda sıcaklığındadır ($22\ {}^{\circ}\text{C}$). Erimeye başlamadan önce $60\ {}^{\circ}\text{C}$'ye ısınması gerekir. Kahvenin verdiği ısının bir kısmı maddeyi ve kupanın duvarlarını ısıtır, bir kısmı da havaya kaçar. Isının tamamı erimeye harcanmamıştır. **Kesin değil.**`,
+        r`II. 4. dakikada kahvenin sıcaklığı $60\ {}^{\circ}\text{C}$'ye inmiştir. Bu anda maddenin bir kısmı katı kalmış olabilir. Maddenin tamamı erimiş olsaydı da sistem soğurken madde $60\ {}^{\circ}\text{C}$'de donacağı için grafik yine böyle olurdu. Grafik bu iki durumu ayırt etmeye yetmez. **Kesin değil.**`,
+        r`III. Kupa havaya ısı kaybettiği hâlde kahvenin sıcaklığı $4$ ile $50$. dakikalar arasında değişmiyor. Kaybedilen ısıyı $60\ {}^{\circ}\text{C}$'de donan madde karşılar. Madde donarken sıcaklığı değişmez ama ısı verdiği için iç enerjisi azalır. **Kesinlikle doğru.**`,
+        r`{{S1}} hem ısının tamamının erimeye gittiğini hem maddenin tamamının eridiğini sanır. Sıcaklık sabitken iç enerjinin de değişmediğini düşünüp III'ü atlar. {{S2}} maddenin erimeden önce $22\ {}^{\circ}\text{C}$'den $60\ {}^{\circ}\text{C}$'ye ısınması gerektiğini unutur ve I'i kesin sayar. {{S3}} kahvenin $60\ {}^{\circ}\text{C}$'ye inmesini maddenin tamamen eridiğinin kanıtı sayar. {{S4}} olası durumları kesin sayar ve maddenin ısınması için harcanan ısıyı unutur.`
+      ]
+    },
+    {
+      id: 'TD40_5', konu: 'T.5.1', yks: true, zorluk: 1, cikti: 'FİZ.9.3.1', beceri: 'Basınç ve temas alanından basınç kuvvetini bulup ağırlıkları sıralama',
+      metin: r`Bir ortopedi kliniğinde hastalar, ayak tabanı basıncını ölçen bir cihazın platformunda iki ayak üzerinde hareketsiz duruyor. Cihaz, ayak tabanlarının platforma değen toplam alanını ve bu alandaki ortalama basıncı gösteriyor. L'nin ayak tabanı düz, M'ninki çukurdur. Üç hastanın ölçüm sonuçları tabloda verilmiştir.
+
+{{tablo}}
+
+Hastaların ağırlıkları $G_K$, $G_L$ ve $G_M$ arasındaki ilişki nedir?`,
+      tablo: [['Hasta', 'Değen toplam alan (cm²)', 'Ortalama basınç (N/cm²)'], ['K', '300', '3'], ['L', '360', '2'], ['M', '200', '4']],
+      secenekler: [r`$G_M > G_K > G_L$`, r`$G_K > G_M > G_L$`, r`$G_L > G_K > G_M$`, r`$G_K > G_L > G_M$`, r`$G_K = G_L = G_M$`],
+      dogru: 1,
+      cozum: [
+        r`Hasta hareketsiz durduğu için ayak tabanlarının platforma uyguladığı toplam basınç kuvveti, hastanın ağırlığına eşittir. Basınç $P = \dfrac{F}{A}$ olduğundan $G = P \times A$'dır.`,
+        r`$G_K = 3 \times 300 = 900\ \text{N}$, $G_L = 2 \times 360 = 720\ \text{N}$, $G_M = 4 \times 200 = 800\ \text{N}$. Sıralama $G_K > G_M > G_L$'dir.`,
+        r`{{S0}} ağırlıkları ortalama basınca göre sıralar. Basınç, kuvvetin alana bölümüdür ve alan farklıysa kuvvet hakkında tek başına bilgi vermez. {{S2}} değen alanı büyük olan hastanın daha ağır olduğunu sanır. {{S3}} K'yi doğru yere koyar ama alanı büyük diye L'yi M'den ağır sanar. Oysa $G_L = 720\ \text{N}$, $G_M = 800\ \text{N}$'dur. {{S4}} basınç arttıkça alanın azaldığını görüp ağırlıkların eşit olduğunu sanar. Oysa basınç ile alanın çarpımları farklıdır.`
+      ]
+    },
+    {
+      id: 'TD40_6', konu: 'T.6.3', yks: true, zorluk: 2, cikti: 'FİZ.10.3.6', beceri: 'Kısa devre oluşan ve oluşmayan durumları kapalı devre koşuluyla ayırt etme', cikmis: { yil: 2019, kalip: 'Kısa devre ve kapalı devre koşulu (I-II-III)' },
+      metin: r`Okulun atık pil toplama kutusunu boşaltan Nuri Bey, kutudaki bazı pillerin ısınmış olduğunu fark ediyor. Kutuda pillerin yanı sıra ataş ve alüminyum folyo parçası gibi metal parçalar da var. Bitmiş sanılarak atılan pillerin çoğu, uçları arasında hâlâ potansiyel fark oluşturabiliyor.
+
+Kutudaki pillerle ilgili,
+
+I. Bir ataş, tek bir pilin (+) ve (−) uçlarına aynı anda değmiştir.
+II. İki pilin yalnız (+) uçları birbirine değmiştir. Pillerin başka hiçbir yeri bir iletkene değmemektedir.
+III. Uç uca değen iki pilden birinin (+) ucu ötekinin (−) ucuna değmiş, pillerin boşta kalan uçları da bir folyo parçasıyla birleşmiştir.
+
+durumlarından hangileri pillerin ısınmasının nedeni olabilir?`,
+      secenekler: [r`Yalnız I`, r`Yalnız II`, r`I ve II`, r`I ve III`, r`II ve III`],
+      dogru: 3,
+      cozum: [
+        r`Bir pilden akım geçmesi için pilin iki ucu arasında kapalı bir iletken yol olmalıdır. Bu yolun direnci çok küçükse pilin uçları kısa devre olur. Pilden büyük akım geçer ve pil ısınır.`,
+        r`I. Metal ataş tek bir pilin iki ucunu doğrudan birleştirir. Kısa devre oluşur. **Olabilir.**`,
+        r`II. Yalnız (+) uçlar birbirine değmiştir. Pillerin (−) uçları hiçbir yere bağlı olmadığı için kapalı devre oluşmaz ve akım geçmez. **Olamaz.**`,
+        r`III. Uç uca değen iki pil seri bağlanmış olur. Boşta kalan uçlar folyoyla birleşince seri pillerin uçları çok küçük dirençli bir yolla kapanır. Pillerden büyük akım geçer. **Olabilir.**`,
+        r`{{S0}} seri bağlanmış iki pilin uçlarının da kısa devre olabileceğini (III) görmez. {{S1}} birbirine değen iki pil arasında akım geçeceğini sanır ve kapalı devre koşulunu unutur. Tek pilin uçlarını birleştiren ataşı da atlar. {{S2}} II'de kapalı devre olmadığını görmez ve III'ü atlar. {{S4}} yalnız (+) uçları değen pillerden akım geçeceğini sanır ve tek pildeki kısa devreyi (I) atlar.`
+      ]
+    },
+    {
+      id: 'TD40_7', konu: 'T.7.1', yks: true, zorluk: 2, cikti: 'FİZ.10.4.1', beceri: 'Uzanım-zaman grafiğinden periyot ve frekans bulma, periyodu etkileyen etmenleri ayırma', cikmis: { yil: 2025, kalip: 'Uzanım-zaman grafiğinden periyot ve frekans yorumu' },
+      metin: r`Bir otomobil üreticisinin mühendisleri, amortisörleri yıpranmış bir otomobilin süspansiyonunu inceliyor. Otomobil yoldaki bir tümsekten geçtikten sonra gövdesi süspansiyon yayları üzerinde aşağı yukarı salınıyor. Gövdeye takılan bir sensör, gövdenin denge konumuna göre düşey uzanımını kaydediyor. Kayıttan elde edilen uzanım-zaman grafiği şekildeki gibidir.
+
+{{sekil}}
+
+Gövde, süspansiyon yayları üzerinde salınan bir yay sarkacı gibi düşünüldüğüne göre aşağıdakilerden hangisi doğrudur?`,
+      sekil: 'TD40_salinim',
+      secenekler: ['Grafikteki art arda iki tepe noktası arasındaki süre, salınım periyodunun yarısıdır.', 'Genlik azaldıkça gövdenin salınım periyodu da kısalmaktadır.', 'Bagajda ağır bir yük olsaydı gövdenin salınım periyodu değişmezdi.', 'Otomobil tümsekten daha büyük süratle geçseydi gövdenin salınım periyodu kısalırdı.', 'Gövdenin salınım frekansı 1 Hz\'dir.'],
+      dogru: 4,
+      cozum: [
+        r`Grafikte gövdenin denge konumunun en üstünde olduğu tepe noktaları birer saniye arayla gelir ($t = 0$, $1$, $2$, $3$ s). Art arda iki tepe arasındaki süre bir tam salınımın süresidir: $T = 1\ \text{s}$. Frekans $f = \dfrac{1}{T} = 1\ \text{Hz}$'dir.`,
+        r`Genlik her salınımda azalır ($8$, $4$, $2$, $1\ \text{cm}$), ama tepeler arasındaki süre hep $1\ \text{s}$'dir. Salınımın periyodu genliğe bağlı değildir. Yay sarkacında olduğu gibi periyodu yayların sertliği ve salınan kütle belirler.`,
+        r`{{S1}} genlik azaldıkça periyodun da azaldığını sanır. Oysa grafikte tepeler arasındaki süre değişmez. {{S2}} periyodun kütleye bağlı olmadığını sanır. Yük konunca salınan kütle artar ve periyot uzar. {{S3}} tümsekten hızlı geçmenin yalnız genliği artıracağını görmez. Periyot salınımı başlatan etkiye bağlı değildir. {{S0}} art arda iki tepe arasındaki süreyi yarım periyot sanır. Bu süre bir tam salınımın, yani bir periyodun süresidir.`
+      ]
+    }
+  ]
+};
+
+window.BFY_TYT_TEST = window.BFY_TYT_TEST || {};
+window.BFY_TYT_TEST[TEST.id] = TEST;
+})();
+
+</script>
+<script>
+/* ============================================================
    BFY — Ben Fizik Yapabilirim TYT, TO1 (Çıkma Olasılığı Yüksek Deneme 1)
    Konular çıkma sıklığına göre seçildi (TYT_ANALIZ 4.3 şablonu, Maarif 9–10 kapsamı):
    T.1.3, T.2.4, T.3.2, T.4.1, T.5.4, T.6.2, T.7.3. Zorluk 2/3/2 (★/★★/★★★).
@@ -54089,7 +54356,14 @@ window.BFY_IPUCU_EL = Object.assign(window.BFY_IPUCU_EL || {}, {
   "k138_31": ["Iraksak merceğe asal eksene paralel gelen ışın kırıldıktan sonra hangi noktadan geliyormuş gibi ilerler? Merceğin hangi tarafındaki odağı kullanacağına dikkat et.", "Geldiği taraftaki odaktan mercekteki çarpma noktasına bir doğru çiz ve bu doğruyu merceğin öbür tarafına uzat."],
   "k138_32": ["Yakınsak mercekte cismin konumuna göre görüntünün türü değişir. Düz ve büyük görüntü için cisim hangi iki nokta arasında olmalıdır?", "Odak uzaklığını verilen değerlerle karşılaştır. Cisim odak noktasından merceğe daha yakın olmalı mı, daha uzak mı?"],
   "k138_33": ["Önce 2F noktasının mercekten ne kadar uzakta olduğunu bul. Mum 2F'nin içinde mi, dışında mı?", "Cisim 2F'nin dışındayken yakınsak mercekte gerçek görüntü merceğin öbür tarafında hangi iki nokta arasında oluşur?"],
-  "k123_34": ["Önce alanı metrekareye, alan şiddetini teslaya çevir. Akı, çerçeveden geçen alan çizgilerinin miktarıdır.", "Çerçevenin düzlemi alan çizgilerine paralelken çizgilerin çerçevenin içinden geçip geçmediğini düşün."]
+  "k123_34": ["Önce alanı metrekareye, alan şiddetini teslaya çevir. Akı, çerçeveden geçen alan çizgilerinin miktarıdır.", "Çerçevenin düzlemi alan çizgilerine paralelken çizgilerin çerçevenin içinden geçip geçmediğini düşün."],
+  // Aralık güncellemesi yeni soruları (9 Aralık 2026).
+  "k921_32": ["Bir değerin hangi niceliğe ait olduğunu başlığa bakarak değil, birimine bakarak anla. Kilogram hangi niceliğin birimidir?", "Bu nicelik için \"hangi yönde?\" sorusu anlam taşıyor mu? SI'daki yedi niceliğin tablosunu da düşün."],
+  "k921_33": ["SI'da başka niceliklerden türetilmeden tanımlanan yedi temel nicelik vardır. Monitördeki her değerin birimine bak ve bu yedi nicelikten birine ait olup olmadığını düşün.", "Birimin içinde dakika geçmesi niceliği zaman yapmaz. Nabız ve serum, bir sayının süreye bölünmesiyle mi bulunuyor?"],
+  "k1023_37": ["Saatçinin kolu çevirirken yaptığı iş nerede depolanır? Yükseğe çıkan bloğun enerjisi hangi enerji biçimidir?", "Blok inerken neyi döndürür? Çanın sesi nasıl ortaya çıkar?"],
+  "k1023_38": ["Ocakta yakıt, pil ya da elektrik yok. Enerji ocağa hangi biçimde geliyor?", "Tencerenin tabanı gelen enerjiyi soğurunca ne olur? Bu enerji suya hangi yolla geçer?"],
+  "k1023_42": ["Suyun aldığı ısıyı $Q = m \\times c \\times \\Delta T$ ile bul. Kütleyi kilograma çevirmeyi unutma.", "Bulduğun değeri paketteki $25\\ \\text{kJ}$ ile karşılaştır. Enerjinin korunumu, aradaki fark için ne söyler?"],
+  "k116_42": ["Önce Ay'ın bir turda aldığı yolu ve bunun periyoda oranını, yani çizgisel süratini bul.", "Merkezcil ivme $a_m = \\dfrac{\\vartheta^2}{r}$ ile bulunur. Üslü sayılarla işlem yaparken katsayıları ve üsleri ayrı ayrı hesapla."]
 });
 
 </script>
@@ -55112,7 +55386,19 @@ window.BFY_SADE = Object.assign(window.BFY_SADE || {}, {
   "k115_35": {"verilen": "Direnç kuvveti tanenin havaya göre süratine bağlıdır. Limit hızı yükselen hava akımının süratinden küçük olan tane bulutta tutulur.", "istenen": "Dolu taneleri ve hava akımı hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Buz taneciklerinin üzerine suyun donması, yalnızca tanenin büyüdüğünü anlatır."},
   "k115_36": {"verilen": "Helikopterden 120 m yükseklikte bırakılan tohum topları yere varmadan çok önce 15 m/s limit hıza ulaşıyor. Önerilen fırlatıcı topları aşağı doğru 40 m/s süratle fırlatacak. Rüzgâr yok.", "istenen": "Fırlatıcı önerisi için en doğru değerlendirme.", "gereksiz": "Ağaçlandırma çalışmasının amacı çözüme gerekmez."},
   "k115_37": {"verilen": "Öğrenci kâğıt helikopterlerde kanat uzunluğunun limit hıza etkisini araştırıyor ve deney planına üç adım yazıyor.", "istenen": "Bu üç adımdan hangilerinin adil bir deney için doğru olduğu."},
-  "k115_39": {"verilen": "Dronun kütlesi 2 kg. Grafik, paraşütsüz dronda direnç kuvvetinin rüzgâr süratinin karesine göre değişimini gösteriyor. Üretici dronun yere en fazla 10 m/s ile çarpmasını istiyor. Dron yeterince yüksekten düşüyor. Paraşütün kütlesi önemsenmiyor, g = 10 m/s².", "istenen": "Paraşüt açıkken aynı süratteki direnç kuvvetinin paraşütsüz değerin en az kaç katı olması gerektiği."}
+  "k115_39": {"verilen": "Dronun kütlesi 2 kg. Grafik, paraşütsüz dronda direnç kuvvetinin rüzgâr süratinin karesine göre değişimini gösteriyor. Üretici dronun yere en fazla 10 m/s ile çarpmasını istiyor. Dron yeterince yüksekten düşüyor. Paraşütün kütlesi önemsenmiyor, g = 10 m/s².", "istenen": "Paraşüt açıkken aynı süratteki direnç kuvvetinin paraşütsüz değerin en az kaç katı olması gerektiği."},
+  // Aralık güncellemesi yeni soruları (9 Aralık 2026).
+  "k921_35": {"verilen": "Dünya'da kaya eşit kollu terazide 3 kg'lık kütleyle dengede, dinamometre 30 N gösteriyor. Ay'da yer çekimi Dünya'dakinin yaklaşık altıda biri. Ölçümler Ay'da tekrarlanıyor.", "istenen": "Ay'daki terazi ve dinamometre ölçümleri ile ölçülen niceliklerin türü hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Ölçümün bir uzay ajansının eğitim videosunda yapılması çözüme gerekmez."},
+  "k921_37": {"verilen": "Şurup kutusunda derişim 120 mg / 5 mL, şişe 150 mL, ölçek 5 mL yazıyor. 1 mL = 10⁻⁶ m³ ve 1 mg = 10⁻³ g.", "istenen": "Etken maddenin kütlesi, hacim değerleri ve derişimin SI birimiyle değeri hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Şurubun 25 °C'nin altında saklanması çözüme gerekmez."},
+  "k921_38": {"verilen": "K koyunda rüzgâr kuzeyden 20 km/h, L koyunda güneyden 20 km/h esiyor. Deniz K koyunda doğuya doğru 20 km/h hızla gidiyor. Rüzgârın yönü geldiği yönle söylenir.", "istenen": "Rüzgârların ve sörfçünün hızları hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Bilgiyi bir rüzgâr sörfü kulübünün paylaşması çözüme gerekmez."},
+  "k921_40": {"verilen": "Hacimsel enerji yoğunluğunun birimi J/m³. 1 J = 1 kg × m²/s² ve 1 Pa = 1 kg/(m × s²).", "istenen": "Bu niceliğin birimi, basınçla ilişkisi ve türetilmiş olup olmadığı hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Niceliği bir batarya üreticisinin kullanması çözüme gerekmez."},
+  "k1023_39": {"verilen": "Düğmeye basılınca yay sıkışıyor, çekiç boşalıp kristale çarpıyor, sıkışan kristalin uçları arasında gerilim oluşuyor ve kıvılcım çakıyor. Çakmakta pil yok.", "istenen": "Kıvılcımın enerjisinin kaynağı ve kıvılcımdaki dönüşümler hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_40": {"verilen": "K en yüksek nokta, L ayakların fileye ilk değdiği an, M filenin en çok gerildiği en alt nokta. Çocuk K ve M'de bir an duruyor.", "istenen": "K-L arasındaki dönüşüm, M'deki kinetik enerji ve giderek alçalan zıplamalar hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_42": {"verilen": "1 g fındık yakılıyor, üstteki 200 g suyun sıcaklığı 15 °C artıyor. Pakette 1 g fındığın 25 kJ enerji verdiği yazıyor. Suyun öz ısısı 4200 J/(kg × °C).", "istenen": "Suya aktarılan enerji, bunun paketteki değere oranı ve eksik kalan enerji hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_43": {"verilen": "Altlıktaki sargının akımı değişen bir manyetik alan oluşturuyor, telefondaki sargıda akım oluşuyor ve batarya doluyor. Altlık ve telefon ısınıyor.", "istenen": "Bataryadaki enerji biçimi, aktarılan enerjinin biçimi ve enerjinin korunumu hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_44": {"verilen": "Gece pompalar 1000 MWh elektrik alıyor, suyun çekim potansiyel enerjisi 850 MWh artıyor. Ertesi gün bu sudan 750 MWh elektrik üretiliyor.", "istenen": "Enerjinin depolanma biçimi ve kaybolan gibi görünen enerji hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Elektriğin gece daha az kullanılması yalnızca santralin neden gece pompaladığını açıklar."},
+  "k116_38": {"verilen": "Kafanın altından geçen noktanın çizgisel sürati hep aynı. İç iz 24 mm'de disk dakikada 500 tur atıyor. Dış iz 60 mm.", "istenen": "Dış izdeki tur sayısı, iki izdeki merkezcil ivme ve diskin açısal hızı hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k116_40": {"verilen": "Koltuklar eşit uzunlukta zincirlerle dönen tablanın kenarına asılı. Salıncak sabit açısal hızla dönüyor. K'de 30 kg'lık çocuk, L'de 70 kg'lık yetişkin var. Koltuk ve zincir kütleleri ile hava direnci önemsiz.", "istenen": "Zincirlerin düşeyle yaptığı açılar ve zincirlerdeki gerilme kuvvetleri hakkındaki yargılardan hangilerinin doğru olduğu."}
 });
 
 </script>
@@ -55559,6 +55845,8 @@ const KISISEL = {
   VZWYKK: { b: 'Sakarya\'nın en yakışıklı ve en efendi öğrencisine selam olsun!', p: 'Hoş geldin {AD}. Kitapların hazır. Her gün biraz, ama her gün. Takıldığın her yerde ben buradayım.' },
   SDXAG6: { anahtar: 'SDXAG6-hos', b: 'Trabzon\'un en güzel, en akıllı öğrencisi, hoş geldin!', p: '{AD}, YKS 2027 AYT kitabının yanına TYT kitabını da sana hediye olarak ekledim. İki kitabın içinde konu anlatımları, sorular, çözümler ve denemeler var. Her gün biraz ama her gün çalış. Takıldığın her yerde ben buradayım.', d: 'Teşekkürler hocam' },
   Q3N455: { anahtar: 'SDXAG6-hos', b: 'Trabzon\'un en güzel, en akıllı öğrencisi, hoş geldin!', p: '{AD}, YKS 2027 AYT kitabının yanına TYT kitabını da sana hediye olarak ekledim. İki kitabın içinde konu anlatımları, sorular, çözümler ve denemeler var. Her gün biraz ama her gün çalış. Takıldığın her yerde ben buradayım.', d: 'Teşekkürler hocam' },
+  BFRN5J: { anahtar: 'AZRA-hos', b: 'Sisteme hoş geldin!', p: 'Dünyanın en iyi öğrencisi, en akıllısı, en efendisi, en güzeli, en mankeni, sisteme hoş geldin. YKS 2027 TYT ve AYT kitapların ikisi de senin, hediyem olsun. Her gün biraz ama her gün çalış. Takıldığın her yerde ben buradayım.', d: 'Teşekkürler hocam' },
+  PG7G8P: { anahtar: 'AZRA-hos', b: 'Sisteme hoş geldin!', p: 'Dünyanın en iyi öğrencisi, en akıllısı, en efendisi, en güzeli, en mankeni, sisteme hoş geldin. YKS 2027 TYT ve AYT kitapların ikisi de senin, hediyem olsun. Her gün biraz ama her gün çalış. Takıldığın her yerde ben buradayım.', d: 'Teşekkürler hocam' },
   TMZXG8: { anahtar: 'TMZXG8-hos2', b: 'Hoş geldin Yaren Peçe!', p: 'Yapabilirim 10. sınıf fizik kitabının yanına 9. sınıf kitabını da sana hediye olarak ekledim. İki kitapta da konu anlatımları, sorular, çözümler ve yazılı provaları var. Her gün biraz ama her gün çalış. Takıldığın her yerde ben buradayım.', d: 'Teşekkürler hocam' },
   EX7KXU: { anahtar: 'TMZXG8-hos2', b: 'Hoş geldin Yaren Peçe!', p: 'Yapabilirim 10. sınıf fizik kitabının yanına 9. sınıf kitabını da sana hediye olarak ekledim. İki kitapta da konu anlatımları, sorular, çözümler ve yazılı provaları var. Her gün biraz ama her gün çalış. Takıldığın her yerde ben buradayım.', d: 'Teşekkürler hocam' },
   T44DUP: { b: 'Sakarya\'nın en yakışıklı ve en efendi öğrencisine selam olsun!', p: 'Hoş geldin {AD}. Sana ilk ödevini hazırladım: Yay ve su dalgaları. Yay dalgalarından başla, sırayla ilerle. Her gün biraz, ama her gün.', git: '#/odev/T44DUP', d: 'Ödeve başla', anahtar: 'T44DUP-odev1' }
@@ -57841,6 +58129,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }).catch(() => {});
 });
 </script>
-<script defer src="/calis/yorum-ek.js?v=4"></script>
 </body>
 </html>

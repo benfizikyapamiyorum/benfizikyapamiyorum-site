@@ -71159,6 +71159,278 @@ window.BFY_TYT_TEST[TEST.id] = TEST;
 </script>
 <script>
 /* ============================================================
+   BFY — Ben Fizik Yapabilirim YKS 2027 TYT, YD48 (TYT Fizik Denemesi 48)
+   Gerçek TYT fen bölümünün fizik kısmı gibi 7 soru, 10 dakika; ÖSYM soru sırası.
+   Konu yuvaları (tablonun 08. satırı): Y.2.1, Y.3.1, Y.4.2, Y.5.1, Y.7.1, Y.9.2, Y.10.4. Zorluk 2/3/2 (★/★★/★★★).
+   Kapsam: 2018 fizik öğretim programı (9 ve 10. sınıf); kazanım sınırlamalarına uyulmuştur
+   (sayısal hesap yalnız özkütle ve birim dönüşümünde, konum kaydından yer değiştirme ve yolda, Ohm yasasıyla seri devrede;
+   mekanik enerji, ısı sığası, su dalgası ve kırılmada hesap yok, yalnız nitel yorum ve tablo ya da grafik okuma).
+   YD08 ile aynı konu yuvaları: her soruda YD08'dekinden farklı kalıp, beş soruda farklı kazanım seçilmiştir
+   (9.2.1.1 başka kalıpla, 9.3.1.2, 9.4.2.1, 9.5.1.4, 10.1.2.1 başka kalıpla, 10.3.3.3, 10.4.6.1).
+   Metinler, sayılar ve şekiller özgündür; ÖSYM sorularından yalnız soru kalıbı (yapı) örnek alınmıştır (cikmis alanı).
+   Çıkmamış ya da az çıkmış kazanımlardan gelen sorular "tahmin" alanıyla işaretlidir.
+   Şekil anahtarları: YD48_ öneki. Soru kimlikleri: YD48_1 … YD48_7.
+   ============================================================ */
+(function () {
+const r = String.raw;
+
+/* ---------- Şekiller (düz 2B) ----------
+   Şekil kütüphanesi yoksa (QA betikleri yalnız metni okur) şekiller atlanır. */
+if (window.BFY_FIGLIB) {
+const { P, T, svg, dashLine } = window.BFY_FIGLIB;
+const MAV = '#2f7fb8', BAK = '#c25b2a', TEL = '#24302c';
+
+// 5. soru: 12 V üreteç, ampermetre, R1 ve R2 seri; voltmetre R2'ye paralel
+BFY_FIG_EKLE('YD48_devre', function (u) {
+  const W = 330, H = 210, xL = 46, xR = 214, yT = 46, yB = 176;
+  const tel = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${TEL}" stroke-width="2" stroke-linecap="round"/>`;
+  const olcer = (x, y, h) => `<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${TEL}" stroke-width="2"/>` + T(x, y + 5, h, { size: 14, weight: 800, anchor: 'middle' });
+  let s = `<rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="12" fill="#f6f8f7"/>`;
+  // üst tel: üreteç → ampermetre → R1 → sağ köşe
+  s += tel(xL, yT, 86, yT) + olcer(100, yT, 'A') + tel(114, yT, 132, yT);
+  s += `<rect x="132" y="${yT - 10}" width="48" height="20" rx="3" fill="#fbe9d7" stroke="${TEL}" stroke-width="2"/>` + T(156, yT - 18, 'R₁', { size: 14, weight: 800, anchor: 'middle' });
+  s += tel(180, yT, xR, yT);
+  // sağ kol: R2 dikey
+  s += tel(xR, yT, xR, 87) + `<rect x="${xR - 10}" y="87" width="20" height="48" rx="3" fill="#fbe9d7" stroke="${TEL}" stroke-width="2"/>` + tel(xR, 135, xR, yB);
+  s += T(xR - 18, 116, 'R₂', { size: 14, weight: 800, anchor: 'end' });
+  // voltmetre R2'nin uçlarına
+  s += tel(xR, 70, 278, 70) + tel(278, 70, 278, 97) + olcer(278, 111, 'V') + tel(278, 125, 278, 152) + tel(278, 152, xR, 152);
+  s += `<circle cx="${xR}" cy="70" r="3" fill="${TEL}"/><circle cx="${xR}" cy="152" r="3" fill="${TEL}"/>`;
+  // alt tel ve üreteç (sol, dikey)
+  s += tel(xL, yB, xR, yB);
+  s += tel(xL, yT, xL, 104) + tel(xL, 118, xL, yB);
+  s += `<line x1="${xL - 15}" y1="104" x2="${xL + 15}" y2="104" stroke="${TEL}" stroke-width="2"/><line x1="${xL - 8}" y1="118" x2="${xL + 8}" y2="118" stroke="${TEL}" stroke-width="4.5"/>`;
+  s += T(xL + 22, 116, '12 V', { size: 12.5, weight: 800 });
+  return svg(W, H, s, u, 66);
+});
+
+// 6. soru: tabanında eğimli levha bulunan dalga leğeninin yan kesiti ve beş dalga boyu–konum grafiği
+BFY_FIG_EKLE('YD48_legen', function (u) {
+  const W = 372, H = 384;
+  let s = `<rect class="bg" x="0" y="0" width="${W}" height="${H}" rx="12" fill="#f4f7f9"/>`;
+  // yan kesit: x = 40 … 340, su yüzeyi y = 38, derin taban y = 104, sığ taban y = 74
+  const x0 = 40, x1 = 140, x2 = 240, x3 = 340, ys = 38, yd = 104, yh = 74;
+  s += `<path d="M${x0} ${ys} L${x3} ${ys} L${x3} ${yh} L${x2} ${yh} L${x1} ${yd} L${x0} ${yd} Z" fill="#cfe5f3"/>`;
+  s += `<path d="M${x1} ${yd} L${x2} ${yh} L${x3} ${yh} L${x3} ${yd} Z" fill="#dde8ee" stroke="#7d9bb0" stroke-width="1.2"/>`;
+  s += `<path d="M${x0} 24 L${x0} ${yd} L${x3} ${yd} L${x3} 24" fill="none" stroke="${P.ink}" stroke-width="2"/>`;
+  s += `<line x1="${x0}" y1="${ys}" x2="${x3}" y2="${ys}" stroke="${MAV}" stroke-width="1.6"/>`;
+  // dalga üreteci (sol uçta çubuk)
+  s += `<rect x="${x0 + 4}" y="${ys - 16}" width="8" height="24" rx="2" fill="#8a96a0" stroke="${P.ink}" stroke-width="1.2"/>`;
+  s += T(x0 - 4, 18, 'dalga üreteci', { size: 10.5, weight: 700 });
+  s += dashLine(x1, 26, x1, yd + 14, P.ink2, '3 3', 1) + dashLine(x2, 26, x2, yd + 14, P.ink2, '3 3', 1);
+  s += T(x1, yd + 26, 'x₁', { size: 12, weight: 800, anchor: 'middle' }) + T(x2, yd + 26, 'x₂', { size: 12, weight: 800, anchor: 'middle' });
+  s += T((x0 + x1) / 2 + 6, 90, 'derin', { size: 11, weight: 700, anchor: 'middle', fill: P.ink2 });
+  s += T((x1 + x2) / 2, 62, 'eğimli', { size: 11, weight: 700, anchor: 'middle', fill: P.ink2 });
+  s += T((x2 + x3) / 2, 62, 'sığ', { size: 11, weight: 700, anchor: 'middle', fill: P.ink2 });
+  s += T((x2 + x3) / 2, 92, 'saydam levha', { size: 10, weight: 600, anchor: 'middle', fill: '#4f6b7d' });
+  // beş grafik: λ (düşey) – konum (yatay)
+  const gw = 104, gh = 96;
+  const graf = (gx, gy, no, f) => {
+    const ox = gx + 14, oy = gy + gh - 30, ex = gx + gw - 4, ey = gy + 8;
+    const X = t => ox + t * (ex - 10 - ox), Y = v => oy - v * (oy - ey - 10);
+    let g = `<line x1="${ox}" y1="${oy}" x2="${ex}" y2="${oy}" stroke="${P.ink}" stroke-width="1.3"/><polygon points="${ex + 6},${oy} ${ex - 1},${oy - 3.4} ${ex - 1},${oy + 3.4}" fill="${P.ink}"/>`;
+    g += `<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${ey}" stroke="${P.ink}" stroke-width="1.3"/><polygon points="${ox},${ey - 6} ${ox - 3.4},${ey + 1} ${ox + 3.4},${ey + 1}" fill="${P.ink}"/>`;
+    g += T(ox + 5, ey + 3, 'λ', { size: 11, weight: 800 }) + T(ex + 4, oy + 14, 'x', { size: 11, weight: 800, anchor: 'end' });
+    g += dashLine(X(1 / 3), oy, X(1 / 3), ey + 6, '#b9c4cc', '2 3', 1) + dashLine(X(2 / 3), oy, X(2 / 3), ey + 6, '#b9c4cc', '2 3', 1);
+    g += T(X(1 / 3), oy + 12, 'x₁', { size: 9.5, weight: 700, anchor: 'middle', fill: P.ink2 }) + T(X(2 / 3), oy + 12, 'x₂', { size: 9.5, weight: 700, anchor: 'middle', fill: P.ink2 });
+    let d = '';
+    for (let i = 0; i <= 60; i++) { const t = i / 60; d += (i ? ' L' : 'M') + X(t).toFixed(1) + ' ' + Y(f(t)).toFixed(1); }
+    g += `<path d="${d}" fill="none" stroke="${BAK}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    g += T(gx + gw / 2 + 6, oy + 31, '(' + no + ')', { size: 13, weight: 800, anchor: 'middle' });
+    return g;
+  };
+  const yuk = 0.8, dus = 0.35;
+  const dogru = t => t < 1 / 3 ? yuk : t < 2 / 3 ? yuk - (yuk - dus) * (t - 1 / 3) * 3 : dus;
+  const artan = t => t < 1 / 3 ? dus : t < 2 / 3 ? dus + (yuk - dus) * (t - 1 / 3) * 3 : yuk;
+  const hepAzalan = t => 0.9 - 0.65 * t;
+  const sabit = () => 0.6;
+  const surekli = t => t < 1 / 3 ? yuk : yuk - 0.6 * (t - 1 / 3) * 1.5;
+  const sat1 = 146, sat2 = 266;
+  s += graf(12, sat1, '1', dogru) + graf(134, sat1, '2', hepAzalan) + graf(256, sat1, '3', artan);
+  s += graf(73, sat2, '4', sabit) + graf(195, sat2, '5', surekli);
+  return svg(W, H, s, u, 76);
+});
+}
+
+/* ---------- Deneme ---------- */
+const TEST = {
+  id: 'YD48', ad: 'TYT Fizik Denemesi 48', tur: 'deneme', sure: 600,
+  aciklama: 'Yedi soru, gerçek TYT sırası: laboratuvardaki göktaşından depodaki istif robotuna, Ay üssü için tasarlanan yük robotundan yağlı radyatör ile fanlı ısıtıcıya, 3 V arayan bir devreden eğimli tabanlı dalga leğenine ve cam kaptaki suya giren lazer ışınına.',
+  baglamlar: [
+    'jeoloji laboratuvarında çölde bulunmuş göktaşı: 3200 g, taşırma kabından 800 mL su, ortalama 4000 kg/m³, dış kısımdan kesilen parça 3400 kg/m³. İçinde 4000 kg/m³\'ten yoğun madde kesinlikle var, cinsi belirsiz',
+    'otomatik depoda raylı istif robotunun konum kaydı 1 dk arayla: 0, +18, +6, +6, +24 m. Yer değiştirme +24 m, yol en az 48 m (tam değeri belirsiz), 1–2 dk\'da (−) yönde hareket kesin (kesinlikle)',
+    'Ay üssü için tasarlanan yük robotu Dünya\'da test: aynı süratte kinetik enerji aynı, alet kutusunun potansiyel enerjisi Ay\'da küçük, tampon yayının esneklik potansiyel enerjisi aynı',
+    'eşit güçlü yağlı radyatör ve fanlı ısıtıcı: radyatör geç ısınıp fişi çekilince de uzun süre ısıtıyor, fanlı ısıtıcının teli çabuk ısınıp çabuk soğuyor. Nedeni ısı sığası farkı',
+    'Tuna\'nın devresi: 12 V, R₁ ve R₂ seri, voltmetre R₂\'de 3 V, akım en çok 1 A. R₁ = 9 Ω, R₂ = 3 Ω (olabilir)',
+    'dalga leğeninde saydam levha: derin, eğimli (derinliği giderek azalan) ve sığ bölge. Dalga boyu–konum grafiği: sabit, azalan, sabit (olabilir)',
+    'laboratuvarda cam kaptaki suya lazer: gelme 0/30/45/55/70°, kırılma 0/22/32/38/45°. Orantı yok, sapma artar, 38° → 55° tersinirlik'
+  ],
+  sorular: [
+    {
+      id: 'YD48_1', konu: 'Y.2.1', yks: true, zorluk: 2, cikti: '9.2.1.1', beceri: 'Ölçümden ortalama özkütle bulup cismin iç yapısı hakkında kesin çıkarım yapma',
+      tahmin: { gerekce: r`9.2.1.1 kazanımı şekli düzgün olmayan cisimlerin hacmini ve kütle-hacim-özkütle ilişkisini ister. ÖSYM özkütleyi 2019'da hesapla, 2022'de kesin yargıyla sordu ama ikisini hiç birleştirmedi. Ortalama özkütleyi bir parçanın özkütlesiyle karşılaştırıp cismin içi hakkında kesin olanı belirsizden ayırmak, birim dönüşümlü ve sorulmamış bir kavram zinciridir.` },
+      metin: r`Bir üniversitenin jeoloji laboratuvarında çalışan Nermin, çölde bulunmuş bir göktaşını inceliyor. Göktaşının kütlesini $3200\ \text{g}$ ölçüyor. Su emmeyen göktaşını suyla ağzına kadar dolu bir taşırma kabına tamamen batacak biçimde bırakınca kaptan $800\ \text{mL}$ su taşıyor. Göktaşının dış kısmından kesilen küçük bir parçanın özkütlesi ise $3400\ \text{kg/m}^3$ ölçülüyor.
+
+Buna göre göktaşı için aşağıdakilerden hangisi kesinlikle doğrudur?`,
+      secenekler: [
+        r`Göktaşının tamamı tek bir maddeden oluşur.`,
+        r`Göktaşında özkütlesi $4000\ \text{kg/m}^3$'ten büyük bir madde vardır.`,
+        r`Göktaşından kesilecek her parçanın, büyüklüğü ne olursa olsun, özkütlesi $4000\ \text{kg/m}^3$ olur.`,
+        r`Göktaşının iç kısmı demirden yapılmıştır.`,
+        r`Göktaşının ortalama özkütlesi, dış kısmının özkütlesinden küçüktür.`
+      ],
+      dogru: 1,
+      cozum: [
+        r`Taşan suyun hacmi göktaşının hacmine eşittir: $V = 800\ \text{cm}^3$. Ortalama özkütle $d = \dfrac{3200}{800} = 4\ \text{g/cm}^3$'tür. $1\ \text{g/cm}^3 = 1000\ \text{kg/m}^3$ olduğundan $d = 4000\ \text{kg/m}^3$ bulunur.`,
+        r`Dış kısmın özkütlesi ($3400\ \text{kg/m}^3$) ortalamadan küçüktür. Göktaşının bütün kısımlarının özkütlesi $4000\ \text{kg/m}^3$ ya da daha küçük olsaydı, dış kısım ortalamayı aşağı çekeceği için ortalama $4000\ \text{kg/m}^3$'ten küçük çıkardı. Öyleyse göktaşının içinde özkütlesi $4000\ \text{kg/m}^3$'ten büyük bir madde kesinlikle vardır.`,
+        r`Bu ölçümler o maddenin ne olduğunu söylemez. Demir olabilir ama nikel ya da yoğun bir mineral de olabilir.`,
+        r`{{S0}} dış kısmın özkütlesinin ortalamadan farklı olduğunu görmez. Tek maddeden oluşan bir cismin her parçasının özkütlesi aynıdır. {{S2}} ortalama özkütleyi her parçanın özkütlesi sanır. Farklı maddelerden oluşan bir cisimden kesilen parçaların özkütleleri farklı olabilir. {{S3}} özkütlenin yüksek çıkmasını maddenin cinsini kesin olarak bilmek sanır. {{S4}} birimleri dönüştürmeden $4\ \text{g/cm}^3$ ile $3400\ \text{kg/m}^3$'ü karşılaştırır ve $4$'ü $3400$'den küçük sanır.`
+      ]
+    },
+    {
+      id: 'YD48_2', konu: 'Y.3.1', yks: true, zorluk: 3, cikti: '9.3.1.2', beceri: 'Aralıklı konum kaydından yer değiştirme, yol ve hareket yönü için kesin olanı belirsizden ayırma',
+      cikmis: { yil: 2023, no: 2, kalip: 'Konum verisinden alınan yol ve yer değiştirme için kesin yargılar (I-II-III, "kesinlikle")' },
+      metin: r`Otomatik bir depoda bir istif robotu, raflar arasındaki düz bir ray boyunca ileri ve geri hareket ediyor. Rayın başındaki şarj istasyonu başlangıç noktası, yükleme kapısına doğru olan yön (+) alınarak robotun konumu dakikada bir kaydediliyor. Kayıtlar tablodadır. İki kayıt arasında robotun nasıl hareket ettiği bilinmiyor.
+
+{{tablo}}
+
+Buna göre,
+
+I. $0$–$4$ dakika aralığında robotun yer değiştirmesi $+24\ \text{m}$'dir.
+II. $0$–$4$ dakika aralığında robotun aldığı yol $48\ \text{m}$'dir.
+III. Robot $1$–$2$ dakika aralığında bir süre (−) yönde hareket etmiştir.
+
+yargılarından hangileri kesinlikle doğrudur?`,
+      tablo: [['Zaman (dk)', '0', '1', '2', '3', '4'], ['Konum (m)', '0', '+18', '+6', '+6', '+24']],
+      secenekler: [r`Yalnız I`, r`Yalnız III`, r`I ve II`, r`I ve III`, r`I, II ve III`],
+      dogru: 3,
+      cozum: [
+        r`I. Yer değiştirme yalnız ilk ve son konuma bağlıdır: $\Delta x = (+24) - 0 = +24\ \text{m}$. Aradaki hareket nasıl olursa olsun bu değer değişmez. **Kesinlikle doğru.**`,
+        r`II. Kayıtlar arasındaki en kısa yolların toplamı $18 + 12 + 0 + 18 = 48\ \text{m}$'dir. Robot iki kayıt arasında ileri geri gitmiş olabilir. Örneğin $2$. ve $3$. dakikalarda aynı konumda olması, bu aralıkta durduğunu göstermez. Gidip geri gelmiş olabilir. Yol $48\ \text{m}$ ya da daha fazladır. **Kesin değil.**`,
+        r`III. $1$. dakikada $+18\ \text{m}$'de, $2$. dakikada $+6\ \text{m}$'de olan robot, konumu azaldığına göre bu aralıkta en az bir süre (−) yönde hareket etmiştir. **Kesinlikle doğru.**`,
+        r`{{S0}} konumun azalmasının (−) yönde bir hareket gerektirdiğini görmez. {{S1}} yer değiştirmenin yalnız ilk ve son konuma bağlı olduğunu unutur ve aradaki hareket bilinmediği için yer değiştirmeyi de belirsiz sanır. {{S2}} kayıtlar arasındaki en kısa yolları gerçek yol sanır ve konumu azalan robotun (−) yönde gittiğini görmez. {{S4}} kayıtlar arasındaki en kısa yolların toplamını gerçek yol sanır. Bu toplam yalnız yolun alabileceği en küçük değerdir.`
+      ]
+    },
+    {
+      id: 'YD48_3', konu: 'Y.4.2', yks: true, zorluk: 2, cikti: '9.4.2.1', beceri: 'Kinetik, yer çekimi potansiyel ve esneklik potansiyel enerjisinin bağlı olduğu değişkenleri ayırt etme',
+      tahmin: { gerekce: r`9.4.2.1 (kinetik, yer çekimi potansiyel ve esneklik potansiyel enerjisinin bağlı olduğu değişkenler) 2018–2026 TYT'lerinde hiç sorulmadı. Mekanik enerji konusu programın TYT'deki en büyük açığıdır. Aynı robotun Ay'da ve Dünya'da karşılaştırılması, yer çekimi ivmesinin yalnız yer çekimi potansiyel enerjisini etkilediğini hesapsız ve tek bağlamda yoklar.` },
+      metin: r`Ay'da kurulacak bir araştırma üssü için tasarlanan tekerlekli bir yük robotu önce Dünya'da deneniyor. Robotun kütlesi, ön tamponundaki yay ve robot kolunun taşıdığı alet kutusu Ay'da da Dünya'dakiyle aynıdır. Ay yüzeyinde yer çekimi ivmesi Dünya'dakinin yaklaşık altıda biridir.
+
+Buna göre,
+
+I. Robot aynı süratle ilerlerken kinetik enerjisi Ay'da, Dünya'dakinden küçüktür.
+II. Robot kolu alet kutusunu yüzeyden aynı yüksekliğe kaldırdığında kutunun yüzeye göre yer çekimi potansiyel enerjisi Ay'da, Dünya'dakinden küçüktür.
+III. Tampondaki yay aynı miktarda sıkıştığında yayda depolanan esneklik potansiyel enerjisi Ay'da, Dünya'dakinden küçüktür.
+
+yargılarından hangileri doğrudur?`,
+      secenekler: [r`Yalnız I`, r`Yalnız II`, r`I ve II`, r`II ve III`, r`I, II ve III`],
+      dogru: 1,
+      cozum: [
+        r`I. Kinetik enerji ($E_K = \dfrac{1}{2} m \vartheta^2$) yalnız kütleye ve sürate bağlıdır. Kütle ve sürat aynı olduğundan kinetik enerji iki yerde de aynıdır. **Yanlış.**`,
+        r`II. Yer çekimi potansiyel enerjisi ($E_P = m g h$) kütleye, yüksekliğe ve yer çekimi ivmesine bağlıdır. Kütle ve yükseklik aynıyken Ay'da $g$ küçük olduğundan potansiyel enerji de küçüktür. **Doğru.**`,
+        r`III. Esneklik potansiyel enerjisi ($E = \dfrac{1}{2} k x^2$) yalnız yay sabitine ve sıkışma miktarına bağlıdır. Yer çekimi ivmesi bu enerjiyi etkilemez. **Yanlış.**`,
+        r`{{S0}} kinetik enerjinin yer çekimine bağlı olduğunu sanır, yer çekimi potansiyel enerjisinin $g$'ye bağlılığını ise görmez. {{S2}} Ay'da ağırlık azaldığı için kinetik enerjinin de azaldığını sanır. Kinetik enerji ağırlığa değil kütleye bağlıdır. {{S3}} yayda depolanan enerjinin yer çekimine bağlı olduğunu sanır. {{S4}} her enerji türünün Ay'da azaldığını sanır. Yalnız yer çekimi potansiyel enerjisi $g$'ye bağlıdır.`
+      ]
+    },
+    {
+      id: 'YD48_4', konu: 'Y.5.1', yks: true, zorluk: 1, cikti: '9.5.1.4', beceri: 'Isınma ve soğuma hızındaki farkı ısı sığasıyla açıklama',
+      cikmis: { yil: 2018, no: 4, kalip: 'Isı sığası küçük olan cismin sıcaklığının daha çabuk değiştiğini günlük hayatta yorumlama' },
+      metin: r`Ayla, kışın odasını ısıtmak için elektrik güçleri eşit olan iki ısıtıcıyı karşılaştırıyor.
+
+- Yağlı radyatörde elektrikli bir ısıtıcı, metal dilimlerin içindeki yağı ısıtır. Isınan dilimler de odayı ısıtır. Radyatör çalıştırıldıktan sonra dilimlerin ısınması uzun sürer. Fişi çekildikten sonra da radyatör odayı uzun süre ısıtmaya devam eder.
+- Fanlı ısıtıcıda ince bir tel ısınır. Fan, odanın havasını telin üstünden geçirip odaya üfler. Isıtıcı çalıştırılınca hemen sıcak hava verir. Fişi çekilince teli hemen soğur.
+
+Bu gözlemlerin nedeni aşağıdakilerden hangisidir?`,
+      secenekler: [
+        r`Yağlı radyatörün içindeki yağ, fişi çekildikten sonra da ısı üretmeye devam eder.`,
+        r`Eşit sürede yağlı radyatör, fanlı ısıtıcıdan daha az elektrik enerjisini ısıya dönüştürür.`,
+        r`Fanlı ısıtıcının telinin ısı sığası büyük olduğu için tel çabuk ısınıp çabuk soğur.`,
+        r`Yağlı radyatörün ısı sığası, fanlı ısıtıcının telininkinden çok büyüktür.`,
+        r`Yağın öz ısısı küçük olduğu için radyatörün dilimleri geç ısınır.`
+      ],
+      dogru: 3,
+      cozum: [
+        r`Isı sığası, bir cismin sıcaklığını $1\ ^\circ\text{C}$ değiştirmek için gereken ısıdır ve kütle ile öz ısının çarpımıdır: $C = m \times c$. Isı sığası büyük olan cismin sıcaklığı, aldığı ya da verdiği eşit ısıyla daha az değişir.`,
+        r`Yağlı radyatörde kilogramlarca yağ ve metal ısınır. Isı sığası çok büyük olduğundan eşit güçle ısıtıldığında sıcaklığı yavaş artar. Fişi çekilince depoladığı iç enerjiyi odaya yavaş yavaş verir, sıcaklığı da yavaş düşer.`,
+        r`Fanlı ısıtıcının ince telinin kütlesi, dolayısıyla ısı sığası çok küçüktür. Tel çabuk ısınır ve fişi çekilince çabuk soğur. İki ısıtıcının farklı davranmasının nedeni ısı sığalarının farkıdır.`,
+        r`{{S0}} ısıyı cismin içinde bulunan ya da kendiliğinden üretilen bir şey sanır. Fişi çekilen radyatör yeni enerji üretmez. Önceden depoladığı iç enerjinin bir kısmını odaya aktarır. {{S1}} güçleri eşit olan iki ısıtıcının eşit sürede eşit elektrik enerjisini ısıya dönüştürdüğünü görmez. {{S2}} ısı sığasının etkisini ters kurar. Isı sığası büyük olan cisim geç ısınır ve geç soğur. {{S4}} öz ısının etkisini ters kurar. Öz ısısı küçük olan madde eşit ısıyla daha çabuk ısınır. Radyatörün geç ısınmasının nedeni yağın ve metalin toplam kütlesinin büyük olmasıyla oluşan büyük ısı sığasıdır.`
+      ]
+    },
+    {
+      id: 'YD48_5', konu: 'Y.7.1', yks: true, zorluk: 2, cikti: '10.1.2.1', beceri: 'Seri devrede Ohm yasasıyla gerilim paylaşımını ve akım sınırını birlikte sağlayan dirençleri seçme',
+      tahmin: { gerekce: r`10.1.2.1 ÖSYM'de anahtar konumları, bozuk lamba ve kısa devre gibi devre yorumlarıyla soruldu. İki koşulu (istenen gerilim ve en büyük akım) birlikte sağlayan direnç çiftini seçtiren bir tasarım sorusu sorulmadı. Seri devrede gerilimin dirençlerle orantılı paylaşılmasını Ohm yasasıyla birleştirir.` },
+      metin: r`Tuna, iç direnci önemsiz $12\ \text{V}$'luk bir üreteç, iki direnç, ideal bir ampermetre ve ideal bir voltmetreyle şekildeki devreyi kuracak. Voltmetrenin $3\ \text{V}$ göstermesini ve ampermetrenin gösterdiği akımın $1\ \text{A}$'den büyük olmamasını istiyor.
+
+{{sekil}}
+
+Buna göre Tuna'nın kullandığı $R_1$ ve $R_2$ dirençleri aşağıdakilerden hangisi olabilir?`,
+      sekil: 'YD48_devre',
+      secenekler: [
+        r`$R_1 = 3\ \Omega$, $R_2 = 1\ \Omega$`,
+        r`$R_1 = 3\ \Omega$, $R_2 = 9\ \Omega$`,
+        r`$R_1 = 9\ \Omega$, $R_2 = 3\ \Omega$`,
+        r`$R_1 = 10\ \Omega$, $R_2 = 2\ \Omega$`,
+        r`$R_1 = 12\ \Omega$, $R_2 = 12\ \Omega$`
+      ],
+      dogru: 2,
+      cozum: [
+        r`Dirençler seri olduğundan ikisinden de aynı akım geçer: $I = \dfrac{12}{R_1 + R_2}$. Voltmetre $R_2$'nin uçlarındaki gerilimi ölçer: $V_2 = I \times R_2$.`,
+        r`$R_1 = 9\ \Omega$, $R_2 = 3\ \Omega$ için $I = \dfrac{12}{12} = 1\ \text{A}$ ve $V_2 = 1 \times 3 = 3\ \text{V}$ olur. İki koşul da sağlanır.`,
+        r`{{S0}} gerilim koşulunu doğru kurar ($V_2 = 3\ \text{V}$) ama akımı denetlemez: $I = \dfrac{12}{4} = 3\ \text{A}$, $1\ \text{A}$'den büyüktür. {{S1}} voltmetrenin bağlı olduğu direnci karıştırır: $I = 1\ \text{A}$ iken $V_2 = 9\ \text{V}$ olur. {{S3}} yalnız toplam direncin $12\ \Omega$ olmasına bakar: $I = 1\ \text{A}$ ama $V_2 = 2\ \text{V}$ olur. {{S4}} akımı küçültmek için büyük dirençler seçer ama eşit dirençler gerilimi eşit paylaşır: $V_2 = 6\ \text{V}$ olur.`
+      ]
+    },
+    {
+      id: 'YD48_6', konu: 'Y.9.2', yks: true, zorluk: 1, cikti: '10.3.3.3', beceri: 'Derinliği giderek değişen ortamda dalga boyunun konuma bağlı değişimini grafikle gösterme',
+      tahmin: { gerekce: r`Dalga süratinin ve dalga boyunun derinliğe bağlılığı (10.3.3.3) ÖSYM'de 2022 ve 2026'da hep derinliği farklı iki bölgeyle soruldu. Derinliği giderek azalan bir bölgeyi de içeren leğende dalga boyu–konum grafiğini seçtirmek, aynı kavramı grafik okuma ile birleştiren ve sorulmamış bir kalıptır.` },
+      metin: r`Bir dalga leğeninin tabanına bir bölümü eğimli olan saydam bir levha yerleştirilmiştir. Böylece leğen, şekildeki gibi derin bir bölgeye, derinliği giderek azalan eğimli bir bölgeye ve sığ bir bölgeye ayrılmıştır. Leğenin sol ucundaki dalga üreteci sabit frekanslı doğrusal dalgalar oluşturuyor. Dalgaların tepeleri bölge sınırlarına paraleldir. Yansıyan dalgalar önemsizdir.
+
+{{sekil}}
+
+Buna göre dalgaların dalga boyunun ($\lambda$) konuma ($x$) bağlı grafiği numaralanmış grafiklerden hangisi olabilir?`,
+      sekil: 'YD48_legen',
+      secenekler: [r`$1$`, r`$2$`, r`$3$`, r`$4$`, r`$5$`],
+      dogru: 0,
+      cozum: [
+        r`Su dalgalarının sürati derinlikle değişir. Derin yerde büyük, sığ yerde küçüktür. Frekansı kaynak belirler. Dalga bir bölgeden ötekine geçerken frekans değişmez.`,
+        r`$\vartheta = \lambda \times f$ bağıntısında $f$ sabit olduğundan dalga boyu süratle aynı yönde değişir. Derinliği her yerde aynı olan derin ve sığ bölgelerde dalga boyu sabittir. Derin bölgede büyük, sığ bölgede küçüktür. Eğimli bölgede derinlik giderek azaldığı için dalga boyu da giderek azalır.`,
+        r`Bu üç bölümü birlikte gösteren grafik 1 numaralıdır.`,
+        r`{{S1}} derinliği sabit olan bölgelerde de dalga boyunun değiştiğini sanır. {{S2}} sığ bölgede dalgaların hızlandığını ve dalga boyunun büyüdüğünü sanır. {{S3}} frekans değişmediği için dalga boyunun da değişmediğini sanır. Dalga boyu, süratle birlikte değişir. {{S4}} sığ bölgede derinlik değişmediği hâlde dalga boyunun azalmaya devam ettiğini sanır.`
+      ]
+    },
+    {
+      id: 'YD48_7', konu: 'Y.10.4', yks: true, zorluk: 3, cikti: '10.4.6.1', beceri: 'Kırılma ölçümlerinden açılar arasındaki ilişkiyi ve ışık yolunun tersinirliğini yorumlama',
+      tahmin: { gerekce: r`10.4.6.1 (kırılma, sapma miktarının bağlı olduğu değişkenler, Snell modeli hesapsız) 2018–2026 TYT'lerinde yalnız şekilden kırıcılık sıralamasıyla soruldu. Bir ölçüm tablosundan açılar arasında orantı olmadığını, sapmanın gelme açısıyla arttığını ve ışık yolunun tersinir olduğunu çıkarmak, hesap gerektirmeyen ve sorulmamış bir veri yorumu kalıbıdır.` },
+      metin: r`Fen laboratuvarında Berk, geniş bir cam kaptaki durgun suyun yüzeyine havadan bir lazer ışını gönderiyor. Gelme açısını değiştirerek ışının suda yaptığı kırılma açısını ölçüyor. Açılar ışın ile yüzeyin normali arasındadır. Ölçümler tabloda verilmiştir.
+
+{{tablo}}
+
+Buna göre,
+
+I. Kırılma açısı gelme açısıyla doğru orantılıdır.
+II. Gelme açısı büyüdükçe ışığın doğrultusundaki sapma (gelme ve kırılma açıları arasındaki fark) artar.
+III. Su içinden yüzeye $38^\circ$'lik gelme açısıyla gönderilen bir lazer ışını havaya, normalle $55^\circ$'lik açı yaparak çıkar.
+
+yargılarından hangileri doğrudur?`,
+      tablo: [['Gelme açısı (havada)', r`$0^\circ$`, r`$30^\circ$`, r`$45^\circ$`, r`$55^\circ$`, r`$70^\circ$`], ['Kırılma açısı (suda)', r`$0^\circ$`, r`$22^\circ$`, r`$32^\circ$`, r`$38^\circ$`, r`$45^\circ$`]],
+      secenekler: [r`Yalnız I`, r`Yalnız II`, r`I ve II`, r`I ve III`, r`II ve III`],
+      dogru: 4,
+      cozum: [
+        r`I. Açılar doğru orantılı olsaydı gelme açısındaki eşit artışlar kırılma açısında da eşit artışlar oluştururdu. Gelme açısı $30^\circ$'den $45^\circ$'ye $15^\circ$ artınca kırılma açısı $10^\circ$ artar. Gelme açısı $55^\circ$'den $70^\circ$'ye yine $15^\circ$ artınca kırılma açısı yalnız $7^\circ$ artar. Açılar arasında doğru orantı yoktur. **Yanlış.**`,
+        r`II. Sapma, tablodaki açıların farkıdır: $0^\circ$, $8^\circ$, $13^\circ$, $17^\circ$, $25^\circ$. Gelme açısı büyüdükçe sapma artar. **Doğru.**`,
+        r`III. Işığın izlediği yol tersinirdir. Havadan $55^\circ$ ile gelen ışın suda normalle $38^\circ$ yapıyorsa, aynı yolu ters yönde izleyen ışın sudan $38^\circ$ ile gelip havada normalle $55^\circ$ yapar. **Doğru.**`,
+        r`{{S0}} gelme açısı arttıkça kırılma açısının da artmasını doğru orantı sanır, sapmanın arttığını ve tersinirliği görmez. {{S1}} ışığın sudan havaya geçerken başka bir yol izlediğini sanır. {{S2}} kırılma açısının artmasını doğru orantı sanır ve tersinirliği görmez. {{S3}} açıların birlikte artmasını doğru orantı sanır, sapmanın da sabit kaldığını düşünür.`
+      ]
+    }
+  ]
+};
+
+window.BFY_TYT_TEST = window.BFY_TYT_TEST || {};
+window.BFY_TYT_TEST[TEST.id] = TEST;
+})();
+
+</script>
+<script>
+/* ============================================================
    BFY — Ben Fizik Yapabilirim YKS 2027 TYT, YO1 (Çıkma Olasılığı Yüksek Deneme 1)
    Gerçek TYT fen bölümünün fizik kısmı gibi 7 soru, 10 dakika; ÖSYM soru sırası.
    Konu yuvaları: Y.2.1, Y.3.1, Y.8.3, Y.5.3, Y.7.2, Y.9.1, Y.10.3. Zorluk 2/3/2 (★/★★/★★★).
@@ -80519,7 +80791,14 @@ window.BFY_IPUCU_EL = Object.assign(window.BFY_IPUCU_EL || {}, {
   "k138_31": ["Iraksak merceğe asal eksene paralel gelen ışın kırıldıktan sonra hangi noktadan geliyormuş gibi ilerler? Merceğin hangi tarafındaki odağı kullanacağına dikkat et.", "Geldiği taraftaki odaktan mercekteki çarpma noktasına bir doğru çiz ve bu doğruyu merceğin öbür tarafına uzat."],
   "k138_32": ["Yakınsak mercekte cismin konumuna göre görüntünün türü değişir. Düz ve büyük görüntü için cisim hangi iki nokta arasında olmalıdır?", "Odak uzaklığını verilen değerlerle karşılaştır. Cisim odak noktasından merceğe daha yakın olmalı mı, daha uzak mı?"],
   "k138_33": ["Önce 2F noktasının mercekten ne kadar uzakta olduğunu bul. Mum 2F'nin içinde mi, dışında mı?", "Cisim 2F'nin dışındayken yakınsak mercekte gerçek görüntü merceğin öbür tarafında hangi iki nokta arasında oluşur?"],
-  "k123_34": ["Önce alanı metrekareye, alan şiddetini teslaya çevir. Akı, çerçeveden geçen alan çizgilerinin miktarıdır.", "Çerçevenin düzlemi alan çizgilerine paralelken çizgilerin çerçevenin içinden geçip geçmediğini düşün."]
+  "k123_34": ["Önce alanı metrekareye, alan şiddetini teslaya çevir. Akı, çerçeveden geçen alan çizgilerinin miktarıdır.", "Çerçevenin düzlemi alan çizgilerine paralelken çizgilerin çerçevenin içinden geçip geçmediğini düşün."],
+  // Aralık güncellemesi yeni soruları (9 Aralık 2026).
+  "k921_32": ["Bir değerin hangi niceliğe ait olduğunu başlığa bakarak değil, birimine bakarak anla. Kilogram hangi niceliğin birimidir?", "Bu nicelik için \"hangi yönde?\" sorusu anlam taşıyor mu? SI'daki yedi niceliğin tablosunu da düşün."],
+  "k921_33": ["SI'da başka niceliklerden türetilmeden tanımlanan yedi temel nicelik vardır. Monitördeki her değerin birimine bak ve bu yedi nicelikten birine ait olup olmadığını düşün.", "Birimin içinde dakika geçmesi niceliği zaman yapmaz. Nabız ve serum, bir sayının süreye bölünmesiyle mi bulunuyor?"],
+  "k1023_37": ["Saatçinin kolu çevirirken yaptığı iş nerede depolanır? Yükseğe çıkan bloğun enerjisi hangi enerji biçimidir?", "Blok inerken neyi döndürür? Çanın sesi nasıl ortaya çıkar?"],
+  "k1023_38": ["Ocakta yakıt, pil ya da elektrik yok. Enerji ocağa hangi biçimde geliyor?", "Tencerenin tabanı gelen enerjiyi soğurunca ne olur? Bu enerji suya hangi yolla geçer?"],
+  "k1023_42": ["Suyun aldığı ısıyı $Q = m \\times c \\times \\Delta T$ ile bul. Kütleyi kilograma çevirmeyi unutma.", "Bulduğun değeri paketteki $25\\ \\text{kJ}$ ile karşılaştır. Enerjinin korunumu, aradaki fark için ne söyler?"],
+  "k116_42": ["Önce Ay'ın bir turda aldığı yolu ve bunun periyoda oranını, yani çizgisel süratini bul.", "Merkezcil ivme $a_m = \\dfrac{\\vartheta^2}{r}$ ile bulunur. Üslü sayılarla işlem yaparken katsayıları ve üsleri ayrı ayrı hesapla."]
 });
 
 </script>
@@ -81542,7 +81821,19 @@ window.BFY_SADE = Object.assign(window.BFY_SADE || {}, {
   "k115_35": {"verilen": "Direnç kuvveti tanenin havaya göre süratine bağlıdır. Limit hızı yükselen hava akımının süratinden küçük olan tane bulutta tutulur.", "istenen": "Dolu taneleri ve hava akımı hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Buz taneciklerinin üzerine suyun donması, yalnızca tanenin büyüdüğünü anlatır."},
   "k115_36": {"verilen": "Helikopterden 120 m yükseklikte bırakılan tohum topları yere varmadan çok önce 15 m/s limit hıza ulaşıyor. Önerilen fırlatıcı topları aşağı doğru 40 m/s süratle fırlatacak. Rüzgâr yok.", "istenen": "Fırlatıcı önerisi için en doğru değerlendirme.", "gereksiz": "Ağaçlandırma çalışmasının amacı çözüme gerekmez."},
   "k115_37": {"verilen": "Öğrenci kâğıt helikopterlerde kanat uzunluğunun limit hıza etkisini araştırıyor ve deney planına üç adım yazıyor.", "istenen": "Bu üç adımdan hangilerinin adil bir deney için doğru olduğu."},
-  "k115_39": {"verilen": "Dronun kütlesi 2 kg. Grafik, paraşütsüz dronda direnç kuvvetinin rüzgâr süratinin karesine göre değişimini gösteriyor. Üretici dronun yere en fazla 10 m/s ile çarpmasını istiyor. Dron yeterince yüksekten düşüyor. Paraşütün kütlesi önemsenmiyor, g = 10 m/s².", "istenen": "Paraşüt açıkken aynı süratteki direnç kuvvetinin paraşütsüz değerin en az kaç katı olması gerektiği."}
+  "k115_39": {"verilen": "Dronun kütlesi 2 kg. Grafik, paraşütsüz dronda direnç kuvvetinin rüzgâr süratinin karesine göre değişimini gösteriyor. Üretici dronun yere en fazla 10 m/s ile çarpmasını istiyor. Dron yeterince yüksekten düşüyor. Paraşütün kütlesi önemsenmiyor, g = 10 m/s².", "istenen": "Paraşüt açıkken aynı süratteki direnç kuvvetinin paraşütsüz değerin en az kaç katı olması gerektiği."},
+  // Aralık güncellemesi yeni soruları (9 Aralık 2026).
+  "k921_35": {"verilen": "Dünya'da kaya eşit kollu terazide 3 kg'lık kütleyle dengede, dinamometre 30 N gösteriyor. Ay'da yer çekimi Dünya'dakinin yaklaşık altıda biri. Ölçümler Ay'da tekrarlanıyor.", "istenen": "Ay'daki terazi ve dinamometre ölçümleri ile ölçülen niceliklerin türü hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Ölçümün bir uzay ajansının eğitim videosunda yapılması çözüme gerekmez."},
+  "k921_37": {"verilen": "Şurup kutusunda derişim 120 mg / 5 mL, şişe 150 mL, ölçek 5 mL yazıyor. 1 mL = 10⁻⁶ m³ ve 1 mg = 10⁻³ g.", "istenen": "Etken maddenin kütlesi, hacim değerleri ve derişimin SI birimiyle değeri hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Şurubun 25 °C'nin altında saklanması çözüme gerekmez."},
+  "k921_38": {"verilen": "K koyunda rüzgâr kuzeyden 20 km/h, L koyunda güneyden 20 km/h esiyor. Deniz K koyunda doğuya doğru 20 km/h hızla gidiyor. Rüzgârın yönü geldiği yönle söylenir.", "istenen": "Rüzgârların ve sörfçünün hızları hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Bilgiyi bir rüzgâr sörfü kulübünün paylaşması çözüme gerekmez."},
+  "k921_40": {"verilen": "Hacimsel enerji yoğunluğunun birimi J/m³. 1 J = 1 kg × m²/s² ve 1 Pa = 1 kg/(m × s²).", "istenen": "Bu niceliğin birimi, basınçla ilişkisi ve türetilmiş olup olmadığı hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Niceliği bir batarya üreticisinin kullanması çözüme gerekmez."},
+  "k1023_39": {"verilen": "Düğmeye basılınca yay sıkışıyor, çekiç boşalıp kristale çarpıyor, sıkışan kristalin uçları arasında gerilim oluşuyor ve kıvılcım çakıyor. Çakmakta pil yok.", "istenen": "Kıvılcımın enerjisinin kaynağı ve kıvılcımdaki dönüşümler hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_40": {"verilen": "K en yüksek nokta, L ayakların fileye ilk değdiği an, M filenin en çok gerildiği en alt nokta. Çocuk K ve M'de bir an duruyor.", "istenen": "K-L arasındaki dönüşüm, M'deki kinetik enerji ve giderek alçalan zıplamalar hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_42": {"verilen": "1 g fındık yakılıyor, üstteki 200 g suyun sıcaklığı 15 °C artıyor. Pakette 1 g fındığın 25 kJ enerji verdiği yazıyor. Suyun öz ısısı 4200 J/(kg × °C).", "istenen": "Suya aktarılan enerji, bunun paketteki değere oranı ve eksik kalan enerji hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_43": {"verilen": "Altlıktaki sargının akımı değişen bir manyetik alan oluşturuyor, telefondaki sargıda akım oluşuyor ve batarya doluyor. Altlık ve telefon ısınıyor.", "istenen": "Bataryadaki enerji biçimi, aktarılan enerjinin biçimi ve enerjinin korunumu hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k1023_44": {"verilen": "Gece pompalar 1000 MWh elektrik alıyor, suyun çekim potansiyel enerjisi 850 MWh artıyor. Ertesi gün bu sudan 750 MWh elektrik üretiliyor.", "istenen": "Enerjinin depolanma biçimi ve kaybolan gibi görünen enerji hakkındaki yargılardan hangilerinin doğru olduğu.", "gereksiz": "Elektriğin gece daha az kullanılması yalnızca santralin neden gece pompaladığını açıklar."},
+  "k116_38": {"verilen": "Kafanın altından geçen noktanın çizgisel sürati hep aynı. İç iz 24 mm'de disk dakikada 500 tur atıyor. Dış iz 60 mm.", "istenen": "Dış izdeki tur sayısı, iki izdeki merkezcil ivme ve diskin açısal hızı hakkındaki yargılardan hangilerinin doğru olduğu."},
+  "k116_40": {"verilen": "Koltuklar eşit uzunlukta zincirlerle dönen tablanın kenarına asılı. Salıncak sabit açısal hızla dönüyor. K'de 30 kg'lık çocuk, L'de 70 kg'lık yetişkin var. Koltuk ve zincir kütleleri ile hava direnci önemsiz.", "istenen": "Zincirlerin düşeyle yaptığı açılar ve zincirlerdeki gerilme kuvvetleri hakkındaki yargılardan hangilerinin doğru olduğu."}
 });
 
 </script>
@@ -84273,6 +84564,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }).catch(() => {});
 });
 </script>
-<script defer src="/calis/yorum-ek.js?v=4"></script>
 </body>
 </html>
