@@ -159,19 +159,43 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !$
 
 /* Tam ekran pencere: kitap, oyun, laboratuvar */
 let P = null;
-/* Oyun ve laboratuvar sayfaları sitede yaşar; pencerede site başlığı ve alt bilgisi gizlenir (sayfalar değişmez). */
-const GIZLE = '.clarity-header,.bfy-alt,.bfy-lab-links,.cin-nav,.crumbs{display:none!important}';
-function sadele(f) {
-  const ek = () => { try { const d = f.contentDocument; if (d && d.head && d.URL !== 'about:blank' && !d.getElementById('bfy-uyg')) { const s = d.createElement('style'); s.id = 'bfy-uyg'; s.textContent = GIZLE; d.head.append(s); } } catch (e) { } };
-  const z = setInterval(() => { if (!f.isConnected) return clearInterval(z); ek(); }, 60); f.addEventListener('load', ek);
+/* Oyun ve laboratuvar sayfaları sitede yaşar. Pencerede uygulama görünümü (pencere.css) eklenir, sayfalar değişmez. */
+const bekle = '<div class="yukle"><div class="bfy sevin"></div><p>Hazırlanıyor…</p></div>';
+function giydir(f, tur) {
+  const ek = () => {
+    let d; try { d = f.contentDocument; } catch (e) { return; }
+    if (!d || !d.head || d.URL === 'about:blank') return;
+    if (tur && !d.getElementById('bfy-uyg')) {
+      const l = d.createElement('link'); l.id = 'bfy-uyg'; l.rel = 'stylesheet'; l.href = '/onizleme/uygulama/pencere.css?v=1';
+      d.documentElement.classList.add('uyg-' + tur); (d.body || d.head).append(l);
+    }
+    const s = tur === 'oyun' && d.querySelector('.stage-wrap');
+    if (s && !d.documentElement.classList.contains('kalip')) { d.documentElement.classList.add('kalip'); (d.getElementById('fsWrap') || s).classList.add('stage-fs'); }
+  };
+  const z = setInterval(() => { if (!f.isConnected) return clearInterval(z); ek(); }, 50);
+  const ac = () => { const y = $('#p-ic .yukle'); if (y) { y.classList.add('bitti'); setTimeout(() => y.remove(), 350); } };
+  f.addEventListener('load', () => { ek(); try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) { } yardimHazirla(f); setTimeout(ac, 350); });
+  setTimeout(ac, 9000);
+}
+/* "?" düğmesi: sayfanın kendi açıklaması, sade metin olarak. */
+let yardim = '';
+function yardimHazirla(f) {
+  yardim = ''; let d; try { d = f.contentDocument; } catch (e) { }
+  if (P && P.tur && d) {
+    const al = s => [...d.querySelectorAll(s)].map(e => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const p = [...al('.help>span:last-child,.lab-help,.game-head p,#ovlStart>p,.intro-desc,.intro>div>p,.lede')].filter((x, i, l) => l.indexOf(x) === i).map(x => `<p>${kacir(x.replace(/^\W*Nasıl kullanılır:\s*/, ''))}</p>`).join('');
+    const l = al('.discover li,.container>div:not([class]):not([id]) li,.story section p').slice(0, 5).map(x => `<li>${kacir(x)}</li>`).join('');
+    yardim = p + (l ? `<h4>Neyi keşfedeceksin?</h4><ul>${l}</ul>` : '');
+  }
+  $('#p-yardim').hidden = !yardim;
 }
 function pencere(ad, yol, sec) {
-  kapat(); clearInterval(P && P.z); const oyun = sec && sec.oyun;
-  $('#p-ad').textContent = ad; $('#p-sure').textContent = '';
-  $('#p-ic').innerHTML = `<iframe title="${kacir(ad)}" src="${kacir(yol)}" allow="fullscreen; autoplay; accelerometer; gyroscope" allowfullscreen></iframe>` + (oyun && !DIK.includes(oyun) ? '<div class="cevir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.8h2"/></svg><h3>Telefonu yan çevir</h3><p>Bu oyun yan ekranda daha rahat oynanır.</p><button class="dugme" id="p-dik">Dik devam et</button></div>' : '');
-  if (sec) sadele($('#p-ic iframe'));
+  kapat(); clearInterval(P && P.z); const oyun = sec && sec.oyun, tur = !sec ? '' : oyun === 'dusus' ? 'dusus' : oyun ? 'oyun' : 'lab';
+  $('#p-ad').textContent = ad; $('#p-sure').textContent = ''; $('#p-yardim').hidden = true;
+  $('#p-ic').innerHTML = `<iframe title="${kacir(ad)}" src="${kacir(yol)}" allow="fullscreen; autoplay; accelerometer; gyroscope" allowfullscreen></iframe>` + bekle + (oyun && !DIK.includes(oyun) ? '<div class="cevir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.8h2"/></svg><h3>Telefonu yan çevir</h3><p>Bu oyun yan ekranda daha rahat oynanır.</p><button class="dugme" id="p-dik">Dik devam et</button></div>' : '');
+  $('#p-ic .bfy').innerHTML = yuz; $('#pencere').dataset.tur = tur;
   $('#pencere').classList.remove('dik'); $('#pencere').classList.add('acik');
-  P = { oyun, sn: 0 };
+  P = { oyun, tur, sn: 0 }; giydir($('#p-ic iframe'), tur);
   if (oyun && !gun().oyun) {
     const yaz = () => { $('#p-sure').textContent = P.sn >= OYUN_SURE ? 'Görev tamam ✓' : `${OYUN_SURE - P.sn} sn`; }; yaz();
     P.z = setInterval(() => { const c = $('#p-ic .cevir'); if (document.hidden || (c && getComputedStyle(c).display !== 'none')) return; if (P.sn < OYUN_SURE) { P.sn++; yaz(); } }, 1000);
@@ -184,13 +208,18 @@ function pencereKapat() {
   tazele();
 }
 $('#p-cik').addEventListener('click', pencereKapat);
-const kitapAc = (s, konu) => pencere(AD[s], KIT[s][1] + (konu ? `#/konu/${konu}/sorular` : ''));
+$('#p-yardim').addEventListener('click', () => ac(`<h3 id="c-baslik">${kacir($('#p-ad').textContent)}</h3><div class="yardim">${yardim}</div><button class="dugme" data-kapat>Anladım</button>`));
+/* 9, 10 ve 11 aynı kitap dosyasıdır; kitap son seçilen sınıfı kaydından okur. Yalnız o seçim değiştirilir. */
+function kitapAc(s, konu) {
+  if (KIT[s][0] === 'dj') try { const k = JSON.parse(localStorage.getItem(KAYIT.dj) || '{}'); if (k && typeof k === 'object' && k.sinif !== s) { k.sinif = s; localStorage.setItem(KAYIT.dj, JSON.stringify(k)); } } catch (e) { }
+  pencere(AD[s], KIT[s][1] + (konu ? `#/konu/${konu}/sorular` : ''));
+}
 
 /* Sekmeler ve çekmece */
 function sekme(a) { $$('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.sekme === a)); $$('.ekran').forEach(e => e.classList.toggle('acik', e.id === 'e-' + a)); $('#e-' + a).scrollTop = 0; }
 $$('nav button').forEach(b => b.addEventListener('click', () => sekme(b.dataset.sekme)));
 function ac(h) { $('#c-ic').innerHTML = h; $('#cekmece').scrollTop = 0; $('#perde').classList.add('acik'); $('#cekmece').classList.add('acik'); $$('#c-ic .bfy').forEach(e => { e.innerHTML = yuz; }); }
-function kapat() { $('#perde').classList.remove('acik'); $('#cekmece').classList.remove('acik'); ciz(); }
+function kapat() { $('#perde').classList.remove('acik'); $('#cekmece').classList.remove('acik'); if (!P) ciz(); }
 $('#perde').addEventListener('click', kapat);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#cekmece').classList.contains('acik')) kapat(); $('#bayram').classList.remove('acik'); } });
 const bilgi = (b, p, d) => `<h3 id="c-baslik">${b}</h3><p>${p}</p>${d || '<button class="dugme" data-kapat>Tamam</button>'}`;
@@ -237,7 +266,7 @@ const SAYFA = {
     ? bilgi('Kitabını göremiyor musun?', 'Kitaplar hesabına bağlıdır. Kitabı başka bir e-postayla aldıysan onunla giriş yap.', `<div class="aciklama">Şu an ${kacir(H.eposta())} ile giriş yaptın.</div><a class="dugme" style="text-decoration:none" href="/onizleme/hesap.html">Kitabımı hesabıma bağla</a><button class="dugme ikincil" data-kapat>Kapat</button>`)
     : bilgi('Kitabını göremiyor musun?', 'Kitabını bağladığın hesapla giriş yap, burada kendiliğinden görünsün.', '<button class="dugme" data-giris>Giriş yap</button><button class="dugme ikincil" data-kapat>Kapat</button>')),
   oyun: k => ac(`<img class="oyun-resim" src="oyun/${k}.webp" alt="">` + bilgi(OYUN[k][0], OYUN[k][1] + '. ' + (DIK.includes(k) ? 'Telefonu dik tutarak oynanır.' : 'Telefonu yan çevirerek oynanır.') + (gun().oyun ? '' : ` ${OYUN_SURE} saniye oynayınca günün oyun görevi tamamlanır.`), `<button class="dugme" data-oynat="${k}">Oyna</button>`)),
-  lab: i => { D.lab[LAB[i][2]] = 1; rozetBak(); yazD(); pencere(LAB[i][0] + ' laboratuvarı', '/' + LAB[i][2] + '-laboratuvari.html', {}); },
+  lab: i => { D.lab[LAB[i][2]] = 1; rozetBak(); yazD(); pencere(LAB[i][0], '/' + LAB[i][2] + '-laboratuvari.html', {}); },
   rozet: i => { const r = ROZET[i], v = D.rozet[r[0]]; ac(`<div class="kutla"><div class="buyuk-rz ${v ? '' : 'kilit'}"><svg viewBox="0 0 24 24" aria-hidden="true">${r[2]}</svg></div><h3 id="c-baslik">${r[0]}</h3><p>${r[1]}</p><p class="soluk">${v ? 'Kazandın.' : 'Henüz kazanılmadı.'}</p></div><button class="dugme" data-kapat>Tamam</button>`); }
 };
 document.addEventListener('click', e => {
