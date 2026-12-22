@@ -100,6 +100,7 @@
 <link rel="stylesheet" href="bfy-header.css?v=20261117b">
 <script defer src="bfy-header.js?v=20261117b"></script>
 <link rel="stylesheet" href="bfy-skin.css?v=20261116">
+<style>/* site teması oyunun koyu zeminindeki yazıyı koyulaştırmasın */#stage{--ink:#f2eefc}#stage .ovl h2{color:inherit}</style>
 </head>
 <body>
 
@@ -509,12 +510,13 @@
     if(playerMail&&!mailSent&&/.+@.+\..+/.test(playerMail)){ mailSent=true;
       try{ fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({ad:playerName,email:playerMail,_subject:'Mercek Keskin Nişancı — yeni oyuncu 🎯',kaynak:'Mercek Oyunu'})}); }catch(e){} }
   }
+  const SKOR_UST=27300;   // Firestore kuralındaki üst sınırla aynı olmalı
   function submitScore(sc){ if(!DB) return;
-    try{ DB.collection('mercek_skorlar').add({ad:(playerName||'Misafir').slice(0,20),skor:Math.round(sc),ts:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>loadLeaderboard()).catch(e=>console.warn(e)); }catch(e){} }
+    try{ DB.collection('mercek_skorlar').add({ad:(playerName||'Misafir').slice(0,20),skor:Math.min(Math.round(sc),SKOR_UST),ts:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>loadLeaderboard()).catch(e=>console.warn(e)); }catch(e){} }
   function esc(s){ return (s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
   function loadLeaderboard(){ const list=document.getElementById('lbList'); if(!list) return;
     if(!DB){ list.innerHTML='<li style="color:#b9b2d6;text-align:center;padding:6px">Tablo yakında.</li>'; return; }
-    DB.collection('mercek_skorlar').orderBy('skor','desc').limit(10).get().then(snap=>{ let h='',i=0;
+    DB.collection('mercek_skorlar').where('skor','<=',SKOR_UST).orderBy('skor','desc').limit(10).get().then(snap=>{ let h='',i=0;
       snap.forEach(d=>{ i++; const v=d.data(); const m=i===1?'🥇':i===2?'🥈':i===3?'🥉':(i+'.');
         h+='<li style="display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.08)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+m+' '+esc(v.ad)+'</span><b style="color:var(--accent)">'+v.skor+'</b></li>'; });
       list.innerHTML=h||'<li style="color:#b9b2d6;text-align:center;padding:6px">Henüz skor yok — ilk keskin nişancı sen ol!</li>';

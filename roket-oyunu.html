@@ -119,6 +119,7 @@
 <link rel="stylesheet" href="bfy-header.css?v=20261117b">
 <script defer src="bfy-header.js?v=20261117b"></script>
 <link rel="stylesheet" href="bfy-skin.css?v=20261116">
+<style>/* site teması oyunun koyu zeminindeki yazıyı koyulaştırmasın */#stage{--ink:#eaf0ff}#stage .ovl h2{color:inherit}</style>
 </head>
 <body>
 
@@ -637,16 +638,17 @@
       try{ fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({ad:playerName,email:playerMail,_subject:'Roket Oyunu — yeni oyuncu 🎮',kaynak:'Roket Oyunu'})}); }catch(e){}
     }
   }
+  const SKOR_UST=2160;   // Firestore kuralındaki üst sınırla aynı olmalı
   function submitScore(score){
     if(!DB) return;
-    try{ DB.collection('roket_skorlar').add({ad:(playerName||'Misafir').slice(0,20), skor:Math.round(score), gezegen:planet.name, ts:firebase.firestore.FieldValue.serverTimestamp()})
+    try{ DB.collection('roket_skorlar').add({ad:(playerName||'Misafir').slice(0,20), skor:Math.min(Math.round(score),SKOR_UST), gezegen:planet.name, ts:firebase.firestore.FieldValue.serverTimestamp()})
       .then(()=>loadLeaderboard()).catch(e=>console.warn('skor gonderilemedi',e)); }catch(e){ console.warn(e); }
   }
   function esc(s){ return (s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
   function loadLeaderboard(){
     const list=document.getElementById('lbList'); if(!list) return;
     if(!DB){ list.innerHTML='<li style="color:#9fb0d8;text-align:center;padding:6px">Tablo yakında aktif olacak.</li>'; return; }
-    DB.collection('roket_skorlar').orderBy('skor','desc').limit(10).get().then(snap=>{
+    DB.collection('roket_skorlar').where('skor','<=',SKOR_UST).orderBy('skor','desc').limit(10).get().then(snap=>{
       let h='',i=0;
       snap.forEach(d=>{ i++; const v=d.data(); const m=i===1?'🥇':i===2?'🥈':i===3?'🥉':(i+'.');
         h+='<li style="display:flex;justify-content:space-between;gap:10px;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.07)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+m+' '+esc(v.ad)+'</span><b style="color:var(--accent)">'+v.skor+'</b></li>'; });
