@@ -155,8 +155,9 @@
     yz(`${st.s}. sınıf fizik · 2. yazılı`, 90, 330, 42, 700, '#a9c4b6');
     if (gizli) { yz('10 soru çözdüm,', 90, 490, 96, 800, '#ffffff'); yz('eksiğimi gördüm.', 90, 610, 96, 800, '#f1ca75'); }
     else { yz('Tahmini notum', 90, 450, 64, 800, '#ffffff'); const t = aralik(h); yz(t, 80, 700, sigdir(t, 260, 800, 920), 800, '#f1ca75'); }
-    const L = h.L.slice().sort((a, b) => b.o - a.o || b.pay - a.pay), G = gizli ? L.filter(t => t.o > 0).slice(0, 5) : L.length > 5 ? L.slice(0, 3).concat(L.slice(-2)) : L;
+    const L = h.L.slice().sort((a, b) => b.o - a.o || b.pay - a.pay), G = gizli ? [] : L.length > 5 ? L.slice(0, 3).concat(L.slice(-2)) : L;
     G.forEach((t, i) => { const y = 850 + i * 118, r = t.o < .5 ? '#e08a4e' : t.o < 1 ? '#f1ca75' : '#6fc796', a = AD[st.s][t.c]; yz(a, 90, y, sigdir(a, 40, 700, 720), 700, '#e6eee9'); yz(`${t.d} / ${t.n}`, 990, y, 40, 800, r, 'right'); kutu(90, y + 24, 900, 14, 7, '#2a433a'); kutu(90, y + 24, Math.max(30, 900 * t.o), 14, 7, r); });
+    if (gizli) { yz('Baktığım konular', 90, 780, 42, 700, '#a9c4b6'); h.L.slice().sort((a, b) => b.pay - a.pay).slice(0, 6).forEach((t, i) => { const a = AD[st.s][t.c]; yz(a, 90, 870 + i * 92, sigdir(a, 50, 800, 900), 800, '#ffffff'); }); }
     kutu(90, 1470, 900, 210, 36, '#f1ca75'); yz('Sen kaç alırsın?', 540, 1560, 66, 800, '#12241f', 'center'); yz('10 soru, yaklaşık 8 dakika, ücretsiz', 540, 1630, 38, 700, '#3f4a2c', 'center');
     yz('benfizikyapamiyorum.com', 540, 1755, 44, 800, '#ffffff', 'center');
   }
