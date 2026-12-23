@@ -35,7 +35,7 @@ ACIK = 'Ben Fizik Yapamıyorum sitesinde hangi bilgilerin toplandığı, ne içi
 CEREZ = '<script defer src="bfy-cerez.js?v=1"></script>'
 bas = ['<base href="/">\n<meta name="robots" content="noindex,nofollow">' if oniz else
        '<link rel="canonical" href="https://benfizikyapamiyorum.com/gizlilik.html">\n<meta name="robots" content="index, follow">']
-sayac = CEREZ if oniz else '<script defer src="analytics.js?v=20261223c"></script>'
+sayac = CEREZ if oniz else '<script defer src="analytics.js?v=20261223d"></script>'
 sayfa = f'''<!doctype html>
 <html lang="tr"><head>
 <meta charset="UTF-8">
