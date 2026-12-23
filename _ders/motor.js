@@ -70,6 +70,14 @@ addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();geri();}
   else if(e.key==='f'||e.key==='F')tamEkran(); else if(e.key==='Home')goster(0);});
 addEventListener('resize',olcek);
+// Tablette yanlışlıkla yakınlaşma olmasın: iki parmakla ve çift dokunuşla büyütme kapalı. İkinci hızlı dokunuş yine normal dokunuş sayılır.
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});
+let sonDok=0;document.addEventListener('touchend',e=>{const t=e.changedTouches[0],z=Date.now(),hizli=z-sonDok<400;sonDok=z;
+  if(!hizli||!t||t.touchType==='stylus'||e.touches.length||!e.cancelable)return;e.preventDefault();
+  const h=document.elementFromPoint(t.clientX,t.clientY);if(h)h.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}));},{passive:false});
+// Yine de büyümüş kalırsa (ör. erişilebilirlik ayarı) sayfa kendini 1 kata döndürür.
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(visualViewport.scale<1.02)return;clearTimeout(olcek.z);olcek.z=setTimeout(()=>{const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1.0001,user-scalable=no';setTimeout(()=>{m.content=c;scrollTo(0,0);olcek();},60);},250);});
 olcek();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{document.body.classList.add('olcum');S.forEach(sigdir);document.body.classList.remove('olcum');goster(0);});
 setTimeout(()=>{const ip=document.getElementById('ipucu');if(ip)ip.style.opacity=0;},5000);

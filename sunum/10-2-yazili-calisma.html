@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>10. Sınıf Fizik: 2. Yazılı Sınav Çalışması</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Math&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box} body{margin:0;font-family:'Plus Jakarta Sans','Noto Sans Math',sans-serif;color:#173430}
 h1,h2,h3{font-family:'Fraunces',serif;margin:0}
@@ -21,7 +21,7 @@ table.harita td.n{white-space:nowrap}
 .etk{display:inline-block;font-size:.72em;font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:999px;color:#fff}
 .etk.A{background:#244f40} .etk.B{background:#b06a3b} .etk.C{background:#6b7d76}
 
-html,body{height:100%;background:#0f1f1c;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none}
+html,body{height:100%;background:#0f1f1c;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none}
 #sahne{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 .sl{position:absolute;inset:0;padding:60px 90px 64px;display:none;background-color:#f7f5ee;background-image:linear-gradient(#e6e9e1 1px,transparent 1px),linear-gradient(90deg,#e6e9e1 1px,transparent 1px);background-size:48px 48px;font-size:30px;line-height:1.36;cursor:pointer;user-select:none}
 .sl.aktif{display:block;animation:gir .45s ease}
@@ -96,6 +96,8 @@ body.olcum *{transition:none!important;animation:none!important}
 .olcu{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
 .olcu div{background:#fff;border-radius:12px;padding:8px 14px;box-shadow:0 2px 0 #e3e0d6}
 .olcu span{display:block;font-size:19px;color:#6b7d76;font-weight:700}.olcu b{font-size:28px}
+
+body *{touch-action:none}
 </style></head>
 <body>
 <div id="sahne"><section class="sl kapak"><span class="etk">10. SINIF FİZİK, 1. DÖNEM 2. YAZILI</span>
@@ -179,6 +181,14 @@ addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();geri();}
   else if(e.key==='f'||e.key==='F')tamEkran(); else if(e.key==='Home')goster(0);});
 addEventListener('resize',olcek);
+// Tablette yanlışlıkla yakınlaşma olmasın: iki parmakla ve çift dokunuşla büyütme kapalı. İkinci hızlı dokunuş yine normal dokunuş sayılır.
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});
+let sonDok=0;document.addEventListener('touchend',e=>{const t=e.changedTouches[0],z=Date.now(),hizli=z-sonDok<400;sonDok=z;
+  if(!hizli||!t||t.touchType==='stylus'||e.touches.length||!e.cancelable)return;e.preventDefault();
+  const h=document.elementFromPoint(t.clientX,t.clientY);if(h)h.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}));},{passive:false});
+// Yine de büyümüş kalırsa (ör. erişilebilirlik ayarı) sayfa kendini 1 kata döndürür.
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(visualViewport.scale<1.02)return;clearTimeout(olcek.z);olcek.z=setTimeout(()=>{const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1.0001,user-scalable=no';setTimeout(()=>{m.content=c;scrollTo(0,0);olcek();},60);},250);});
 olcek();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{document.body.classList.add('olcum');S.forEach(sigdir);document.body.classList.remove('olcum');goster(0);});
 setTimeout(()=>{const ip=document.getElementById('ipucu');if(ip)ip.style.opacity=0;},5000);

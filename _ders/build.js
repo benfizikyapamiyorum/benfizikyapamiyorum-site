@@ -13,7 +13,7 @@ function derle(dosya) {
   if (!/^[a-z0-9-]+$/.test(d.slug)) throw new Error('slug sadece küçük harf, rakam ve tire: ' + d.slug);
   const css = fs.readFileSync(path.join(__dirname, 'motor.css'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, 'motor.js'), 'utf8');
-  const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>${d.baslik}</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Math&display=swap" rel="stylesheet"><style>
 ${css}</style></head>
 <body>
