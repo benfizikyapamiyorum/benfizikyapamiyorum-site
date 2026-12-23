@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Yapabilirim ürün sayfasını kısa düzene çevirir (önizleme).
+Kaynak: kökteki ürün sayfası. Metin, fiyat ve Shopier bağlantıları kaynaktan aynen alınır; yalnızca sıra ve sunum değişir.
+Kullanım: python3 araclar/urun/kisalt.py 9   ->  onizleme/yapabilirim-9.html
+"""
+import re, sys
+from pathlib import Path
+KOK = Path(__file__).resolve().parents[2]
+SINIF = sys.argv[1] if len(sys.argv) > 1 else '9'
+
+AYAR = {
+ '9': {
+  'kaynak': '9-sinif-fizik-paketi.html',
+  # Sayılar kitabın kendi verisinden sayıldı (BFY_BANK, 23 Aralık 2026)
+  'duzelt': [('<b>149</b><span>kavram kartı ve 41 mini oyun</span>', '<b>218</b><span>kavram kartı ve 41 mini oyun</span>'),
+             ('en az 21 soru', 'en az 27 soru')],
+  'galeri': [
+   ('img/fizik9/ana.webp', 780, 1688, 'Ana ekran: konular ve ilerleme', 'Yapabilirim 9 ana ekranı'),
+   ('img/fizik9/kartlar.webp', 780, 1688, 'Kavram kartları', 'Kavram kartları ekranı'),
+   ('img/fizik9/set.webp', 780, 1688, 'Tablolu, yeni nesil soru', 'Ölçüm tablosu olan bağlam sorusu'),
+   ('img/fizik9/neden.webp', 780, 1688, 'Yanlışın nedeni', 'Seçilen şıkkın neden yanlış olduğunu gösteren ekran'),
+   ('img/fizik9/tablet.webp', 1600, 1112, 'Tablette kalemle çalışma', 'Tablette kalemle not alınmış soru'),
+   ('img/fizik9/pdf-kapak.webp', 909, 1196, 'Yazdırılabilir konu notu', 'A4 konu notu sayfası'),
+   ('img/fizik9/pdf-set.webp', 909, 1196, 'Yazdırılabilir sorular', 'A4 soru sayfası'),
+  ],
+  'ozet': ['Gerçek verilerle kurulmuş tablolu ve grafikli sorular.',
+           'Kavram kartları ve mini oyunlarla terimler akılda kalır.',
+           'Yanlış şıkkın hangi hatadan geldiğini hemen görürsün.',
+           'En sık yaptığın 3 hataya göre sana özel çalışma kâğıdı.',
+           'Sorunun üstüne çiz, şekle not düş; yazdıkların kalır.',
+           'Konuyu ve soru sayısını seç, adına özel A4 kitapçık hazır.'],
+ },
+}
+A = AYAR[SINIF]
+s = (KOK / A['kaynak']).read_text(encoding='utf-8')
+for a, b in A['duzelt']:
+    assert a in s, a
+    s = s.replace(a, b)
+
+bas = s.index('<section class="container hero11">')
+son = s.index('</main>')
+govde = s[bas:son]
+
+def kes(baslangic, bitis='\n</section>'):
+    """Gövdeden bir parçayı alır ve çıkarır."""
+    global govde
+    i = govde.index(baslangic); j = govde.index(bitis, i) + len(bitis)
+    p = govde[i:j]; govde = govde[:i] + govde[j:]
+    return p
+
+rehber = kes('<aside class="dg-product-link"', '</aside>')
+hero = kes('<section class="container hero11">')
+serit = kes('<section class="container">\n  <div class="serit">')
+icinde = kes('<section class="container section" style="padding-bottom:16px">')
+ozellik = kes('<section class="container section" style="padding-bottom:40px">')
+icerik = kes('<section class="container section" style="padding-top:40px">')
+veli = kes('<section class="container section" id="veliler"')
+paket = kes('<section class="container section" id="sinif-paketi"')
+fiyat = kes('<section class="container section" id="fiyat"')
+hoca = kes('<section class="container section" style="padding-top:24px">\n  <div class="hoca">')
+sss = kes('<section class="container section" style="padding-top:24px">')
+yorum = kes('<div class="container" data-bfy-yorumlar', '</div>')
+assert not govde.strip(), govde[:200]
+
+# --- Galeri
+galeri = '<section class="container section k-bolum" id="icinden" aria-labelledby="icinden-b">\n  <div class="k-bas"><h2 id="icinden-b">Kitabın içinden</h2><p>Gerçek ekran görüntüleri. Yana kaydır.</p></div>\n  <div class="k-galeri" tabindex="0" role="group" aria-label="Kitaptan ekran görüntüleri">\n' + ''.join(
+    f'    <figure><img src="{u}" alt="{alt}" width="{w}" height="{h}" loading="lazy"><figcaption>{ad}</figcaption></figure>\n' for u, w, h, ad, alt in A['galeri']) + '  </div>\n</section>'
+
+# --- Özellikler: başlık + tek cümle; ayrıntı dokununca
+parcalar = re.findall(r'<article class="ozellik"( id="[^"]*")?>\s*<div>\s*<span class="eyebrow">(.*?)</span>\s*<h2>(.*?)</h2>(.*?)</div>\s*(<div class="gorsel.*?</div>)\s*</article>', ozellik, re.S)
+assert len(parcalar) == len(A['ozet']) == ozellik.count('<article')
+oz = ''
+for (kimlik, _, h, ic, gorsel), ozet in zip(parcalar, A['ozet']):
+    h = re.sub(r'</?em>', '', h)
+    oz += f'    <details class="k-oz"{kimlik}><summary><h3>{h}</h3><span>{ozet}</span></summary><div class="k-ic"><div>{ic.strip()}</div>{gorsel}</div></details>\n'
+liste = re.search(r'<ul class="icinde">.*?</ul>', icinde, re.S).group(0)
+adet = liste.count('<li>')
+tanitim = re.search(r'</h2><p>(.*?)</p></div>', icinde, re.S).group(1)
+ozellikler = f'''<section class="container section k-bolum" id="ozellikler">
+  <div class="k-bas"><h2>Bir kitaptan fazlası</h2><p>{tanitim}</p></div>
+  <div class="k-liste">
+{oz}    <details class="k-oz"><summary><h3>Kitaptaki her şey</h3><span>{adet} başlıkta tam liste.</span></summary><div class="k-ic k-tek">{liste}</div></details>
+  </div>
+</section>'''
+
+# --- Konular
+uniteler = re.findall(r'<div class="unite"><h3>(.*?)</h3>(<ol>.*?</ol>)</div>', icerik, re.S)
+ic_h = re.sub(r'</?em>', '', re.search(r'<h2>(.*?)</h2>', icerik).group(1)).rstrip('.')
+ic_p = re.search(r'</h2><p>(.*?)</p>', icerik).group(1)
+konular = f'<section class="container section k-bolum" id="konular">\n  <div class="k-bas"><h2>{ic_h}</h2><p>{ic_p}</p></div>\n  <div class="k-liste k-iki">\n' + ''.join(
+    f'    <details class="k-oz"><summary><h3>{h}</h3><span>{ol.count("<li>")} konu</span></summary><div class="k-ic k-tek">{ol}</div></details>\n' for h, ol in uniteler) + '  </div>\n</section>'
+
+# --- Veliler
+v = re.findall(r'<li><b>(.*?)</b>(.*?)</li>', veli, re.S); assert len(v) == veli.count('<li>')
+veliler = '<section class="container section k-bolum" id="veliler">\n  <div class="k-bas"><h2>Veliler için</h2><p>Ödemeden önce bilmek istedikleriniz.</p></div>\n  <div class="k-liste k-iki">\n' + ''.join(
+    f'    <details class="k-oz k-sade"><summary><h3>{b}</h3></summary><div class="k-ic k-tek"><p>{t}</p></div></details>\n' for b, t in v) + '  </div>\n</section>'
+
+# --- Fiyat: kartlar kısa, "Neler var?" dokununca
+fiyat = re.sub(r'(<ul>.*?</ul>)', r'<details class="k-neler"><summary>Neler var?</summary>\1</details>', fiyat, flags=re.S)
+fiyat = fiyat.replace('class="container section" id="fiyat" style="padding-top:24px"', 'class="container section k-bolum" id="fiyat"').replace('<span class="eyebrow">FİYAT</span>', '').replace('class="baslik-orta"', 'class="k-bas"')
+fiyat = re.sub(r'<h2>.*?</h2>', '<h2>Lisansları karşılaştır</h2>', fiyat, count=1)
+paket = paket.replace('style="padding-top:8px"', '').replace('container section"', 'container section k-bolum"')
+
+# --- Sık sorulanlar: ilk 5 açıkta, kalanı tek düğmenin arkasında
+d = re.findall(r'<details>.*?</details>', sss, re.S)
+son_btn = re.search(r'<div class="btns".*?</div>', sss, re.S).group(0)
+one = ['Satın aldıktan', 'Kaç cihazda', 'İnternet gerekiyor', 'Almadan önce', 'Beğenmezsem']
+ilk = [x for k in one for x in d if '<summary>' + k in x]; assert len(ilk) == 5
+kalan = [x for x in d if x not in ilk]
+sorular = f'''<section class="container section k-bolum" id="sorular">
+  <div class="k-bas"><h2>Sık sorulanlar</h2></div>
+  <div class="sss">{"".join(ilk)}
+    <details class="k-diger"><summary>Diğer {len(kalan)} soru</summary><div>{"".join(kalan)}</div></details>
+  </div>
+</section>'''
+hoca = hoca.replace('container section" style="padding-top:24px"', 'container section k-bolum" id="hazirlayan"').replace('</section>', f'  {son_btn}\n</section>')
+
+CSS = '''<style>
+/* Kısa düzen */
+.p11 .k-bolum{padding-block:44px 0}
+.p11 .k-bas{max-width:680px;margin:0 0 20px}
+.p11 .k-bas h2{font-size:clamp(25px,2.8vw,36px);line-height:1.15;letter-spacing:-.8px}
+.p11 .k-bas p{margin-top:8px;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.p11 .k-galeri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 16px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b9c8b4 transparent}
+.p11 .k-galeri figure{margin:0;flex:none;scroll-snap-align:start;display:flex;flex-direction:column}
+.p11 .k-galeri img{display:block;height:460px;width:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
+.p11 .k-galeri figcaption{margin-top:10px;font-size:13.5px;font-weight:650;color:#3d5848}
+.p11 .k-galeri:focus-visible{outline:3px solid #ae7a25;outline-offset:4px;border-radius:12px}
+.p11 .k-liste{display:grid;gap:10px}
+.p11 .k-oz{background:var(--white);border:1px solid var(--line);border-radius:16px;scroll-margin-top:110px}
+.p11 .k-oz[open]{border-color:#b9c8b4}
+.p11 .k-oz summary{cursor:pointer;list-style:none;position:relative;padding:16px 52px 16px 18px;border-radius:16px}
+.p11 .k-oz summary::-webkit-details-marker,.p11 .k-neler summary::-webkit-details-marker{display:none}
+.p11 .k-oz summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-52%);font-size:25px;font-weight:400;line-height:1;color:var(--green)}
+.p11 .k-oz[open] summary::after,.p11 .sss .k-diger[open]>summary::after{content:'−'}
+.p11 .k-oz summary:focus-visible,.p11 .k-neler summary:focus-visible{outline:3px solid #ae7a25;outline-offset:2px}
+.p11 .k-oz h3{font-size:17px;line-height:1.35;letter-spacing:-.2px;margin:0}
+.p11 .k-oz summary span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--muted)}
+.p11 .k-ic{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:4px 18px 22px}
+.p11 .k-ic.k-tek{display:block;padding-bottom:18px}
+.p11 .k-ic p{font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+.p11 .k-ic a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.p11 .k-ic>div>ul{margin:14px 0 0;padding:0;list-style:none}
+.p11 .k-ic>div>ul li{padding-left:24px;position:relative;margin:7px 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p11 .k-ic>div>ul li::before{content:'✓';position:absolute;left:2px;color:var(--green);font-weight:800}
+.p11 .k-ic ol{margin:0;padding-left:20px;font-size:15px;line-height:1.75;color:var(--muted)}
+.p11 .k-ic .gorsel img{width:auto;max-width:100%;max-height:420px}
+.p11 .fiyat{padding:24px}
+.p11 .fiyat h3{font-size:22px;line-height:1.25}
+.p11 .fiyat .tutar{font-size:38px;margin-top:10px}
+.p11 .fiyat .alt{margin-bottom:14px}
+.p11 .fiyat[data-pf-license] .b{margin-bottom:12px}
+.p11 .fiyat .b-cizgi[style]{margin-top:0!important;margin-bottom:12px!important}
+.p11 .k-neler{border-top:1px solid var(--line);margin-top:auto}
+.p11 .k-neler summary{cursor:pointer;list-style:none;padding:13px 0 2px;font-size:14.5px;font-weight:700;color:var(--green)}
+.p11 .k-neler summary::after{content:'+';float:right;font-size:21px;font-weight:400;line-height:1}
+.p11 .k-neler[open] summary::after{content:'−'}
+.p11 .k-neler ul{margin:8px 0 0}
+.p11 .fiyatlar{align-items:stretch}
+.p11 .sss{max-width:none;margin:0}
+.p11 .sss summary{padding-block:16px}
+.p11 .sss summary::after{top:10px}
+.p11 .sss .k-diger{border-bottom:0}
+.p11 .sss .k-diger>summary{color:var(--green)}
+.p11 .sss .k-diger:not([open])>summary::after{content:'+'}
+.p11 .sss .k-diger[open] details:not([open]) summary::after{content:'+'}
+.p11 .hoca{max-width:none}
+.p11 #hazirlayan .btns{margin-top:28px!important}
+.p11 .dg-product-link{margin-top:40px}
+@media(min-width:901px){.p11 .k-liste{grid-template-columns:1fr 1fr}.p11 .k-liste>.k-oz[open]:not(.k-sade){grid-column:1/-1}}
+.p11 .serit span{display:block;line-height:1.45;margin-top:4px}
+.p11 .fiyat .basili-ek{margin-bottom:14px}
+.p11 .paket-kutu p{font-size:15px;line-height:1.55}
+@media(max-width:900px){.p11 .k-ic{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){
+ .p11 .k-bolum{padding-block:34px 0}
+ .p11 .k-galeri{margin-right:-16px}
+ .p11 .k-galeri img{height:400px}
+ .p11 .serit div{padding:14px 16px}
+ .p11 .serit b{font-size:24px}
+ .p11 .p11-sahne{height:290px}
+ .p11 .fiyat{padding:20px}
+ .p11 .kardes{margin-top:0}
+ .p11 .not-kucuk{margin-block:10px 14px}
+ .p11 .hoca{grid-template-columns:64px 1fr;text-align:left;gap:16px;padding:20px;align-items:start}
+ .p11 .hoca img{width:64px;height:64px;margin:0}
+ .p11 .teslim{gap:10px}
+}
+</style>
+<script>
+/* #benim-foyum gibi bağlantılar kapalı kutuyu açar. */
+addEventListener('DOMContentLoaded',function(){function ac(){var e=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView({block:'start'})}}addEventListener('hashchange',ac);ac()});
+</script>
+'''
+# Kendi yorumu olan üründe yorumlar girişin hemen altına gelir.
+yayin = (KOK / 'bfy-yorumlar.json').read_text(encoding='utf-8')
+anahtar = re.search(r'data-sayfa="([^"]+)"', yorum).group(1)
+yorum_var = f'"{anahtar}"' in yayin
+sira = [hero, serit] + ([yorum] if yorum_var else []) + [galeri, ozellikler, konular, veliler, paket, fiyat, sorular, hoca, rehber] + ([] if yorum_var else [yorum])
+yeni = s[:bas] + '\n\n'.join(sira) + '\n' + s[son:]
+yeni = yeni.replace('</head>', CSS + '</head>', 1)
+
+# Hiçbir satın alma bağlantısı ve fiyat kaybolmasın
+say = lambda t: sorted(re.findall(r'href="(https://www\.shopier\.com[^"]*)"', t))
+assert say(yeni) == say(s)
+assert sorted(set(re.findall(r'₺[\d.]+', yeni))) == sorted(set(re.findall(r'₺[\d.]+', s)))
+
+# --- Önizleme: noindex, sayaç yok, bağlantılar bir üst klasöre
+yeni = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,nofollow">', yeni)
+yeni = re.sub(r'<script defer src="analytics\.js[^>]*></script>\n?', '', yeni)
+yeni = re.sub(r'\b(href|src)="(?!https?:|/|#|mailto:|data:|tel:)([^"]+)"', r'\1="/\2"', yeni)
+yeni = re.sub(r'(data-pf-demo=")(?=[^"/]+\.pdf)', r'\1/', yeni)
+cikti = KOK / 'onizleme' / f'yapabilirim-{SINIF}.html'
+cikti.write_text(yeni, encoding='utf-8')
+print(cikti.relative_to(KOK), 'yorum üstte' if yorum_var else 'yorum altta (bu ürünün yayında yorumu yok)')
