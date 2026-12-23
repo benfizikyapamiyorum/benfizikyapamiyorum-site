@@ -267,10 +267,10 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Yapabilirim ürün sayfaları: kısa düzen canlıda (24 Aralık 2026)
 
-- `9-`, `10-`, `11-sinif-fizik-paketi.html` ve `tyt-fizik-paketi.html` telefonda ~21 ekrandan ~10 ekrana indi. Artık doğrudan kökte düzenlenir. `araclar/urun/kisalt.py` yalnızca aynı düzeni `yks2027-*-fizik.html` sayfalarına uygulamak için duruyor (yapılmadı, Timur'a sorulmadı).
+- `9-`, `10-`, `11-sinif-fizik-paketi.html` ve `tyt-fizik-paketi.html` telefonda ~21 ekrandan ~10 ekrana indi. Artık doğrudan kökte düzenlenir. `yks2027-tyt-fizik.html` ve `yks2027-ayt-fizik.html` de aynı düzende yayında (yorumlar sayı şeridinin altında, TYT + AYT paketi fiyat kartının yanında). `araclar/urun/kisalt.py` işini bitirdi: yayındaki kısa sayfalarda yeniden çalıştırma.
 - `[data-pf-license]` kartları silinmez: üstteki fiyat kutusu fiyatı ve bağlantıyı onlardan okur (`bfy-purchase.js`).
 - Bu ürünlerin yayınlanmış yorumu yoktu, yorum bölümü altta. Bir ürünün ilk yorumu yayınlanınca `data-bfy-yorumlar` bölümünü sayı şeridinin hemen altına al.
-- **Soru sayıları** (kitabın ekranıyla aynı; `BFY_BANK` içinde `sorular` + `setler[].sorular`): 9: 778, 10: 811, 11: 735, TYT: 893 konu + 273 deneme + 98 tarama = 1.264. Kitaba soru eklenince ürün sayfaları, `index.html`, `kaynak-magazasi.html`, `yapabilirim/`, `bfy-vitrin.js`, `prova/prova.js`, `bfy-arama.json` ve `cekim/` birlikte güncellenir.
+- **Soru sayıları** (kitabın ekranıyla aynı; `BFY_BANK` içinde `sorular` + `setler[].sorular`): 9: 778, 10: 811, 11: 735, TYT: 893 konu + 273 deneme + 98 tarama = 1.264. YKS 2027 TYT: 884 konu + 47 deneme (329) + 6 tarama (84) = 1.297, 48 simülasyon, 221 çıkmış soru benzeri. YKS 2027 AYT: 735 konu + 18 deneme (252) + 5 tarama (70) = 1.057, 43 simülasyon, 269 çıkmış soru benzeri. Günlük 7 soru toplama katılmaz. Kitaba soru eklenince ürün sayfaları, `index.html`, `kaynak-magazasi.html`, `yapabilirim/`, `bfy-vitrin.js`, `prova/prova.js`, `bfy-arama.json` ve `cekim/` birlikte güncellenir.
 
 ## İlk yapılacaklar
 
