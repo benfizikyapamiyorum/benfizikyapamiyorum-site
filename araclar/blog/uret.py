@@ -199,7 +199,7 @@ HEAD='''<!doctype html>
 <link rel="stylesheet" href="../bfy-clarity.css?v=20261119">
 <link rel="stylesheet" href="../bfy-header.css?v=20261117b">
 <link rel="stylesheet" href="bfy-blog.css?v={v}">
-<script defer src="../analytics.js?v=20261223c"></script>
+<script defer src="../analytics.js?v=20261223d"></script>
 <script defer src="../bfy-clarity.js?v=20261113"></script>
 <script defer src="../bfy-header.js?v=20261117b"></script>
 <script defer src="bfy-blog-yorum.js?v={v}"></script>
