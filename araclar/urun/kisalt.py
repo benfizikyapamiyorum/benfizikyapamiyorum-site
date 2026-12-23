@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Yapabilirim ürün sayfasını kısa düzene çevirir (önizleme).
 Kaynak: kökteki ürün sayfası. Metin, fiyat ve Shopier bağlantıları kaynaktan aynen alınır; yalnızca sıra ve sunum değişir.
+9, 10, 11 ve tyt 24 Aralık 2026'da yayınlandı: bu sayfalar artık kökte doğrudan düzenlenir, betik onlarda yeniden çalışmaz
+(eski düzeni arar). Betik, aynı düzenin yks2027 ürün sayfalarına uygulanması için duruyor: AYAR'a yeni kayıt ekle.
+--yayin: önizleme yerine kaynağın üstüne yazar.
 Kullanım: python3 araclar/urun/kisalt.py 9   ->  onizleme/yapabilirim-9.html   (9, 10, 11, tyt)
 """
 import json, re, sys
@@ -27,17 +30,16 @@ def sinif_galeri(n, set_ad, set_alt, kart=False):
         (g + 'pdf-kapak.webp', *K, 'Yazdırılabilir konu notu', 'A4 konu notu sayfası'),
         (g + 'pdf-set.webp', *K, 'Yazdırılabilir sorular', 'A4 soru sayfası')]
 
-# "duzelt": sayfada birbirini tutmayan sayılar. Doğrusu kitabın kendi verisinden sayıldı (BFY_BANK, 23 Aralık 2026).
+# "duzelt": (eski, yeni) metin düzeltmeleri. Sayılar kitabın verisinden sayılır: BFY_BANK içindeki sorular + setler[].sorular.
 AYAR = {
  '9': {
   'kaynak': '9-sinif-fizik-paketi.html',
-  'duzelt': [('<b>149</b><span>kavram kartı ve 41 mini oyun</span>', '<b>218</b><span>kavram kartı ve 41 mini oyun</span>'),
-             ('en az 21 soru', 'en az 27 soru')],
+  'duzelt': [],
   'galeri': sinif_galeri(9, 'Tablolu, yeni nesil soru', 'Ölçüm tablosu olan bağlam sorusu', kart=True),
   'ozet': [VERI, 'Kavram kartları ve mini oyunlarla terimler akılda kalır.', NEDEN, FOY, KALEM, YAZDIR], 'sss': SSS},
  '10': {
   'kaynak': '10-sinif-fizik-paketi.html',
-  'duzelt': [('en az 25 soru', 'en az 31 soru')],
+  'duzelt': [],
   'galeri': sinif_galeri(10, 'Şekilli, yeni nesil soru', 'Snowboard pistinde mekanik enerji sorusu'),
   'ozet': [VERI, NEDEN, FOY, KALEM, YAZDIR], 'sss': SSS},
  '11': {
@@ -47,7 +49,7 @@ AYAR = {
   'ozet': [VERI, NEDEN, FOY, KALEM, YAZDIR], 'sss': SSS},
  'tyt': {
   'kaynak': 'tyt-fizik-paketi.html',
-  'duzelt': [('172 çıkmış soru benzeri', '171 çıkmış soru benzeri'), ('172 soru, çıkmış', '171 soru, çıkmış')],
+  'duzelt': [],
   'galeri': [
    ('img/tyt/konular.webp', *T, 'Ana ekran: konular', 'Yapabilirim TYT ana ekranı'),
    ('img/tyt/deneme.webp', *T, 'Süreli TYT denemesi', 'Süre sayaçlı deneme sorusu'),
@@ -235,6 +237,11 @@ yeni = yeni.replace('</head>', CSS + '</head>', 1)
 say = lambda t: sorted(re.findall(r'href="(https://www\.shopier\.com[^"]*)"', t))
 assert say(yeni) == say(s)
 assert sorted(set(re.findall(r'₺[\d.]+', yeni))) == sorted(set(re.findall(r'₺[\d.]+', s)))
+
+if '--yayin' in sys.argv:
+    (KOK / A['kaynak']).write_text(yeni, encoding='utf-8')
+    print(A['kaynak'], 'yayın sürümü yazıldı')
+    sys.exit()
 
 # --- Önizleme: noindex, sayaç yok, bağlantılar bir üst klasöre
 yeni = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,nofollow">', yeni)

@@ -31,7 +31,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 |---|---|---|
 | Yapabilirim 9 / 10 / 11 (dijital kitap) | ₺599 (her biri) | Öğrenci ve öğretmen lisansı aynı fiyat. Tek ödeme, süresiz lisans, güncellemeler ücretsiz. Uygulama: `/calis/` |
 | Sınıf paketi (Yapabilirim + Yazılıya 3 Gün Kala) | ₺699 | Ayrı ayrı ₺898 |
-| Yapabilirim TYT Maarif | ₺799 | 24 konu, 31 deneme, 1.201 soru. Uygulama: `/tyt/` |
+| Yapabilirim TYT Maarif | ₺799 | 24 konu, 39 deneme, 7 tarama, 1.264 soru (23 Aralık). Uygulama: `/tyt/` |
 | Ben Fizik Yapabilirim YKS 2027 TYT | ₺599 | Eski (2018) müfredat. Uygulama: `/yks2027-tyt/` |
 | Ben Fizik Yapabilirim YKS 2027 AYT | belirsiz (repodan doğrula) | Uygulama: `/yks2027-ayt/` |
 | Deneme Paketi (yalnız denemeler, dijital lisans) | ₺199 | Önce ₺149'du |
@@ -264,6 +264,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - `gizlilik.html` (KVKK aydınlatma metni): elle düzenleme; kaynak `araclar/gizlilik/`, `python3 araclar/gizlilik/uret.py`. Yeni bir form, hizmet ya da veri toplanan yer eklenirse metin de güncellenmeli. Hukukçu kontrolü yapılmadı.
 - `bfy-cerez.js`: Meta pikselini (`bfy-meta.js`) yalnızca ziyaretçi kabul ederse yükler. `bfy-meta.js` hiçbir sayfadan doğrudan çağrılmaz. Şerit yalnızca `.bfy-alt` alt bilgisi ya da `data-cerez-serit` olan sayfalarda çıkar; yeni reklam sayfasına bu özelliği ekle. İzin vermeyenler Meta raporunda görünmez.
 - Yeni sayfanın alt bilgisinde "Gizlilik ve çerezler" bağlantısı bulunmalı.
+
+## Yapabilirim ürün sayfaları: kısa düzen canlıda (24 Aralık 2026)
+
+- `9-`, `10-`, `11-sinif-fizik-paketi.html` ve `tyt-fizik-paketi.html` telefonda ~21 ekrandan ~10 ekrana indi. Artık doğrudan kökte düzenlenir. `araclar/urun/kisalt.py` yalnızca aynı düzeni `yks2027-*-fizik.html` sayfalarına uygulamak için duruyor (yapılmadı, Timur'a sorulmadı).
+- `[data-pf-license]` kartları silinmez: üstteki fiyat kutusu fiyatı ve bağlantıyı onlardan okur (`bfy-purchase.js`).
+- Bu ürünlerin yayınlanmış yorumu yoktu, yorum bölümü altta. Bir ürünün ilk yorumu yayınlanınca `data-bfy-yorumlar` bölümünü sayı şeridinin hemen altına al.
+- **Soru sayıları** (kitabın ekranıyla aynı; `BFY_BANK` içinde `sorular` + `setler[].sorular`): 9: 778, 10: 811, 11: 735, TYT: 893 konu + 273 deneme + 98 tarama = 1.264. Kitaba soru eklenince ürün sayfaları, `index.html`, `kaynak-magazasi.html`, `yapabilirim/`, `bfy-vitrin.js`, `prova/prova.js`, `bfy-arama.json` ve `cekim/` birlikte güncellenir.
 
 ## İlk yapılacaklar
 
