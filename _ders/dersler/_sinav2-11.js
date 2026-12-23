@@ -71,7 +71,13 @@ function sekiller(k) {
     k.ok({ x1: 382, y1: 268, x2: 382, y2: 208, renk: T, kalin: 5, ad: 'TB', etiket: 'T', ex: 22, ey: 14, gizli: true }) +
     k.ok({ x1: 360, y1: 332, x2: 360, y2: 388, renk: K, kalin: 5, ad: 'G', etiket: '10 N', ex: 46, ey: -14, gizli: true }) +
     k.ok({ x1: 460, y1: 230, x2: 460, y2: 312, renk: N, kalin: 5, ad: 'a', etiket: 'a', ex: 20, ey: -34, gizli: true }));
-  return { sMakara, sSurt, sLimit, sCember, sPlatform, sYuk, sAlan, sAlanK };
+  // Sabit hızla çekilen kutu; c şıkkında üstüne ikinci kutu gelir
+  const sSabit = k.svg(560, 300,
+    `<line x1="20" y1="240" x2="540" y2="240" stroke="${GR}" stroke-width="4"/>` + k.kutu(270, 192, 92, '5 kg') +
+    `<g class="vek gizli" data-ad="ust">${k.kutu(270, 98, 92, '5 kg')}</g>` +
+    k.ok({ x1: 320, y1: 192, x2: 440, y2: 192, renk: N, ad: 'F', etiket: '20 N', ex: 40, ey: 9 }) +
+    k.ok({ x1: 222, y1: 224, x2: 112, y2: 224, renk: K, ad: 'f', etiket: 'f<tspan font-size="17" dy="6">k</tspan><tspan dy="-6"> = 20 N</tspan>', ex: 10, ey: -18, gizli: true }));
+  return { sSabit, sMakara, sSurt, sLimit, sCember, sPlatform, sYuk, sAlan, sAlanK };
 }
 
 const HARITA = harita(SEN, [
@@ -98,13 +104,12 @@ const sorular = (k, s) => ({
     ],
   }),
   model: () => k.soru({
-    etiket: 'TABLO', kod: 'FİZ.11.1.7', baslik: 'Sürtünme kuvveti neye bağlı?',
-    baglam: 'Bir kutu aynı yatay zeminde sabit hızla çekiliyor. Kutunun üzerine özdeş kutular eklenerek kinetik sürtünme kuvveti ölçülüyor. Bir kutunun ağırlığı 50 N’dır. Bir ve iki kutu için ölçülen değerler tabloda verilmiştir.',
-    tablo: { basliklar: ['Kutu sayısı', 'N (N)', 'f<sub>k</sub> (N)'], doldur: 0, verilen: 2, satirlar: [['1', '50', '20'], ['2', '100', '40'], ['3', '150', '60']] },
+    etiket: 'DERS KİTABI TİPİ', kod: 'FİZ.11.1.7', baslik: 'Sabit hızla çekilen kutu', sekil: s.sSabit,
+    baglam: 'Yatay zemindeki 5 kg kütleli kutu, yatay 20 N büyüklüğündeki kuvvetle sabit hızla çekiliyor. (g = 10 m/s²)',
     maddeler: [
-      { metin: 'Tabloya göre üç kutu için sürtünme kuvveti kaç N olur?', puan: '3 puan', adimlar: ['N 2 katına çıkınca f<sub>k</sub> de 2 katına çıkmış.'], cevap: '60 N. Sürtünme kuvveti N ile doğru orantılıdır.' },
-      { metin: 'Kinetik sürtünme katsayısı kaçtır?', puan: '4 puan', adimlar: ['f<sub>k</sub> = k<sub>k</sub> N,  20 = k<sub>k</sub> × 50'], cevap: 'k<sub>k</sub> = 0,4. Katsayının birimi yoktur.' },
-      { metin: 'Aynı kutu daha pürüzlü bir zeminde çekilirse ne değişir?', puan: '3 puan', cevap: 'Sürtünme katsayısı büyür, sürtünme kuvveti artar. Katsayı, sürtünen yüzeylerin cinsine bağlıdır.' },
+      { metin: 'Kutuya etki eden kinetik sürtünme kuvveti kaç N’dır?', puan: '3 puan', adimlar: ['Hız sabitse ivme sıfırdır. Net kuvvet de sıfırdır.'], cevap: 'f<sub>k</sub> = 20 N, harekete zıt yönde', cevapVurgu: 'f' },
+      { metin: 'Kutu ile zemin arasındaki kinetik sürtünme katsayısı kaçtır?', puan: '4 puan', adimlar: ['N = m g = 5 × 10 = 50 N', 'f<sub>k</sub> = k<sub>k</sub> N,  20 = k<sub>k</sub> × 50'], cevap: 'k<sub>k</sub> = 0,4. Katsayının birimi yoktur.' },
+      { metin: 'Kutunun üstüne 5 kg’lık bir kutu daha konuluyor. İki kutuyu birlikte sabit hızla çekmek için kaç N gerekir?', puan: '3 puan', adimlar: [{ metin: 'N = 10 × 10 = 100 N,  f<sub>k</sub> = 0,4 × 100', vurgu: 'ust' }], cevap: '40 N. N 2 katına çıktı, sürtünme kuvveti de 2 katına çıktı.', cevapVurgu: 'ust' },
     ],
   }),
   limit: () => k.soru({
