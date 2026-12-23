@@ -4,7 +4,7 @@ Kaynak: kökteki ürün sayfası. Metin, fiyat ve Shopier bağlantıları kaynak
 9, 10, 11 ve tyt 24 Aralık 2026'da yayınlandı: bu sayfalar artık kökte doğrudan düzenlenir, betik onlarda yeniden çalışmaz
 (eski düzeni arar). Betik, aynı düzenin yks2027 ürün sayfalarına uygulanması için duruyor: AYAR'a yeni kayıt ekle.
 --yayin: önizleme yerine kaynağın üstüne yazar.
-Kullanım: python3 araclar/urun/kisalt.py 9   ->  onizleme/yapabilirim-9.html   (9, 10, 11, tyt)
+Kullanım: python3 araclar/urun/kisalt.py 9   ->  onizleme/yapabilirim-9.html   (9, 10, 11, tyt, yks-tyt, yks-ayt)
 """
 import json, re, sys
 from pathlib import Path
@@ -62,11 +62,56 @@ AYAR = {
            NEDEN, 'Süre kutusu, optik şerit ve cevap anahtarıyla A4 kitapçık.'],
   'sss': ['Hangi konular', 'Denemeler gerçek'] + SSS},
 }
+
+def yks_galeri(d, tur):
+    g = f'img/{d}/'
+    return [
+     (g + 'konular.webp', *T, 'Ana ekran: rota ve konular', f'Yapabilirim {tur} 2027 ana ekranı'),
+     (g + 'deneme.webp', *T, f'Süreli {tur} denemesi', 'Süre sayaçlı deneme sorusu'),
+     (g + 'sonuc.webp', *T, 'Net ve net grafiği', 'Deneme sonucu ve net grafiği'),
+     (g + 'cikmis.webp', *T, 'ÖSYM nasıl sordu?', f'Bir konudan 2018–2026 {tur} sorularının yıl yıl dökümü'),
+     (g + 'sim.webp', *T, 'Simülasyon', 'Konu içindeki simülasyon'),
+     (g + 'cozumlu.webp', *T, 'Yanlışın nedeni ve çözüm', 'Çözümlü örnekte yanlış şıkkın nedeni'),
+     (g + 'pdf-deneme.webp', 909, 1202, 'Yazdırılabilir deneme', 'A4 deneme kitapçığı sayfası')]
+
+NET = 'Netin, süren ve net grafiğin deneme biter bitmez hazır.'
+OSYM = 'Her konunun 2018–2026 dökümü ve bu yılki önceliği.'
+KAGIT = 'Süre kutusu, optik şerit ve cevap anahtarıyla A4 kitapçık.'
+PAKET_YAZI = ("TYT'nin 29 konusu ve 40 denemesi, AYT'nin 24 konusu ve 15 denemesi", "TYT'nin 29 konusu ve 47 denemesi, AYT'nin 24 konusu ve 18 denemesi")
+# Kitaptaki sayılar (23 Aralık 2026). TYT 2027: 884 konu + 47 deneme (329) + 6 tarama (84) = 1297.
+# AYT 2027: 735 konu + 18 deneme (252) + 5 tarama (70) = 1057.
+AYAR['yks-tyt'] = {
+  'kaynak': 'yks2027-tyt-fizik.html',
+  'duzelt': [PAKET_YAZI, ('1234', '1297'), ('870 konu sorusu', '884 konu sorusu'), ('40 TYT denemesi', '47 TYT denemesi'), ('40 deneme', '47 deneme'),
+             ('Her konuda 30 soru: kolay', 'Her konuda en az 30 soru: kolay'), ('kartlar ve 30 soru', 'kartlar ve en az 30 soru'), ('197 çıkmış', '221 çıkmış'),
+             ('<b>29</b><span>simülasyon: her konuda bir oynanan deney', '<b>48</b><span>simülasyon: her konuda oynanan deney'),
+             ('her konuda bir oynanan deney', 'her konuda oynanan deney'), ('29 simülasyon, her konuda bir tane', '48 simülasyon, 29 konunun hepsinde'), ('29 simülasyon', '48 simülasyon'),
+             ('Her konunun içinde bir simülasyon var', 'Her konunun içinde simülasyon var'), ('52 deneme ve tarama', '53 deneme ve tarama'),
+             ('YD01, YD02 denemeleri ve', 'YD01, YD02, YO1 denemeleri ve')],
+  'galeri': yks_galeri('tyt27', 'TYT'),
+  'ozet': [NET, '48 simülasyon: değeri değiştir, olanı canlı izle.', OSYM, NEDEN, KAGIT],
+  'sss': ['Kimler için', 'AYT konuları', 'Satın aldıktan', 'Kaç cihazda', 'Almadan önce', 'Beğenmezsem']}
+AYAR['yks-ayt'] = {
+  'kaynak': 'yks2027-ayt-fizik.html',
+  'duzelt': [PAKET_YAZI, ('1000 soru', '1057 soru'), ('<b>1000</b>', '<b>1057</b>'), ('720 konu sorusu', '735 konu sorusu'), ('15 AYT denemesi', '18 AYT denemesi'), ('15 deneme', '18 deneme'),
+             ('Her konuda 30 soru: kolay', 'Her konuda en az 30 soru: kolay'), ('kartlar ve 30 soru', 'kartlar ve en az 30 soru'), ('232 çıkmış', '269 çıkmış'), ('AD01 denemesi ile', 'AD01 ve AO1 denemeleri ile')],
+  'galeri': yks_galeri('ayt', 'AYT'),
+  'ozet': [NET, '43 simülasyon: değeri değiştir, olanı canlı izle.', '140 kartla en yaygın yanılgıları tanı.', OSYM, NEDEN, KAGIT],
+  'sss': ['Kimler için', "TYT ve AYT'yi birlikte", 'Satın aldıktan', 'Kaç cihazda', 'Almadan önce', 'Beğenmezsem']}
+
 A = AYAR[SINIF]
 s = (KOK / A['kaynak']).read_text(encoding='utf-8')
 for a, b in A['duzelt']:
     assert a in s, a
     s = s.replace(a, b)
+
+if SINIF.startswith('yks-'):
+    # Teslimat anlatımı diğer kitaplarla aynı olsun (8 haneli kod e-postayla gelir; lisans-al/ artık kod/ sayfasına yönlenir)
+    ornek = (KOK / 'tyt-fizik-paketi.html').read_text(encoding='utf-8')
+    for kalip in (r'<div class="teslim" id="teslimat">.*?</div>\s*</div>', r'<details><summary>Satın aldıktan sonra ne olur\?</summary>.*?</details>', r'<p class="pf-owned">.*?</p>'):
+        yeni_p = re.search(kalip, ornek, re.S).group(0)
+        s, n = re.subn(kalip, lambda _: yeni_p, s, flags=re.S)
+        assert n == 1, kalip
 
 bas = s.index('<section class="container hero11">')
 son = s.index('</main>')
@@ -129,7 +174,15 @@ veliler = '<section class="container section k-bolum" id="veliler">\n  <div clas
 # --- Fiyat: kartlar kısa, "Neler var?" dokununca
 fiyat = re.sub(r'(<ul>.*?</ul>)', r'<details class="k-neler"><summary>Neler var?</summary>\1</details>', fiyat, flags=re.S)
 fiyat = fiyat.replace('class="container section" id="fiyat" style="padding-top:24px"', 'class="container section k-bolum" id="fiyat"').replace('<span class="eyebrow">FİYAT</span>', '').replace('class="baslik-orta"', 'class="k-bas"')
-fiyat = re.sub(r'<h2>.*?</h2>', '<h2>Lisansları karşılaştır</h2>', fiyat, count=1)
+fiyat = re.sub(r'<h2>.*?</h2>', '<h2>Lisans ve paket</h2>' if SINIF.startswith('yks-') else '<h2>Lisansları karşılaştır</h2>', fiyat, count=1)
+# TYT + AYT paketi (yks2027 sayfaları) lisans kartının yanına ikinci kart olarak geçer
+m = re.search(r'\n  <div class="paket">.*?(?=\n  <div class="teslim")', fiyat, re.S)
+if m:
+    fiyat = fiyat.replace(m.group(0), '')
+    fiyat = re.sub(r'(<div class="fiyatlar")[^>]*>', r'\1>', fiyat)
+    fiyat = fiyat.replace('\n  <div class="teslim"', '\n  @@<div class="teslim"', 1)
+    k = fiyat.rindex('</div>', 0, fiyat.index('@@'))
+    fiyat = (fiyat[:k] + m.group(0).strip() + '\n  ' + fiyat[k:]).replace('@@', '')
 paket = paket.replace('style="padding-top:8px"', '').replace('container section"', 'container section k-bolum"')
 
 # --- Sık sorulanlar: ilk 5 açıkta, kalanı tek düğmenin arkasında
@@ -188,6 +241,9 @@ CSS = '''<style>
 .p11 .k-neler[open] summary::after{content:'−'}
 .p11 .k-neler ul{margin:8px 0 0}
 .p11 .fiyatlar{align-items:stretch}
+.p11 .fiyatlar>.paket{margin:0;max-width:none;grid-template-columns:1fr;gap:14px;padding:24px;align-content:start}
+.p11 .fiyatlar>.paket h3{font-size:22px;line-height:1.25}
+.p11 .fiyatlar>.paket .tutar{font-size:38px}
 .p11 .sss{max-width:none;margin:0}
 .p11 .sss summary{padding-block:16px}
 .p11 .sss summary::after{top:10px}
@@ -217,6 +273,8 @@ CSS = '''<style>
  .p11 .hoca{grid-template-columns:64px 1fr;text-align:left;gap:16px;padding:20px;align-items:start}
  .p11 .hoca img{width:64px;height:64px;margin:0}
  .p11 .teslim{gap:10px}
+ .p11 .bfy-rev-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x proximity;margin-right:-16px;padding:2px 16px 12px 2px;scrollbar-width:thin;scrollbar-color:#b9c8b4 transparent}
+ .p11 .bfy-rev-grid>*{flex:0 0 84%;scroll-snap-align:start}
 }
 </style>
 <script>
