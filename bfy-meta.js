@@ -1,5 +1,5 @@
 /* Ben Fizik Yapamıyorum: Meta Pikseli (BFY Site ve Shopier, 1141312995299373).
-   analytics.js bu dosyayı yalnızca canlı sitede yükler.
+   bfy-cerez.js bu dosyayı yalnızca ziyaretçi reklam çerezine izin verirse yükler.
    Olaylar:
    - PageView: her sayfa.
    - ViewContent: veliler sayfasında sınıf seçilince (BFYMeta.view).

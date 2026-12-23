@@ -79,7 +79,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 - Eski `yks.html` takibe yönlendirildi.
 
 **2028 Soru Koçu (`2028-soru-kocu.html`)**
-- "2028 Tipi 10 Fizik Sorusu" PDF'inden üretilen dört adımlı çözüm koçu: soru ne istiyor → veri nerede → tuzak ne → şimdi çöz. 6 soru yayında.
+- "2028 Tipi 10 Fizik Sorusu" PDF'inden üretilen dört adımlı çözüm koçu: soru ne istiyor → veri nerede → tuzak ne → şimdi çöz. 10 soru yayında.
 
 **İstatistik**
 - WhatsApp kanalı linkleri `?wa` ile biter ve "whatsapp" kaynağı sayılır. `?ref=` kullanılmaz.
@@ -153,7 +153,7 @@ Fizo'ya "BFY takip sayfasından devam et" girişi ekle.
 4) Bitince bana şunu yaz: bağlantı biçimi aynen çalışıyor mu, değiştiyse yeni biçim ne.
 ```
 
-Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metinleri yok. Soru Koçu'nun kalan 4 sorusunun adım metinleri henüz yazılmadı.
+Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metinleri yok.
 
 ## 7. Dosyalar ve kaynaklar
 
@@ -258,6 +258,12 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - **Kaynak:** `_haftalik/senaryo.js` (üretici), `banka-b.js` + `banka-b10.js` + `banka-b11.js` (2. prova), `cikti-not.js`, `isinma.js`, `songece.js`. `node senaryo.js <s>` çıktıyı `_haftalik/out/` altına yazar; PDF'ler `ucretsiz/senaryo/` ve `ucretsiz/` altına elle kopyalanır.
 - **Sayfa:** `araclar/ucretsiz/uret.py` "Senaryonu seç, dosyanı al" kutusunu `araclar/ucretsiz/senaryo-<s>.json` dosyasından kurar (`"yayinda": true`). Bu json'lar silinirse sayfa eski düz bağlantılara döner. Sayaç: `senaryo_sec`.
 - **Denetim:** cevaplar elle, basit işlemler betikle kontrol edildi; bağımsız ikinci denetim yapılmadı.
+
+## Gizlilik sayfası ve reklam çerezi izni: canlıda (23 Aralık 2026)
+
+- `gizlilik.html` (KVKK aydınlatma metni): elle düzenleme; kaynak `araclar/gizlilik/`, `python3 araclar/gizlilik/uret.py`. Yeni bir form, hizmet ya da veri toplanan yer eklenirse metin de güncellenmeli. Hukukçu kontrolü yapılmadı.
+- `bfy-cerez.js`: Meta pikselini (`bfy-meta.js`) yalnızca ziyaretçi kabul ederse yükler. `bfy-meta.js` hiçbir sayfadan doğrudan çağrılmaz. Şerit yalnızca `.bfy-alt` alt bilgisi ya da `data-cerez-serit` olan sayfalarda çıkar; yeni reklam sayfasına bu özelliği ekle. İzin vermeyenler Meta raporunda görünmez.
+- Yeni sayfanın alt bilgisinde "Gizlilik ve çerezler" bağlantısı bulunmalı.
 
 ## İlk yapılacaklar
 
