@@ -302,7 +302,8 @@ if '--yayin' in sys.argv:
     sys.exit()
 
 # --- Önizleme: noindex, sayaç yok, bağlantılar bir üst klasöre
-yeni = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,nofollow">', yeni)
+yeni = re.sub(r'<meta name="robots"[^>]*>\n?', '', yeni)
+yeni = yeni.replace('</title>', '</title>\n<meta name="robots" content="noindex,nofollow">', 1)
 yeni = re.sub(r'<script defer src="analytics\.js[^>]*></script>\n?', '', yeni)
 yeni = re.sub(r'\b(href|src)="(?!https?:|/|#|mailto:|data:|tel:)([^"]+)"', r'\1="/\2"', yeni)
 yeni = re.sub(r'(data-pf-demo=")(?=[^"/]+\.pdf)', r'\1/', yeni)
