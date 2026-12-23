@@ -272,6 +272,15 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Bu ürünlerin yayınlanmış yorumu yoktu, yorum bölümü altta. Bir ürünün ilk yorumu yayınlanınca `data-bfy-yorumlar` bölümünü sayı şeridinin hemen altına al.
 - **Soru sayıları** (kitabın ekranıyla aynı; `BFY_BANK` içinde `sorular` + `setler[].sorular`): 9: 778, 10: 811, 11: 735, TYT: 893 konu + 273 deneme + 98 tarama = 1.264. YKS 2027 TYT: 884 konu + 47 deneme (329) + 6 tarama (84) = 1.297, 48 simülasyon, 221 çıkmış soru benzeri. YKS 2027 AYT: 735 konu + 18 deneme (252) + 5 tarama (70) = 1.057, 43 simülasyon, 269 çıkmış soru benzeri. Günlük 7 soru toplama katılmaz. Kitaba soru eklenince ürün sayfaları, `index.html`, `kaynak-magazasi.html`, `yapabilirim/`, `bfy-vitrin.js`, `prova/prova.js`, `bfy-arama.json` ve `cekim/` birlikte güncellenir.
 
+- **Shopier:** 20 ürünün açıklamasındaki sayılar 23 Aralık'ta siteyle eşitlendi. Soru sayısı değişirse Shopier açıklamaları da değişmeli.
+
+## Yazılıdan Kaç Alırım? testi: önizlemede (23 Aralık 2026)
+
+- `onizleme/yazilidan-kac-alirim.html`; Timur "yayınla" deyince `yazilidan-kac-alirim.html`. Elle düzenleme: kaynak `araclar/kac/` (`kac.html`, `kac.css`, `kac.js`, `sorular.js`, `uret.py`), `python3 araclar/kac/uret.py` (`--onizleme`).
+- Akış: sınıf → MEB senaryosu → 10 soru → tahmini not aralığı (15 puan), konu durumu, en pahalı hata, 3 günlük plan, hikâye kartı. Not hep "tahmini" yazılır; gerçek yazılı notlarıyla karşılaştırılmadı.
+- `sorular.js`: 78 soru, doğru seçenek hep ilk sırada, her yanlış şıkkın nedeni yazılı. Yeni soru aynı biçimde eklenir. Timur başka bir sohbette MEBİ tarzı özgün sorular hazırlatıyor; hazır olunca buraya eklenebilir (MEBİ soruları kopyalanmaz).
+- Yayına alırken: `analytics.js` izin listesine `kac_basla`, `kac_bitir`, `kac_paylas`, `kac_plan` ekle (ve `?v=` artır), `bfy-istatistik.html`, `sitemap.xml`, `/ucretsiz/pdf` ve ana sayfa bağlantısı. Test 1. dönem 2. yazılıya göredir; 2. dönemde yenilenmeli.
+
 ## İlk yapılacaklar
 
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.
