@@ -59,7 +59,19 @@ function sekiller(k) {
   const sAlanK = k.svg(520, 250, bl +
     `<circle cx="${bx}" cy="${by}" r="25" fill="#f6d6c4" stroke="${K}" stroke-width="3"/>${yz(bx, by + 8, '+q', K, 21, 'middle')}` +
     `<g class="vek" data-ad="P"><circle cx="400" cy="${by}" r="7" fill="${S}"/>${yz(400, by - 18, 'P', S, 22, 'middle')}<line x1="${bx + 104}" y1="${by + 36}" x2="400" y2="${by + 36}" stroke="${GR}" stroke-width="2.5"/>${yz(330, by + 66, 'd', GR, 22, 'middle')}</g>`);
-  return { sSurt, sLimit, sCember, sPlatform, sYuk, sAlan, sAlanK };
+  // Makara: sürtünmesiz masada 4 kg, ipin ucunda sarkan 1 kg
+  const ip = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${S}" stroke-width="3.5"/>`;
+  const sMakara = k.svg(500, 400,
+    `<rect x="10" y="170" width="320" height="16" fill="#b9b3a2"/><rect x="26" y="186" width="12" height="200" fill="#b9b3a2"/><rect x="302" y="186" width="12" height="200" fill="#b9b3a2"/>` +
+    `<line x1="342" y1="152" x2="322" y2="172" stroke="${GR}" stroke-width="5"/>` + ip(177, 134, 342, 134) + ip(360, 152, 360, 270) +
+    `<circle cx="342" cy="152" r="18" fill="#fff" stroke="${S}" stroke-width="3"/><circle cx="342" cy="152" r="4" fill="${S}"/>` +
+    k.kutu(140, 132, 74, '4 kg') + k.kutu(360, 300, 60, '1 kg') +
+    k.ok({ x1: 179, y1: 112, x2: 240, y2: 112, renk: T, kalin: 5, ad: 'TA', etiket: 'T', ex: 18, ey: 2, gizli: true }) +
+    k.ok({ x1: 100, y1: 66, x2: 185, y2: 66, renk: N, kalin: 5, ad: 'a', etiket: 'a', ex: 18, ey: 8, gizli: true }) +
+    k.ok({ x1: 382, y1: 268, x2: 382, y2: 208, renk: T, kalin: 5, ad: 'TB', etiket: 'T', ex: 22, ey: 14, gizli: true }) +
+    k.ok({ x1: 360, y1: 332, x2: 360, y2: 388, renk: K, kalin: 5, ad: 'G', etiket: '10 N', ex: 46, ey: -14, gizli: true }) +
+    k.ok({ x1: 460, y1: 230, x2: 460, y2: 312, renk: N, kalin: 5, ad: 'a', etiket: 'a', ex: 20, ey: -34, gizli: true }));
+  return { sMakara, sSurt, sLimit, sCember, sPlatform, sYuk, sAlan, sAlanK };
 }
 
 const HARITA = harita(SEN, [
@@ -87,7 +99,7 @@ const sorular = (k, s) => ({
   }),
   model: () => k.soru({
     etiket: 'TABLO', kod: 'FİZ.11.1.7', baslik: 'Sürtünme kuvveti neye bağlı?',
-    baglam: 'Bir kutu aynı yatay zeminde sabit hızla çekiliyor. Kutunun üzerine özdeş kutular eklenerek kinetik sürtünme kuvveti ölçülüyor. Bir kutunun ağırlığı 50 N’dır.',
+    baglam: 'Bir kutu aynı yatay zeminde sabit hızla çekiliyor. Kutunun üzerine özdeş kutular eklenerek kinetik sürtünme kuvveti ölçülüyor. Bir kutunun ağırlığı 50 N’dır. Bir ve iki kutu için ölçülen değerler tabloda verilmiştir.',
     tablo: { basliklar: ['Kutu sayısı', 'N (N)', 'f<sub>k</sub> (N)'], doldur: 0, verilen: 2, satirlar: [['1', '50', '20'], ['2', '100', '40'], ['3', '150', '60']] },
     maddeler: [
       { metin: 'Tabloya göre üç kutu için sürtünme kuvveti kaç N olur?', puan: '3 puan', adimlar: ['N 2 katına çıkınca f<sub>k</sub> de 2 katına çıkmış.'], cevap: '60 N. Sürtünme kuvveti N ile doğru orantılıdır.' },
@@ -170,6 +182,15 @@ const sorular = (k, s) => ({
       { metin: 'P noktasına −q yükü konursa bu yüke etki eden kuvvet hangi yöndedir?', puan: '3 puan', cevap: 'Elektriksel alana zıt yönde, yani +q yüküne doğru. Büyüklüğü F = q E’dir.' },
     ],
   }),
+  makara: () => k.soru({
+    etiket: '1. YAZILI KONUSU', kod: 'FİZ.11.1.5', baslik: 'Makara, ivme ve ip gerilmesi', sekil: s.sMakara,
+    baglam: 'Sürtünmesiz yatay masadaki 4 kg kütleli kutu, sürtünmesiz makaradan geçen iple 1 kg kütleli cisme bağlıdır. Sistem serbest bırakılıyor. (g = 10 m/s²)',
+    maddeler: [
+      { metin: 'Sistemi hareket ettiren kuvvet kaç N’dır?', puan: '3 puan', adimlar: [{ metin: 'Asılı cismin ağırlığı: G = m g = 1 × 10', vurgu: 'G' }], cevap: '10 N', cevapVurgu: 'G' },
+      { metin: 'Sistemin ivmesi kaç m/s²’dir?', puan: '3 puan', adimlar: ['F<sub>net</sub> = m<sub>toplam</sub> a,  10 = (4 + 1) × a'], cevap: 'a = 2 m/s²', cevapVurgu: 'a' },
+      { metin: 'İpteki gerilme kuvveti kaç N’dır?', puan: '4 puan', adimlar: [{ metin: 'Masadaki kutuyu yalnızca ip çeker: T = m a = 4 × 2', vurgu: 'TA,a' }], cevap: 'T = 8 N. Asılı cisim aşağı doğru hızlandığı için T, 10 N’dan küçüktür.', cevapVurgu: 'TA,TB,G' },
+    ],
+  }),
   ek: () => k.soru({
     etiket: '1. YAZILI KONUSU', kod: 'FİZ.11.1.1, FİZ.11.1.4', baslik: 'Serbest düşme ve Newton’ın II. Yasası',
     baglam: 'Bazı senaryolarda 1. yazılı konularından da soru vardır. Hava direnci önemsizdir. (g = 10 m/s²)',
@@ -216,7 +237,7 @@ module.exports = {
           { metin: 'İki yükün birbirine uyguladığı kuvvetler eşit büyüklükte ve zıt yönlüdür.', vurgu: 'F1,F2' },
         ],
       }),
-      q.kuvvet(), q.alan(), q.ek(),
+      q.kuvvet(), q.alan(), q.makara(), q.ek(),
       k.konu({
         etiket: 'SON KONTROL', baslik: 'Puan kaybettiren beş yer',
         maddeler: [
