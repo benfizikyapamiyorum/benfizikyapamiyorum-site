@@ -69,3 +69,11 @@
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ciz);
  if(!sakin)setTimeout(firlat,700);
 })();
+
+/* Telefonda WhatsApp düğmesi giriş bölümünün üstüne binmesin: bölüm ekrandan çıkınca görünür. */
+(() => {
+ 'use strict';
+ const giris=document.querySelector('.home-hero');
+ if(!giris||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(e=>document.body.classList.toggle('bfy-wa-bekle',e[e.length-1].isIntersecting)).observe(giris);
+})();
