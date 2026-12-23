@@ -1,35 +1,64 @@
 #!/usr/bin/env python3
 """Yapabilirim ürün sayfasını kısa düzene çevirir (önizleme).
 Kaynak: kökteki ürün sayfası. Metin, fiyat ve Shopier bağlantıları kaynaktan aynen alınır; yalnızca sıra ve sunum değişir.
-Kullanım: python3 araclar/urun/kisalt.py 9   ->  onizleme/yapabilirim-9.html
+Kullanım: python3 araclar/urun/kisalt.py 9   ->  onizleme/yapabilirim-9.html   (9, 10, 11, tyt)
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 KOK = Path(__file__).resolve().parents[2]
 SINIF = sys.argv[1] if len(sys.argv) > 1 else '9'
 
+# Görsel ölçüleri: telefon ekranı, A4 sayfa, tablet
+T, K, L = (780, 1688), (909, 1196), (1600, 1112)
+VERI = 'Gerçek verilerle kurulmuş tablolu ve grafikli sorular.'
+NEDEN = 'Yanlış şıkkın hangi hatadan geldiğini hemen görürsün.'
+FOY = 'En sık yaptığın 3 hataya göre sana özel çalışma kâğıdı.'
+KALEM = 'Sorunun üstüne çiz, şekle not düş; yazdıkların kalır.'
+YAZDIR = 'Konuyu ve soru sayısını seç, adına özel A4 kitapçık hazır.'
+SSS = ['Satın aldıktan', 'Kaç cihazda', 'İnternet gerekiyor', 'Almadan önce', 'Beğenmezsem']
+
+def sinif_galeri(n, set_ad, set_alt, kart=False):
+    g = f'img/fizik{n}/'
+    return [(g + 'ana.webp', *T, 'Ana ekran: konular ve ilerleme', f'Yapabilirim {n} ana ekranı')] + (
+        [(g + 'kartlar.webp', *T, 'Kavram kartları', 'Kavram kartları ekranı')] if kart else []) + [
+        (g + 'set.webp', *T, set_ad, set_alt),
+        (g + 'neden.webp', *T, 'Yanlışın nedeni', 'Seçilen şıkkın neden yanlış olduğunu gösteren ekran'),
+        (g + 'tablet.webp', *L, 'Tablette kalemle çalışma', 'Tablette kalemle not alınmış soru'),
+        (g + 'pdf-kapak.webp', *K, 'Yazdırılabilir konu notu', 'A4 konu notu sayfası'),
+        (g + 'pdf-set.webp', *K, 'Yazdırılabilir sorular', 'A4 soru sayfası')]
+
+# "duzelt": sayfada birbirini tutmayan sayılar. Doğrusu kitabın kendi verisinden sayıldı (BFY_BANK, 23 Aralık 2026).
 AYAR = {
  '9': {
   'kaynak': '9-sinif-fizik-paketi.html',
-  # Sayılar kitabın kendi verisinden sayıldı (BFY_BANK, 23 Aralık 2026)
   'duzelt': [('<b>149</b><span>kavram kartı ve 41 mini oyun</span>', '<b>218</b><span>kavram kartı ve 41 mini oyun</span>'),
              ('en az 21 soru', 'en az 27 soru')],
+  'galeri': sinif_galeri(9, 'Tablolu, yeni nesil soru', 'Ölçüm tablosu olan bağlam sorusu', kart=True),
+  'ozet': [VERI, 'Kavram kartları ve mini oyunlarla terimler akılda kalır.', NEDEN, FOY, KALEM, YAZDIR], 'sss': SSS},
+ '10': {
+  'kaynak': '10-sinif-fizik-paketi.html',
+  'duzelt': [('en az 25 soru', 'en az 31 soru')],
+  'galeri': sinif_galeri(10, 'Şekilli, yeni nesil soru', 'Snowboard pistinde mekanik enerji sorusu'),
+  'ozet': [VERI, NEDEN, FOY, KALEM, YAZDIR], 'sss': SSS},
+ '11': {
+  'kaynak': '11-sinif-fizik-paketi.html',
+  'duzelt': [],
+  'galeri': sinif_galeri(11, 'Tablolu, yeni nesil soru', "Batlamyus'un kırılma tablosuna dayanan soru")[1:],  # ana.webp eski: 9 ve 10 için "yakında" yazıyor
+  'ozet': [VERI, NEDEN, FOY, KALEM, YAZDIR], 'sss': SSS},
+ 'tyt': {
+  'kaynak': 'tyt-fizik-paketi.html',
+  'duzelt': [('172 çıkmış soru benzeri', '171 çıkmış soru benzeri'), ('172 soru, çıkmış', '171 soru, çıkmış')],
   'galeri': [
-   ('img/fizik9/ana.webp', 780, 1688, 'Ana ekran: konular ve ilerleme', 'Yapabilirim 9 ana ekranı'),
-   ('img/fizik9/kartlar.webp', 780, 1688, 'Kavram kartları', 'Kavram kartları ekranı'),
-   ('img/fizik9/set.webp', 780, 1688, 'Tablolu, yeni nesil soru', 'Ölçüm tablosu olan bağlam sorusu'),
-   ('img/fizik9/neden.webp', 780, 1688, 'Yanlışın nedeni', 'Seçilen şıkkın neden yanlış olduğunu gösteren ekran'),
-   ('img/fizik9/tablet.webp', 1600, 1112, 'Tablette kalemle çalışma', 'Tablette kalemle not alınmış soru'),
-   ('img/fizik9/pdf-kapak.webp', 909, 1196, 'Yazdırılabilir konu notu', 'A4 konu notu sayfası'),
-   ('img/fizik9/pdf-set.webp', 909, 1196, 'Yazdırılabilir sorular', 'A4 soru sayfası'),
-  ],
-  'ozet': ['Gerçek verilerle kurulmuş tablolu ve grafikli sorular.',
-           'Kavram kartları ve mini oyunlarla terimler akılda kalır.',
-           'Yanlış şıkkın hangi hatadan geldiğini hemen görürsün.',
-           'En sık yaptığın 3 hataya göre sana özel çalışma kâğıdı.',
-           'Sorunun üstüne çiz, şekle not düş; yazdıkların kalır.',
-           'Konuyu ve soru sayısını seç, adına özel A4 kitapçık hazır.'],
- },
+   ('img/tyt/konular.webp', *T, 'Ana ekran: konular', 'Yapabilirim TYT ana ekranı'),
+   ('img/tyt/deneme.webp', *T, 'Süreli TYT denemesi', 'Süre sayaçlı deneme sorusu'),
+   ('img/tyt/sonuc.webp', *T, 'Net ve net grafiği', 'Deneme sonucu ve net grafiği'),
+   ('img/tyt/cozumlu.webp', *T, 'Adım adım çözüm', 'Çözümlü örnek ekranı'),
+   ('img/tyt/tablet.webp', 1600, 1113, 'Tablette çalışma', 'Tablette açık bir TYT sorusu'),
+   ('img/tyt/pdf-deneme.webp', 909, 1202, 'Yazdırılabilir deneme', 'A4 deneme kitapçığının ilk sayfası')],
+  'ozet': ['Netin, süren ve net grafiğin deneme biter bitmez hazır.',
+           'Çıkmış TYT sorularının mantığıyla yazılmış, yıl etiketli 171 soru.',
+           NEDEN, 'Süre kutusu, optik şerit ve cevap anahtarıyla A4 kitapçık.'],
+  'sss': ['Hangi konular', 'Denemeler gerçek'] + SSS},
 }
 A = AYAR[SINIF]
 s = (KOK / A['kaynak']).read_text(encoding='utf-8')
@@ -55,11 +84,11 @@ icinde = kes('<section class="container section" style="padding-bottom:16px">')
 ozellik = kes('<section class="container section" style="padding-bottom:40px">')
 icerik = kes('<section class="container section" style="padding-top:40px">')
 veli = kes('<section class="container section" id="veliler"')
-paket = kes('<section class="container section" id="sinif-paketi"')
+paket = kes('<section class="container section" id="sinif-paketi"') if 'id="sinif-paketi"' in govde else ''
 fiyat = kes('<section class="container section" id="fiyat"')
 hoca = kes('<section class="container section" style="padding-top:24px">\n  <div class="hoca">')
 sss = kes('<section class="container section" style="padding-top:24px">')
-yorum = kes('<div class="container" data-bfy-yorumlar', '</div>')
+yorum = kes(re.search(r'<div class="[^"]*" data-bfy-yorumlar', govde).group(0), '</div>')
 assert not govde.strip(), govde[:200]
 
 # --- Galeri
@@ -71,7 +100,7 @@ parcalar = re.findall(r'<article class="ozellik"( id="[^"]*")?>\s*<div>\s*<span 
 assert len(parcalar) == len(A['ozet']) == ozellik.count('<article')
 oz = ''
 for (kimlik, _, h, ic, gorsel), ozet in zip(parcalar, A['ozet']):
-    h = re.sub(r'</?em>', '', h)
+    h = re.sub(r'</?em[^>]*>', '', h)
     oz += f'    <details class="k-oz"{kimlik}><summary><h3>{h}</h3><span>{ozet}</span></summary><div class="k-ic"><div>{ic.strip()}</div>{gorsel}</div></details>\n'
 liste = re.search(r'<ul class="icinde">.*?</ul>', icinde, re.S).group(0)
 adet = liste.count('<li>')
@@ -86,8 +115,8 @@ ozellikler = f'''<section class="container section k-bolum" id="ozellikler">
 # --- Konular
 uniteler = re.findall(r'<div class="unite"><h3>(.*?)</h3>(<ol>.*?</ol>)</div>', icerik, re.S)
 ic_h = re.sub(r'</?em>', '', re.search(r'<h2>(.*?)</h2>', icerik).group(1)).rstrip('.')
-ic_p = re.search(r'</h2><p>(.*?)</p>', icerik).group(1)
-konular = f'<section class="container section k-bolum" id="konular">\n  <div class="k-bas"><h2>{ic_h}</h2><p>{ic_p}</p></div>\n  <div class="k-liste k-iki">\n' + ''.join(
+ic_p = (re.search(r'</h2><p>(.*?)</p>', icerik) or [0, ''])[1]
+konular = f'<section class="container section k-bolum" id="konular">\n  <div class="k-bas"><h2>{ic_h}</h2>{ic_p and "<p>" + ic_p + "</p>"}</div>\n  <div class="k-liste k-iki">\n' + ''.join(
     f'    <details class="k-oz"><summary><h3>{h}</h3><span>{ol.count("<li>")} konu</span></summary><div class="k-ic k-tek">{ol}</div></details>\n' for h, ol in uniteler) + '  </div>\n</section>'
 
 # --- Veliler
@@ -104,8 +133,8 @@ paket = paket.replace('style="padding-top:8px"', '').replace('container section"
 # --- Sık sorulanlar: ilk 5 açıkta, kalanı tek düğmenin arkasında
 d = re.findall(r'<details>.*?</details>', sss, re.S)
 son_btn = re.search(r'<div class="btns".*?</div>', sss, re.S).group(0)
-one = ['Satın aldıktan', 'Kaç cihazda', 'İnternet gerekiyor', 'Almadan önce', 'Beğenmezsem']
-ilk = [x for k in one for x in d if '<summary>' + k in x]; assert len(ilk) == 5
+one = A['sss']
+ilk = [x for k in one for x in d if '<summary>' + k in x]; assert len(ilk) == len(one)
 kalan = [x for x in d if x not in ilk]
 sorular = f'''<section class="container section k-bolum" id="sorular">
   <div class="k-bas"><h2>Sık sorulanlar</h2></div>
@@ -167,6 +196,7 @@ CSS = '''<style>
 .p11 .hoca{max-width:none}
 .p11 #hazirlayan .btns{margin-top:28px!important}
 .p11 .dg-product-link{margin-top:40px}
+@media(min-width:981px){.p11 .fiyatlar:not(:has(#lisans-kamp)){grid-template-columns:1fr 1fr}}
 @media(min-width:901px){.p11 .k-liste{grid-template-columns:1fr 1fr}.p11 .k-liste>.k-oz[open]:not(.k-sade){grid-column:1/-1}}
 .p11 .serit span{display:block;line-height:1.45;margin-top:4px}
 .p11 .fiyat .basili-ek{margin-bottom:14px}
@@ -193,10 +223,11 @@ addEventListener('DOMContentLoaded',function(){function ac(){var e=location.hash
 </script>
 '''
 # Kendi yorumu olan üründe yorumlar girişin hemen altına gelir.
-yayin = (KOK / 'bfy-yorumlar.json').read_text(encoding='utf-8')
+yayin = json.loads((KOK / 'bfy-yorumlar.json').read_text(encoding='utf-8'))['yorumlar']
 anahtar = re.search(r'data-sayfa="([^"]+)"', yorum).group(1)
-yorum_var = f'"{anahtar}"' in yayin
+yorum_var = any(anahtar in y['sayfa'] for y in yayin)
 sira = [hero, serit] + ([yorum] if yorum_var else []) + [galeri, ozellikler, konular, veliler, paket, fiyat, sorular, hoca, rehber] + ([] if yorum_var else [yorum])
+sira = [x for x in sira if x]
 yeni = s[:bas] + '\n\n'.join(sira) + '\n' + s[son:]
 yeni = yeni.replace('</head>', CSS + '</head>', 1)
 
