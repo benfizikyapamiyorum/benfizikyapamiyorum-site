@@ -108,7 +108,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
    - Yeni sayaçlar: `takip_tekrar`, `takip_yedek`, `takip_yukle` (analytics.js izin listesinde, istatistik sayfasında; Firestore kabul ediyor).
    - Diğer dersler için konu ekleme YAPILMAYACAK (Timur: "biz fizikçiyiz"); deneme netleri bütün dersleri zaten kapsıyor.
 7. **TYT + AYT paketi:** Yapabilirim AYT çıkınca YKS sayfasında sade bir birleşik fiyat. O zamana kadar bekle.
-8. **Okul akıllı tahtası testi:** Cloudflare proxy sonrası tahtada sitenin açılıp açılmadığını Timur bildirmedi.
+8. ~~Okul akıllı tahtası testi~~: Timur 23 Aralık 2026’da tahtada sitenin açıldığını bildirdi.
 9. **HocaMeet / Fizo web:**
    - HocaMeet web düzeltmesi Codex'te; ardından Search Console doğrulaması.
    - Fizo web SEO'su ancak kaynak ve yayın hedefi doğrulandıktan sonra.
