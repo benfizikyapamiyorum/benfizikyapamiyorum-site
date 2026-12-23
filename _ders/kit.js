@@ -39,7 +39,7 @@ function konu({ etiket = 'KONU', kod = '', baslik, giris = '', maddeler = [], se
 
 // Soru: bağlam + (tablo) + (şekil) + maddeler. Her maddenin çözümü adım adım açılır.
 // maddeler: [{metin, puan:'4 puan', adimlar:['1. adım...', {metin, vurgu:'R'}], cevap:'R = 5 N'}]
-// tablo: {basliklar:['No','Durum','Cevap'], satirlar:[['1','...','Mekanik']], doldur:0}
+// tablo: {basliklar:['No','Durum','Cevap'], satirlar:[['1','...','Mekanik']], doldur:0, verilen:2 (ilk 2 satır baştan dolu görünür)}
 //        doldur = satır cevaplarını hangi maddenin çözümünde açılacağı (madde sırası, 0'dan)
 function soru({ etiket = 'SORU', etiketRenk = 'A', kod = '', baslik, baglam = '', tablo = null, sekil = '', maddeler = [], yatay = false }) {
   SORU_NO++;
@@ -47,7 +47,7 @@ function soru({ etiket = 'SORU', etiketRenk = 'A', kod = '', baslik, baglam = ''
   if (tablo) {
     const son = tablo.basliklar.length - 1;
     tb = `<table class="bt"><thead><tr>${tablo.basliklar.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
-      tablo.satirlar.map(r => tablo.doldur !== undefined
+      tablo.satirlar.map((r, j) => tablo.doldur !== undefined && j >= (tablo.verilen || 0)
         ? `<tr class="adim satir">${r.map((c, i) => i === son ? `<td class="dolhucre"><span class="dol">${c}</span></td>` : `<td>${c}</td>`).join('')}</tr>`
         : `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + `</tbody></table>`;
   }

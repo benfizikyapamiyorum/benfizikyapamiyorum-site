@@ -93,7 +93,7 @@ const sorular = (k, s) => ({
   guc: () => k.soru({
     etiket: 'DERS KİTABI TİPİ', kod: 'FİZ.10.2.2', baslik: 'Hangi vinç daha güçlü?',
     baglam: 'İki vinç, 600 N ağırlığındaki özdeş yükleri sabit hızla 10 m yükseğe çıkarıyor. A vinci bunu 12 s’de, B vinci 20 s’de yapıyor.',
-    tablo: { basliklar: ['Vinç', 'İş (J)', 'Süre (s)', 'Güç (W)'], doldur: 1, satirlar: [['A', '6000', '12', '500'], ['B', '6000', '20', '300']] },
+    tablo: { basliklar: ['Vinç', 'Süre (s)', 'Güç (W)'], doldur: 1, satirlar: [['A', '12', '500'], ['B', '20', '300']] },
     maddeler: [
       { metin: 'Vinçlerin yük üzerinde yaptığı iş kaç J’dür?', puan: '3 puan', adimlar: ['W = F Δx = 600 × 10'], cevap: 'İkisi de 6000 J iş yapar.' },
       { metin: 'Vinçlerin güçlerini bulunuz.', puan: '4 puan', adimlar: ['P = W / t'], cevap: 'A: 6000 / 12 = 500 W.  B: 6000 / 20 = 300 W.' },

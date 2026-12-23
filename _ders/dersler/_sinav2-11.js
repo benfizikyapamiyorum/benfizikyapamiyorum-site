@@ -88,7 +88,7 @@ const sorular = (k, s) => ({
   model: () => k.soru({
     etiket: 'TABLO', kod: 'FİZ.11.1.7', baslik: 'Sürtünme kuvveti neye bağlı?',
     baglam: 'Bir kutu aynı yatay zeminde sabit hızla çekiliyor. Kutunun üzerine özdeş kutular eklenerek kinetik sürtünme kuvveti ölçülüyor. Bir kutunun ağırlığı 50 N’dır.',
-    tablo: { basliklar: ['Kutu sayısı', 'N (N)', 'f<sub>k</sub> (N)'], doldur: 0, satirlar: [['1', '50', '20'], ['2', '100', '40'], ['3', '150', '60']] },
+    tablo: { basliklar: ['Kutu sayısı', 'N (N)', 'f<sub>k</sub> (N)'], doldur: 0, verilen: 2, satirlar: [['1', '50', '20'], ['2', '100', '40'], ['3', '150', '60']] },
     maddeler: [
       { metin: 'Tabloya göre üç kutu için sürtünme kuvveti kaç N olur?', puan: '3 puan', adimlar: ['N 2 katına çıkınca f<sub>k</sub> de 2 katına çıkmış.'], cevap: '60 N. Sürtünme kuvveti N ile doğru orantılıdır.' },
       { metin: 'Kinetik sürtünme katsayısı kaçtır?', puan: '4 puan', adimlar: ['f<sub>k</sub> = k<sub>k</sub> N,  20 = k<sub>k</sub> × 50'], cevap: 'k<sub>k</sub> = 0,4. Katsayının birimi yoktur.' },
