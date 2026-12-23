@@ -1,6 +1,8 @@
 const sahne=document.getElementById('sahne'), S=[...sahne.querySelectorAll('.sl')];
 let si=0;
-function olcek(){const k=Math.min(innerWidth/1920,innerHeight/1080);sahne.style.transform=`scale(${k}) translate(-50%,-50%)`;sahne.style.transformOrigin='0 0';sahne.style.left='50%';sahne.style.top='50%';}
+function olcek(){const k=Math.min(innerWidth/1920,innerHeight/1080);sahne.style.transform=`scale(${k}) translate(-50%,-50%)`;sahne.style.transformOrigin='0 0';sahne.style.left='50%';
+  // ana ekrandan açılan iPad'de saat çubuğu sayfayı aşağı iter; slayt kayıtta tam ortalansın diye yarısı kadar yukarı alınır
+  const ek=innerWidth>innerHeight?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),cb=navigator.standalone?ek-innerHeight:0;sahne.style.top=cb>0&&cb<70?`calc(50% - ${cb/2}px)`:'50%';}
 // her slaytın yazı boyunu, bütün cevaplar açıkken sığacak şekilde küçült
 function sigdir(sl){
   if(!sl.classList.contains('soru')&&!sl.classList.contains('konu'))return;
