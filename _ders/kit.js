@@ -106,8 +106,8 @@ function kare({ x0 = 0, x1 = 6, y0 = 0, y1 = 6, u = 56, pad = 34, eksen = true }
   const w = (x1 - x0) * u + 2 * pad, h = (y1 - y0) * u + 2 * pad;
   const p = (x, y) => [pad + (x - x0) * u, pad + (y1 - y) * u];
   let z = `<rect x="${pad}" y="${pad}" width="${(x1 - x0) * u}" height="${(y1 - y0) * u}" fill="#fff"/>`;
-  for (let x = x0; x <= x1; x++) { const [a] = p(x, 0); z += `<line x1="${a}" y1="${pad}" x2="${a}" y2="${h - pad}" stroke="#dfe6df" stroke-width="1.5"/>`; }
-  for (let y = y0; y <= y1; y++) { const [, b] = p(0, y); z += `<line x1="${pad}" y1="${b}" x2="${w - pad}" y2="${b}" stroke="#dfe6df" stroke-width="1.5"/>`; }
+  for (let x = x0; x <= x1; x++) { const [a] = p(x, 0); z += `<line x1="${a}" y1="${pad}" x2="${a}" y2="${h - pad}" stroke="#a9b9af" stroke-width="1.5"/>`; }
+  for (let y = y0; y <= y1; y++) { const [, b] = p(0, y); z += `<line x1="${pad}" y1="${b}" x2="${w - pad}" y2="${b}" stroke="#a9b9af" stroke-width="1.5"/>`; }
   if (eksen && x0 <= 0 && x1 >= 0 && y0 <= 0 && y1 >= 0) {
     const [ax, ay] = p(0, 0);
     z += `<line x1="${pad}" y1="${ay}" x2="${w - pad + 14}" y2="${ay}" stroke="#6b7d76" stroke-width="2.5"/><text x="${w - pad + 8}" y="${ay - 10}" font-size="22" fill="#6b7d76" font-weight="700">x</text>`;
@@ -133,8 +133,8 @@ function grafik({ x0 = 0, x1, y0 = 0, y1, w = 560, h = 380, pl = 70, pr = 40, pt
   const [ox, oy] = p(x0, 0 >= y0 && 0 <= y1 ? 0 : y0);
   let z = `<rect x="${pl}" y="${pt}" width="${w - pl - pr}" height="${h - pt - pb}" fill="#fff"/>`;
   const ty = (y0 < 0 ? h - pb : oy) + 26; // eksen ortadaysa sayılar grafiğin altına
-  xt.forEach(x => { const [a] = p(x, 0); z += `<line x1="${a}" y1="${pt}" x2="${a}" y2="${h - pb}" stroke="#e6ebe6" stroke-width="1.5"/><text x="${a}" y="${ty}" font-size="19" fill="#6b7d76" text-anchor="middle">${x}</text>`; });
-  yt.forEach(y => { const [, b] = p(0, y); z += `<line x1="${pl}" y1="${b}" x2="${w - pr}" y2="${b}" stroke="#e6ebe6" stroke-width="1.5"/><text x="${pl - 10}" y="${b + 6}" font-size="19" fill="#6b7d76" text-anchor="end">${String(y).replace('-', '−')}</text>`; });
+  xt.forEach(x => { const [a] = p(x, 0); z += `<line x1="${a}" y1="${pt}" x2="${a}" y2="${h - pb}" stroke="#b3c1b7" stroke-width="1.5"/><text x="${a}" y="${ty}" font-size="19" fill="#6b7d76" text-anchor="middle">${x}</text>`; });
+  yt.forEach(y => { const [, b] = p(0, y); z += `<line x1="${pl}" y1="${b}" x2="${w - pr}" y2="${b}" stroke="#b3c1b7" stroke-width="1.5"/><text x="${pl - 10}" y="${b + 6}" font-size="19" fill="#6b7d76" text-anchor="end">${String(y).replace('-', '−')}</text>`; });
   z += `<line x1="${pl}" y1="${oy}" x2="${w - pr + 18}" y2="${oy}" stroke="#173430" stroke-width="2.5"/><polygon points="${w - pr + 22},${oy} ${w - pr + 10},${oy - 6} ${w - pr + 10},${oy + 6}" fill="#173430"/>`;
   z += `<line x1="${pl}" y1="${h - pb}" x2="${pl}" y2="${pt - 18}" stroke="#173430" stroke-width="2.5"/><polygon points="${pl},${pt - 22} ${pl - 6},${pt - 10} ${pl + 6},${pt - 10}" fill="#173430"/>`;
   z += `<text x="${w - pr + 20}" y="${ty + 27}" font-size="20" font-weight="700" fill="#173430" text-anchor="end">${xad}</text><text x="${pl + 10}" y="${pt - 6}" font-size="20" font-weight="700" fill="#173430">${yad}</text>`;
