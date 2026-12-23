@@ -1,0 +1,1 @@
+node uret.js && python3 pdf.py && rm -f p*.jpg && for s in 9 10 11; do pdftoppm -r 55 -jpeg $s-sinif*.pdf p$s; montage p$s-*.jpg -tile 4x -geometry +6+6 -background '#888' m$s.jpg; pdfinfo $s-sinif*.pdf | grep Pages; done
