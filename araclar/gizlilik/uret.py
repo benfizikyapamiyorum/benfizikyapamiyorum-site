@@ -20,7 +20,7 @@ def ana_guncelle(s):
     # YKS sekmesindeki kutular: eski rehber kutusu da takibe yönleniyordu, yerine Soru Koçu geldi
     s = degis(s, '<b>Maarif konu takipçisi</b><span>9–12. sınıf tüm konuları işaretle, eksiklerini gör.</span><i>Takipçiyi aç →</i>',
         '<b>Hedefin ve konu takibin</b><span>Bölümünü seç, netlerini karşılaştır, bu haftanın işini gör.</span><i>Takibi aç →</i>')
-    s = degis(s, '<a class="free-tile" href="yks.html"><small>REHBER</small><b>YKS fizik hazırlık</b><span>TYT ve AYT fizikte nereden başlayacağını gör.</span><i>Rehbere bak →</i></a>',
+    s = degis(s, '<a class="free-tile" href="yks-fizik.html"><small>REHBER</small><b>YKS fizik hazırlık</b><span>TYT ve AYT fizikte nereden başlayacağını gör.</span><i>Rehbere bak →</i></a>',
         '<a class="free-tile" href="2028-soru-kocu.html"><small>SORU KOÇU</small><b>2028 tipi sorular</b><span>Uzun bir fizik sorusunu dört adımda çözmeyi öğren.</span><i>Koçu aç →</i></a>')
     s = degis(s, '>YKS 2028 Konu Takipçisi</a>', '>YKS 2028 Takip</a>')
     s = degis(s, '<span>© 2026 Ben Fizik Yapamıyorum</span><a href="#top"', '<span>© 2026 Ben Fizik Yapamıyorum</span><a href="gizlilik.html">Gizlilik ve çerezler</a><a href="#top"')

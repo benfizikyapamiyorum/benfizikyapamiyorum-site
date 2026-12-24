@@ -21,7 +21,7 @@ def tur(u):
     if 'yillik-plan' in u: return 'Öğretmen'
     if re.search(r'maarif|veliler', u): return 'Rehber'
     if u in ('ucretsiz/', 'ucretsiz/pdf'): return 'Not'
-    if re.match(r'\d+-sinif-fizik-', u): return 'Konu'
+    if re.match(r'\d+-sinif-fizik-|(yks-fizik|[ta]yt-fizik-konulari)\.html', u): return 'Konu'
     return 'Sayfa'
 kayit = []
 urls = [u.replace('https://benfizikyapamiyorum.com/', '') for u in re.findall(r'<loc>([^<]+)', open('sitemap.xml', encoding='utf-8').read())]
