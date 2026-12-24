@@ -288,6 +288,12 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - `<section class="clarity-wrap" data-bfy-yorum-serit data-sayfa="ana" hidden></section>`: `bfy-yorumlar.json` içinde `one` alanı olan ilk üç yorumu gösterir (`one`, yorumun içinden aynen alınır). Yeri: `index.html` (sınıf panelinin altı) ve `kaynak-magazasi.html` (ürünlerin üstü). Yorum json'u değişince `bfy-yorumlar.js` içindeki json `?v=` ve bu iki sayfadaki `?v=` artırılır.
 - Reels kaynağı: `araclar/reels/kac/` (`score.js`, `song.js`, `film.js`; animation-studio motoruyla çalışır, ekran görüntüleri canlı testten çekilir). Seslendirme dosyaları `vo/1.wav`–`vo/6.wav` konunca müziğe karışır. Türkçe ses anahtarsız alınır: `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=tr&client=gtx&q=<metin>` (Google Çeviri sesi; metinler `score.js` içindeki `vo`).
 
+## YKS arama sayfaları: önizlemede (24 Aralık 2026)
+
+- `yks-fizik.html`, `tyt-fizik-konulari.html`, `ayt-fizik-konulari.html` (hedef aramalar: yks fizik, tyt fizik, ayt fizik). Elle düzenleme: kaynak `araclar/yks/` (`uret.py`, `veri.json`, `yks.css`); `python3 araclar/yks/uret.py --onizleme`. Yıl × konu dağılımı kitaplardaki soru analizinden gelir (`cikmis` alanı; TYT 63/63, AYT 126/126), sayılar elle yazılmaz. Yeni sınavdan sonra `veri.json` güncellenir.
+- "Yayınla" denince: `python3 araclar/yks/uret.py`, `sitemap.xml` ve arama dizinine ekle, `yks.html` bağlantılarını (104 dosya) `yks-fizik.html` yap ve `yks.html` yönlendirmesini de oraya çevir, `2028-yks-fizik.html` ile `maarif-modeli-fizik-degisiklikleri.html` sayfalarından bağla, önizlemeleri sil.
+- Search Console (24 Aralık): silinen `ucretsiz-fizik-notlari.html` ve `ucretsiz-yazili-kartlari.html` `/ucretsiz/pdf` adresine yönlenir; dört dijital kitapta canonical var (kitap yeniden derlenirse korunmalı).
+
 ## İlk yapılacaklar
 
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.
