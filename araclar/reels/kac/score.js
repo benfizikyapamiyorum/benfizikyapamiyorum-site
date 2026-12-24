@@ -62,9 +62,9 @@
     { at: 0.25, no: 1, max: 2.6, text: 'Fizik yazılısından kaç alırsın?' },
     { at: T(2, 0.5), no: 2, max: 5.2, text: 'Önce sınıfını, sonra okulunun senaryosunu seç.' },
     { at: T(5, 0.4), no: 3, max: 4.6, text: 'On soru çöz. Yaklaşık sekiz dakika sürüyor.' },
-    { at: T(8, 0.8), no: 4, max: 1.6, text: 'İşte tahmini notun!' },
-    { at: T(9, 0.3), no: 5, max: 3.8, text: 'Hangi konuda eksiksin, önce neye çalışmalısın, hepsini gör.' },
-    { at: T(11, 0.4), no: 6, max: 4.5, text: 'Ücretsiz. Bağlantı profilimde. Bakalım sen kaç alacaksın?' },
+    { at: T(8, 0.45), no: 4, max: 1.75, text: 'İşte tahmini notun!' },
+    { at: T(9, 0.3), no: 5, max: 3.8, text: 'Eksik konularını ve üç günlük planını gör.' },
+    { at: T(11, 0.4), no: 6, max: 4.5, text: 'Ücretsiz. Bağlantı profilimde. Sen kaç alırsın?' },
   ];
   const markers = {
     damga: { t: ev.damga, sync: 'av' }, telefon: { t: ev.telefon, sync: 'av' }, soru: T(5), nefes: ev.nefes,

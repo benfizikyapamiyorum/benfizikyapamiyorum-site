@@ -54,9 +54,9 @@ for (const v of sc.vo) {
   voice.addStereo(a.L, a.R, v.at, 1); sesli++;
 }
 MIX.sidechain([pad, bass], kicks.filter((t) => t >= ev.drop));
-if (sesli) MIX.duck([drums, bass, pad, keys, brass, fx], voice, { depth: 0.6 });
+if (sesli) MIX.duck([drums, bass, pad, keys, brass, fx], voice, { depth: 0.72 });
 const stems = { drums, bass, pad, keys, brass, fx, voice, verb: reverb(verb, { room: 0.8, damp: 0.3 }), dly: pingpong(dly, BEAT * 0.75, 0.35, 3500) };
-const GAIN = { drums: 0.4, bass: 0.65, pad: 2.4, keys: 0.95, brass: 1.7, fx: 0.8, voice: 1.6, verb: 1, dly: 1 };
+const GAIN = { drums: 0.4, bass: 0.65, pad: 2.4, keys: 0.95, brass: 1.7, fx: 0.8, voice: 2.1, verb: 1, dly: 1 };
 const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
 MIX.highpass(mix, 22); MIX.gate(mix, ev.nefes + 0.12, ev.drop); MIX.fadeOut(mix, DURATION - 0.5, DURATION);
