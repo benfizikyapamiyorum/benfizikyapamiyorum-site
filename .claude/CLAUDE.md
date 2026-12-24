@@ -76,7 +76,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 - Ürünlerle bağ gevşek: bağlantılar dijital kitabı açar, fiyat/lisans/satış cümlesi yok.
 - 11 ve 12. sınıf öğrencisi 9–10 konularını Yapabilirim TYT'nin 24 konusuyla ("TYT tekrarı") çalışır; 9 ve 10. sınıf kendi sınıf kitabını görür.
 - İletişim yalnızca Instagram, WhatsApp yok ("watsaptan bana bulaşmasın").
-- Eski `yks.html` takibe yönlendirildi.
+- Eski `yks.html` önce takibe, 24 Aralık’ta `yks-fizik.html` sayfasına yönlendirildi.
 
 **2028 Soru Koçu (`2028-soru-kocu.html`)**
 - "2028 Tipi 10 Fizik Sorusu" PDF'inden üretilen dört adımlı çözüm koçu: soru ne istiyor → veri nerede → tuzak ne → şimdi çöz. 10 soru yayında.
@@ -175,7 +175,7 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
 - `bfy-hero-gorev.js/css`: ana sayfa giriş deneyi.
 - `analytics.js`, `bfy-istatistik.html`: sayaçlar ve istatistik sayfası.
 - `notlar/arsiv.json` (notlarda `konu` alanı var), `_haftalik/hub.py`, `_haftalik/GOREV.md`: haftalık not otomasyonu; `konu` alanı takipteki konuya not bağlar.
-- `yks.html`: yalnızca yönlendirme. `sitemap.xml`: takip ve koç ekli.
+- `yks.html`: yalnızca yönlendirme (`yks-fizik.html`). `sitemap.xml`: takip ve koç ekli.
 - `2028-yks-fizik.html`, `ucretsiz/BFY-2028-Tipi-10-Fizik-Sorusu.pdf`: YKS 2028 bilgi sayfası ve 10 soruluk PDF.
 - `ucretsiz/`: 1. dönem 2. yazılı dosyaları ve sınıf başına 5 senaryo çalışma kâğıdı (18 PDF); üretim araçları `araclar/ucretsiz/`.
 - `onizleme/`: gizli önizleme sayfaları (noindex): `giris-deneyi.html`, `yks-2028-takip.html`, `soru-kocu.html`.
@@ -288,10 +288,10 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - `<section class="clarity-wrap" data-bfy-yorum-serit data-sayfa="ana" hidden></section>`: `bfy-yorumlar.json` içinde `one` alanı olan ilk üç yorumu gösterir (`one`, yorumun içinden aynen alınır). Yeri: `index.html` (sınıf panelinin altı) ve `kaynak-magazasi.html` (ürünlerin üstü). Yorum json'u değişince `bfy-yorumlar.js` içindeki json `?v=` ve bu iki sayfadaki `?v=` artırılır.
 - Reels kaynağı: `araclar/reels/kac/` (`score.js`, `song.js`, `film.js`; animation-studio motoruyla çalışır, ekran görüntüleri canlı testten çekilir). Seslendirme dosyaları `vo/1.wav`–`vo/6.wav` konunca müziğe karışır. Türkçe ses anahtarsız alınır: `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=tr&client=gtx&q=<metin>` (Google Çeviri sesi; metinler `score.js` içindeki `vo`).
 
-## YKS arama sayfaları: önizlemede (24 Aralık 2026)
+## YKS arama sayfaları: canlıda (24 Aralık 2026)
 
 - `yks-fizik.html`, `tyt-fizik-konulari.html`, `ayt-fizik-konulari.html` (hedef aramalar: yks fizik, tyt fizik, ayt fizik). Elle düzenleme: kaynak `araclar/yks/` (`uret.py`, `veri.json`, `yks.css`); `python3 araclar/yks/uret.py --onizleme`. Yıl × konu dağılımı kitaplardaki soru analizinden gelir (`cikmis` alanı; TYT 63/63, AYT 126/126), sayılar elle yazılmaz. Yeni sınavdan sonra `veri.json` güncellenir.
-- "Yayınla" denince: `python3 araclar/yks/uret.py`, `sitemap.xml` ve arama dizinine ekle, `yks.html` bağlantılarını (104 dosya) `yks-fizik.html` yap ve `yks.html` yönlendirmesini de oraya çevir, `2028-yks-fizik.html` ile `maarif-modeli-fizik-degisiklikleri.html` sayfalarından bağla, önizlemeleri sil.
+- `yks.html` artık `yks-fizik.html` sayfasına yönlenir (hash içinde `yedek=` varsa takibe); alt bilgilerdeki "YKS hazırlık" bağlantıları da oraya gider. Yeni sayfa eklenince `sitemap.xml` ve `python3 araclar/arama-dizini.py` güncellenir.
 - Search Console (24 Aralık): silinen `ucretsiz-fizik-notlari.html` ve `ucretsiz-yazili-kartlari.html` `/ucretsiz/pdf` adresine yönlenir; dört dijital kitapta canonical var (kitap yeniden derlenirse korunmalı).
 
 ## İlk yapılacaklar
