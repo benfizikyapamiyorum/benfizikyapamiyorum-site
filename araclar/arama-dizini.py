@@ -12,7 +12,7 @@ def temiz(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s
 ATLA = {'grup-yarisi-deneme.html', 'grup-yarisi-10-deneme.html', 'tyt-deneme-1.html', 'hizmetler.html', 'asistan.html', 'ucretsiz.html', ''}
 EK = ['prova/', 'ucretsiz/', 'paket/', 'sahin-ivme-yarisi.html', 'sahin-yaris.html', 'akilli-tahta.html', 'hakkimda.html', 'lisans-al/']
 def tur(u):
-    if 'yazili-sorulari' in u or u == 'prova/': return 'Yazılı'
+    if 'yazili-sorulari' in u or u in ('prova/', 'yazilidan-kac-alirim.html'): return 'Yazılı'
     if re.search(r'laboratuvari|-3d\.html|^sahin-ivme|akilli-tahta|simulasyonlar', u): return 'Simülasyon'
     if u.startswith('testler'): return 'Test'
     if re.search(r'oyun|grup-yarisi|mercek-nisanci|denizalti|devre-ustasi|grafik-yarisi|^egik-atis\.html|dusus-gorevi|haftanin-fizik-gorevi|sahin-yaris', u): return 'Oyun'
@@ -20,7 +20,7 @@ def tur(u):
     if re.search(r'fizik-paketi|yks2027|yazili-3-gun-kala|kaynak-magazasi|igcse|materyaller|dijital-kitap|^tyt/|fizikce-turkce|^paket/|lisans-al', u): return 'Kitap ve paket'
     if 'yillik-plan' in u: return 'Öğretmen'
     if re.search(r'maarif|veliler', u): return 'Rehber'
-    if u == 'ucretsiz/': return 'Not'
+    if u in ('ucretsiz/', 'ucretsiz/pdf'): return 'Not'
     if re.match(r'\d+-sinif-fizik-', u): return 'Konu'
     return 'Sayfa'
 kayit = []
@@ -28,6 +28,7 @@ urls = [u.replace('https://benfizikyapamiyorum.com/', '') for u in re.findall(r'
 for u in dict.fromkeys(urls + EK):
     if u in ATLA: continue
     yol = u + 'index.html' if u.endswith('/') else u
+    if not os.path.exists(yol) and os.path.exists(yol + '.html'): yol += '.html'  # uzantısız adres: ucretsiz/pdf
     if not os.path.exists(yol): print('yok:', u, file=sys.stderr); continue
     s = open(yol, encoding='utf-8', errors='ignore').read()
     if re.search(r'<meta name="robots" content="[^"]*noindex', s) and u != 'lisans-al/': continue
