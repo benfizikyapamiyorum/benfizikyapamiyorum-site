@@ -69,6 +69,10 @@ main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr
 @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
 .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
 canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
+#stage { position: relative; border-radius: 8px; overflow: hidden; }
+#stage.r3d { aspect-ratio: 760 / 500; }
+#stage.r3d #cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 560px) { .stage { padding: 6px; } #stage.r3d { aspect-ratio: 1 / 1.02; } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--calm); }
 h2 { font-family: var(--display); font-size: 24px; line-height: 1.15; margin: 0; }
@@ -109,6 +113,7 @@ button.next { background: var(--ink); color: var(--surface); border-color: var(-
 .topbar .brand { color: var(--ink); font-family: var(--display); font-weight: 800; }
 .hide { display: none !important; }
 </style>
+<script type="importmap">{"imports":{"three":"./bfy-three.module.min.js"}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -125,7 +130,7 @@ button.next { background: var(--ink); color: var(--surface); border-color: var(-
 
   <main>
     <section class="stage" aria-label="Sahne">
-      <canvas id="cv" width="760" height="470" role="img" aria-label="Serbest düşme sahnesi"></canvas>
+      <div id="stage"><canvas id="cv" width="760" height="470" role="img" aria-label="Serbest düşme sahnesi"></canvas></div>
     </section>
 
     <section class="panel" aria-live="polite">
@@ -278,8 +283,8 @@ if (typeof module !== "undefined") { module.exports = Sim; }
     ctx.fillStyle = "#4d5967"; ctx.fillRect(x - 50, topY - 12, 64, 7);
     ctx.fillStyle = "#3b4551"; ctx.fillRect(x - 54, GY - 6, 26, 6);
   }
-  function hud(lines) {
-    var w = 196, h = 16 + lines.length * 24, x = W - w - 14, y = 14;
+  function hud(lines, right) {
+    var w = 196, h = 16 + lines.length * 24, x = (right || W) - w - 14, y = 14;
     ctx.fillStyle = "rgba(255,255,255,.93)"; rr(x, y, w, h, 10); ctx.fill();
     ctx.strokeStyle = "#b8c7d6"; ctx.lineWidth = 1; ctx.stroke();
     lines.forEach(function (l, i) {
@@ -292,9 +297,9 @@ if (typeof module !== "undefined") { module.exports = Sim; }
     if (label) text(label, x2 + 8, y, 13, color, "left", 700);
   }
   /* hız-zaman grafiği: zaman ekseni adı yatay eksenin yanında */
-  function graph(total, vmin, vmax, t, vOf) {
-    var x = 474, y = 150, w = 176, h = 170, i, n = 60;
-    ctx.fillStyle = "rgba(255,255,255,.93)"; rr(x - 44, y - 30, w + 138, h + 62, 10); ctx.fill();
+  function graph(total, vmin, vmax, t, vOf, box) {
+    var x = box ? box[0] : 474, y = box ? box[1] : 150, w = box ? box[2] : 176, h = box ? box[3] : 170, i, n = 60;
+    ctx.fillStyle = "rgba(255,255,255,.93)"; rr(x - 44, y - 30, w + (box ? 62 : 138), h + 62, 10); ctx.fill();
     ctx.strokeStyle = "#b8c7d6"; ctx.lineWidth = 1; ctx.stroke();
     function gx(tt) { return x + tt / total * w; }
     function gyv(v) { return y + h - (v - vmin) / (vmax - vmin) * h; }
@@ -302,7 +307,7 @@ if (typeof module !== "undefined") { module.exports = Sim; }
     ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, y + h); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x, gyv(0)); ctx.lineTo(x + w + 6, gyv(0)); ctx.stroke();
     text("hız (m/s)", x - 30, y - 16, 12.5, "#22384c", "left", 600);
-    text("zaman (s)", x + w + 12, gyv(0), 12.5, "#22384c", "left", 600);
+    if (box) text("zaman (s)", x + w * 0.42, y + h + 16, 12.5, "#22384c", "center", 600); else text("zaman (s)", x + w + 12, gyv(0), 12.5, "#22384c", "left", 600);
     text(String(vmax), x - 7, gyv(vmax), 12.5, "#22384c", "right", 600);
     if (vmin < 0) text("−" + Math.abs(vmin), x - 7, gyv(vmin), 12.5, "#22384c", "right", 600);
     text("0", x - 7, gyv(0), 12.5, "#22384c", "right", 600);
@@ -334,7 +339,13 @@ if (typeof module !== "undefined") { module.exports = Sim; }
     [cx - 40, cx + 14].forEach(function (wx) { ctx.beginPath(); ctx.arc(wx, road - 6, 6.5, 0, Math.PI * 2); ctx.fill(); });
   }
 
+  /* 3B görüntü hazırsa çizimi o yapar (oyun3d/dusus3d.js); açılmazsa bu 2B sahne çalışır. */
+  window.BFY_GAME = {
+    canvas: cv, Sim: Sim, text: text, rr: rr, hud: hud, graph: graph, dashed: dashed, tr: tr, num: num, axisMax: axisMax, tickStep: tickStep,
+    now: function () { return { level: level, p: P[level], s: Sim.state(level, P[level], simT, guess), guess: guess, phase: phase, ok: lastOK }; }
+  };
   function draw() {
+    if (window.BFY_R3D) return;
     var p = P[level], s = Sim.state(level, p, simT, guess), sy, amax, dx, r, i;
     if (level <= 2) {
       amax = axisMax(p.h); sy = 330 / amax; dx = 250;
@@ -487,6 +498,7 @@ if (typeof module !== "undefined") { module.exports = Sim; }
   load(0, true);
 })();
 </script>
+<script type="module" src="oyun3d/dusus3d.js?v=1"></script>
 <script defer src="analytics.js?v=20261223d"></script>
 </body>
 </html>
