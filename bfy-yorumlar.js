@@ -456,9 +456,30 @@
     el.hidden = false;
   }
 
+  // Öne çıkan yorum şeridi: <section data-bfy-yorum-serit data-sayfa="ana" hidden></section>
+  // "one" alanı yorumun içinden aynen alınır; metinde geçmiyorsa gösterilmez.
+  const seritler = [...document.querySelectorAll('[data-bfy-yorum-serit]')];
+  function renderSerit(el, allReviews) {
+    const sayfa = el.dataset.sayfa || 'ana';
+    const list = allReviews.filter(r => !r.sayfa || r.sayfa.includes(sayfa));
+    const secili = list.filter(r => r.one && String(r.metin).includes(r.one)).slice(0, 3);
+    const hedef = slots.find(x => (x.dataset.sayfa || 'ana') === sayfa) || slots[0];
+    if (secili.length < 3) { el.hidden = true; el.innerHTML = ''; return; }
+    if (!hedef.id) hedef.id = 'yorumlar';
+    // Cümle yarıda kesildiyse sonuna … konur.
+    const alinti = r => { const t = r.one.trim(), son = String(r.metin).charAt(String(r.metin).indexOf(r.one) + r.one.length); return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1) + (/[.!?]$/.test(t) ? '' : /[.!?]/.test(son) ? son : '…'); };
+    const avg = (list.reduce((a, b) => a + (Number(b.puan) || 5), 0) / list.length).toFixed(1).replace('.', ',');
+    const hepsi = list.every(r => r.dogrulanmis);
+    el.setAttribute('aria-label', 'Kullananların yorumları');
+    el.innerHTML = `
+      <div class="bfy-serit-ust"><h2>Kullananlar ne diyor?</h2><p><span class="bfy-rev-stars" aria-hidden="true">★</span> <b>${avg}</b> / 5 · ${list.length} yorum${hepsi ? ', hepsi doğrulanmış alıcı' : ''}</p><a href="${location.pathname}#${esc(hedef.id)}">Yorumların tamamını oku ↓</a></div>
+      <ul class="bfy-serit-liste">${secili.map(r => `<li><blockquote>“${esc(alinti(r))}”</blockquote><p><strong>${esc(maskAd(r.ad))}</strong> ${esc(ROL_AD[r.rol] || 'Kullanıcı')} · ${esc(r.etiket || '')}</p></li>`).join('')}</ul>`;
+    el.hidden = false;
+  }
+
   const jsonUrl = document.currentScript && document.currentScript.src
-    ? new URL('bfy-yorumlar.json?v=20261219r', document.currentScript.src).href
-    : 'bfy-yorumlar.json?v=20261219r';
+    ? new URL('bfy-yorumlar.json?v=20261225s', document.currentScript.src).href
+    : 'bfy-yorumlar.json?v=20261225s';
   const kendiligindenAc = () => {
     const ister = location.hash === '#yorum-yaz' || /[?&]yorum=1\b/.test(location.search) || document.body.hasAttribute('data-yorum-ac');
     const btn = ister && document.querySelector('[data-bfy-yorumlar] [data-open-rev]');
@@ -470,6 +491,7 @@
       const items = Array.isArray(d) ? d : (Array.isArray(d && d.yorumlar) ? d.yorumlar : []);
       slots.forEach(s => renderSlot(s, items));
       ozetler.forEach(o => renderOzet(o, items));
+      seritler.forEach(o => renderSerit(o, items));
       kendiligindenAc();
     })
     .catch(() => {

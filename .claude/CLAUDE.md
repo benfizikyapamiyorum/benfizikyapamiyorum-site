@@ -283,6 +283,11 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - **Test kutusu (canlıda, 25 Aralık):** `araclar/kac/kutu.py` çok ziyaret alan 23 sayfaya kutuyu ekler (`--onizleme`; yeniden çalıştırılabilir; yazılılar bitince `--sil`). Stil `bfy-kac-kutu.css`, sayaç `kac_kutu`.
 - Test 1. dönem 2. yazılıya göredir; 2. dönemde soruları ve senaryo dağılımı yenilenmeli, bağlantılar o zamana kadar kaldırılmalı.
 
+## Öne çıkan yorum şeridi: önizlemede (25 Aralık 2026)
+
+- `<section class="clarity-wrap" data-bfy-yorum-serit data-sayfa="ana" hidden></section>`: `bfy-yorumlar.json` içinde `one` alanı olan ilk üç yorumu gösterir (`one`, yorumun içinden aynen alınır). Önizleme: `onizleme/yorum-index.html` (sınıf panelinin altı, `mission-band` öncesi), `onizleme/yorum-kaynak-magazasi.html` (`store-body` öncesi). "Yayınla" denince satır asıl sayfalara eklenir, o sayfalarda `bfy-yorumlar.css/js?v=20261225s` olur, önizlemeler silinir.
+- Reels kaynağı: `araclar/reels/kac/` (`score.js`, `song.js`, `film.js`; animation-studio motoruyla çalışır, ekran görüntüleri canlı testten çekilir). Seslendirme dosyaları `vo/1.wav`–`vo/6.wav` konunca müziğe karışır.
+
 ## İlk yapılacaklar
 
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.
