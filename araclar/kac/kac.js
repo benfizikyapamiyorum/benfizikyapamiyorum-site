@@ -129,7 +129,7 @@
         <div class="ka-dug"><button type="button" class="ka-btn" id="ka-kart">Hikâye kartını paylaş</button><button type="button" class="ka-btn ikincil" id="ka-bag">Bağlantıyı gönder</button><button type="button" class="ka-btn ikincil" id="ka-veli">Sonucu velime gönder</button></div></div></div></section>
       <section class="ka-kutu ka-tam ka-cvp"><h2>Cevapların ve çözümler</h2>${cvp}</section>
       <div class="ka-tam ka-son"><button type="button" class="ka-btn ikincil" id="ka-yeni">Yeniden çöz</button><button type="button" class="ka-duz" id="ka-bas">Sınıf ya da senaryo değiştir</button></div></div>`;
-    KOK.querySelectorAll('[data-ka]').forEach(a => a.addEventListener('click', () => say('kac_plan', a.dataset.ka + '_' + st.s)));
+    KOK.querySelectorAll('[data-ka]').forEach(a => a.addEventListener('click', () => say(/^(soru|kitap)$/.test(a.dataset.ka) ? 'kac_kitap' : 'kac_plan')));
     const cv = document.getElementById('ka-cizim'), gz = document.getElementById('ka-gizle'), ciz = () => kart(cv, h, gz.checked);
     ciz(); if (document.fonts && document.fonts.load) Promise.all([800, 700].map(w => document.fonts.load(w + ' 60px ' + getComputedStyle(KOK).fontFamily, 'ğışŞ–5'))).then(ciz, () => { });
     gz.onchange = ciz;

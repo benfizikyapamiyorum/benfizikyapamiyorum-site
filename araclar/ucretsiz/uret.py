@@ -91,6 +91,7 @@ def sinif(g):
 <ul class="un-say"><li><b>{D["konu"]}</b> konu özeti</li><li><b>{D["kart"]}</b> kavram kartı</li><li><b>{D["cozumlu"]}</b> çözümlü soru</li><li><b>{D["sayfa"]}</b> sayfa</li></ul>
 <p class="un-konu">{" · ".join(e(k) for k in D["konular"])}</p>
 <a class="button un-ana" href="/ucretsiz/{g}-sinif-fizik-2-yazili-dosyasi.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="dosya_{g}">Dosyayı indir (PDF) ↓</a><span class="un-not">Ücretsiz. Üyelik ya da e-posta gerekmez.</span></div></article>
+<a class="un-sg" href="/yazilidan-kac-alirim.html?sinif={g}"><span><b>Bu yazılıdan kaç alırsın?</b><em>Senaryona göre 10 soru çöz; tahmini notunu ve önce neye çalışacağını gör. Yaklaşık 8 dakika.</em></span><i>Testi çöz →</i></a>
 {senblok}
 <div class="un-blok"><h3>Haftalık notlar</h3><p>Her {GUN[g]} yeni not: konu özeti, sık yapılan 5 hata, 2 çözümlü örnek, 10 soru ve çözümleri.</p>
 {KART[g]}

@@ -274,12 +274,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 - **Shopier:** 20 ürünün açıklamasındaki sayılar 23 Aralık'ta siteyle eşitlendi. Soru sayısı değişirse Shopier açıklamaları da değişmeli.
 
-## Yazılıdan Kaç Alırım? testi: önizlemede (23 Aralık 2026)
+## Yazılıdan Kaç Alırım? testi: canlıda (24 Aralık 2026)
 
-- `onizleme/yazilidan-kac-alirim.html`; Timur "yayınla" deyince `yazilidan-kac-alirim.html`. Elle düzenleme: kaynak `araclar/kac/` (`kac.html`, `kac.css`, `kac.js`, `sorular.js`, `uret.py`), `python3 araclar/kac/uret.py` (`--onizleme`).
+- `yazilidan-kac-alirim.html` (`?sinif=9&senaryo=2` ile seçili açılır). Elle düzenleme: kaynak `araclar/kac/` (`kac.html`, `kac.css`, `kac.js`, `sorular.js`, `uret.py`), `python3 araclar/kac/uret.py` (`--onizleme`).
 - Akış: sınıf → MEB senaryosu → 10 soru → tahmini not aralığı (15 puan), konu durumu, en pahalı hata, 3 günlük plan, hikâye kartı. Not hep "tahmini" yazılır; gerçek yazılı notlarıyla karşılaştırılmadı.
 - `sorular.js`: 78 soru, doğru seçenek hep ilk sırada, her yanlış şıkkın nedeni yazılı. Yeni soru aynı biçimde eklenir. Timur başka bir sohbette MEBİ tarzı özgün sorular hazırlatıyor; hazır olunca buraya eklenebilir (MEBİ soruları kopyalanmaz).
-- Yayına alırken: `analytics.js` izin listesine `kac_basla`, `kac_bitir`, `kac_paylas`, `kac_plan` ekle (ve `?v=` artır), `bfy-istatistik.html`, `sitemap.xml`, `/ucretsiz/pdf` ve ana sayfa bağlantısı. Test 1. dönem 2. yazılıya göredir; 2. dönemde yenilenmeli.
+- Sayaçlar: `kac_basla`, `kac_bitir`, `kac_paylas`, `kac_plan` (ücretsiz not/PDF), `kac_kitap` (sorular ya da ürün sayfası); istatistik sayfasında. Ana sayfanın 9–11 panelleri ve `/ucretsiz/pdf` teste bağlı. 1 Ocak civarında sonuçlara bak.
+- Test 1. dönem 2. yazılıya göredir; 2. dönemde soruları ve senaryo dağılımı yenilenmeli, bağlantılar o zamana kadar kaldırılmalı.
 
 ## İlk yapılacaklar
 
