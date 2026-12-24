@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Roket İnişi — Yerçekimi Oyunu (Fizik) | Ben Fizik Yapamıyorum</title>
+<meta name="description" content="Roketi Ay, Titan, Mars, Dünya ve Jüpiter’de 12 görevde indir. İtki, yakıt, hava direnci ve hız kontrolüyle ücretsiz 3B fizik oyunu. Ben Fizik Yapamıyorum.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ben Fizik Yapamıyorum">
+<meta property="og:title" content="Roket İnişi — Yerçekimi Fizik Oyunu">
+<meta property="og:description" content="Ay, Mars, Dünya, Jüpiter — her gezegenin yerçekimini hisset, roketi güvenle indir.">
+<meta property="og:url" content="https://benfizikyapamiyorum.com/roket-oyunu.html">
+<meta property="og:image" content="https://benfizikyapamiyorum.com/og-image.png">
+<link rel="stylesheet" href="styles.css?v=20261224">
+<!-- Firebase: global skor tablosu -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  // ⬇️⬇️ BURAYA Firebase ayarı (Firebase Console > ⚙ Proje Ayarları > "Uygulamaların" > Web)
+  const firebaseConfig = {
+    apiKey: "AIzaSyAeX9tk4zgoa5c5y2pVH3V4r9ip2mrlMvg",
+    authDomain: "benfizikyapamiyorum-oyun.firebaseapp.com",
+    projectId: "benfizikyapamiyorum-oyun",
+    storageBucket: "benfizikyapamiyorum-oyun.firebasestorage.app",
+    messagingSenderId: "942775741325",
+    appId: "1:942775741325:web:85dca63d6a17e2822cebc4"
+  };
+  window.BFY_DB = null;
+  try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "BURAYA") {
+      firebase.initializeApp(firebaseConfig);
+      window.BFY_DB = firebase.firestore();
+    }
+  } catch (e) { console.warn('Firebase baslatilamadi:', e); }
+</script>
+  <script defer src="analytics.js?v=20261223d"></script>
+<script type="importmap">{"imports":{"three":"./bfy-three.module.min.js"}}</script>
+
+<link rel="stylesheet" href="bfy-sales.css?v=20261016-sales1">
+<link rel="stylesheet" href="bfy-header.css?v=20261117b">
+<script defer src="bfy-header.js?v=20261117b"></script>
+<link rel="stylesheet" href="bfy-skin.css?v=20261116">
+<style>
+  .rk{max-width:1180px;margin:0 auto;padding:0 16px 48px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#253d35}
+  .rk-bas{margin:26px 0 16px;max-width:680px}.rk-bas h1{font-size:clamp(28px,4.2vw,42px);line-height:1.1;margin:0 0 8px;color:#173f36;letter-spacing:-.02em}.rk-bas p{margin:0;font-size:17px;line-height:1.5;color:#596a62}
+  #oyun{position:relative}
+  #stage{position:relative;width:100%;aspect-ratio:16/9;min-height:460px;max-height:min(calc(100vh - 140px),720px);border-radius:20px;overflow:hidden;background:#06080f;color:#f2f5f3;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  #stage canvas{touch-action:none}#game{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #stage button,#oyun button{font-family:inherit}
+  .hud{position:absolute;top:14px;left:14px;right:14px;z-index:4;display:flex;gap:8px;pointer-events:none;align-items:flex-start}
+  .g{background:rgba(9,16,16,.62);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 13px 9px;min-width:122px;font-variant-numeric:tabular-nums}
+  .g small{display:block;font-size:12px;font-weight:600;color:#b9c7c1;white-space:nowrap}.g b{display:block;font-size:21px;line-height:1.2;font-weight:800;white-space:nowrap}
+  .g.gv{min-width:0;margin-right:auto}.g.gv b{font-size:15px;line-height:1.5}
+  .g.iyi b{color:#7fe3b4}.g.orta b{color:#f1ca75}.g.kotu b{color:#ff8d7d}.g.kotu{border-color:rgba(255,120,105,.6)}
+  .g .yol{font-size:12.5px;color:#e6d3a3}.g.kotu .yol{color:#ff8d7d}
+  .menude :is(.hud,.serit,.arac,.dok,.ipucu){visibility:hidden}.bitti .dok{visibility:hidden}
+  .yb{height:5px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}.yb i{display:block;height:100%;background:#7fe3b4;transform-origin:left}
+  .serit{position:absolute;left:26px;top:104px;bottom:34px;width:6px;border-radius:4px;background:rgba(255,255,255,.2);z-index:3;pointer-events:none}
+  .serit::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-3px;height:3px;border-radius:2px;background:#f1ca75}
+  #srFren{position:absolute;left:0;right:0;background:#f1ca75;border-radius:4px}#srFren.gec{background:#ff6b5a}
+  #srRoket{position:absolute;left:50%;width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(9,16,16,.55)}
+  .ipucu{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:4;background:#f1ca75;color:#1b2b25;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;pointer-events:none;white-space:nowrap}
+  .arac{position:absolute;right:14px;bottom:14px;z-index:6;display:flex;gap:6px}
+  .arac button{background:rgba(9,16,16,.62);border:1px solid rgba(255,255,255,.16);color:#e6eeea;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .arac button:hover{background:rgba(30,46,44,.85)}.arac [aria-pressed=false]{opacity:.55;text-decoration:line-through}
+  #oyun button:focus-visible,#oyun input:focus-visible{outline:3px solid #f1ca75;outline-offset:2px}
+  .dok{display:none}
+  #stage{container-type:inline-size}@container (max-width:680px){.g.gv{display:none}.hud .g{min-width:0;flex:1}}
+  .tb{pointer-events:auto;border:1px solid rgba(255,255,255,.28);background:rgba(9,16,16,.5);color:#fff;border-radius:50%;width:62px;height:62px;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;padding:0}
+  .tb.it{width:82px;height:82px;font-size:15px;background:rgba(241,202,117,.92);color:#1b2b25;border-color:transparent;flex-direction:column;line-height:1.1}.tb.dn{width:66px;height:66px;font-size:13px}.tb.bas{background:#fff;color:#173f36}
+  .menu{position:absolute;inset:0;z-index:7;overflow:auto;background:linear-gradient(90deg,rgba(6,12,12,.93),rgba(6,12,12,.8) 62%,rgba(6,12,12,.5));padding:26px 30px 30px}
+  .mb{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}.mb h2{margin:0;font-size:27px;color:#fff;letter-spacing:-.01em}.ozet{font-size:15px;color:#cfdbd6}.ozet b{color:#f1ca75;font-size:18px}.ozet span{margin-left:14px}
+  .gz{display:grid;grid-template-columns:148px 1fr;gap:14px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .gz h3{margin:0;font-size:17px;color:#fff;line-height:1.25}.gz h3 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--r);margin-right:8px}.gz small{display:block;font-size:13px;font-weight:500;color:#b9c7c1;margin-left:20px}
+  .gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .gk{text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;min-height:58px}
+  .gk:hover:not(:disabled){background:rgba(241,202,117,.18);border-color:#f1ca75}.gk:disabled{opacity:.45;cursor:default}
+  .gk .no{grid-row:1/3;font-size:20px;font-weight:800;color:#f1ca75;min-width:22px}.gk b{font-size:15px;line-height:1.25}.kilit{font-size:13px;color:#b9c7c1}
+  .yz i{font-style:normal;color:rgba(255,255,255,.28);font-size:15px;letter-spacing:1px}.yz i.dolu{color:#f1ca75}.yz.buyuk i{font-size:26px;line-height:1}
+  .bilgi{max-width:520px}.bilgi .no{font-size:15px;font-weight:700;color:#f1ca75}.bilgi h2{font-size:36px;line-height:1.1;margin:4px 0 10px;color:#fff;letter-spacing:-.02em}.bilgi p{margin:0 0 12px;font-size:17px;line-height:1.5;color:#e4ece8}.bilgi .fikir{border-left:3px solid #f1ca75;padding-left:14px;color:#cfdbd6;font-size:16px}
+  .bilgi ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:16px;color:#fff}.bilgi li i{font-style:normal;color:#f1ca75;margin-right:9px}.bilgi li small{color:#b9c7c1;font-size:14px;margin-left:4px}
+  #oyun .d{border:0;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:800;background:#f1ca75;color:#1b2b25;cursor:pointer}#oyun .d:hover{background:#f7d88f}#oyun .d.alt{background:rgba(255,255,255,.12);color:#fff}#oyun .d.alt:hover{background:rgba(255,255,255,.2)}
+  .tuslar{font-size:14px!important;color:#b9c7c1!important;margin-top:16px!important}.tuslar kbd{font:700 13px "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#fff}
+  .bitis{position:absolute;left:14px;bottom:14px;z-index:5;background:rgba(9,16,16,.84);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 16px;max-width:calc(100% - 28px);display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+  .bitis b.bt{display:block;font-size:22px;line-height:1.2;margin-bottom:2px}.bitis.iyi b.bt{color:#7fe3b4}.bitis.kotu b.bt{color:#ff9d8f}.bitis div{display:flex;gap:8px;flex-wrap:wrap}.bitti .arac{bottom:auto;top:106px}#oyun .bitis .d{padding:10px 16px;font-size:15px}
+  .sonuc{margin-top:16px;background:#fff;border:1px solid #dbe3da;border-radius:20px;padding:24px 26px;color:#253d35}
+  .sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:start}
+  .sonuc h2{margin:0 0 10px;font-size:26px;line-height:1.15;color:#173f36;letter-spacing:-.01em}.sonuc h3{margin:0 0 8px;font-size:17px;color:#173f36}.sonuc p{margin:0 0 9px;font-size:16.5px;line-height:1.5}
+  .puan{margin:14px 0;font-size:16px;color:#596a62}.puan b{font-size:28px;color:#173f36}.puan em{font-style:normal;font-weight:800;color:#9a6a12}.puan span{display:block;font-size:14.5px}
+  .grf{margin:0}.grf figcaption{font-size:14.5px;line-height:1.45;color:#596a62;margin-top:4px}.grf svg{width:100%;height:auto;display:block;font:600 12.5px "Plus Jakarta Sans",sans-serif;fill:#596a62}
+  .grf .mo{fill:#f1ca75;opacity:.38}.grf .gu{fill:#3f9a73;opacity:.16}.grf .iz{stroke:#dbe3da;fill:none}.grf .hz{fill:none;stroke:#173f36;stroke-width:3;stroke-linejoin:round}.grf .sf{stroke:#c2452f;stroke-width:2;stroke-dasharray:5 4}.grf .sfn,.grf .sft{fill:#c2452f}
+  .an{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .yeni{background:#fbf3dd;border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 14px}.roz{display:flex;flex-wrap:wrap;gap:8px;font-size:21px}.roz span{opacity:.22;filter:grayscale(1)}.roz .var{opacity:1;filter:none}
+  .alt2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;border-top:1px solid #dbe3da;margin-top:20px;padding-top:20px}
+  .sik{display:block;width:100%;text-align:left;border:1.5px solid #dbe3da;background:#f7f8f3;color:#253d35;border-radius:11px;padding:10px 13px;font-size:15.5px;line-height:1.35;margin-bottom:7px;cursor:pointer}.sik:hover:not(:disabled){border-color:#173f36}.sik.dogru{background:#ddf1e6;border-color:#3f9a73}.sik.yanlis{background:#fbe4df;border-color:#c2452f}.sik:disabled{cursor:default;color:#253d35}
+  #skForm{display:grid;gap:8px}#skForm input{border:1.5px solid #dbe3da;border-radius:11px;padding:11px 13px;font:500 16px "Plus Jakarta Sans",sans-serif;color:#253d35;min-width:0;background:#fff}
+  #oyun .k{border:1.5px solid #173f36;background:#173f36;color:#fff;border-radius:11px;padding:11px 16px;font-size:15.5px;font-weight:700;cursor:pointer}#oyun .k.bos{background:#fff;color:#173f36}#oyun .k:disabled{opacity:.5}.sira{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .rk-alt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:34px;margin:30px 0}.rk-alt h2{font-size:22px;margin:0 0 10px;color:#173f36}.rk-alt p,.rk-alt li{font-size:16px;line-height:1.55}.rk-alt ul{padding-left:20px;margin:0 0 12px}
+  #skListe{list-style:none;padding:0;margin:0}#skListe li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid #dbe3da}#skListe span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#skListe .bos{color:#596a62}
+  #oyun [hidden]{display:none!important}
+  /* tam ekran: sahne + sonuç paneli birlikte */
+  #oyun:fullscreen,#oyun.tam{display:flex;background:#06080f;width:100vw;height:100vh;height:100dvh}#oyun.tam{position:fixed;inset:0;z-index:9999}
+  #oyun:fullscreen #stage,#oyun.tam #stage{flex:1;aspect-ratio:auto;max-height:none;min-height:0;height:100%;border-radius:0}
+  #oyun:fullscreen .sonuc,#oyun.tam .sonuc{width:400px;margin:0;border-radius:0;overflow:auto}#oyun:fullscreen :is(.sg,.alt2),#oyun.tam :is(.sg,.alt2){grid-template-columns:minmax(0,1fr);gap:18px}
+  @media (pointer:coarse),(max-width:760px){
+    .dok{display:flex;position:absolute;left:12px;right:12px;bottom:14px;z-index:5;justify-content:space-between;align-items:flex-end;pointer-events:none}.dok div{display:flex;gap:10px;align-items:flex-end}
+    .arac,.bitti .arac{bottom:auto;top:96px;right:12px}.serit{bottom:120px}
+    .tuslar{display:none}
+  }
+  @media (max-width:760px){
+    .rk{padding:0 10px 40px}.rk-bas{margin:18px 4px 12px}.rk-bas p{font-size:16px}
+    #stage{aspect-ratio:auto;height:min(76svh,640px);max-height:none;min-height:480px;border-radius:16px}
+    .hud{top:8px;left:8px;right:8px;gap:5px}.g{min-width:0;flex:1;padding:6px 8px 7px;border-radius:10px}.g b{font-size:15px}.g small{font-size:11.5px;letter-spacing:-.01em}.g.gv{display:none}
+    .g .yol{font-size:11px;letter-spacing:-.03em}.serit{left:18px;top:98px}.ipucu{top:142px;font-size:15px;padding:8px 14px;max-width:calc(100% - 60px);white-space:normal;text-align:center;line-height:1.25}.arac,.bitti .arac{top:92px;right:8px}.arac button{padding:9px 10px;font-size:12.5px}
+    .menu{padding:18px 14px 22px;background:rgba(6,12,12,.9)}.mb h2{font-size:23px}.gz{grid-template-columns:1fr;gap:8px}.gz small{display:inline;margin-left:4px}.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.gk{padding:9px 10px;column-gap:8px}.gk b{font-size:14.5px}.bilgi h2{font-size:29px}.bilgi p{font-size:16px}.bilgi li small{display:block;margin-left:25px}
+    .bitis{left:10px;right:10px;bottom:10px;max-width:none;padding:12px 14px;justify-content:space-between}.bitis b.bt{font-size:19px}#btMenu{display:none}.sonuc{padding:18px 16px}.sg,.alt2,.rk-alt{grid-template-columns:minmax(0,1fr);gap:20px}
+    #oyun:fullscreen,#oyun.tam{flex-direction:column}#oyun:fullscreen .sonuc,#oyun.tam .sonuc{width:auto;max-height:42%}
+  }
+</style>
+</head>
+<body>
+
+<header class="clarity-header"><div class="clarity-wrap header-row"><a class="clarity-brand" href="index.html" aria-label="Ben Fizik Yapamıyorum — Ana sayfa"><img src="bfy-logo-3d.webp" width="42" height="42" alt=""><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><button type="button" class="clarity-menu-button" aria-controls="clarity-nav" aria-expanded="false">Menü <span aria-hidden="true">☰</span></button><nav id="clarity-nav" aria-label="Ana menü"><span class="bfy-menu-sinif"><b>Sınıfını seç</b><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></span><a href="index.html#ucretsiz-kaynaklar">Ücretsiz çalış</a><a href="index.html#konular">Konular</a><a href="index.html#simulasyon-vitrini">Simülasyonlar</a><a href="kaynak-magazasi.html">Kitaplar ve paketler</a><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler</a><a href="kod/">Lisansım</a><a class="nav-help" href="index.html#yardim">Yardım <span aria-hidden="true">↗</span></a></nav></div><div class="bfy-sinif"><nav class="clarity-wrap" aria-label="Sınıfa göre içerikler"><span>Sınıfını seç</span><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></nav></div></header>
+
+<main class="rk">
+  <div class="rk-bas">
+    <h1>Roket İnişi</h1>
+    <p>Beş gök cismi, on iki görev. İtkini, yakıtını ve hızını yönet, roketi sağlam indir.</p>
+  </div>
+
+  <div id="oyun">
+    <div id="stage">
+      <canvas id="game" width="880" height="620"></canvas>
+      <div class="hud">
+        <div class="g gv"><small id="hGorev">Görev 1</small><b id="hGez">Ay</b></div>
+        <div class="g" id="hVyK"><small>Düşey hız</small><b id="hVy">0</b></div>
+        <div class="g" id="hVxK"><small>Yatay hız</small><b id="hVx">0</b></div>
+        <div class="g" id="hAltK"><small>Yükseklik</small><b id="hAlt">0 m</b><small id="hYol" class="yol">durma yolu 0 m</small></div>
+        <div class="g"><small>Yakıt</small><b id="hFuel">%100</b><div class="yb"><i id="hFuelBar"></i></div></div>
+      </div>
+      <div class="serit" id="serit" aria-hidden="true"><span id="srFren"></span><span id="srRoket"></span></div>
+      <div class="ipucu" id="ipucu" hidden></div>
+      <div class="dok">
+        <div><button type="button" class="tb" id="tLeft" aria-label="Sola it">◀</button><button type="button" class="tb" id="tRight" aria-label="Sağa it">▶</button></div>
+        <div><button type="button" class="tb dn" id="tDen">Denge</button><button type="button" class="tb it" id="tUp">▲<span>İtki</span></button></div>
+      </div>
+      <div class="arac"><button type="button" id="dKuvvet" aria-pressed="true">Kuvvetler</button><button type="button" id="dSes" aria-pressed="true">Ses</button><button type="button" id="dTam">Tam ekran</button><button type="button" id="dMenu">Görevler</button></div>
+
+      <div class="bitis" id="bitis" hidden><b class="bt" id="btBas"></b><div id="btYildiz"></div><div><button type="button" class="d" id="btTekrar">Tekrar dene</button><button type="button" class="d" id="btSonraki">Sonraki görev</button><button type="button" class="d alt" id="btMenu">Görevler</button></div></div>
+
+      <div class="menu" id="menu">
+        <div id="ekranListe"><div class="mb"><h2>Görevini seç</h2><div class="ozet" id="ozet"></div></div><div id="gorevler"></div></div>
+        <div id="ekranBilgi" class="bilgi" hidden>
+          <span class="no" id="bNo"></span><h2 id="bAd"></h2><p id="bIs"></p><p class="fikir" id="bFikir"></p><ul id="bHedef"></ul>
+          <button type="button" class="d" id="bBasla">Başlat</button> <button type="button" class="d alt" id="bGeri">Görevler</button>
+          <p class="tuslar"><kbd>↑</kbd> tam itki &nbsp; <kbd>↓</kbd> denge (itki = ağırlık) &nbsp; <kbd>←</kbd> <kbd>→</kbd> yana it</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="sonuc" id="sonuc" hidden aria-live="polite">
+      <div class="sg">
+        <div><h3>Neden böyle oldu?</h3><h2 id="snBas"></h2><div id="snAcik"></div><div class="puan" id="snPuan"></div><p class="yeni" id="snYeni" hidden></p><div class="roz" id="snRozet"></div>
+          <div class="sira"><button type="button" class="k" id="snTekrar">Tekrar dene</button><button type="button" class="k bos" id="snPaylas">Skor kartını paylaş</button></div><p id="paylasMenu" hidden style="margin-top:10px">Skor kartın indirildi, metin kopyalandı. Hikâyene telefondan ekleyebilirsin.</p></div>
+        <figure class="grf"><div id="snGrafik"></div><figcaption><span class="an" style="background:#f8e4b8"></span>motor çalışıyor &nbsp; <span class="an" style="background:#d6e8df"></span>güvenli hız. Eğim ivmeyi, eğrinin altındaki alan alçaldığın yolu verir.</figcaption></figure>
+      </div>
+      <div class="alt2">
+        <div id="snSoru"><h3>Bonus soru: +150 puan</h3><p id="sqSoru"></p><div id="sqSik"></div><p id="sqAcik" hidden></p></div>
+        <div id="snSkor"><h3>Skorunu tabloya yaz</h3><form id="skForm"><input id="skAd" maxlength="20" placeholder="Adın (tabloda görünür)" autocomplete="nickname" aria-label="Adın"><input id="skMail" type="email" maxlength="60" placeholder="E-posta (isteğe bağlı)" autocomplete="email" aria-label="E-posta, isteğe bağlı"><button class="k" id="skGonder">Gönder</button></form><p id="skDurum" role="status" style="margin-top:8px"></p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="rk-alt">
+    <div>
+      <h2>Oyundaki fizik</h2>
+      <ul><li><b>İtki</b> yukarı, <b>ağırlık</b> aşağı çeker. Hızını ikisinin farkı, yani net kuvvet değiştirir.</li><li><b>Denge</b> itkiyi ağırlığa eşitler. Net kuvvet sıfır olur, hızın değişmez.</li><li>Yakıt yandıkça roketin <b>kütlesi azalır</b>; aynı itki daha büyük ivme verir.</li><li><b>Durma yolu</b>, tam itkiyle güvenli hıza inmek için gereken yoldur. Yükseklikten büyük olursa artık çok geçtir.</li></ul>
+      <p>Yerçekimi ivmeleri gerçek değerlerdir. Roketin kütlesi, itkisi ve yakıtı oyuna göre seçilmiştir. Jüpiter’in katı bir yüzeyi yoktur, oradaki istasyon hayalîdir.</p>
+      <p><a href="enerji-sarkac-laboratuvari.html">Gezegenlerde g’yi laboratuvarda dene</a> · <a href="testler.html">Online test çöz</a> · <a href="oyunlar.html">Bütün oyunlar</a></p>
+    </div>
+    <div><h2>En yüksek skorlar</h2><ol id="skListe"></ol></div>
+  </div>
+  <aside class="bfy-sales bfy-game-offer" aria-label="Öğrenci ve öğretmen kaynakları"><p class="bfy-sales-kicker">ÖĞRENCİYE ÇALIŞMA · ÖĞRETMENE DERS KAYNAĞI</p><h3>Oyundaki fikri bir adım ileri taşı.</h3><p>Oyun ücretsiz. Konuyu çalışmak veya dersinde kullanmak için kaynaklarını seç.</p><div class="bfy-sales-actions"><a class="bfy-sales-button" href="https://www.shopier.com/benfizikyapamiyorum/51387941" target="_blank" rel="noopener noreferrer" data-bfy-event="game_student_offer">📘 Öğrenciyim: 11. Sınıf Dijital Kitap &amp; PDF Paketini Al</a><a class="bfy-sales-button bfy-sales-gold" href="https://shopier.com/benfizikyapamiyorum/47980639" target="_blank" rel="noopener noreferrer" data-bfy-event="game_teacher_offer">👨‍🏫 Öğretmenim: 11. Sınıf Hoca Kitini İncele</a></div><small>Diğer sınıflar: <a href="kaynak-magazasi.html#kitaplar">Öğrenci paketleri</a> · <a href="materyaller.html#paketler">Hoca Kitleri</a></small></aside>
+</main>
+
+<footer class="bfy-alt"><div class="bfy-alt-ic"><div class="bfy-alt-grid"><div><a class="bfy-alt-marka" href="index.html"><img src="bfy-logo-3d.webp" alt="" width="42" height="42" loading="lazy"><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><p>Timur YILDIRIM · Fizik öğretmeni<br>Merakla başlar. Anlayarak ilerler.</p></div><div><h2>Sınıfına göre</h2><ul><li><a href="9-sinif-fizik-konulari.html">9. sınıf fizik</a></li><li><a href="10-sinif-fizik-konulari.html">10. sınıf fizik</a></li><li><a href="11-sinif-fizik-konulari.html">11. sınıf fizik</a></li><li><a href="12-sinif-fizik-konulari.html">12. sınıf fizik</a></li><li><a href="yks-fizik.html">YKS hazırlık</a></li></ul></div><div><h2>Ücretsiz çalış</h2><ul><li><a href="ucretsiz/">Fizik notları</a></li><li><a href="testler.html">Online testler</a></li><li><a href="simulasyonlar.html">Simülasyonlar</a></li><li><a href="prova/">Yazılı provası</a></li><li><a href="fizik-yazili-sorulari.html">Yazılı soruları</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="oyunlar.html">Oyunlar</a></li></ul></div><div><h2>Kitaplar ve paketler</h2><ul><li><a href="kaynak-magazasi.html?kime=ogrenci">Öğrenciler için</a></li><li><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler için</a></li><li><a href="dijital-kitap-nedir.html">Dijital kitap rehberi</a></li><li><a href="kod/">Kodunla kitabını aç</a></li><li><a href="igcse-fizik.html">IGCSE fizik (İngilizce)</a></li><li><a href="https://lofux.com/benfizikyapamiyorum" target="_blank" rel="noopener">BFY Koleksiyon</a></li><li><a href="fizo.html">Fizo uygulaması</a></li><li><a href="hocameet.html">HocaMeet uygulaması</a></li></ul></div><div><h2>Yardım</h2><ul><li><a href="https://wa.me/905425549386" target="_blank" rel="noopener noreferrer">WhatsApp’tan sor</a></li><li><a href="https://instagram.com/benfizikyapamiyorum" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="yorum/">Yorum yaz</a></li><li><a href="index.html#yardim">Sık sorulanlar</a></li><li><a href="hakkimda.html">Hakkında</a></li><li><a href="2028-yks-fizik.html">2028 YKS fizik</a></li><li><a href="maarif-modeli-fizik-degisiklikleri.html">Maarif Modeli fizik</a></li><li><a href="maarif.html">Maarif Modeli nedir?</a></li></ul></div></div><div class="bfy-alt-son"><span>© 2026 Ben Fizik Yapamıyorum</span><a href="/gizlilik.html">Gizlilik ve çerezler</a><a href="#top" onclick="window.scrollTo(0,0);return false">Yukarı dön ↑</a></div></div></footer>
+
+<script src="oyun3d/roket-fizik.js?v=1"></script>
+<script src="oyun3d/roket-sorular.js?v=1"></script>
+<script src="oyun3d/roket-oyun.js?v=1"></script>
+<script type="module" src="oyun3d/roket3d-v2.js?v=1"></script>
+</body>
+</html>
