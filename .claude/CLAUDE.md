@@ -280,7 +280,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Akış: sınıf → MEB senaryosu → 10 soru → tahmini not aralığı (15 puan), konu durumu, en pahalı hata, 3 günlük plan, hikâye kartı. Not hep "tahmini" yazılır; gerçek yazılı notlarıyla karşılaştırılmadı.
 - `sorular.js`: 78 soru, doğru seçenek hep ilk sırada, her yanlış şıkkın nedeni yazılı. Yeni soru aynı biçimde eklenir. Timur başka bir sohbette MEBİ tarzı özgün sorular hazırlatıyor; hazır olunca buraya eklenebilir (MEBİ soruları kopyalanmaz).
 - Sayaçlar: `kac_basla`, `kac_bitir`, `kac_paylas`, `kac_plan` (ücretsiz not/PDF), `kac_kitap` (sorular ya da ürün sayfası); istatistik sayfasında. Ana sayfanın 9–11 panelleri ve `/ucretsiz/pdf` teste bağlı. 1 Ocak civarında sonuçlara bak.
-- **Test kutusu (önizlemede, 25 Aralık):** `araclar/kac/kutu.py` çok ziyaret alan 23 sayfaya kutuyu ekler (`--onizleme`, yayın için parametresiz, yazılılar bitince `--sil`). Stil `bfy-kac-kutu.css`, sayaç `kac_kutu`. Timur "yayınla" deyince parametresiz çalıştırılır, `onizleme/kac-kutu-*` silinir.
+- **Test kutusu (canlıda, 25 Aralık):** `araclar/kac/kutu.py` çok ziyaret alan 23 sayfaya kutuyu ekler (`--onizleme`; yeniden çalıştırılabilir; yazılılar bitince `--sil`). Stil `bfy-kac-kutu.css`, sayaç `kac_kutu`.
 - Test 1. dönem 2. yazılıya göredir; 2. dönemde soruları ve senaryo dağılımı yenilenmeli, bağlantılar o zamana kadar kaldırılmalı.
 
 ## İlk yapılacaklar
