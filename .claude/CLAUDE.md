@@ -286,7 +286,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 ## Öne çıkan yorum şeridi: canlıda (25 Aralık 2026)
 
 - `<section class="clarity-wrap" data-bfy-yorum-serit data-sayfa="ana" hidden></section>`: `bfy-yorumlar.json` içinde `one` alanı olan ilk üç yorumu gösterir (`one`, yorumun içinden aynen alınır). Yeri: `index.html` (sınıf panelinin altı) ve `kaynak-magazasi.html` (ürünlerin üstü). Yorum json'u değişince `bfy-yorumlar.js` içindeki json `?v=` ve bu iki sayfadaki `?v=` artırılır.
-- Reels kaynağı: `araclar/reels/kac/` (`score.js`, `song.js`, `film.js`; animation-studio motoruyla çalışır, ekran görüntüleri canlı testten çekilir). Seslendirme dosyaları `vo/1.wav`–`vo/6.wav` konunca müziğe karışır.
+- Reels kaynağı: `araclar/reels/kac/` (`score.js`, `song.js`, `film.js`; animation-studio motoruyla çalışır, ekran görüntüleri canlı testten çekilir). Seslendirme dosyaları `vo/1.wav`–`vo/6.wav` konunca müziğe karışır. Türkçe ses anahtarsız alınır: `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=tr&client=gtx&q=<metin>` (Google Çeviri sesi; metinler `score.js` içindeki `vo`).
 
 ## İlk yapılacaklar
 
