@@ -197,7 +197,7 @@ HEAD='''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../bfy-clarity.css?v=20261119">
-<link rel="stylesheet" href="../bfy-header.css?v=20261117b">
+<link rel="stylesheet" href="../bfy-header.css?v=20261225m">
 <link rel="stylesheet" href="bfy-blog.css?v={v}">
 <script defer src="../analytics.js?v=20261223d"></script>
 <script defer src="../bfy-clarity.js?v=20261113"></script>

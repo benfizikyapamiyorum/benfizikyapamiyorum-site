@@ -234,7 +234,7 @@ sayfa = f'''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/bfy-studio.css?v=20261224">
 <link rel="stylesheet" href="/bfy-student.css?v=20261003-growth1"><link rel="stylesheet" href="/bfy-navigation.css?v=20261224"><script defer src="/bfy-home-navigation.js?v=20261004-simple1"></script>
-<link rel="stylesheet" href="/bfy-header.css?v=20261117b">
+<link rel="stylesheet" href="/bfy-header.css?v=20261225m">
 <script defer src="/bfy-header.js?v=20261117b"></script>
 <link rel="stylesheet" href="/bfy-skin.css?v=20261116">
 <style>{CSS}</style>
