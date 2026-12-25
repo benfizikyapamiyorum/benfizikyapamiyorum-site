@@ -333,6 +333,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Görev değişirse `node araclar/oyun/deniz-dene.js` (iki bilgisayar kaptanı, tahmin yanıtları, 90 günün dalışı).
 - Skor `denizalti_skorlar` tablosuna yalnız ad, skor, ts ile yazılır; üst sınır 50000. Günün dalışı tabloya yazılmaz.
 
+## Düşüş Görevi: yeni hâli önizlemede (25 Aralık 2026)
+
+- `/onizleme/oyunlar/dusus-gorevi.html`; kökteki `dusus-gorevi.html` Timur "yayınla" diyene kadar eski oyun (`oyun3d/dusus3d.js` onu çalıştırır, silme).
+- Oyuncu hesaplayıp paketi doğru anda bırakır. Dosyalar: `oyun3d/dusus-fizik.js` (12 görev, günün teslimatı), `dusus-oyun.js`, `dusus-sorular.js`, `dusus3d-v2.js`, `dusus.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` üstüne).
+- Görev değişirse `node araclar/oyun/dusus-dene.js`. 3B kamera ölçeği oyundaki `alan()` işlevinden gelir; `f` küçük ekranda araçları büyütür, metre ölçeği değişmez.
+- Skor tablosu yok: Firestore `dusus_skorlar` için izin vermiyor (403). Yalnız kişisel rekor, rozet ve paylaşım kartı.
+- Yayına alırken: `<base>` ve noindex çıkar, canonical + index gelir; `oyunlar.html` kart metni, etiketi ve rozet listesi (toplam sayısı eski: 58 yazıyor, altı oyunda 66; Düşüş ile 78), `sitemap.xml`, `python3 araclar/arama-dizini.py`.
+
 ## Satış planı (25 Aralık 2026)
 
 - Sıra: 1) kilit ekranı, 2) sayaçlar ve düşen yorum kartı, 3) ürün sayfasında fiyattan önce denenebilir soru, 4) test sonucunda eksiğe bağlı kitap önerisi, 5) ₺699 sınıf paketini öne almak. Sahte geri sayım, stok baskısı, uydurma yorum, not garantisi yok.
