@@ -296,20 +296,20 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi bitti, sırada Eğik Atış var. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi ve Eğik Atış bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
 - Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
 - Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
 - Çimde beyaz pus: `grass_rough.jpg` parlaklık haritası yüzeyi ıslak gibi yansıtıyor; haritayı kaldırıp `roughness = 1` yapmak çözer (Eğik Atış'ta da denenmeli).
 - Fizo uygulaması ayrı kodda: sitedeki oyun değişikliği uygulamaya kendiliğinden gitmez (Fizo tarafı buradan doğrulanmadı).
 
-## Eğik Atış Nişancı: yeni hâli önizlemede (25 Aralık 2026)
+## Eğik Atış Nişancı: yeni hâli canlıda (25 Aralık 2026)
 
-- Önizleme: `onizleme/egik-atis.html`; canlıdaki `egik-atis.html` hâlâ eski oyun (`oyun3d/nisanci3d.js`, `ortak.js`).
+- `egik-atis.html` doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. Eski `oyun3d/nisanci3d.js` yalnızca `onizleme/oyunlar/egik-atis.html` için duruyor.
 - Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
 - Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
-- "Yayınla" denince: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index geri), `oyunlar.html` kart metni, `sitemap.xml` lastmod, arama dizini; önizlemeyi sil. Skor göndermeyi sahte tabloyla sına.
+- Sıradaki oyunlar: Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
 ## İlk yapılacaklar
 
