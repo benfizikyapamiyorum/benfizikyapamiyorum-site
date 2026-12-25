@@ -3,15 +3,15 @@
    Lisansı olmayan öğrenci kilitli bir soruya ya da çözüme geldiğinde satın alma yolunu
    açıkça gösterir: doğru sınıfın sayfası, fiyat, "Velime gönder" ve "Lisansım var".
    Dört kitapta da çalışır (/calis/, /tyt/, /yks2027-tyt/, /yks2027-ayt/).
-   YAYINDA = false iken yeni görünüm yalnızca adreste ?kilit=yeni varsa açılır;
-   sayaçlar (kilit_*) her durumda çalışır, önizlemede çalışmaz.
+   YAYINDA = false yapılırsa eski görünüme dönülür (yeni görünüm yalnızca ?kilit=yeni ile açılır);
+   sayaçlar (kilit_*) iki durumda da çalışır.
    Fiyat değişirse aşağıdaki URUN tablosu da değişmeli.
-   Kitaba tek satırla bağlanır: <script defer src="/calis/kilit-ek.js?v=1"></script>
+   Kitaba tek satırla bağlanır: <script defer src="/calis/kilit-ek.js?v=2"></script>
    (Kitap yeniden derlenirse bu satır derleme şablonunda da durmalı.)
    =========================================================== */
 (function () {
   'use strict';
-  var YAYINDA = false;
+  var YAYINDA = true;
   var URUN = {
     9: { ad: 'Yapabilirim 9', yol: '/9-sinif-fizik-paketi.html', f: 599 },
     10: { ad: 'Yapabilirim 10', yol: '/10-sinif-fizik-paketi.html', f: 599 },
