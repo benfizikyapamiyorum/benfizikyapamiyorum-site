@@ -311,6 +311,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
 - Sıradaki oyunlar: Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
+## Devre Ustası: yeni hâli önizlemede (25 Aralık 2026)
+
+- `onizleme/oyunlar/devre-ustasi.html`; kökteki eski oyun (`oyun3d/devre3d.js`) Timur "yayınla" diyene kadar canlı.
+- Dosyalar: `oyun3d/devre-fizik.js` (düğüm gerilimleriyle devre çözücü, 12 görev, günün devresi, tahmin şıkları), `devre-oyun.js`, `devre-sorular.js`, `devre3d-v2.js`, `devre.css` (`oyun.css` üstüne).
+- Görev değişirse `node araclar/oyun/devre-dene.js` (bütün yerleşimleri dener). 3B'siz tarayıcıda oyun şema görünümüyle çalışır.
+- Günün devresi tabloya yazılmaz: `devre_skorlar` için Firestore kuralının `mod`/`gun` alanlarını kabul ettiği bilinmiyor. Skor üst sınırı 50000.
+- Yayına alırken: `<base>` ve noindex çıkar, canonical gelir; `oyunlar.html` kart metni ve oradaki rozet sayısı (`bfy_devre_v1`: 9 → 12); `sitemap.xml`; arama dizini.
+
 ## Satış planı (25 Aralık 2026)
 
 - Sıra: 1) kilit ekranı, 2) sayaçlar ve düşen yorum kartı, 3) ürün sayfasında fiyattan önce denenebilir soru, 4) test sonucunda eksiğe bağlı kitap önerisi, 5) ₺699 sınıf paketini öne almak. Sahte geri sayım, stok baskısı, uydurma yorum, not garantisi yok.
