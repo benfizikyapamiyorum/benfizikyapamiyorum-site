@@ -296,7 +296,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı ve Denizaltı bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı, Denizaltı ve Düşüş bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
 - Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
 - Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
@@ -309,7 +309,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
 - Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
-- Sıradaki oyunlar: Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
+- Sıradaki oyunlar: Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
 ## Devre Ustası: yeni hâli canlıda (25 Aralık 2026)
 
@@ -333,13 +333,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Görev değişirse `node araclar/oyun/deniz-dene.js` (iki bilgisayar kaptanı, tahmin yanıtları, 90 günün dalışı).
 - Skor `denizalti_skorlar` tablosuna yalnız ad, skor, ts ile yazılır; üst sınır 50000. Günün dalışı tabloya yazılmaz.
 
-## Düşüş Görevi: yeni hâli önizlemede (25 Aralık 2026)
+## Düşüş Görevi: yeni hâli canlıda (25 Aralık 2026)
 
-- `/onizleme/oyunlar/dusus-gorevi.html`; kökteki `dusus-gorevi.html` Timur "yayınla" diyene kadar eski oyun (`oyun3d/dusus3d.js` onu çalıştırır, silme).
-- Oyuncu hesaplayıp paketi doğru anda bırakır. Dosyalar: `oyun3d/dusus-fizik.js` (12 görev, günün teslimatı), `dusus-oyun.js`, `dusus-sorular.js`, `dusus3d-v2.js`, `dusus.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` üstüne).
+- `dusus-gorevi.html` doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. Eski `oyun3d/dusus3d.js` artık kullanılmıyor.
+- Oyuncu hesaplayıp paketi doğru anda bırakır. Dosyalar: `oyun3d/dusus-fizik.js` (12 görev, günün teslimatı), `dusus-oyun.js`, `dusus-sorular.js`, `dusus3d-v2.js`, `dusus.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` üstüne; bunlar değişirse bu oyuna da bak).
 - Görev değişirse `node araclar/oyun/dusus-dene.js`. 3B kamera ölçeği oyundaki `alan()` işlevinden gelir; `f` küçük ekranda araçları büyütür, metre ölçeği değişmez.
 - Skor tablosu yok: Firestore `dusus_skorlar` için izin vermiyor (403). Yalnız kişisel rekor, rozet ve paylaşım kartı.
-- Yayına alırken: `<base>` ve noindex çıkar, canonical + index gelir; `oyunlar.html` kart metni, etiketi ve rozet listesi (toplam sayısı eski: 58 yazıyor, altı oyunda 66; Düşüş ile 78), `sitemap.xml`, `python3 araclar/arama-dizini.py`.
+- Dört dijital kitabın içindeki `OYUNLAR` sabitinde bu oyunun tanıtım kartı var; oyunun içeriği değişirse o metin de değişir (kitap yeniden derlenirse kontrol et).
+- Rozet toplamı `oyunlar.html` içinde elle yazılır (`tot`, 7 oyunda 78).
 
 ## Satış planı (25 Aralık 2026)
 
