@@ -309,7 +309,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
 - Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
-- Sıradaki oyunlar: Denizaltı, Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
+- Sıradaki oyunlar: Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
 ## Devre Ustası: yeni hâli canlıda (25 Aralık 2026)
 
@@ -324,6 +324,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Oyuncu grafiğin eğimini okuyup ivme (ya da hız) kolunu ayarlar. Dosyalar: `oyun3d/grafik-fizik.js` (hareket, 12 görev, günün grafiği, çözümleme), `grafik-oyun.js`, `grafik-sorular.js`, `grafik3d-v2.js`, `grafik.css` (`oyun.css` + `devre.css` üstüne; `devre.css` değişirse bu oyuna da bak).
 - Görev değişirse `node araclar/oyun/grafik-dene.js` (hızlı ve yavaş bilgisayar sürücüsü, tahmin yanıtları, 90 günün grafiği).
 - Skor `grafik_skorlar` tablosuna yalnız ad, skor, ts ile yazılır; üst sınır 50000. Günün grafiği tabloya yazılmaz.
+
+## Denizaltı Kaptanı: yeni hâli önizlemede (25 Aralık 2026)
+
+- `onizleme/oyunlar/denizalti-kaptani.html`; kökteki eski oyun (`oyun3d/denizalti3d.js`) Timur "yayınla" diyene kadar canlı.
+- Gemi 10 m³, boşken 9000 kg; pompa 50 kg'lık adımlarla çalışır, g = 10. Dosyalar: `oyun3d/deniz-fizik.js` (12 görev, günün dalışı), `deniz-oyun.js`, `deniz-sorular.js`, `deniz3d-v2.js`, `deniz.css` (`oyun.css` + `devre.css` + `grafik.css` üstüne; bunlar değişirse bu oyuna da bak).
+- 3B kamera ölçeği oyundaki `alan()` işlevinden gelir: üstteki yazılar ve sahne aynı metre ölçeğini kullanır.
+- Görev değişirse `node araclar/oyun/deniz-dene.js` (iki bilgisayar kaptanı, tahmin yanıtları, 90 günün dalışı).
+- Yayına alırken: `<base>` ve noindex çıkar, canonical gelir; `oyunlar.html` kart metni ve rozet toplamı `bfy_denizalti_v1` 10 → 12, `sitemap.xml`, `arama-dizini.py`; skor `denizalti_skorlar` tablosuna yalnız ad, skor, ts ile yazılır (üst sınır 50000), sahte tabloyla sına.
 
 ## Satış planı (25 Aralık 2026)
 
