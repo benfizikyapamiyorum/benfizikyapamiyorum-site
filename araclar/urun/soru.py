@@ -17,7 +17,7 @@ EKY27T = f'<path d="M150 121H112" stroke="#b3341c" stroke-width="3.6" stroke-lin
 EKY27A = f'<path d="M211 104V142" stroke="#b3341c" stroke-width="3.2" stroke-linecap="round"/><path d="M204.5 140h13l-6.5 11z" fill="#b3341c"/><text x="195" y="124" font-size="14" font-style="italic" {YAZI}>ϑ</text><circle cx="157" cy="126" r="8" fill="#fff" stroke="#b3341c" stroke-width="2"/><path d="M152.5 121.5l9 9m0-9l-9 9" stroke="#b3341c" stroke-width="2"/><text x="169" y="131" font-size="13" font-style="italic" {YAZI}>L</text>'
 SORU = {
   '11': {
-    'id': 'k112_28', 'konu': '11.1.2', 'sayi': 735, 'oklar': [(87.8, 116.3), (168.4, 74.8), (249, 116.3)],
+    'id': 'k112_28', 'konu': '11.1.2', 'sayi': 743, 'oklar': [(87.8, 116.3), (168.4, 74.8), (249, 116.3)],
     'ust': 'Hesap gerektirmez. Yanılırsan nedenini hemen görürsün.',
     'metin': 'Yerden atılan bir top K, L ve M noktalarından geçiyor. Hava direnci önemsenmiyor. Topun bu noktalardaki ivmesi için ne söylenebilir?',
     'dogru': 1,
@@ -30,7 +30,7 @@ SORU = {
     'cozum': ['Top havadayken ona yalnızca yer çekimi kuvveti etki eder. İvmesi her noktada g büyüklüğünde ve düşey aşağı doğrudur.', 'Yatayda ivme olmadığı için yatay hız değişmez. Değişen yalnızca hızın düşey bileşenidir.'],
   },
   '9': {
-    'id': 'k925_27', 'konu': '9.2.5', 'sayi': 778, 'ek': '',
+    'id': 'k925_27', 'konu': '9.2.5', 'sayi': 786, 'ek': '',
     'ust': 'Hesap gerektirmez. Yanılırsan nedenini hemen görürsün.',
     'metin': 'Bir otomobil, göstergesi hep 30 km/h gösterecek biçimde dönel kavşakta dönüyor. Şekilde iki farklı andaki hızı gösterilmiştir. Bu hareket için hangisi doğrudur?',
     'dogru': 1,
@@ -43,7 +43,7 @@ SORU = {
     'cozum': ['Göstergedeki değer sabit olduğu için sürat sabittir. Ama şekilde hız oklarının yönü değişiyor.', 'Hız vektöreldir, yönünün değişmesi de hız değişimidir. Hızı değişen cismin ivmesi vardır.'],
   },
   '10': {
-    'id': 'k1034_29', 'konu': '10.3.4', 'sayi': 811, 'ek': EK10,
+    'id': 'k1034_29', 'konu': '10.3.4', 'sayi': 819, 'ek': EK10,
     'ust': 'Hesap gerektirmez. Yanılırsan nedenini hemen görürsün.',
     'metin': 'Seri bağlı özdeş K ve L lambalarından L’nin iki ucu, direnci önemsiz bir telle birleştiriliyor. Bu durumda lambalar için ne söylenebilir?',
     'dogru': 4,
