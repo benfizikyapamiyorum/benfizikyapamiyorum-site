@@ -296,7 +296,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı, Denizaltı ve Düşüş bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş ve Mercek bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
 - Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
 - Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
@@ -340,14 +340,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Görev değişirse `node araclar/oyun/dusus-dene.js`. 3B kamera ölçeği oyundaki `alan()` işlevinden gelir; `f` küçük ekranda araçları büyütür, metre ölçeği değişmez.
 - Skor tablosu yok: Firestore `dusus_skorlar` için izin vermiyor (403). Yalnız kişisel rekor, rozet ve paylaşım kartı.
 - Dört dijital kitabın içindeki `OYUNLAR` sabitinde bu oyunun tanıtım kartı var; oyunun içeriği değişirse o metin de değişir (kitap yeniden derlenirse kontrol et).
-- Rozet toplamı `oyunlar.html` içinde elle yazılır (`tot`, 7 oyunda 78).
+- Rozet toplamı `oyunlar.html` içinde elle yazılır (`tot`, 7 oyunda 81).
 
-## Mercek Keskin Nişancı: yeni hâli önizlemede (25 Aralık 2026)
+## Mercek Keskin Nişancı: yeni hâli canlıda (25 Aralık 2026)
 
-- `onizleme/oyunlar/mercek-nisanci.html` yeni hâl; kökteki `mercek-nisanci.html` Timur "yayınla" diyene kadar eski oyundur (`optik-motor.js`, `optik-seviyeler.js`, `mercek3d.js` onun için durur).
+- `mercek-nisanci.html` doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. Eski `oyun3d/optik-motor.js`, `optik-seviyeler.js` ve `mercek3d.js` artık kullanılmıyor.
 - Lazer ayar sırasında kapalı: öğrenci hesaplar, sonra ateşler. Dosyalar: `oyun3d/mercek-fizik.js` (ışın izleme, 12 görev, günün atışları), `mercek-oyun.js`, `mercek-sorular.js`, `mercek3d-v2.js`, `mercek.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` + `dusus.css` üstüne; bunlar değişirse bu oyuna da bak). Optik Maarif'te 11. sınıftadır.
 - Görev değişirse `node araclar/oyun/mercek-dene.js` (her sahnede yalnız doğru ayar vurmalı; 90 günün atışları).
-- Skor `mercek_skorlar` (ad, skor, ts), üst sınır 27300: görev başına en çok 2250. Bu sınır aşılırsa kayıt reddedilir. Rozet sayısı 9'dan 12'ye çıktı; yayında `oyunlar.html` içindeki sayı ve `tot` güncellenir.
+- Skor `mercek_skorlar` (ad, skor, ts), üst sınır 27300: görev başına en çok 2250. Bu sınır aşılırsa kayıt reddedilir.
 
 ## Satış planı (25 Aralık 2026)
 
