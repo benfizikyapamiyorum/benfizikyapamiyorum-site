@@ -364,3 +364,9 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.
 2. Fizo bağlantısının site tarafını önizlemede hazırla (Bölüm 6). Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
+
+## Şahin Kuvvet Görevi: önizlemede (25 Aralık 2026)
+
+- Yeni, üçüncü Şahin oyunu: `onizleme/oyunlar/sahin-gorevi.html`. `sahin-yaris.html` (serbest yarış) ve `sahin-ivme-yarisi.html` (deney) olduğu gibi kalır. Timur "yayınla" deyince köke taşınır (`<base>` ve noindex çıkar; `oyunlar.html` kartı, rozet toplamı 81 → 93, `sitemap.xml`, arama dizini).
+- Dosyalar: `oyun3d/sahin-fizik.js` (12 görev, günün sürüşü), `sahin-oyun.js`, `sahin-sorular.js`, `sahin3d.js`, `sahin-ses.mjs`, `sahin.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` + `dusus.css` + `mercek.css` üstüne). Görev değişirse `node araclar/oyun/sahin-dene.js`.
+- Skor tablosu yok (Firestore'da koleksiyonu yok); yalnız kişisel rekor, rozet ve paylaşım kartı.
