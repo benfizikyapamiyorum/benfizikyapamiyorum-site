@@ -94,7 +94,7 @@
 
   function planHTML(h) {
     const s = st.s, kitap = (k, son) => `/calis/?sinif=${s}#/konu/${k}/${son}`, iki = h.grup.slice(0, 2);
-    const gun = x => `<ul><li><a href="${kitap(x.k, 'not')}" data-ka="not">Konu notunu oku<small>Ücretsiz, tamamı açık</small></a></li><li><a href="${kitap(x.k, 'sorular')}" data-ka="soru">Sorularını çöz<small>İlk 4 soru ücretsiz, ${SORU_SAYI[x.k] - 4} soru daha Yapabilirim ${s} ile açılır</small></a></li></ul>`;
+    const gun = x => `<ul><li><a href="${kitap(x.k, 'not')}" data-ka="not">Konu notunu oku<small>Ücretsiz, tamamı açık</small></a></li><li><a href="${kitap(x.k, 'sorular')}" data-ka="soru">Sorularını çöz<small>${kitapVar(s) ? `Kitabında ${SORU_SAYI[x.k]} soru açık` : `İlk 4 soru ücretsiz, ${SORU_SAYI[x.k] - 4} soru daha Yapabilirim ${s} ile açılır`}</small></a></li></ul>`;
     const dosya = st.k ? `/ucretsiz/senaryo/${s}-sinif-fizik-2-yazili-senaryo-${st.k}-dosyasi.pdf` : '/ucretsiz/pdf';
     const prova = `<li><a href="${dosya}" data-ka="dosya">${st.k ? `Senaryo ${st.k} Dosyası’ndaki provayı çöz` : 'Senaryonu öğren, dosyasındaki provayı çöz'}<small>Ücretsiz PDF, çözümleriyle</small></a></li>`;
     const gece = `<li><a href="/ucretsiz/${s}-sinif-fizik-2-yazili-son-gece.pdf" data-ka="gece">Son Gece Kâğıdı’nı oku<small>Ücretsiz, tek sayfa</small></a></li>`;
@@ -103,6 +103,30 @@
     if (G.length === 2) G.push(`<div>${bas(3, 'Prova yap')}<ul>${prova}${gece}</ul></div>`);
     else { G.push(`<div>${bas(G.length + 1, 'Prova yap')}<ul>${prova}</ul></div>`); G.push(`<div>${bas(G.length + 1, 'Tekrar et')}<ul>${gece}<li><a href="/prova/" data-ka="prova">Türkiye Geneli Yazılı Provası’na gir<small>Ücretsiz, açık uçlu sorular</small></a></li></ul></div>`); if (G.length > 3) G.length = 3; }
     return G.join('');
+  }
+
+  // En çok puan kaybettiren konunun kitaptaki karşılığı. Fiyat değişirse burası da değişir.
+  const FIYAT = '₺599';
+  // Kitap bu cihazda zaten açıksa satış gösterilmez. Yalnızca sınıf bilgisine bakılır, hiçbir şey gönderilmez.
+  const kitapVar = s => {
+    try {
+      if ((JSON.parse(localStorage.getItem('bfy_lisanslar') || '{}') || {})[s]) return true;
+      const m = /([A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{80,90}/.exec(localStorage.getItem('bfy_lisans') || ''); if (!m) return false;
+      const v = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')).split('|'); return (v[0] === 'B1' ? 11 : +v[1]) === s;
+    } catch (e) { return false; }
+  };
+  function kitapHTML(h) {
+    const x = h.grup[0]; if (!x) return '';
+    const s = st.s, t = h.L.find(y => y.c === x.c), top = SORU_SAYI[x.k], D = dagilim(s, st.k)[x.c], kac = SEN[s].filter(y => y[x.c]).length;
+    const yer = st.k ? `Senaryo ${st.k}’${{ 1: 'de', 2: 'de', 3: 'te', 4: 'te', 5: 'te' }[st.k]} bu konudan ${D} soru var.` : kac === 5 ? 'Bu konu beş senaryonun hepsinde var.' : `Bu konu beş senaryonun ${{ 1: 'birinde', 2: 'ikisinde', 3: 'üçünde', 4: 'dördünde' }[kac]} var.`;
+    const sonuc = t.d ? `Testte bu konudan ${t.n} soruda ${t.d} doğru yaptın.` : t.n === 1 ? 'Testte bu konudan gelen soruyu yapamadın.' : `Testte bu konudan gelen ${t.n} sorunun hiçbirini yapamadın.`;
+    if (kitapVar(s)) return `<section class="ka-kutu ka-tam ka-oneri tek" aria-labelledby="ka-oneri-bas"><div><h2 id="ka-oneri-bas">Önce “${x.ad}” eksiğini kapat</h2>
+      <p>${sonuc} ${yer} Kitabında bu konunun notu ve ${top} sorusu açık.</p>
+      <div class="ka-dug"><a class="ka-btn" href="/calis/?sinif=${s}#/konu/${x.k}/sorular" data-ka="oneri">Kitabımda aç</a></div></div></section>`;
+    return `<section class="ka-kutu ka-tam ka-oneri" aria-labelledby="ka-oneri-bas"><div><h2 id="ka-oneri-bas">Önce “${x.ad}” eksiğini kapat</h2>
+      <p>${sonuc} ${yer} Yapabilirim ${s} kitabında bu konunun notu ve ${top} sorusu hazır.</p>
+      <div class="ka-dug"><a class="ka-btn" href="/calis/?sinif=${s}#/konu/${x.k}/sorular" data-ka="oneri">4 soruyu ücretsiz çöz</a><a class="ka-btn ikincil" href="/${s}-sinif-fizik-paketi.html" data-ka="oneri_al">Kitabı incele, ${FIYAT}</a></div></div>
+      <div class="ka-nokta"><div aria-hidden="true">${Array.from({ length: top }, (_, i) => `<i${i < 4 ? ' class="acik"' : ''}></i>`).join('')}</div><p><b>4 soru</b> şimdi açık. Kalan ${top - 4} soru kitapla açılır.</p></div></section>`;
   }
 
   function ekranSonuc(yeni) {
@@ -123,13 +147,14 @@
         <p class="ka-uyari">Bu bir tahmindir, söz değil. 10 kısa sorudan ve ${st.k ? 'Senaryo ' + st.k + '’' + { 1: 'in', 2: 'nin', 3: 'ün', 4: 'ün', 5: 'in' }[st.k] : 'beş senaryonun'} konu dağılımından hesaplanır. Yazılıda açıklaman ve işlem basamakların da puanlanır.</p></section>
       <section class="ka-kutu"><h2>Konu konu durumun</h2><ul class="ka-konular">${satir}</ul></section>
       <section class="ka-kutu"><h2>${yan && yan.c > 0 ? 'En çok puan kaybettiren hatan' : yan ? 'Önce bunu öğren' : 'Hatasız bitirdin'}</h2>${hata}</section>
-      <section class="ka-kutu ka-tam"><h2>${h.grup.length ? 3 : 2} günlük planın</h2><div class="ka-plan">${planHTML(h)}</div><p class="ka-kitap">Soruların tamamı Yapabilirim ${st.s} dijital kitabında. <a href="/${st.s}-sinif-fizik-paketi.html" data-ka="kitap">Kitabı incele</a></p></section>
+      ${kitapHTML(h)}
+      <section class="ka-kutu ka-tam"><h2>${h.grup.length ? 3 : 2} günlük planın</h2><div class="ka-plan">${planHTML(h)}</div>${h.grup.length ? '' : `<p class="ka-kitap">Soruların tamamı Yapabilirim ${st.s} dijital kitabında. <a href="/${st.s}-sinif-fizik-paketi.html" data-ka="kitap">Kitabı incele</a></p>`}</section>
       <section class="ka-kutu ka-tam"><div class="ka-pay"><canvas id="ka-cizim" width="1080" height="1920" role="img" aria-label="Hikâyede paylaşılacak sonuç kartı"></canvas><div><h2>Arkadaşın kaç alır?</h2><p>Kartı Instagram hikâyende paylaş ya da bağlantıyı gönder; aynı senaryoyla o da çözsün.</p>
         <label class="ka-gizle"><input type="checkbox" id="ka-gizle">Kartta notumu gösterme</label>
         <div class="ka-dug"><button type="button" class="ka-btn" id="ka-kart">Hikâye kartını paylaş</button><button type="button" class="ka-btn ikincil" id="ka-bag">Bağlantıyı gönder</button><button type="button" class="ka-btn ikincil" id="ka-veli">Sonucu velime gönder</button></div></div></div></section>
       <section class="ka-kutu ka-tam ka-cvp"><h2>Cevapların ve çözümler</h2>${cvp}</section>
       <div class="ka-tam ka-son"><button type="button" class="ka-btn ikincil" id="ka-yeni">Yeniden çöz</button><button type="button" class="ka-duz" id="ka-bas">Sınıf ya da senaryo değiştir</button></div></div>`;
-    KOK.querySelectorAll('[data-ka]').forEach(a => a.addEventListener('click', () => say(/^(soru|kitap)$/.test(a.dataset.ka) ? 'kac_kitap' : 'kac_plan')));
+    KOK.querySelectorAll('[data-ka]').forEach(a => a.addEventListener('click', () => say(/^oneri/.test(a.dataset.ka) ? 'kac_' + a.dataset.ka : /^(soru|kitap)$/.test(a.dataset.ka) ? 'kac_kitap' : 'kac_plan')));
     const cv = document.getElementById('ka-cizim'), gz = document.getElementById('ka-gizle'), ciz = () => kart(cv, h, gz.checked);
     ciz(); if (document.fonts && document.fonts.load) Promise.all([800, 700].map(w => document.fonts.load(w + ' 60px ' + getComputedStyle(KOK).fontFamily, 'ğışŞ–5'))).then(ciz, () => { });
     gz.onchange = ciz;
