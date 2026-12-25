@@ -296,7 +296,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi ve Eğik Atış bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış ve Devre Ustası bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
 - Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
 - Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
@@ -309,15 +309,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
 - Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
-- Sıradaki oyunlar: Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
+- Sıradaki oyunlar: Grafik Yarışı, Denizaltı, Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
-## Devre Ustası: yeni hâli önizlemede (25 Aralık 2026)
+## Devre Ustası: yeni hâli canlıda (25 Aralık 2026)
 
-- `onizleme/oyunlar/devre-ustasi.html`; kökteki eski oyun (`oyun3d/devre3d.js`) Timur "yayınla" diyene kadar canlı.
+- `devre-ustasi.html` doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. Eski `oyun3d/devre3d.js` artık kullanılmıyor.
 - Dosyalar: `oyun3d/devre-fizik.js` (düğüm gerilimleriyle devre çözücü, 12 görev, günün devresi, tahmin şıkları), `devre-oyun.js`, `devre-sorular.js`, `devre3d-v2.js`, `devre.css` (`oyun.css` üstüne).
 - Görev değişirse `node araclar/oyun/devre-dene.js` (bütün yerleşimleri dener). 3B'siz tarayıcıda oyun şema görünümüyle çalışır.
 - Günün devresi tabloya yazılmaz: `devre_skorlar` için Firestore kuralının `mod`/`gun` alanlarını kabul ettiği bilinmiyor. Skor üst sınırı 50000.
-- Yayına alırken: `<base>` ve noindex çıkar, canonical gelir; `oyunlar.html` kart metni ve oradaki rozet sayısı (`bfy_devre_v1`: 9 → 12); `sitemap.xml`; arama dizini.
 
 ## Satış planı (25 Aralık 2026)
 
