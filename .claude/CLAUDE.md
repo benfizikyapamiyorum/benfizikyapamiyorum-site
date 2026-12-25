@@ -309,7 +309,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
 - Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
-- Sıradaki oyunlar: Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
+- Sıradaki oyun: Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
 ## Devre Ustası: yeni hâli canlıda (25 Aralık 2026)
 
@@ -341,6 +341,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Skor tablosu yok: Firestore `dusus_skorlar` için izin vermiyor (403). Yalnız kişisel rekor, rozet ve paylaşım kartı.
 - Dört dijital kitabın içindeki `OYUNLAR` sabitinde bu oyunun tanıtım kartı var; oyunun içeriği değişirse o metin de değişir (kitap yeniden derlenirse kontrol et).
 - Rozet toplamı `oyunlar.html` içinde elle yazılır (`tot`, 7 oyunda 78).
+
+## Mercek Keskin Nişancı: yeni hâli önizlemede (25 Aralık 2026)
+
+- `onizleme/oyunlar/mercek-nisanci.html` yeni hâl; kökteki `mercek-nisanci.html` Timur "yayınla" diyene kadar eski oyundur (`optik-motor.js`, `optik-seviyeler.js`, `mercek3d.js` onun için durur).
+- Lazer ayar sırasında kapalı: öğrenci hesaplar, sonra ateşler. Dosyalar: `oyun3d/mercek-fizik.js` (ışın izleme, 12 görev, günün atışları), `mercek-oyun.js`, `mercek-sorular.js`, `mercek3d-v2.js`, `mercek.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` + `dusus.css` üstüne; bunlar değişirse bu oyuna da bak). Optik Maarif'te 11. sınıftadır.
+- Görev değişirse `node araclar/oyun/mercek-dene.js` (her sahnede yalnız doğru ayar vurmalı; 90 günün atışları).
+- Skor `mercek_skorlar` (ad, skor, ts), üst sınır 27300: görev başına en çok 2250. Bu sınır aşılırsa kayıt reddedilir. Rozet sayısı 9'dan 12'ye çıktı; yayında `oyunlar.html` içindeki sayı ve `tot` güncellenir.
 
 ## Satış planı (25 Aralık 2026)
 
