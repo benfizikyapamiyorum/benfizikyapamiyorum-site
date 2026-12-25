@@ -1,0 +1,21 @@
+/* BFY · Eğik Atış Nişancı — bonus sorular (doğru seçenek a sırasında; ekranda karıştırılır) */
+window.BFY_NISAN_SORU = [
+  {q:"Eğik atışta (hava direnci yokken) cismin yatay hızı nasıldır?",opts:["Sabit kalır","Sürekli artar","Sürekli azalır","Önce artar sonra azalır"],a:0,exp:"Yatayda kuvvet yoktur; bu yüzden yatay hız sabittir. Hareket yatayda sabit hızlı, düşeyde ivmelidir."},
+  {q:"Düz zeminde maksimum menzil için atış açısı kaç derece olmalıdır?",opts:["45°","30°","60°","90°"],a:0,exp:"Menzil v²·sin(2θ)/g; sin(2θ) en büyük 2θ=90°, yani θ=45°'de olur."},
+  {q:"Eğik atışta cismin ivmesi hangi yöndedir?",opts:["Sürekli aşağı (yerçekimi, g)","Hareket yönünde","Yukarı","Sıfırdır"],a:0,exp:"Tek kuvvet yerçekimidir; ivme her an aşağı doğru g'dir."},
+  {q:"Tepe noktasında cismin düşey hız bileşeni kaçtır?",opts:["Sıfır","En büyük değeri","Yatay hıza eşit","g kadar"],a:0,exp:"Tepede cisim bir an düşeyde durur; düşey hız sıfırdır (yatay hız ise devam eder)."},
+  {q:"Eğik atış hangi iki hareketin birleşimidir?",opts:["Yatayda sabit hızlı + düşeyde sabit ivmeli","İki sabit hızlı hareket","İki sabit ivmeli hareket","Dairesel + doğrusal"],a:0,exp:"Bağımsız iki hareket: yatay sabit hız, düşey serbest düşme (sabit ivme)."},
+  {q:"Aynı yükseklikten biri yatay atılan, biri serbest bırakılan iki top hangisi önce yere düşer?",opts:["Aynı anda düşerler","Yatay atılan","Bırakılan","Belli olmaz"],a:0,exp:"Düşey hareketleri aynıdır (ikisinin de ilk düşey hızı 0). Yatay hız düşme süresini etkilemez."},
+  {q:"Eğik atışta cismin yörüngesi hangi şekildedir?",opts:["Parabol","Doğru","Çember","Elips"],a:0,exp:"Yatay sabit hız + düşey ivmeli hareket birleşince yörünge parabol olur."},
+  {q:"Yatay atışta cismin ilk düşey hızı kaçtır?",opts:["Sıfır","Yatay hıza eşit","g","Maksimum"],a:0,exp:"Yatay atışta cisim yere paraleldir; düşey hız 0'dan başlar, g ile artar."},
+  {q:"Atış hızı sabitken açı 30°'den 45°'ye çıkarsa menzil nasıl değişir?",opts:["Artar","Azalır","Değişmez","Sıfırlanır"],a:0,exp:"45°'ye kadar menzil artar (maksimum 45°'de). 45°'den sonra tekrar azalır."},
+  {q:"Eğik atışta uçuş süresini en çok ne belirler?",opts:["Düşey hız bileşeni ve g","Yatay hız","Cismin kütlesi","Rengi"],a:0,exp:"Havada kalma süresi düşey harekete bağlıdır: t = 2·v·sinθ / g."},
+  {q:"30° ve 60° ile aynı hızla atılan iki topun menzilleri için ne söylenir?",opts:["Eşittir","30° olan iki katıdır","60° olan iki katıdır","Hesaplanamaz"],a:0,exp:"sin(2·30°) = sin(2·60°) = sin60°. Toplamı 90° olan açılar aynı menzili verir; 60° olan daha yükseğe çıkar ve daha uzun süre havada kalır."},
+  {q:"Önünde yüksek bir duvar varken hedefe ulaşmak için hangi atış daha uygundur?",opts:["Büyük açılı (dik) atış","Küçük açılı (yatık) atış","Yatay atış","Aşağı doğru atış"],a:0,exp:"Dik atışta tepe yüksekliği h = (v·sinθ)²/2g büyüktür; top duvarın üstünden aşar."},
+  {q:"20 m/s ile 45° açıyla atılan topun menzili yaklaşık kaç metredir? (g = 10 m/s²)",opts:["40 m","20 m","80 m","10 m"],a:0,exp:"R = v²·sin(2θ)/g = 400·1/10 = 40 m."},
+  {q:"Atış hızı iki katına çıkarsa (açı aynı) menzil kaç katına çıkar?",opts:["4 katına","2 katına","Aynı kalır","Yarıya iner"],a:0,exp:"R, v² ile orantılıdır: hız 2 kat → menzil 2² = 4 kat."},
+  {q:"Rüzgâr topa sabit yatay bir kuvvet uygularsa yatay hareket nasıl olur?",opts:["Sabit ivmeli olur","Sabit hızlı kalır","Durur","Dairesel olur"],a:0,exp:"Yatayda net kuvvet varsa yatay ivme de vardır: a = F/m. Rüzgâr yönünde hız artar, ters yönde azalır."},
+  {q:"Tepe noktasında topun hızı için ne doğrudur?",opts:["Yalnızca yatay bileşen kalır, hız en küçük değerini alır","Hız sıfırdır","Hız en büyüktür","Hız düşey yöndedir"],a:0,exp:"Tepede düşey hız sıfır, yatay hız devam eder. Bu yüzden hızın büyüklüğü tepede en küçüktür (sıfır değil)."},
+  {q:"Ay'da (g = 1,6 m/s²) aynı atış yapılırsa menzil nasıl değişir?",opts:["Yaklaşık 6 katına çıkar","Değişmez","Azalır","Sıfır olur"],a:0,exp:"R = v²·sin2θ/g; g yaklaşık 6 kat küçük olduğu için menzil yaklaşık 6 kat büyür."},
+  {q:"Hareket eden bir hedefi vurmak için neyi hesaba katmalısın?",opts:["Topun uçuş süresince hedefin ne kadar yol alacağını","Yalnızca hedefin rengini","Topun kütlesini","Güneşin konumunu"],a:0,exp:"Top uçarken hedef de ilerler. Hedefin uçuş süresi sonunda olacağı yere nişan almalısın."}
+];

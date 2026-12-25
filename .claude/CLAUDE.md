@@ -303,6 +303,14 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Çimde beyaz pus: `grass_rough.jpg` parlaklık haritası yüzeyi ıslak gibi yansıtıyor; haritayı kaldırıp `roughness = 1` yapmak çözer (Eğik Atış'ta da denenmeli).
 - Fizo uygulaması ayrı kodda: sitedeki oyun değişikliği uygulamaya kendiliğinden gitmez (Fizo tarafı buradan doğrulanmadı).
 
+## Eğik Atış Nişancı: yeni hâli önizlemede (25 Aralık 2026)
+
+- Önizleme: `onizleme/egik-atis.html`; canlıdaki `egik-atis.html` hâlâ eski oyun (`oyun3d/nisanci3d.js`, `ortak.js`).
+- Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
+- Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
+- Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
+- "Yayınla" denince: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index geri), `oyunlar.html` kart metni, `sitemap.xml` lastmod, arama dizini; önizlemeyi sil. Skor göndermeyi sahte tabloyla sına.
+
 ## İlk yapılacaklar
 
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.
