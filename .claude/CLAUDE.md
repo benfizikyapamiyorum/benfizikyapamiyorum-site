@@ -318,6 +318,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Görev değişirse `node araclar/oyun/devre-dene.js` (bütün yerleşimleri dener). 3B'siz tarayıcıda oyun şema görünümüyle çalışır.
 - Günün devresi tabloya yazılmaz: `devre_skorlar` için Firestore kuralının `mod`/`gun` alanlarını kabul ettiği bilinmiyor. Skor üst sınırı 50000.
 
+## Grafik Yarışı: yeni hâli önizlemede (25 Aralık 2026)
+
+- `onizleme/oyunlar/grafik-yarisi.html`; kökteki eski oyun (`oyun3d/grafik3d.js`) Timur "yayınla" diyene kadar canlı.
+- Oyuncu grafiğin eğimini okuyup ivme (ya da hız) kolunu ayarlar. Dosyalar: `oyun3d/grafik-fizik.js` (hareket, 12 görev, günün grafiği, çözümleme), `grafik-oyun.js`, `grafik-sorular.js`, `grafik3d-v2.js`, `grafik.css` (`oyun.css` + `devre.css` üstüne; `devre.css` değişirse bu oyuna da bak).
+- Görev değişirse `node araclar/oyun/grafik-dene.js` (hızlı ve yavaş bilgisayar sürücüsü, tahmin yanıtları, 90 günün grafiği).
+- Yayına alırken: `<base>` ve noindex çıkar, canonical gelir; `oyunlar.html` kart metni ve rozet sayısı (`bfy_grafik_v1`: 9 → 12); `sitemap.xml`; arama dizini; skor göndermeyi sahte tabloyla sına (`grafik_skorlar`, yalnız ad, skor, ts; üst sınır 50000).
+
 ## Satış planı (25 Aralık 2026)
 
 - Sıra: 1) kilit ekranı, 2) sayaçlar ve düşen yorum kartı, 3) ürün sayfasında fiyattan önce denenebilir soru, 4) test sonucunda eksiğe bağlı kitap önerisi, 5) ₺699 sınıf paketini öne almak. Sahte geri sayım, stok baskısı, uydurma yorum, not garantisi yok.

@@ -1,0 +1,18 @@
+/* BFY · Grafik Yarışı — bonus sorular (doğru seçenek a sırasında; ekranda karıştırılır) */
+window.BFY_GRAFIK_SORU = [
+  { q: "Konum–zaman grafiğinde çizginin eğimi neyi verir?", opts: ["Hızı", "İvmeyi", "Alınan yolu", "Geçen süreyi"], a: 0, exp: "Eğim, konumdaki değişimin geçen süreye oranıdır. Bu oran hızdır." },
+  { q: "Hız–zaman grafiğinde çizginin eğimi neyi verir?", opts: ["İvmeyi", "Hızı", "Yer değiştirmeyi", "Konumu"], a: 0, exp: "Eğim, hızdaki değişimin geçen süreye oranıdır. Bu oran ivmedir." },
+  { q: "Hız–zaman grafiğinde çizgi ile zaman ekseni arasındaki alan neyi verir?", opts: ["Yer değiştirmeyi", "İvmeyi", "Hızı", "Kuvveti"], a: 0, exp: "Hız ile sürenin çarpımı yer değiştirmedir. Grafikte bu çarpım alana karşılık gelir." },
+  { q: "Konum–zaman grafiği zaman eksenine paralel bir doğruysa araba ne yapıyordur?", opts: ["Duruyordur", "Sabit hızla gidiyordur", "Hızlanıyordur", "Geri gidiyordur"], a: 0, exp: "Zaman geçer ama konum değişmez. Eğim sıfır olduğu için hız da sıfırdır." },
+  { q: "Hız–zaman grafiği zaman eksenine paralel ve hız 10 m/s ise araba ne yapıyordur?", opts: ["Sabit hızla gidiyordur", "Duruyordur", "Hızlanıyordur", "Yavaşlıyordur"], a: 0, exp: "Hız 10 m/s olarak kalır. Eğim sıfır olduğu için ivme sıfırdır." },
+  { q: "Duran bir araba 2 m/s² sabit ivmeyle hızlanıyor. 5 s sonra hızı kaç m/s olur?", opts: ["10", "2,5", "7", "25"], a: 0, exp: "Hız her saniye 2 m/s artar: 2 · 5 = 10 m/s." },
+  { q: "Duran bir araba 5 s’de düzgün hızlanarak 10 m/s’ye ulaşıyor. Kaç metre yol alır?", opts: ["25 m", "50 m", "15 m", "10 m"], a: 0, exp: "Hız–zaman grafiği bir üçgendir. Alanı 5 · 10 / 2 = 25 m eder." },
+  { q: "20 m/s hızla giden araba 5 s’de düzgün yavaşlayıp duruyor. İvmesi kaç m/s²?", opts: ["−4", "4", "−100", "−15"], a: 0, exp: "Hız değişimi 0 − 20 = −20 m/s. −20 / 5 = −4 m/s²." },
+  { q: "Bir araba 30 m ileri, sonra 10 m geri gidiyor. Alınan yol ve yer değiştirme kaç metredir?", opts: ["40 m ve 20 m", "20 m ve 40 m", "40 m ve 40 m", "20 m ve 20 m"], a: 0, exp: "Yol, gidilen bütün mesafelerin toplamıdır: 40 m. Yer değiştirme ilk ve son konum arasındaki farktır: 20 m." },
+  { q: "Hız–zaman grafiğinde çizgi eksenin altındaysa ne söylenebilir?", opts: ["Araba seçilen eksi yönde gidiyordur", "Araba duruyordur", "Araba kesinlikle yavaşlıyordur", "Zaman geri gidiyordur"], a: 0, exp: "Hızın işareti yönü gösterir. Eksi hız, eksi yönde hareket demektir." },
+  { q: "Frenleme ivmesi aynıyken hız iki katına çıkarsa durma mesafesi nasıl değişir?", opts: ["Dört katına çıkar", "İki katına çıkar", "Değişmez", "Yarıya iner"], a: 0, exp: "Üçgenin hem tabanı (süre) hem yüksekliği (hız) iki katına çıkar. Alan 2 · 2 = 4 katı olur." },
+  { q: "Konum–zaman grafiğinde iki arabanın çizgileri kesişiyorsa o anda ne olur?", opts: ["Arabalar yan yanadır", "Hızları eşittir", "İkisi de durur", "İvmeleri eşittir"], a: 0, exp: "Kesişme noktasında aynı anda aynı konumdadırlar. Hızları eşit olmak zorunda değildir." },
+  { q: "Hız–zaman grafiğinde iki arabanın çizgileri kesişiyorsa o anda ne eşittir?", opts: ["Hızları", "Konumları", "Aldıkları yol", "İvmeleri"], a: 0, exp: "Kesişme noktasında hızlar eşittir. Yan yana olup olmadıkları bu grafikten doğrudan okunmaz." },
+  { q: "Hız 12 m/s’den 4 m/s’ye 4 saniyede düzgün iniyor. Bu sürede kaç metre yol alınır?", opts: ["32 m", "16 m", "48 m", "64 m"], a: 0, exp: "Ortalama hız (12 + 4) / 2 = 8 m/s. Yol 8 · 4 = 32 m." },
+  { q: "Konum–zaman eğrisi yükselirken gittikçe yatıklaşıyorsa araba ne yapıyordur?", opts: ["İleri giderken yavaşlıyordur", "İleri giderken hızlanıyordur", "Geri gidiyordur", "Sabit hızla gidiyordur"], a: 0, exp: "Çizgi yükseldiği için araba ileri gider. Eğim azaldığı için hızı azalır." }
+];
