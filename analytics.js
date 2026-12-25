@@ -10,21 +10,23 @@
    • Her sayfa yüklemesi = 1 görüntüleme; her oturum = 1 ziyaret.
    =========================================================== */
 (function () {
+  // data-yalin: dijital kitapların içinde yalnızca sayar (ortaklık şeridi, reklam çerezi ve Cloudflare betiği yüklenmez).
+  var YALIN = !!(document.currentScript && document.currentScript.hasAttribute('data-yalin'));
   // Hoca satış ortaklığı: ?ref= kodunu hatırlayan ve indirim kodu şeridini gösteren küçük betik.
-  try { var rs = document.createElement('script'); rs.src = '/bfy-ref.js?v=20261104'; rs.async = true; document.head.appendChild(rs); } catch (e) { /* sessiz */ }
+  if (!YALIN) try { var rs = document.createElement('script'); rs.src = '/bfy-ref.js?v=20261104'; rs.async = true; document.head.appendChild(rs); } catch (e) { /* sessiz */ }
   // Local previews must not inflate the live website's counters.
   if (location.protocol !== "https:" || !/^(www\.)?benfizikyapamiyorum\.com$/.test(location.hostname)) {
     window.BFY = { track: function () { return Promise.resolve(false); } };
     return;
   }
   // Reklam çerezi izni: Meta pikselini (bfy-meta.js) yalnızca ziyaretçi kabul ederse yükler.
-  try { var mp = document.createElement('script'); mp.src = '/bfy-cerez.js?v=1'; mp.async = true; document.head.appendChild(mp); } catch (e) { /* sessiz */ }
+  if (!YALIN) try { var mp = document.createElement('script'); mp.src = '/bfy-cerez.js?v=1'; mp.async = true; document.head.appendChild(mp); } catch (e) { /* sessiz */ }
   var PID = "benfizikyapamiyorum-oyun";
   var KEY = "AIzaSyAeX9tk4zgoa5c5y2pVH3V4r9ip2mrlMvg"; // public web config — sır değil
 
   // (İsteğe bağlı) Cloudflare beacon — dursun, zararı yok
   var CF_TOKEN = "ad11ad4c9c7844e8a52aa51384c804fa";
-  if (CF_TOKEN) {
+  if (CF_TOKEN && !YALIN) {
     try {
       var cf = document.createElement("script");
       cf.defer = true;
@@ -136,7 +138,7 @@
       campaign=sessionStorage.getItem('bfy_campaign_v1')||''; creative=sessionStorage.getItem('bfy_creative_v1')||''; paid=sessionStorage.getItem('bfy_paid_v1')==='1';activeLab=sessionStorage.getItem('bfy_lab_v1')||'';
     } catch (_) { campaign=query.get('utm_campaign')||''; creative=query.get('utm_content')||''; }
     if(campaigns.indexOf(campaign)===-1) campaign=''; if(creatives.indexOf(creative)===-1) creative=''; if(labs.indexOf(activeLab)===-1) activeLab='';
-    var allowed = ['home_student_offer','home_teacher_offer','test_offer_view','test_offer_click','game_student_offer','game_teacher_offer','whatsapp_order','student_start','test_start','test_complete','practice_click','lesson_lab','review_resource','share_open','share_copy','share_whatsapp','share_qr','shop_click','lab_open','lab_interact','lab_quiz_start','lab_quiz_complete','lab_product','lab_teacher','lab_share','product_view','challenge_open','challenge_start','challenge_complete','challenge_share','challenge_card','prova_start','prova_complete','prova_card','prova_upsell','prova_share','prova_duyuru','ref_visit','ref_code_copy','paket_view','ucretsiz_paket_9','ucretsiz_paket_10','ucretsiz_paket_11','paket_sayfa_sinif','paket_al_9','paket_al_9_2','paket_al_9_3','paket_not_9_3','paket_al_10_2','paket_al_10_3','paket_not_10_3','paket_al_11_2','paket_al_11_3','paket_not_9_2','paket_not_10_2','paket_not_11_2','paket_not_11_3','paket_al_10','paket_al_11','paket_not_9','paket_not_10','paket_not_11','paket_qr_not9','paket_qr_not10','paket_qr_not11','paket_qr_pdf9','paket_qr_pdf10','paket_qr_pdf11','free_pdf_download','pdf_upsell','takvim_ac','prova_paket','prova_veli','veli_view','veli_urun','veli_gonder','kanal_katil','yap_view','yap_sinif_9','yap_sinif_10','yap_sinif_11','yap_sinif_12','yap_ask_ig','yap_ask_wa','yap_bundle_10','yap_bundle_11','yap_bundle_9','yap_buy_10','yap_buy_11','yap_buy_9','yap_buy_ayt27','yap_buy_tyt27','yap_buy_tytayt27','yap_buy_tytm','senaryo_sec','takip_plan','takip_yedek','takip_yukle','takip_tekrar','takip_hedef','takip_kaynak','takip_pdf','takip_net','takip_koc','kac_kutu','kac_basla','kac_bitir','kac_paylas','kac_plan','kac_kitap','koc_start','koc_complete','koc_kitap','pdf_2028_10soru'];
+    var allowed = ['home_student_offer','home_teacher_offer','test_offer_view','test_offer_click','game_student_offer','game_teacher_offer','whatsapp_order','student_start','test_start','test_complete','practice_click','lesson_lab','review_resource','share_open','share_copy','share_whatsapp','share_qr','shop_click','lab_open','lab_interact','lab_quiz_start','lab_quiz_complete','lab_product','lab_teacher','lab_share','product_view','challenge_open','challenge_start','challenge_complete','challenge_share','challenge_card','prova_start','prova_complete','prova_card','prova_upsell','prova_share','prova_duyuru','ref_visit','ref_code_copy','paket_view','ucretsiz_paket_9','ucretsiz_paket_10','ucretsiz_paket_11','paket_sayfa_sinif','paket_al_9','paket_al_9_2','paket_al_9_3','paket_not_9_3','paket_al_10_2','paket_al_10_3','paket_not_10_3','paket_al_11_2','paket_al_11_3','paket_not_9_2','paket_not_10_2','paket_not_11_2','paket_not_11_3','paket_al_10','paket_al_11','paket_not_9','paket_not_10','paket_not_11','paket_qr_not9','paket_qr_not10','paket_qr_not11','paket_qr_pdf9','paket_qr_pdf10','paket_qr_pdf11','free_pdf_download','pdf_upsell','takvim_ac','prova_paket','prova_veli','veli_view','veli_urun','veli_gonder','kanal_katil','yap_view','yap_sinif_9','yap_sinif_10','yap_sinif_11','yap_sinif_12','yap_ask_ig','yap_ask_wa','yap_bundle_10','yap_bundle_11','yap_bundle_9','yap_buy_10','yap_buy_11','yap_buy_9','yap_buy_ayt27','yap_buy_tyt27','yap_buy_tytayt27','yap_buy_tytm','senaryo_sec','takip_plan','takip_yedek','takip_yukle','takip_tekrar','takip_hedef','takip_kaynak','takip_pdf','takip_net','takip_koc','kac_kutu','kac_basla','kac_bitir','kac_paylas','kac_plan','kac_kitap','koc_start','koc_complete','koc_kitap','pdf_2028_10soru','sinif_paketi_9','sinif_paketi_10','sinif_paketi_11','panel_sinif_paketi_9','panel_sinif_paketi_10','panel_sinif_paketi_11','kilit_gor','kilit_kod','kilit_al','kilit_veli'];
     window.BFY = {
       track: function(event, context) {
         if (allowed.indexOf(event) === -1) return Promise.resolve(false);
@@ -158,12 +160,14 @@
           .then(function(response) { return response.ok; }).catch(function() { return false; });
       }
     };
-    if (/^(9|10|11|tyt)-sinif-fizik-paketi\.html$/.test(key) || key === 'tyt-fizik-paketi.html' || key === 'materyaller.html') window.BFY.track('product_view');
+    if (/^(9|10|11)-sinif-fizik-paketi\.html$/.test(key) || /^yks2027-(tyt|ayt)-fizik\.html$/.test(key) || key === 'tyt-fizik-paketi.html' || key === 'materyaller.html') window.BFY.track('product_view');
     document.addEventListener('click', function(event) {
       var link = event.target.closest('a');
       if (!link) return;
-      if (link.dataset.bfyEvent) { window.BFY.track(link.dataset.bfyEvent, {lab:link.dataset.bfyLab}); if (['home_student_offer','home_teacher_offer','test_offer_click','game_student_offer','game_teacher_offer'].indexOf(link.dataset.bfyEvent)!==-1) window.BFY.track('shop_click'); return; }
-      try { if (/(^|\.)shopier\.com$/.test(new URL(link.href).hostname)) window.BFY.track('shop_click'); } catch (_) {}
+      var ev = link.dataset.bfyEvent, magaza = false;
+      try { magaza = /(^|\.)shopier\.com$/.test(new URL(link.href).hostname); } catch (_) {}
+      if (ev) window.BFY.track(ev, {lab:link.dataset.bfyLab});
+      if (magaza || ['home_student_offer','home_teacher_offer','test_offer_click','game_student_offer','game_teacher_offer'].indexOf(ev) !== -1) { if (ev !== 'shop_click') window.BFY.track('shop_click'); }
     });
   } catch (e) { /* sessiz */ }
 })();

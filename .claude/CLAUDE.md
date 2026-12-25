@@ -311,6 +311,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
 - Sıradaki oyunlar: Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş, Mercek, Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
+## Satış planı (25 Aralık 2026)
+
+- Sıra: 1) kilit ekranı, 2) sayaçlar ve düşen yorum kartı, 3) ürün sayfasında fiyattan önce denenebilir soru, 4) test sonucunda eksiğe bağlı kitap önerisi, 5) ₺699 sınıf paketini öne almak. Sahte geri sayım, stok baskısı, uydurma yorum, not garantisi yok.
+- **Kilit ekranı önizlemede:** `calis/kilit-ek.js` dört kitapta yüklü; yeni görünüm yalnızca `?kilit=yeni` ile açılır (örnek `/calis/?sinif=9&kilit=yeni`; lisanslı cihazda görünmez, gizli sekmede bak). "Yayınla" denince dosyada `YAYINDA = true` yap, dört kitapta `kilit-ek.js?v=` artır. Eski görünümde "Lisans al" 9 ve 10'da da 11. sınıf sayfasına gidiyor; bu ek düzeltir. Fiyat değişirse `URUN` tablosu da değişir.
+- **Sayaçlar canlıda:** kitaplar artık `analytics.js`'i `data-yalin` ile yükler (yalnız sayar). Yeni: `kilit_gor`, `kilit_al`, `kilit_veli`, `kilit_kod`, `sinif_paketi_*`, `panel_sinif_paketi_*`. `product_view` artık YKS 2027 sayfalarını, `shop_click` sınıf paketi düğmelerini de sayar: 25 Aralık öncesiyle doğrudan karşılaştırma. İki hafta sonra bak.
+- Kitaplar yeniden derlenince sondaki satırlar kaybolabiliyor (22 Aralık'ta `yorum-ek.js` iki kitaptan düşmüştü). Derlemeden sonra dört `index.html` sonunda `analytics.js`, `kilit-ek.js`, `yorum-ek.js` (ve `calis/`te `veli-ek.js`) var mı bak.
+
 ## İlk yapılacaklar
 
 1. Önizlemede bekleyen iş yok. **Takip'te hedef bölüm** 19 Aralık'ta canlıya alındı: öğrenci YÖK Atlas verisinden bölüm seçer (ya da netleri kendi yazar); son 3 denemesinin ortalaması ders ders hedefle karşılaştırılır, öncelikler ve öneriler çıkar, fizikte takipteki konulardan somut iş önerilir. Veri `veri/yks-hedef-netler.json` (2025 yerleştirmesi, 20.821 program, yerleşen son adayın netleri); üretici `araclar/takip/hedef_veri.py` (her yıl yerleştirme netleri açıklanınca yeni yılla çalıştır, `takip.js` içindeki `HEDEF_VERI` ?v= artır, sonra `uret.py`; YÖK Atlas API `yokatlas.yok.gov.tr/api/netler/search`, ortamın ağ izninde açık). Yedek kodu sürüm 2 (hedef dahil; hedef yoksa sürüm 1). Sayaç `takip_hedef`.

@@ -3,7 +3,7 @@
    Öğrencinin bu cihazdaki ilerlemesinden haftalık karne üretir ve WhatsApp ile veliye
    gönderilecek bağlantıyı hazırlar. Karne bağlantının içinde taşınır; sunucuya hiçbir
    şey kaydedilmez, ad ve cevaplar gönderilmez. Karne sayfası: /veli/
-   Kitaba tek satırla bağlanır: <script defer src="/calis/veli-ek.js?v=1"></script>
+   Kitaba tek satırla bağlanır: <script defer src="/calis/veli-ek.js?v=2"></script>
    (Kitap yeniden derlenirse bu satırın derleme şablonunda da durması gerekir.)
    =========================================================== */
 (function () {
@@ -52,6 +52,7 @@
     return o;
   }
   function baglanti(o) { return 'https://benfizikyapamiyorum.com/veli/#d=' + b64u(o); }
+  window.BFY_VELI = { karne: karne, baglanti: baglanti }; // kilit-ek.js kullanır
 
   function kart(o, ana) {
     var oran = o.c ? Math.round(100 * o.dg / o.c) : 0, link = baglanti(o);
