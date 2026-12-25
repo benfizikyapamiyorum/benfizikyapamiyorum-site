@@ -314,7 +314,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 ## Satış planı (25 Aralık 2026)
 
 - Sıra: 1) kilit ekranı, 2) sayaçlar ve düşen yorum kartı, 3) ürün sayfasında fiyattan önce denenebilir soru, 4) test sonucunda eksiğe bağlı kitap önerisi, 5) ₺699 sınıf paketini öne almak. Sahte geri sayım, stok baskısı, uydurma yorum, not garantisi yok.
-- **Kilit ekranı önizlemede:** `calis/kilit-ek.js` dört kitapta yüklü; yeni görünüm yalnızca `?kilit=yeni` ile açılır (örnek `/calis/?sinif=9&kilit=yeni`; lisanslı cihazda görünmez, gizli sekmede bak). "Yayınla" denince dosyada `YAYINDA = true` yap, dört kitapta `kilit-ek.js?v=` artır. Eski görünümde "Lisans al" 9 ve 10'da da 11. sınıf sayfasına gidiyor; bu ek düzeltir. Fiyat değişirse `URUN` tablosu da değişir.
+- **Kilit ekranı canlıda (25 Aralık):** `calis/kilit-ek.js` dört kitapta yüklü; lisanslı cihazda görünmez (gizli sekmede bak). Değişince dört kitapta `kilit-ek.js?v=` artırılır. Geri almak için dosyada `YAYINDA = false`. Ürün fiyatı değişirse `URUN` tablosu da değişir.
 - **Sayaçlar canlıda:** kitaplar artık `analytics.js`'i `data-yalin` ile yükler (yalnız sayar). Yeni: `kilit_gor`, `kilit_al`, `kilit_veli`, `kilit_kod`, `sinif_paketi_*`, `panel_sinif_paketi_*`. `product_view` artık YKS 2027 sayfalarını, `shop_click` sınıf paketi düğmelerini de sayar: 25 Aralık öncesiyle doğrudan karşılaştırma. İki hafta sonra bak.
 - Kitaplar yeniden derlenince sondaki satırlar kaybolabiliyor (22 Aralık'ta `yorum-ek.js` iki kitaptan düşmüştü). Derlemeden sonra dört `index.html` sonunda `analytics.js`, `kilit-ek.js`, `yorum-ek.js` (ve `calis/`te `veli-ek.js`) var mı bak.
 
