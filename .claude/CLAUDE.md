@@ -296,7 +296,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası ve Grafik Yarışı bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı ve Denizaltı bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
 - Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
 - Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
@@ -325,13 +325,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Görev değişirse `node araclar/oyun/grafik-dene.js` (hızlı ve yavaş bilgisayar sürücüsü, tahmin yanıtları, 90 günün grafiği).
 - Skor `grafik_skorlar` tablosuna yalnız ad, skor, ts ile yazılır; üst sınır 50000. Günün grafiği tabloya yazılmaz.
 
-## Denizaltı Kaptanı: yeni hâli önizlemede (25 Aralık 2026)
+## Denizaltı Kaptanı: yeni hâli canlıda (25 Aralık 2026)
 
-- `onizleme/oyunlar/denizalti-kaptani.html`; kökteki eski oyun (`oyun3d/denizalti3d.js`) Timur "yayınla" diyene kadar canlı.
+- `denizalti-kaptani.html` doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. Eski `oyun3d/denizalti3d.js` artık kullanılmıyor.
 - Gemi 10 m³, boşken 9000 kg; pompa 50 kg'lık adımlarla çalışır, g = 10. Dosyalar: `oyun3d/deniz-fizik.js` (12 görev, günün dalışı), `deniz-oyun.js`, `deniz-sorular.js`, `deniz3d-v2.js`, `deniz.css` (`oyun.css` + `devre.css` + `grafik.css` üstüne; bunlar değişirse bu oyuna da bak).
 - 3B kamera ölçeği oyundaki `alan()` işlevinden gelir: üstteki yazılar ve sahne aynı metre ölçeğini kullanır.
 - Görev değişirse `node araclar/oyun/deniz-dene.js` (iki bilgisayar kaptanı, tahmin yanıtları, 90 günün dalışı).
-- Yayına alırken: `<base>` ve noindex çıkar, canonical gelir; `oyunlar.html` kart metni ve rozet toplamı `bfy_denizalti_v1` 10 → 12, `sitemap.xml`, `arama-dizini.py`; skor `denizalti_skorlar` tablosuna yalnız ad, skor, ts ile yazılır (üst sınır 50000), sahte tabloyla sına.
+- Skor `denizalti_skorlar` tablosuna yalnız ad, skor, ts ile yazılır; üst sınır 50000. Günün dalışı tabloya yazılmaz.
 
 ## Satış planı (25 Aralık 2026)
 
