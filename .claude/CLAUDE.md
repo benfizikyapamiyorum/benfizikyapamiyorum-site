@@ -294,12 +294,12 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - `yks.html` artık `yks-fizik.html` sayfasına yönlenir (hash içinde `yedek=` varsa takibe); alt bilgilerdeki "YKS hazırlık" bağlantıları da oraya gider. Yeni sayfa eklenince `sitemap.xml` ve `python3 araclar/arama-dizini.py` güncellenir.
 - Search Console (24 Aralık): silinen `ucretsiz-fizik-notlari.html` ve `ucretsiz-yazili-kartlari.html` `/ucretsiz/pdf` adresine yönlenir; dört dijital kitapta canonical var (kitap yeniden derlenirse korunmalı).
 
-## Oyunların yenilenmesi: Roket İnişi önizlemede (24 Aralık 2026)
+## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; sıra Roket İnişi'nden başladı. Önizleme: `onizleme/roket-oyunu.html`.
-- Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Canlıdaki `roket-oyunu.html` hâlâ eski `oyun3d/roket3d.js` dosyasını kullanır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi bitti, sırada Eğik Atış var. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
-- "Yayınla" denince: önizlemeyi köke `roket-oyunu.html` olarak taşı (`<base>` ve noindex çıkar, eski canonical + index geri), `sitemap.xml` lastmod güncelle, önizlemeyi ve kullanılmayan `roket3d.js` dosyasını sil. Önizlemede skor ve form gönderilmez (`/onizleme/` denetimi). Firestore skor üst sınırı 2160.
+- Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
 - Çimde beyaz pus: `grass_rough.jpg` parlaklık haritası yüzeyi ıslak gibi yansıtıyor; haritayı kaldırıp `roughness = 1` yapmak çözer (Eğik Atış'ta da denenmeli).
 - Fizo uygulaması ayrı kodda: sitedeki oyun değişikliği uygulamaya kendiliğinden gitmez (Fizo tarafı buradan doğrulanmadı).
 
