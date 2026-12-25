@@ -6,6 +6,9 @@
   const options = new Map(cards.map(card => [card.dataset.pfLicense, card]));
   const roleInputs = box.querySelectorAll('[name="pf-role"]');
   const demoBtn = box.querySelector('[data-pf-demo]');
+  // Sınıf paketi: öğrenci lisansına yazılı kitapçığı eklenir. Kendiliğinden işaretli gelmez.
+  const paket = box.querySelector('[data-pf-paket]');
+  const paketKutu = paket && paket.querySelector('input');
   const baseDemo = demoBtn.getAttribute('href');
   const baseDemoText = demoBtn.innerHTML;
   function selectRole(role, updateAddress) {
@@ -30,6 +33,20 @@
     primary.textContent = kamp
       ? 'Kamp föyünü al (₺199) ↗'
       : (teacher ? 'Öğretmen' : 'Öğrenci') + ' lisansını al ↗';
+    if (paket) {
+      const ogrenci = role === 'ogrenci', ekli = ogrenci && paketKutu.checked;
+      paket.hidden = !ogrenci;
+      delete primary.dataset.bfyEvent;
+      if (ekli) {
+        box.querySelector('[data-pf-name]').textContent = 'Öğrenci lisansı + yazılı kitapçığı';
+        box.querySelector('[data-pf-price]').textContent = paket.dataset.fiyat;
+        box.querySelector('[data-pf-scope]').textContent = 'Dijital kitap ve 1. dönem 1. + 2. yazılı kitapçığı birlikte. Ayrı ayrı ₺898.';
+        primary.href = paket.dataset.pfPaket;
+        primary.dataset.urun = 'paket' + paket.dataset.sinif;
+        primary.dataset.bfyEvent = 'sinif_paketi_ust_' + paket.dataset.sinif;
+        primary.textContent = 'İkisini birlikte al ↗';
+      }
+    }
     roleInputs.forEach(input => { input.checked = input.value === role; });
     if (kamp && card.dataset.pfDemo) {
       demoBtn.href = card.dataset.pfDemo;
@@ -56,5 +73,6 @@
   const choices = box.querySelector('.pf-roles');
   if (choices) choices.hidden = false;
   roleInputs.forEach(input => input.addEventListener('change', () => selectRole(input.value, true)));
+  if (paketKutu) paketKutu.addEventListener('change', () => selectRole('ogrenci', false));
   window.addEventListener('popstate', () => selectRole(new URLSearchParams(location.search).get('kime') || 'ogrenci', false));
 })();
