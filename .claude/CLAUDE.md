@@ -371,3 +371,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Dosyalar: `oyun3d/sahin-fizik.js` (12 görev, günün sürüşü), `sahin-oyun.js`, `sahin-sorular.js`, `sahin3d.js`, `sahin-ses.mjs`, `sahin.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` + `dusus.css` + `mercek.css` üstüne). Görev değişirse `node araclar/oyun/sahin-dene.js`.
 - Skor tablosu yok (Firestore'da koleksiyonu yok); yalnız kişisel rekor, rozet ve paylaşım kartı.
 - **Reels (26 Aralık):** kaynak `araclar/reels/sahin/`: `reel.js` oyunun 3B sahnesini kare kare çeker (`plan.js` kameralar), `ui.js` oyun ekranını, `ov.js` yazıları, `kurgu.py` filmi birleştirir, `dinle.py` konuşmayı yazıya döküp denetler. Google Çeviri sesi KULLANILMAZ (Timur beğenmedi): pro Türkçe sesi Timur animasyon sohbetinden wav olarak getirir, cümleler `vo/pro-1..8.wav` diye bölünür. Görüntü gerçek hızda, hareket bulanıklığıyla çekilir; son kare bekletilmez. `S` ortam değişkeni çalışma klasörüdür. Lastik sesi CC BY 3.0: paylaşım açıklamasında kaynak yazılır (Tom Haigh, qubodup).
+
+## Site tanıtım reels'i (26 Aralık 2026)
+
+- Kaynak `araclar/reels/tanitim/`: `ekran*.js` sitenin telefon ekranlarını, `oyun.js` oyun sahnelerini çeker (`$S/t/e`, `$S/t/g`), `film.html` sahneleri çizer (`D` = sahne süreleri), `film.js 0/4`…`3/4` kareleri yazar, `muzik.py` müziği üretir (`ses.json` varsa seslendirmeyi karıştırır), `olc.py` donan kare arar. Seslendirme Timur'dan wav olarak gelir.
