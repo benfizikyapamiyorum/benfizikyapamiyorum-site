@@ -47,9 +47,11 @@ def oku(p):
     b=subprocess.check_output(['ffmpeg','-v','error','-i',p,'-ar','44100','-ac','1','-f','f32le','-']); return np.frombuffer(b,np.float32).copy()
 def ses():
     R=44100; N=int(SURE*R); vo=np.zeros(N+R*3); fx=np.zeros(N+R*3); mz=np.zeros(N+R*3); D='/home/user/benfizikyapamiyorum-site/'
-    vs=[.1,AT['b']+.05,AT['c']+.05,AT['d']+.05,AT['e']+.05,AT['f']+.05,AT['g']+.1]
-    for i,s in enumerate(vs,1):
-        w=oku(f'vo/{i}.wav'); w=w/np.abs(w).max()*(0 if 'sessiz' in sys.argv else .86); j=int(s*R); vo[j:j+len(w)]+=w; print(i,round(s,2),round(s+len(w)/R,2))
+    # pro ses: 8 parça (5. cümle ikiye bölünür: "tam çizgide" araba durunca)
+    vs=[.1,AT['b']+.25,AT['c']+.3,AT['d']+.6,AT['e']+.35,AT['e']+DUR['e']-.12,AT['f']+.1,AT['g']+.35]
+    ham=[oku(f'vo/pro-{i}.wav') for i in range(1,9)]; tepe=max(np.abs(w).max() for w in ham)
+    for i,(s,w) in enumerate(zip(vs,ham),1):
+        w=w/tepe*(0 if 'sessiz' in sys.argv else .9); j=int(s*R); vo[j:j+len(w)]+=w; print(i,round(s,2),round(s+len(w)/R,2))
     def dongu(w,n,cf=6000):
         w=w/np.abs(w).max(); c=w.copy(); r=np.linspace(0,1,cf); b=c[:-cf].copy(); b[:cf]=b[:cf]*r+c[-cf:]*(1-r); return np.tile(b,n//len(b)+1)[:n]
     E=dongu(oku(D+'bfy-sahin-load-steady.wav'),N); I=dongu(oku(D+'bfy-sahin-idle-steady.wav'),N); L=dongu(oku(D+'bfy-tire-skid.wav'),N)
@@ -74,7 +76,7 @@ def ses():
         if i%2: nota(mz,s,[220,261.6,329.6,392][(i//2)%4],.5,.05,'b')
         s+=b;i+=1
     en=np.convolve(np.abs(vo),np.ones(4410)/4410,'same'); duck=1-.86*np.minimum(1,en/.05)
-    B_=(fx*1.2+mz*.65)*duck; print('konuşma-fon dB',[round(20*np.log10(vo[int((s+.1)*R):int((s+2)*R)].std()/B_[int((s+.1)*R):int((s+2)*R)].std()),1) for s in vs])
+    B_=(fx*1.2+mz*.65)*duck; print('konuşma-fon dB',[round(20*np.log10(vo[int((s+.1)*R):int((s+.9)*R)].std()/B_[int((s+.1)*R):int((s+.9)*R)].std()),1) for s in vs])
     m=(vo*1.0+(fx*1.2+mz*.65)*duck)[:N]; fo=int(.35*R); m[-fo:]*=np.linspace(1,0,fo); m=np.tanh(m*1.15)/np.abs(np.tanh(m*1.15)).max()*.93
     (m*32767).astype('<i2').tofile('ses.raw'); subprocess.run('ffmpeg -v error -y -f s16le -ar 44100 -ac 1 -i ses.raw -af loudnorm=I=-15:TP=-1.5:LRA=9 -ar 48000 -ac 2 ses.wav',shell=True,check=True)
 if __name__=='__main__':
