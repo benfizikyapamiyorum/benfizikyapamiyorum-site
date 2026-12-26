@@ -47,6 +47,6 @@ K='/home/user/benfizikyapamiyorum-site/bfy-tire-skid.wav';w=oku(K);w=w[int(.2*R)
 # ses varsa: ses.json [[dosya, başlangıç], ...]
 if os.path.exists('ses.json'):
     for f,a in json.load(open('ses.json')): w=oku(f);j=int(a*R);vo[j:j+len(w)]+=w/np.abs(w).max()*.9
-e=np.convolve(np.abs(vo),np.ones(4410)/4410,'same');du=(1-.72*np.minimum(1,e/.05))[:,None]
+e=np.convolve(np.abs(vo),np.ones(4410)/4410,'same');du=(1-.86*np.minimum(1,e/.025))[:,None]
 m=((mz+fx)*du*.9+vo[:,None])[:N];f=int(.9*R);m[-f:]*=np.linspace(1,0,f)[:,None]**1.5;m=np.tanh(m*1.1);m=m/np.abs(m).max()*.9
 (m*32767).astype('<i2').tofile('s.raw');subprocess.run('ffmpeg -v error -y -f s16le -ar 44100 -ac 2 -i s.raw -af loudnorm=I=-15:TP=-1.5:LRA=9 -ar 48000 s.wav',shell=True,check=True);print('ses',SURE)
