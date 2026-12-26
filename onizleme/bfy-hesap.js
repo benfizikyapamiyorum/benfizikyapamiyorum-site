@@ -35,6 +35,9 @@
       });
     });
   }
+  /* Yalnız lisansın kendisi gönderilir. Hoca Kiti linkindeki cihaz anahtarı (a=...) bu cihazdan çıkmaz. */
+  function lisansAyikla(t) { var m = String(t || '').match(/[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{80,}/); if (!m) throw new Error('Bu bir lisans linki ya da kodu değil. E-postandaki linkin tamamını yapıştır.'); return m[0]; }
+  function kitOku() { var o = oku('bfy_hoca_kiti'); return o && typeof o === 'object' ? o : {}; }
   function cihazOku() { var o = oku('bfy_lisanslar'); return o && typeof o === 'object' ? o : {}; }
 
   window.BFY_HESAP = {
@@ -63,18 +66,20 @@
       var hazir = (girdi.indexOf('.') < 0 && kisa.length === 8)
         ? fetch(C.kodApi + '?k=' + kisa, { cache: 'no-store' }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.link) throw new Error(d.hata || 'Bu kod bulunamadı.'); return d.link; }); }, function () { throw new Error('Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.'); })
         : Promise.resolve(girdi);
-      return hazir.then(function (lisans) { return islev({ islem: 'bagla', lisans: lisans }); });
+      return hazir.then(function (lisans) { return islev({ islem: 'bagla', lisans: lisansAyikla(lisans) }); });
     },
     /* Hesaptaki lisansları getirir ve bu cihaza yazar; kitaplar kendiliğinden açılır. Cihazdaki başka lisans silinmez. */
     cihazaGetir: function () {
       return islev({ islem: 'liste' }).then(function (d) {
         var o = cihazOku(), yeni = 0;
-        (d.lisanslar || []).forEach(function (l) { if (o[l.sinif] !== l.jeton) { if (!o[l.sinif]) yeni++; o[l.sinif] = l.jeton; } });
+        (d.lisanslar || []).forEach(function (l) { if (l.sinif > 30) return; /* kitler kendi kaydında */ if (o[l.sinif] !== l.jeton) { if (!o[l.sinif]) yeni++; o[l.sinif] = l.jeton; } });
         yaz('bfy_lisanslar', o);
         return { lisanslar: d.lisanslar || [], yeni: yeni };
       });
     },
     /* Bu cihazda kayıtlı, henüz hesaba bağlanmamış olabilecek lisanslar. */
-    cihazdakiler: function () { var o = cihazOku(); return Object.keys(o).filter(function (s) { return typeof o[s] === 'string' && o[s].indexOf('.') > 0; }).map(function (s) { return { sinif: +s, jeton: o[s] }; }); }
+    cihazdakiler: function () { var o = cihazOku(); return Object.keys(o).filter(function (s) { return typeof o[s] === 'string' && o[s].indexOf('.') > 0; }).map(function (s) { return { sinif: +s, jeton: o[s] }; }).concat(this.cihazKitleri()); },
+    /* Bu cihazda açılmış Hoca Kitleri (31-34 = 9-12. sınıf). */
+    cihazKitleri: function () { var k = kitOku(); return Object.keys(k).filter(function (s) { return k[s] && typeof k[s].j === 'string'; }).map(function (s) { return { sinif: +s + 22, jeton: k[s].j }; }); }
   };
 })();
