@@ -42,7 +42,7 @@ const kirmiziM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, .05, 
 { const s = mat('#f1ca75', .5), k = mat('#e26a2c', .55); for (const z of [1.75, -5.7]) { const c = mesh(new THREE.ConeGeometry(.19, .62, 28), k, 0, .33, z), h = mesh(new THREE.CylinderGeometry(.085, .125, .16, 28), beyazM, 0, .36, z); frenG.add(c, h, mesh(new THREE.BoxGeometry(.46, .04, .46), k, 0, .02, z)); } const f = mesh(new THREE.PlaneGeometry(.22, 4).rotateX(-Math.PI / 2), s, 0, .014, 0); f.castShadow = false; frenG.add(f); }
 
 /* yere bırakılan izler: önceden var olan (iz dedektifi) ve Şahin'inkiler */
-const NI = 620, izG = new THREE.PlaneGeometry(.5, .17).rotateX(-Math.PI / 2), izMat = (o, r) => new THREE.MeshBasicMaterial({ color: r, transparent: true, opacity: o, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), izEski = new THREE.InstancedMesh(izG, izMat(.62, '#101113'), 260), izYeni = new THREE.InstancedMesh(izG, izMat(.55, '#0c0d0e'), NI); for (const o of [izEski, izYeni]) { o.count = 0; o.frustumCulled = false; o.renderOrder = 2; D_.add(o); }
+const NI = 620, izG = new THREE.PlaneGeometry(.462, .17).rotateX(-Math.PI / 2), izMat = (o, r) => new THREE.MeshBasicMaterial({ color: r, transparent: true, opacity: o, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), izEski = new THREE.InstancedMesh(izG, izMat(.62, '#101113'), 260), izYeni = new THREE.InstancedMesh(izG, izMat(.55, '#0c0d0e'), NI); for (const o of [izEski, izYeni]) { o.count = 0; o.frustumCulled = false; o.renderOrder = 2; D_.add(o); }
 const izKoy = (o, i, p, y) => { O3.position.set(p.x, y, p.z); O3.rotation.set(0, -p.yon, 0); O3.scale.set(1, 1, 1); O3.updateMatrix(); o.setMatrixAt(i, O3.matrix); O3.rotation.set(0, 0, 0); };
 let izN = 0, izSon = null;
 
@@ -61,7 +61,7 @@ function kurSahne(S) {
   dama.visible = duz && !(S.ceki && S.ceki.ip); dama.position.x = S.D + .6; cizgi.visible = isk || S.tur === 'durak'; cizgi.position.x = S.D + .3; isikG.visible = isk; isikG.position.set(S.D + .9, 0, -6.75); durakG.visible = S.tur === 'durak'; durakG.position.set(S.D - 2.2, 0, -7.1); virG.visible = vir; virG.position.set((S.D || 0) - 22, 0, 3); frenG.visible = S.ayar.some(a => a.k === 'd');
   LV.forEach(o => { const x = S.D - o.userData.n; o.visible = S.tur !== 'sabit' && S.tur !== 'iz' && !S.gor && !(S.ceki && S.ceki.ip) && x > -20; if (o.visible) o.position.set(x, 0, vir ? -8.3 : -8.1); });
   let i = 0; if (vir) for (let x = S.D - 60; x < S.D + yay + 40 && i < 58; x += 6) for (const z of [YOL_O - 5.2, YOL_O + 5.2]) { const p = nokta(S, x, z); O3.position.set(p.x, .47, p.z); O3.updateMatrix(); kenar.setMatrixAt(i, O3.matrix); O3.position.y = .78; O3.updateMatrix(); kenK.setMatrixAt(i++, O3.matrix); } kenar.count = kenK.count = i; kenar.instanceMatrix.needsUpdate = kenK.instanceMatrix.needsUpdate = true;
-  i = 0; if (S.tur === 'iz') for (let x = S.D - S.iz; x < S.D; x += .48) for (const z of [-.68, .68]) if (i < 260) izKoy(izEski, i++, { x: x + .2, z, yon: 0 }, .018); izEski.count = i; izEski.instanceMatrix.needsUpdate = true; izN = 0; izYeni.count = 0; izSon = null; ceki.c.visible = halat.visible = !!S.ceki; kam = null;
+  i = 0; if (S.tur === 'iz') for (let x = S.D - S.iz; x < S.D; x += .46) for (const z of [-.68, .68]) if (i < 260) izKoy(izEski, i++, { x: x + .2, z, yon: 0 }, .018); izEski.count = i; izEski.instanceMatrix.needsUpdate = true; izN = 0; izYeni.count = 0; izSon = null; ceki.c.visible = halat.visible = !!S.ceki; kam = null;
 }
 
 /* ---------- kamera: araba, kumandanın üstündeki boşlukta kalır ---------- */
