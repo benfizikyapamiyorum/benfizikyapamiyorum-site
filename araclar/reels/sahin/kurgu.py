@@ -70,9 +70,9 @@ def ses():
         nota(mz,s+b/2,bas[(i//4)%4]*2,.32,.13,'b'); h=np.random.default_rng(i).standard_normal(1500)*np.exp(-np.arange(1500)/260); h=np.diff(h,prepend=0); j=int((s+b/2)*R); mz[j:j+1500]+=h*.05
         if i%2: nota(mz,s,[220,261.6,329.6,392][(i//2)%4],.5,.05,'b')
         s+=b;i+=1
-    en=np.convolve(np.abs(vo),np.ones(4410)/4410,'same'); duck=1-.7*np.minimum(1,en/.05)
-    j=slice(int(.2*R),int(4.5*R)); print('konuşma-fon dB', 20*np.log10(vo[j].std()/(((fx*1.75+mz*.95)*duck)[j].std())))
-    m=(vo*1.0+(fx*1.75+mz*.95)*duck)[:N]; fo=int(.35*R); m[-fo:]*=np.linspace(1,0,fo); m=np.tanh(m*1.15)/np.abs(np.tanh(m*1.15)).max()*.93
+    en=np.convolve(np.abs(vo),np.ones(4410)/4410,'same'); duck=1-.86*np.minimum(1,en/.05)
+    B_=(fx*1.2+mz*.65)*duck; print('konuşma-fon dB',[round(20*np.log10(vo[int((s+.1)*R):int((s+2)*R)].std()/B_[int((s+.1)*R):int((s+2)*R)].std()),1) for s in vs])
+    m=(vo*1.0+(fx*1.2+mz*.65)*duck)[:N]; fo=int(.35*R); m[-fo:]*=np.linspace(1,0,fo); m=np.tanh(m*1.15)/np.abs(np.tanh(m*1.15)).max()*.93
     (m*32767).astype('<i2').tofile('ses.raw'); subprocess.run('ffmpeg -v error -y -f s16le -ar 44100 -ac 1 -i ses.raw -af loudnorm=I=-15:TP=-1.5:LRA=9 -ar 48000 -ac 2 ses.wav',shell=True,check=True)
 if __name__=='__main__':
     import os,shutil; shutil.rmtree('son',ignore_errors=True); os.makedirs('son'); n=int(SURE*FPS); print('süre',SURE,n)
