@@ -48,5 +48,10 @@ K='/home/user/benfizikyapamiyorum-site/bfy-tire-skid.wav';w=oku(K);w=w[int(.2*R)
 if os.path.exists('ses.json'):
     for f,a in json.load(open('ses.json')): w=oku(f);j=int(a*R);vo[j:j+len(w)]+=w/np.abs(w).max()*.9
 e=np.convolve(np.abs(vo),np.ones(4410)/4410,'same');du=(1-.86*np.minimum(1,e/.025))[:,None]
-m=((mz+fx)*du*.9+vo[:,None])[:N];f=int(.9*R);m[-f:]*=np.linspace(1,0,f)[:,None]**1.5;m=np.tanh(m*1.1);m=m/np.abs(m).max()*.9
-(m*32767).astype('<i2').tofile('s.raw');subprocess.run('ffmpeg -v error -y -f s16le -ar 44100 -ac 2 -i s.raw -af loudnorm=I=-15:TP=-1.5:LRA=9 -ar 48000 s.wav',shell=True,check=True);print('ses',SURE)
+m=((mz+fx)*du*.9+vo[:,None])[:N];f=int(.9*R);m[-f:]*=np.linspace(1,0,f)[:,None]**1.5;m=m/np.abs(m).max()*.9
+(m*32767).astype('<i2').tofile('s.raw')
+# sabit kazanç + tepe sınırlayıcı: loudnorm ve tanh konuşmayı bozuyordu
+G='-f s16le -ar 44100 -ac 2 -i s.raw'
+o=subprocess.run(f'ffmpeg -hide_banner {G} -af ebur128 -f null -',shell=True,capture_output=True,text=True).stderr
+k=-15-float(o.split('Summary')[1].split('I:')[1].split()[0])
+subprocess.run(f'ffmpeg -v error -y {G} -af volume={k}dB,alimiter=limit=0.8:level=0:attack=3:release=60 -ar 48000 s.wav',shell=True,check=True);print('ses',SURE,'kazanç',round(k,1))
