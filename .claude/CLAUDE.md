@@ -374,4 +374,4 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Site tanıtım reels'i (26 Aralık 2026)
 
-- Kaynak `araclar/reels/tanitim/`: `ekran*.js` sitenin telefon ekranlarını, `oyun.js` oyun sahnelerini çeker (`$S/t/e`, `$S/t/g`), `film.html` sahneleri çizer (`D` = sahne süreleri), `film.js 0/4`…`3/4` kareleri yazar, `muzik.py` müziği üretir (`ses.json` varsa seslendirmeyi karıştırır), `olc.py` donan kare arar. Seslendirme Timur'dan wav olarak gelir.
+- Kaynak `araclar/reels/tanitim/`: `ekran*.js` sitenin telefon ekranlarını, `oyun.js` oyun sahnelerini çeker (`$S/t/e`, `$S/t/g`), `film.html` sahneleri çizer (`D` = sahne süreleri), `film.js 0/4`…`3/4` kareleri yazar, `muzik.py` müziği üretir (`ses.json` varsa seslendirmeyi karıştırır), `olc.py` donan kare arar. Seslendirme Timur'dan wav olarak gelir. Kodla üretilen müziği Timur amatör buldu: reels `MUZIK=0 python3 muzik.py` ile müziksiz (konuşma + efekt) verilir, müziği o ekler.
