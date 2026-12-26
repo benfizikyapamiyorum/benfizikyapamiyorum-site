@@ -15,7 +15,7 @@ def tur(u):
     if 'yazili-sorulari' in u or u in ('prova/', 'yazilidan-kac-alirim.html'): return 'Yazılı'
     if re.search(r'laboratuvari|-3d\.html|^sahin-ivme|akilli-tahta|simulasyonlar', u): return 'Simülasyon'
     if u.startswith('testler'): return 'Test'
-    if re.search(r'oyun|grup-yarisi|mercek-nisanci|denizalti|devre-ustasi|grafik-yarisi|^egik-atis\.html|dusus-gorevi|haftanin-fizik-gorevi|sahin-yaris', u): return 'Oyun'
+    if re.search(r'oyun|grup-yarisi|mercek-nisanci|denizalti|devre-ustasi|grafik-yarisi|^egik-atis\.html|dusus-gorevi|haftanin-fizik-gorevi|sahin-yaris|sahin-gorevi', u): return 'Oyun'
     if re.search(r'^ders-|^dersler|^videolar', u): return 'Ders'
     if re.search(r'fizik-paketi|yks2027|yazili-3-gun-kala|kaynak-magazasi|igcse|materyaller|dijital-kitap|^tyt/|fizikce-turkce|^paket/|lisans-al', u): return 'Kitap ve paket'
     if 'yillik-plan' in u: return 'Öğretmen'

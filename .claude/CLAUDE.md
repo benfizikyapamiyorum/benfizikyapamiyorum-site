@@ -296,7 +296,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Oyunların yenilenmesi: Roket İnişi canlıda (25 Aralık 2026)
 
-- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş ve Mercek bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
+- Timur bütün site oyunlarının daha derin, kaliteli ve gerçekçi olmasını istedi; Roket İnişi, Eğik Atış, Devre Ustası, Grafik Yarışı, Denizaltı, Düşüş, Mercek ve Şahin bitti. `roket-oyunu.html` doğrudan kökte düzenlenir; JS değişince sayfadaki `?v=` artırılır.
 - Dosyalar: `oyun3d/roket-fizik.js` (SI birimleriyle fizik + 12 görev), `oyun3d/roket-oyun.js` (akış, göstergeler, ses, "Neden böyle oldu?" paneli), `oyun3d/roket-sorular.js`, `oyun3d/roket3d-v2.js` (3B). Eski `oyun3d/roket3d.js` yalnızca `onizleme/oyunlar/roket-oyunu.html` için duruyor.
 - Görev sayıları değişirse `node araclar/oyun/roket-dene.js` çalıştır: her görev iki otomatik pilotla da inilebilir olmalı.
 - Adres `/onizleme/` içindeyse skor ve form gönderilmez. Firestore skor üst sınırı 2160.
@@ -309,7 +309,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Dosyalar: `oyun3d/nisan-fizik.js` (fizik, 12 görev, çözücü, günün denemesi), `nisan-oyun.js` (akış, grafikler), `nisan-sorular.js`, `nisan3d-v2.js` (3B). Sonraki oyunlar için ortak: `oyun3d/oyun.css` (görünüm) ve `oyun3d/arazi.js` (Ay, Mars, Dünya arazisi). Roket İnişi kendi sayfasındaki stili ve arazi kodunu kullanmayı sürdürür.
 - Görev değişirse `node araclar/oyun/nisan-dene.js` çalıştır (her hedefin çözümü ve 30 günlük görev sınanır).
 - Skor: görevlerin en iyi puanlarının toplamı; günlük deneme `mod: 'gunluk'` ile aynı tabloya (`egikatis_skorlar`), yalnızca ilk deneme. Üst sınır 50000.
-- Sıradaki oyun: Şahin. Yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
+- Yeni oyunu yayına alırken: önizlemeyi köke taşı (`<base>` ve noindex çıkar, canonical + index gelir), `oyunlar.html` kart metni, `sitemap.xml`, `python3 araclar/arama-dizini.py`; skor göndermeyi sahte tabloyla sına.
 
 ## Devre Ustası: yeni hâli canlıda (25 Aralık 2026)
 
@@ -340,7 +340,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Görev değişirse `node araclar/oyun/dusus-dene.js`. 3B kamera ölçeği oyundaki `alan()` işlevinden gelir; `f` küçük ekranda araçları büyütür, metre ölçeği değişmez.
 - Skor tablosu yok: Firestore `dusus_skorlar` için izin vermiyor (403). Yalnız kişisel rekor, rozet ve paylaşım kartı.
 - Dört dijital kitabın içindeki `OYUNLAR` sabitinde bu oyunun tanıtım kartı var; oyunun içeriği değişirse o metin de değişir (kitap yeniden derlenirse kontrol et).
-- Rozet toplamı `oyunlar.html` içinde elle yazılır (`tot`, 7 oyunda 81).
+- Rozet toplamı `oyunlar.html` içinde elle yazılır (`tot`, 8 oyunda 93).
 
 ## Mercek Keskin Nişancı: yeni hâli canlıda (25 Aralık 2026)
 
@@ -365,8 +365,8 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 2. Fizo bağlantısının site tarafını önizlemede hazırla (Bölüm 6). Fizo hazır olmadan yayına alma.
 3. Yorum akışını gerçek bir müşteri lisansıyla ve Hoca Kiti'nin 8 haneli koduyla dene.
 
-## Şahin Kuvvet Görevi: önizlemede (25 Aralık 2026)
+## Şahin Kuvvet Görevi: canlıda (26 Aralık 2026)
 
-- Yeni, üçüncü Şahin oyunu: `onizleme/oyunlar/sahin-gorevi.html`. `sahin-yaris.html` (serbest yarış) ve `sahin-ivme-yarisi.html` (deney) olduğu gibi kalır. Timur "yayınla" deyince köke taşınır (`<base>` ve noindex çıkar; `oyunlar.html` kartı, rozet toplamı 81 → 93, `sitemap.xml`, arama dizini).
+- Üçüncü Şahin oyunu: `sahin-gorevi.html`, doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. `sahin-yaris.html` (serbest yarış) ve `sahin-ivme-yarisi.html` (deney) ayrı sayfalar olarak kalır.
 - Dosyalar: `oyun3d/sahin-fizik.js` (12 görev, günün sürüşü), `sahin-oyun.js`, `sahin-sorular.js`, `sahin3d.js`, `sahin-ses.mjs`, `sahin.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` + `dusus.css` + `mercek.css` üstüne). Görev değişirse `node araclar/oyun/sahin-dene.js`.
 - Skor tablosu yok (Firestore'da koleksiyonu yok); yalnız kişisel rekor, rozet ve paylaşım kartı.
