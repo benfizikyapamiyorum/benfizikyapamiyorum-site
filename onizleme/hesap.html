@@ -50,7 +50,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
     <!-- Giriş -->
     <section id="giris" hidden>
       <h1>Hesabına gir.</h1>
-      <p class="soluk">Kitapların hesabına bağlanır; yeni telefonda ya da bilgisayarda kod aramadan açılır. Uygulamadaki hesabınla aynıdır. Giriş yapmadan da kodunla kitabını açabilirsin.</p>
+      <p class="soluk">Kitapların ve Hoca Kitlerin hesabına bağlanır; uygulamada kod aramadan açılır. Uygulamadaki hesabınla aynıdır. Giriş yapmadan da kodunla açabilirsin.</p>
       <div class="kart">
         <form id="f-eposta" novalidate>
           <label for="eposta">E-posta adresin</label>
@@ -71,31 +71,31 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 
     <!-- Hesap -->
     <section id="hesap" hidden>
-      <h1>Kitaplarım</h1>
+      <h1>Kitaplarım ve kitlerim</h1>
       <div class="satir"><p class="soluk" id="kim" style="margin:0"></p><button type="button" class="baglanti soluk" id="cikis">Çıkış yap</button></div>
 
       <div class="kart">
-        <h2>Hesabındaki kitaplar</h2>
+        <h2>Hesabındakiler</h2>
         <ul class="liste" id="kitaplar"></ul>
-        <p class="soluk" id="bos" hidden>Hesabına bağlı kitap yok. Aşağıdan kodunu yazarak bağlayabilirsin.</p>
+        <p class="soluk" id="bos" hidden>Hesabına bağlı kitap ya da kit yok. Aşağıdan kodunu yazarak bağlayabilirsin.</p>
         <p class="durum" id="d-liste" role="status" aria-live="polite"></p>
       </div>
 
       <div class="kart" id="cihaz-kart" hidden>
-        <h2>Bu cihazda açık olan kitaplar</h2>
+        <h2>Bu cihazda açık olanlar</h2>
         <p class="soluk">Bunlar yalnız bu cihazda kayıtlı. Hesabına bağlarsan başka cihazlarında da açılır.</p>
         <ul class="liste" id="cihaz"></ul>
       </div>
 
       <div class="kart">
-        <h2>Kodunla kitap bağla</h2>
+        <h2>Kitap ya da Hoca Kiti bağla</h2>
         <form id="f-bagla" novalidate>
-          <label for="lisans">8 haneli kodun ya da kitap linkin</label>
+          <label for="lisans">8 haneli kodun ya da lisans linkin</label>
           <input id="lisans" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
           <button class="dugme" type="submit">Hesabıma bağla</button>
         </form>
         <p class="durum" id="d-bagla" role="status" aria-live="polite"></p>
-        <p class="soluk" style="margin:12px 0 0">Bir kitap tek hesaba bağlanır; o hesapla istediğin kadar cihazda kullanırsın.</p>
+        <p class="soluk" style="margin:12px 0 0">Her lisans tek hesaba bağlanır; o hesapla istediğin kadar cihazda kullanırsın.</p>
       </div>
     </section>
   </main>
@@ -106,12 +106,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]sahte=1/.test(location.search))
   window.BFY_HESAP_AYAR = { url: location.origin + '/sahte', anahtar: 'sahte', kodApi: location.origin + '/sahte/api/kod' };
 </script>
-<script src="bfy-hesap.js?v=1"></script>
+<script src="bfy-hesap.js?v=2"></script>
 <script>
 (function () {
   'use strict';
   var H = window.BFY_HESAP, $ = function (id) { return document.getElementById(id); };
-  var AD = { 9: 'Yapabilirim 9', 10: 'Yapabilirim 10', 11: 'Yapabilirim 11', 12: 'Yapabilirim 12', 20: 'Yapabilirim TYT Maarif', 21: 'Yapabilirim AYT Maarif', 22: 'Yapabilirim YKS 2027 TYT', 23: 'Yapabilirim YKS 2027 AYT', 24: 'Deneme Paketi', 25: 'Deneme Paketi', 26: 'Deneme Paketi' };
+  var AD = { 9: 'Yapabilirim 9', 10: 'Yapabilirim 10', 11: 'Yapabilirim 11', 12: 'Yapabilirim 12', 20: 'Yapabilirim TYT Maarif', 21: 'Yapabilirim AYT Maarif', 22: 'Yapabilirim YKS 2027 TYT', 23: 'Yapabilirim YKS 2027 AYT', 24: 'Deneme Paketi', 25: 'Deneme Paketi', 26: 'Deneme Paketi', 31: '9. Sınıf Hoca Kiti', 32: '10. Sınıf Hoca Kiti', 33: '11. Sınıf Hoca Kiti', 34: '12. Sınıf Hoca Kiti' };
   var YOL = { 9: '/calis/?sinif=9', 10: '/calis/?sinif=10', 11: '/calis/?sinif=11', 12: '/calis/?sinif=12', 20: '/tyt/', 21: '/ayt/', 22: '/yks2027-tyt/', 23: '/yks2027-ayt/' };
   var eposta = '', hesaptaki = [];
 
@@ -119,8 +119,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]sahte=1/.test(l
   function mesgul(form, evet) { var b = form.querySelector('button[type=submit]'); b.disabled = evet; }
   function oge(l, dugme) {
     var li = document.createElement('li'), sol = document.createElement('span'), ad = document.createElement('strong');
-    ad.textContent = AD[l.sinif] || 'Kitap'; sol.appendChild(ad);
-    if (l.seviye === 2) { var et = document.createElement('span'); et.className = 'etiket'; et.textContent = 'Öğretmen lisansı'; sol.appendChild(et); }
+    ad.textContent = AD[l.sinif] || 'Lisans'; sol.appendChild(ad);
+    if (l.sinif > 30) { if (!dugme) { var kt = document.createElement('span'); kt.className = 'etiket'; kt.textContent = 'Bu hesapla uygulamada açılır. Bu cihazda açmak için kit linkine bir kez dokun.'; sol.appendChild(kt); } }
+    else if (l.seviye === 2) { var et = document.createElement('span'); et.className = 'etiket'; et.textContent = 'Öğretmen lisansı'; sol.appendChild(et); }
     li.appendChild(sol); if (dugme) li.appendChild(dugme); return li;
   }
 
@@ -145,13 +146,14 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]sahte=1/.test(l
   }
 
   function yenile() {
-    durum('d-liste', 'Kitapların getiriliyor…');
+    durum('d-liste', 'Lisansların getiriliyor…');
     return H.cihazaGetir().then(function (r) {
       hesaptaki = r.lisanslar;
       var ul = $('kitaplar'); ul.textContent = '';
       hesaptaki.forEach(function (l) {
         var a = null;
         if (YOL[l.sinif]) { a = document.createElement('a'); a.className = 'dugme kucuk'; a.href = YOL[l.sinif]; a.textContent = 'Kitabı aç'; }
+        else if (l.sinif > 30 && H.cihazKitleri().some(function (k) { return k.sinif === l.sinif; })) { a = document.createElement('a'); a.className = 'dugme kucuk'; a.href = '/hoca-kiti/'; a.textContent = 'Kiti aç'; }
         ul.appendChild(oge(l, a));
       });
       $('bos').hidden = !!hesaptaki.length;
@@ -166,7 +168,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]sahte=1/.test(l
   function bagla(girdi, hedef) {
     durum(hedef, 'Bağlanıyor…');
     return H.bagla(girdi).then(function (r) {
-      var ad = AD[r.sinif] || 'Kitabın';
+      var ad = AD[r.sinif] || 'Lisansın';
       return yenile().then(function () { durum(hedef, r.sonuc === 'zaten' ? ad + ' zaten hesabında.' : ad + ' hesabına bağlandı.', 'iyi'); });
     }, function (h) { durum(hedef, h.message, 'hata'); });
   }
