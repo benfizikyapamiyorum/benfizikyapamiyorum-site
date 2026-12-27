@@ -27,6 +27,8 @@
     rcYuk.then(() => { if (rcId === null) { kutu.hidden = false; rcId = window.grecaptcha.render(kutu, { sitekey: RECAPTCHA_SITE_KEY }); } }).catch(() => { rcYuk = null; });
   };
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Puan yazmayan yorum yıldızsız çıkar ve ortalamaya katılmaz.
+  const ortalama = l => { const p = l.map(r => Number(r.puan)).filter(Boolean); return p.length ? (p.reduce((a, b) => a + b, 0) / p.length).toFixed(1) : null; };
   const stars = n => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 5))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(n) || 5)));
 
   // Doğrulanmış kullanıcı mührü: tırtıklı mühür + beyaz tik (yazı karakteri değil, çizim; her cihazda aynı görünür).
@@ -373,7 +375,7 @@
     function draw() {
       const filtered = activeRole === 'all' ? list : list.filter(r => r.rol === activeRole);
       const shown = filtered.slice(0, limit);
-      const avg = list.length ? (list.reduce((a, b) => a + (Number(b.puan) || 5), 0) / list.length).toFixed(1) : null;
+      const avg = list.length ? ortalama(list) : null;
 
       if (!list.length) {
         el.innerHTML = `
@@ -401,7 +403,7 @@
               <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden gelen, onaylanarak yayımlanan yorumlar.${list.some(r => r.dogrulanmis) ? ' “Doğrulanmış kullanıcı” rozeti, yorumu yazanın ürünü kullandığının doğrulandığını gösterir.' : ''}</p>
             </div>
             <div class="bfy-rev-actions">
-              <span class="bfy-rev-avg"><b>★ ${avg}</b> / 5 · ${list.length} yorum</span>
+              <span class="bfy-rev-avg">${avg ? `<b>★ ${avg}</b> / 5 · ` : ''}${list.length} yorum</span>
               <button type="button" class="bfy-rev-write-btn" data-open-rev>✍️ Yorum bırak</button>
             </div>
           </div>
@@ -414,7 +416,7 @@
             ${shown.map(r => `
               <article class="bfy-rev-card">
                 <div class="bfy-rev-top">
-                  <span class="bfy-rev-stars" aria-label="${Number(r.puan) || 5} üzerinden 5 yıldız">${stars(r.puan)}</span>
+                  ${Number(r.puan) ? `<span class="bfy-rev-stars" aria-label="5 üzerinden ${Number(r.puan)} yıldız">${stars(r.puan)}</span>` : '<span></span>'}
                   <span class="bfy-rev-role is-${esc(r.rol)}">${esc(ROL_AD[r.rol] || 'Kullanıcı')}</span>
                 </div>
                 <p class="bfy-rev-text">“${esc(r.metin)}”</p>
@@ -446,13 +448,13 @@
     const sayfa = el.dataset.sayfa || 'ana';
     const list = allReviews.filter(r => !r.sayfa || r.sayfa.includes(sayfa));
     if (!list.length) { el.hidden = true; el.innerHTML = ''; return; }
-    const avg = (list.reduce((a, b) => a + (Number(b.puan) || 5), 0) / list.length).toFixed(1);
+    const avg = ortalama(list);
     const r = list[0];
     const hedef = slots.find(x => (x.dataset.sayfa || 'ana') === sayfa) || slots[0];
     if (!hedef.id) hedef.id = 'yorumlar';
     el.innerHTML = `
       <a class="bfy-rev-ozet" href="#${esc(hedef.id)}">
-        <span class="bfy-rev-ozet-ust"><span class="bfy-rev-stars" aria-hidden="true">${stars(Math.round(avg))}</span><b>${avg}</b><span>${list.length} yorum</span><span class="bfy-rev-ozet-oku">Yorumları oku ↓</span></span>
+        <span class="bfy-rev-ozet-ust">${avg ? `<span class="bfy-rev-stars" aria-hidden="true">${stars(Math.round(avg))}</span><b>${avg}</b>` : ''}<span>${list.length} yorum</span><span class="bfy-rev-ozet-oku">Yorumları oku ↓</span></span>
         <span class="bfy-rev-ozet-soz">“${esc(kisalt(r.metin, 120))}”</span>
         <span class="bfy-rev-ozet-kim">${esc(maskAd(r.ad))} · ${esc(ROL_AD[r.rol] || 'Kullanıcı')}${r.dogrulanmis ? ` <span class="bfy-rev-ozet-dogru">${MUHUR}Doğrulanmış kullanıcı</span>` : ''}</span>
       </a>`;
@@ -471,18 +473,18 @@
     if (!hedef.id) hedef.id = 'yorumlar';
     // Cümle yarıda kesildiyse sonuna … konur.
     const alinti = r => { const t = r.one.trim(), son = String(r.metin).charAt(String(r.metin).indexOf(r.one) + r.one.length); return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1) + (/[.!?]$/.test(t) ? '' : /[.!?]/.test(son) ? son : '…'); };
-    const avg = (list.reduce((a, b) => a + (Number(b.puan) || 5), 0) / list.length).toFixed(1).replace('.', ',');
+    const avg = (ortalama(list) || '').replace('.', ',');
     const hepsi = list.every(r => r.dogrulanmis);
     el.setAttribute('aria-label', 'Kullananların yorumları');
     el.innerHTML = `
-      <div class="bfy-serit-ust"><h2>Kullananlar ne diyor?</h2><p><span class="bfy-rev-stars" aria-hidden="true">★</span> <b>${avg}</b> / 5 · ${list.length} yorum${hepsi ? ` <span class="bfy-serit-dogru">${MUHUR}Hepsi doğrulanmış kullanıcı</span>` : ''}</p><a href="${location.pathname}#${esc(hedef.id)}">Yorumların tamamını oku ↓</a></div>
+      <div class="bfy-serit-ust"><h2>Kullananlar ne diyor?</h2><p>${avg ? `<span class="bfy-rev-stars" aria-hidden="true">★</span> <b>${avg}</b> / 5 · ` : ''}${list.length} yorum${hepsi ? ` <span class="bfy-serit-dogru">${MUHUR}Hepsi doğrulanmış kullanıcı</span>` : ''}</p><a href="${location.pathname}#${esc(hedef.id)}">Yorumların tamamını oku ↓</a></div>
       <ul class="bfy-serit-liste">${secili.map(r => `<li><blockquote>“${esc(alinti(r))}”</blockquote><p><strong>${esc(maskAd(r.ad))}${r.dogrulanmis ? MUHUR : ''}</strong> ${esc(ROL_AD[r.rol] || 'Kullanıcı')} · ${esc(r.etiket || '')}</p></li>`).join('')}</ul>`;
     el.hidden = false;
   }
 
   const jsonUrl = document.currentScript && document.currentScript.src
-    ? new URL('bfy-yorumlar.json?v=20261225s', document.currentScript.src).href
-    : 'bfy-yorumlar.json?v=20261225s';
+    ? new URL('bfy-yorumlar.json?v=20261227y', document.currentScript.src).href
+    : 'bfy-yorumlar.json?v=20261227y';
   const kendiligindenAc = () => {
     const ister = location.hash === '#yorum-yaz' || /[?&]yorum=1\b/.test(location.search) || document.body.hasAttribute('data-yorum-ac');
     const btn = ister && document.querySelector('[data-bfy-yorumlar] [data-open-rev]');

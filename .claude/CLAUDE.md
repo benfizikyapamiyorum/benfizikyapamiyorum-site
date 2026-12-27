@@ -167,7 +167,7 @@ Reel konuşma metni ve Instagram açıklaması yazılıp kullanıldı; tam metin
   - Üst menü ve alt bilgi `yks-2028-takip.html` dosyasından alınır. Şekiller `img/koc/*.webp`.
 
 **Yorumlar**
-- `bfy-yorumlar.js`, `bfy-yorumlar.css`, `bfy-yorumlar.json` (yayındaki yorumlar, 7 kayıt).
+- `bfy-yorumlar.js`, `bfy-yorumlar.css`, `bfy-yorumlar.json` (yayındaki yorumlar, 8 kayıt; puan yazmayan yorumda `puan` alanı olmaz, yıldızsız çıkar).
 - `araclar/yorum/dogrula.js`: `node araclar/yorum/dogrula.js "<lisans_kodu>"` gelen yorumdaki lisans kodunun geçerliliğini söyler.
 - `calis/yorum-ek.js`: ürün içi "Yorum yaz" kartı. `calis/`, `tyt/`, `yks2027-tyt/`, `yks2027-ayt/` `index.html` dosyalarında `<script defer src="/calis/yorum-ek.js?v=4"></script>` satırı var. **Bu kitaplar başka yerde yeniden derlenirse satır şablona da eklenmeli, yoksa kaybolur.**
 
