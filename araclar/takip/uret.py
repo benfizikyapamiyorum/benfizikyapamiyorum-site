@@ -49,6 +49,7 @@ if onizleme:
     sayfa = re.sub(r'<meta name="robots"[^>]*>\n?', '', sayfa)
     sayfa = sayfa.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex,nofollow">', 1)
     sayfa = re.sub(r'<link rel="canonical"[^>]*>\n?', '', sayfa)
+    sayfa = re.sub(r'<script[^>]*analytics\.js[^>]*></script>\n?', '', sayfa)
     hedef = os.path.join(kok, 'onizleme', 'yks-2028-takip.html')
 else:
     hedef = os.path.join(kok, 'yks-2028-takip.html')
