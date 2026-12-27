@@ -3,7 +3,7 @@
    Kitabı satın almış ve bir süre kullanmış öğrenciye ana ekranda bir kez
    "Kitap işine yaradı mı?" kartı gösterir. Kart sitedeki yorum formunu o ürün
    seçili olarak açar (/yorum/?urun=Yapabilirim 11&s=11). Form, bu cihazdaki lisansı
-   kendisi tanır; yorum "Doğrulanmış alıcı" olarak gider. Buradan hiçbir veri
+   kendisi tanır; yorum "Doğrulanmış kullanıcı" olarak gider. Buradan hiçbir veri
    gönderilmez; yorum formda yazılır ve onaydan sonra yayımlanır.
    Yapabilirim 9-10-11 (/calis/) ile TYT, YKS 2027 TYT ve AYT kitaplarında çalışır.
    Lisanslı öğrencinin ana ekranında ayrıca kalıcı bir "Yorum yaz" satırı durur (soru şartı yok).

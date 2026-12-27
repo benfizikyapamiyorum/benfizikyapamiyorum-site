@@ -376,8 +376,9 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 - Kaynak `araclar/reels/tanitim/`: `ekran*.js` sitenin telefon ekranlarını, `oyun.js` oyun sahnelerini çeker (`$S/t/e`, `$S/t/g`), `film.html` sahneleri çizer (`D` = sahne süreleri), `film.js 0/4`…`3/4` kareleri yazar, `muzik.py` müziği üretir (`ses.json` varsa seslendirmeyi karıştırır), `olc.py` donan kare arar. Seslendirme Timur'dan wav olarak gelir. Kodla üretilen müziği Timur amatör buldu: reels `MUZIK=0 python3 muzik.py` ile müziksiz (konuşma + efekt) verilir, müziği o ekler.
 
-## Doğrulanmış alıcı mührü (27 Aralık 2026)
+## Doğrulanmış kullanıcı mührü (27 Aralık 2026)
 
 - Yorumlardaki "✓" yerine çizim mühür: `bfy-yorumlar.js` içindeki `MUHUR`, stil `.bfy-muhur`. 27 Aralık'ta canlıya alındı.
 - Yorum istekleri: alıcı e-postayı yanıtlayarak da yorum yazabilir (alıcının kendi adresi satın almayı doğrular). Yanıt gelince Timur'un onayıyla `bfy-yorumlar.json` dosyasına eklenir. Hoca Kiti'nin 8 haneli kodu yorum formunda doğrudan geçmez; kit o cihazda bir kez açılmış olmalı. Kime yazıldığı Gmail'de "gönderilenler"de durur, kişi listesi repoya yazılmaz.
+- Rozet yazısı herkeste "Doğrulanmış kullanıcı" (27 Aralık).
 - Timur'un kuralı: sitede yorumun yanına "hediye" yazılmaz. Yorum isteyen e-posta kısa olur, yalnızca ürün hakkında yorum rica eder; hediyeden söz edilmez.
