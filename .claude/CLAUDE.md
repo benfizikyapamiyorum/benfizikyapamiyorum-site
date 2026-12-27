@@ -379,6 +379,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 ## YKS 2028 sayfaları: canlıda (27 Aralık 2026)
 
 - Timur'un onayladığı plan: 1) `2028-yks-fizik.html` yeni düzen (açılış sorusu, "Doğru mu, söylenti mi?" kartları), 2) `2028e-hazir-misin.html` 8 soruluk beceri testi, 3) Soru Koçu 10'dan 30 soruya, 4) Takip sadeleşmesi (üniteler kapalı, yol haritası, haftalık seri). 1 ve 2 canlıda; sırada 3 ve 4.
+- **Soru Koçu 30 soru: önizlemede (27 Aralık), Timur'un "yayınla" sözü bekleniyor.** Yeni 20 soru `araclar/koc/sorular2.js`, şekilleri `araclar/koc/sekil.js` (çizim araçları `araclar/2028/sekil.js`'ten gelir). Sorunun ilk satırındaki alan sırası değişmez (Takip üreticisi okur). Koç adımında doğru seçenek en uzun seçenek olmasın. Yayınlarken: `koc`, `takip` ve `2028` üreticileri kök için çalışır; `araclar/2028/giris.html` ve `test.js` içindeki "10 soru" 30 olur; `sitemap.xml` ve arama dizini yenilenir.
 - Kaynak `araclar/2028/`, `python3 araclar/2028/uret.py [--onizleme]`. `2028-yks-fizik.html` elle düzenlenmez.
 - Sayaçlar: `hazir_basla`, `hazir_bitir`, `hazir_paylas`, `hazir_calis`, `y28_soru`, `y28_kart`, `y28_test`; istatistik sayfasında. Teste ana sayfanın YKS paneli, Takip ve Soru Koçu bağlı.
 - Resmî bilgiler 28 Kasım'da kontrol edildi; MEB sitesine bu ortamdan erişilemiyor.

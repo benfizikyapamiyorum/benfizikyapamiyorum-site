@@ -1,0 +1,431 @@
+/* 2028 Soru Koçu, ikinci bölüm: 20 soru (27 Aralık 2026). Özgündür, resmî sınav sorusu değildir. Biçim sorular.js ile aynıdır.
+   beceri: grafik, tablo, deney, tuzak. ciz: sekil.js içindeki şeklin adı. */
+const SORULAR2 = [
+  {
+    id: 'drone', sinif: 9, unite: 'Kuvvet ve Hareket', kod: 'FİZ.9.2.4', konu: '9.2.3', baslik: 'Kurye drone', beceri: 'tablo',
+    klasik: { s: 'Birbirine dik 6 birim ve 8 birimlik iki vektörün bileşkesi kaç birimdir?', c: '10 birim' },
+    metin: ['Bir kurye drone depodan havalanıyor, sırayla iki teslimat yapıyor ve en kısa yoldan depoya dönüyor. Uçuş hep aynı yükseklikte ve doğrusal parçalar hâlinde. Uçuş günlüğünde her parçanın bileşenleri yazıyor.'],
+    tablo: { bas: ['Uçuş', 'Doğuya (m)', 'Kuzeye (m)'], satir: [['Depo → 1. adres', '300', '400'], ['1. adres → 2. adres', '500', '200'], ['2. adres → depo', '?', '?']] },
+    kok: 'Drone 2. adresten depoya dönerken kaç metre yol alır?',
+    sec: ['100', '300', '700', '1000', '1400'], dogru: 3,
+    adimlar: [
+      [{ t: '2. adres ile depo arasındaki doğrusal uzaklığı.', d: 1, g: 'Evet. En kısa yoldan döndüğü için aldığı yol, iki nokta arasındaki uzaklığa eşittir.' },
+       { t: 'Havalanmadan inişe kadar uçuş boyunca alınan toplam yolu.', g: 'Soru yalnızca dönüş parçasını istiyor. İlk iki parçanın uzunluğu gerekmiyor.' },
+       { t: 'Drone’un bütün uçuştaki yer değiştirmesini.', g: 'Drone depoya döndüğü için o sıfırdır. Sorulan, dönüş parçasının uzunluğu.' }],
+      [{ t: 'Doğu değerlerini ve kuzey değerlerini ayrı ayrı toplarım.', d: 1, g: 'Doğru. Doğuya 300 + 500 = 800 m, kuzeye 400 + 200 = 600 m. 2. adres depoya göre burada.' },
+       { t: 'Her satırdaki iki sayıyı toplarım.', g: 'Doğu ve kuzey birbirine dik. Dik bileşenler düz toplanmaz.' },
+       { t: 'Yalnızca ikinci satıra bakarım, çünkü drone’un dönüşü oradan başlıyor.', g: 'İkinci satır 1. adrese göre yazılmış. Depoya göre konum için ilk satır da gerekir.' }],
+      [{ t: 'Dik iki bileşeni, 800 ile 600’ü, düz toplamak.', d: 1, g: 'Evet. 800 + 600 = 1400, seçeneklerde bekliyor. Drone köşeden dolaşmıyor, hipotenüs boyunca uçuyor.' },
+       { t: 'Drone’un yerden hangi yükseklikte uçtuğunu hesaba katmamak.', g: 'Uçuş hep aynı yükseklikte; yükseklik dönüş uzaklığını değiştirmez.' },
+       { t: 'Dönüşte yönün ters olmasını unutmak.', g: 'Yön ters ama uzunluk aynı. Soru uzunluğu istiyor.' }]
+    ],
+    cozum: ['Depoya göre 2. adres: doğuya 300 + 500 = 800 m, kuzeye 400 + 200 = 600 m.', 'Dönüş yolu, dik kenarları 800 m ve 600 m olan dik üçgenin hipotenüsüdür: √(800² + 600²) = <b>1000 m</b>.'],
+    olculen: 'Tablodaki bileşenleri yönlerine göre toplayıp bileşke vektörün büyüklüğünü bulmak.'
+  },
+  {
+    id: 'katman', sinif: 9, unite: 'Akışkanlar', kod: 'FİZ.9.3.2', konu: '9.3.2', baslik: 'Üst üste iki sıvı', beceri: 'grafik',
+    klasik: { s: 'Yoğunluğu 800 kg/m³ olan sıvının 0,2 m derinliğinde sıvı basıncı kaç Pa’dır? (g = 10 m/s²)', c: '1600 Pa' },
+    metin: ['Ela, X ve Y sıvılarını ayrı kaplara koyup bir sensörle farklı derinliklerdeki sıvı basıncını ölçüyor. Grafik şekildeki gibi çıkıyor.'],
+    ciz: 'katman',
+    ek: ['Ela sonra boş, silindir biçimli bir kaba 10 cm yüksekliğinde X, onun üstüne 10 cm yüksekliğinde Y koyuyor. Sıvılar birbirine karışmıyor.'],
+    kok: 'Kabın tabanındaki sıvı basıncı kaç paskaldır?',
+    sec: ['1000', '1600', '1800', '2000', '3600'], dogru: 2,
+    adimlar: [
+      [{ t: 'İki sıvının tabanda birlikte oluşturduğu sıvı basıncını.', d: 1, g: 'Evet. Tabanın üstünde hem X hem Y var, ikisi de basınca katkı yapar.' },
+       { t: 'Yalnızca tabana değen X sıvısının basıncını.', g: 'Y tabana değmiyor ama ağırlığı X’in üstünde. Onun basıncı da tabana iletilir.' },
+       { t: 'Sıvıların yoğunluklarını.', g: 'Yoğunlukları bulabilirsin ama gerekmiyor. Grafik basıncı doğrudan veriyor.' }],
+      [{ t: 'Her sıvı için grafikte 10 cm’ye karşılık gelen basıncı okurum.', d: 1, g: 'Doğru. X için 1000 Pa, Y için 800 Pa. Her sıvının yüksekliği 10 cm.' },
+       { t: 'Her sıvı için grafikte 20 cm’ye karşılık gelen basıncı okurum.', g: 'Toplam yükseklik 20 cm, ama hiçbir sıvı tek başına 20 cm değil.' },
+       { t: 'Doğruların tam ortasındaki değeri okurum.', g: 'Karışım yok, iki ayrı katman var. Her katmanı kendi doğrusundan okumalısın.' }],
+      [{ t: 'Toplam yüksekliği tek bir sıvının doğrusundan okumak.', d: 1, g: 'Evet. X’ten okursan 2000, Y’den okursan 1600 bulursun. İkisi de seçeneklerde var.' },
+       { t: 'Kabın taban alanını hesaba katmamak.', g: 'Sıvı basıncı taban alanına bağlı değildir. Alan verilmemiş, gerekmiyor da.' },
+       { t: 'Y sıvısının neden X’in üstünde durduğunu hiç sorgulamamak.', g: 'Y’nin yoğunluğu daha küçük, üstte durması doğal.' }]
+    ],
+    cozum: ['Tabandaki sıvı basıncı, katmanların basınçlarının toplamıdır.', 'Grafikten 10 cm için X: 1000 Pa, Y: 800 Pa okunur.', 'Toplam 1000 + 800 = <b>1800 Pa</b>.'],
+    olculen: 'Grafikten doğru değeri seçip yeni bir duruma taşımak.'
+  },
+  {
+    id: 'cips', sinif: 9, unite: 'Akışkanlar', kod: 'FİZ.9.3.4', konu: '9.3.4', baslik: 'Şişen cips paketi', beceri: 'deney',
+    klasik: { s: 'Deniz seviyesinden yükseldikçe açık hava basıncı nasıl değişir?', c: 'Azalır' },
+    metin: ['Can, sahilden aldığı kapalı cips paketini dağ evine götürüyor. Yolda üç yerde durup barometreyle açık hava basıncını ölçüyor ve paketin görünüşünü not ediyor. Paketin sıcaklığı yol boyunca değişmiyor, paket açılmıyor.'],
+    tablo: { bas: ['Yer', 'Yükseklik (m)', 'Açık hava basıncı (kPa)', 'Paketin görünüşü'], satir: [['Sahil', '0', '100', 'hafif gevşek'], ['Yayla', '1000', '90', 'dolgun'], ['Dağ evi', '2000', '80', 'iyice şişkin']] },
+    kok: 'Bu gözlemlere göre aşağıdakilerden hangileri doğrudur?',
+    oncul: ['Ölçülen yerlerde yükseklik arttıkça açık hava basıncı azalmıştır.', 'Paket, dışarıdan içine hava girdiği için şişmiştir.', 'Can sahile dönerse paketin yeniden gevşemesi beklenir.'],
+    sec: ['Yalnız I', 'Yalnız II', 'I ve III', 'II ve III', 'I, II ve III'], dogru: 2,
+    adimlar: [
+      [{ t: 'Her ifadenin verilerle uyuşup uyuşmadığını.', d: 1, g: 'Evet. Biri doğrudan tabloda, biri metinde, biri de aradaki ilişkide saklı.' },
+       { t: 'Dağ evindeki açık hava basıncının kaç kPa olduğunu.', g: 'O değer tabloda yazıyor: 80 kPa. Soru sonuç çıkarmanı istiyor.' },
+       { t: 'Paketin içindeki basıncı hesaplamamı.', g: 'Bunun için yeterli veri yok, gerek de yok.' }],
+      [{ t: 'Basınç ve görünüş sütunlarını birlikte okurum.', d: 1, g: 'Doğru. Dış basınç azaldıkça paket şişiyor. Paket kapalı olduğu için içindeki hava miktarı aynı.' },
+       { t: 'Yalnızca yükseklik sütununa bakarım, belirleyici olan o.', g: 'Paketi şişiren yüksekliğin kendisi değil, onunla azalan dış basınç.' },
+       { t: 'Basınçların ortalamasını alırım.', g: 'Ortalama basınç hiçbir ifadeyi sınamaya yaramaz.' }],
+      [{ t: 'Şişen her şeyin içine hava girdiğini sanmak.', d: 1, g: 'Evet. Paket kapalı, içeri hava girmedi. Dışarıdan bastıran hava azaldığı için içerideki hava paketi dışa doğru itti.' },
+       { t: 'Yol boyunca sıcaklığın değişebileceğini hesaba katmamak.', g: 'Metin sıcaklığın değişmediğini söylüyor. Hesaba katılacak bir şey yok.' },
+       { t: 'Yüksekliği kilometreye çevirmemek.', g: 'Birimin bu soruda etkisi yok.' }]
+    ],
+    cozum: ['<b>I doğru.</b> 0, 1000 ve 2000 m’de basınç 100, 90 ve 80 kPa ölçülmüş.', '<b>II yanlış.</b> Paket kapalı. Dıştaki basınç azaldığı için şişmiştir.', '<b>III doğru.</b> Sahilde dış basınç yeniden 100 kPa olur ve paketi eski hâline doğru sıkıştırır.'],
+    olculen: 'Gözlemin nedenini, metindeki koşulu gözden kaçırmadan açıklamak.'
+  },
+  {
+    id: 'gemi', sinif: 9, unite: 'Akışkanlar', kod: 'FİZ.9.3.5', konu: '9.3.5', baslik: 'Nehirden denize', beceri: 'tuzak',
+    klasik: { s: 'Yoğunluğu suyunkinden küçük bir cisim suda yüzerken etki eden kaldırma kuvveti ile ağırlığı arasında nasıl bir ilişki vardır?', c: 'Eşittir' },
+    metin: ['Yük gemisi, tatlı su akan bir nehirden tuzlu denize çıkıyor. Nehirdeyken su, geminin gövdesine boyanmış K çizgisine kadar geliyor. Yolculuk boyunca geminin yükü ve yakıtı değişmemiş sayılıyor. Deniz suyunun yoğunluğu nehir suyununkinden büyük.'],
+    ciz: 'gemi',
+    kok: 'Gemi denizde yüzerken aşağıdakilerden hangileri doğrudur?',
+    oncul: ['Gemiye etki eden kaldırma kuvveti nehirdekinden büyüktür.', 'K çizgisi su yüzeyinin üstünde kalır.', 'Suyun yeniden K çizgisine gelmesi için gemiye yük eklenmelidir.'],
+    sec: ['Yalnız I', 'Yalnız II', 'I ve II', 'II ve III', 'I, II ve III'], dogru: 3,
+    adimlar: [
+      [{ t: 'Gemi yüzmeye devam ederken nelerin değişip nelerin değişmediğini.', d: 1, g: 'Evet. Ortam değişti ama gemi iki yerde de yüzüyor. Anahtar bu.' },
+       { t: 'Deniz suyunun yoğunluğunun kaç olduğunu.', g: 'Sayı verilmemiş. Daha büyük olduğunu bilmek yetiyor.' },
+       { t: 'Geminin denizde daha hızlı gidip gitmediğini.', g: 'Soruda hareketle ilgili bir ifade yok.' }],
+      [{ t: 'Geminin ağırlığı aynı, deniz suyu daha yoğun.', d: 1, g: 'Doğru. İkisini “yüzen cisimde kaldırma kuvveti ağırlığa eşittir” bilgisiyle birleştireceksin.' },
+       { t: 'Yalnızca yoğunluk bilgisini; kaldırma kuvveti yoğunlukla artar.', g: 'Kaldırma kuvveti batan hacme de bağlı. O da değişiyor.' },
+       { t: 'Şekildeki geminin boyunu.', g: 'Şekil ölçü vermiyor, yalnızca K çizgisinin yerini gösteriyor.' }],
+      [{ t: '“Yoğunluk arttı, öyleyse kaldırma kuvveti de arttı” demek.', d: 1, g: 'Evet. Gemi yüzüyorsa kaldırma kuvveti ağırlığına eşittir ve ağırlık değişmedi. Azalan, batan hacim.' },
+       { t: 'Geminin ağırlığını newton olarak bulmamak.', g: 'Ağırlığın sayısı gerekmiyor, değişmediğini bilmek yeterli.' },
+       { t: 'Suyun sıcaklığını sormamak.', g: 'Soru yoğunluk farkını zaten vermiş.' }]
+    ],
+    cozum: ['<b>I yanlış.</b> Gemi iki yerde de yüzüyor. Kaldırma kuvveti her ikisinde de geminin ağırlığına eşittir.', '<b>II doğru.</b> Yoğunluk arttığı için aynı kaldırma kuvveti daha az batan hacimle sağlanır. Gemi yükselir, K çizgisi su üstünde kalır.', '<b>III doğru.</b> Batan hacmin eski değerine çıkması için gemi ağırlaşmalıdır.'],
+    olculen: 'Bir değişken değişince hangi niceliğin aynı kaldığını görmek.'
+  },
+  {
+    id: 'boru', sinif: 9, unite: 'Akışkanlar', kod: 'FİZ.9.3.7', konu: '9.3.7', baslik: 'İçi görünmeyen boru', beceri: 'tuzak',
+    klasik: { s: 'Yatay bir borunun daralan bölümünde akışkanın sürati ve basıncı nasıl değişir?', c: 'Sürat artar, basınç azalır' },
+    metin: ['Bir su tesisatçısı, yatay duran ve dışı yalıtımla kaplı borunun içini göremiyor. Borunun üç yerine düşey ince cam tüpler takıyor. Borudan sürekli su akarken tüplerdeki su yükseklikleri şekildeki gibi oluyor. Borudaki sürtünme önemsenmiyor.'],
+    ciz: 'boru',
+    kok: 'Borunun K, L ve M noktalarındaki kesit alanları A<sub>K</sub>, A<sub>L</sub> ve A<sub>M</sub> arasındaki ilişki nedir?',
+    sec: ['A<sub>K</sub> > A<sub>M</sub> > A<sub>L</sub>', 'A<sub>K</sub> > A<sub>L</sub> > A<sub>M</sub>', 'A<sub>L</sub> > A<sub>M</sub> > A<sub>K</sub>', 'A<sub>M</sub> > A<sub>L</sub> > A<sub>K</sub>', 'A<sub>K</sub> = A<sub>L</sub> = A<sub>M</sub>'], dogru: 0,
+    adimlar: [
+      [{ t: 'Borunun nerede geniş, nerede dar olduğunu.', d: 1, g: 'Evet. Göremediğin kesiti, görebildiğin su yüksekliklerinden çıkaracaksın.' },
+       { t: 'Suyun hangi yöne aktığını.', g: 'Sıralama için akış yönü gerekmiyor.' },
+       { t: 'Hangi noktadan bir saniyede daha çok su geçtiğini.', g: 'Sürekli akışta üç noktadan da aynı miktarda su geçer.' }],
+      [{ t: 'Tüpteki su ne kadar yüksekse o noktada basınç o kadar büyüktür.', d: 1, g: 'Doğru. Basınçlar K’de en büyük, sonra M, en küçük L.' },
+       { t: 'Tüpteki su ne kadar yüksekse o noktada su o kadar hızlıdır.', g: 'Tam tersi. Yüksek su, büyük basınç demek; büyük basınç ise küçük sürat.' },
+       { t: 'Tüplerin arasındaki uzaklıktan.', g: 'Tüplerin arası kesit hakkında bilgi vermez.' }],
+      [{ t: '“Dar yerde su sıkışır, basınç artar” diye düşünmek.', d: 1, g: 'Evet. Dar yerde su hızlanır ve basınç azalır. Bunu ters kuran, L’yi en geniş sanır.' },
+       { t: 'Tüplerin borudan çok daha ince olduğunu hesaba katmamak.', g: 'Tüpteki suyun yüksekliği tüpün inceliğine değil, borudaki basınca bağlı.' },
+       { t: 'Borunun kaplamasını hesaba katmak.', g: 'Kaplama yalnızca içeriyi görmeni engelliyor.' }]
+    ],
+    cozum: ['Tüplerdeki su yükseklikleri basıncı gösterir: P<sub>K</sub> > P<sub>M</sub> > P<sub>L</sub>.', 'Yatay boruda basıncın büyük olduğu yerde sürat küçüktür: v<sub>K</sub> < v<sub>M</sub> < v<sub>L</sub>.', 'Sürekli akışta suyun yavaş aktığı yer geniştir: <b>A<sub>K</sub> > A<sub>M</sub> > A<sub>L</sub></b>.'],
+    olculen: 'Gözlenen bir nicelikten, iki basamaklı akıl yürütmeyle görünmeyene ulaşmak.'
+  },
+  {
+    id: 'denge', sinif: 9, unite: 'Enerji', kod: 'FİZ.9.4.4', konu: '9.4.4', baslik: 'Aynı sıcaklıkta buluşmak', beceri: 'grafik',
+    klasik: { s: 'Isı sığaları eşit, sıcaklıkları 80 °C ve 20 °C olan iki cisim birbirine dokunduruluyor. Isı kaybı yoksa denge sıcaklığı kaç °C olur?', c: '50 °C' },
+    metin: ['Isıca yalıtılmış bir kapta, X ve Y metal blokları birbirine değecek biçimde konuyor. Blokların sıcaklıkları bir sensörle ölçülüyor ve şekildeki grafik elde ediliyor. Isı alışverişi yalnızca iki blok arasında oluyor.'],
+    ciz: 'denge',
+    kok: 'Buna göre hangisi doğrudur?',
+    sec: ['Y’nin ısı sığası, X’inkinin iki katıdır.', 'X’in verdiği ısı, Y’nin aldığı ısıdan büyüktür.', 'Blokların ısı sığaları eşittir.', 'X’in ısı sığası, Y’ninkinin iki katıdır.', '6. dakikadan sonra Y, X’e ısı vermeye başlar.'], dogru: 0,
+    adimlar: [
+      [{ t: 'Blokların ısı alışverişinden hangi sonucun çıktığını.', d: 1, g: 'Evet. Seçeneklerin çoğu alınan ısı ve ısı sığasıyla ilgili.' },
+       { t: 'Dengenin kaçıncı dakikada kurulduğunu.', g: 'Bunu grafikten hemen görüyorsun: 6. dakika. Soru daha fazlasını istiyor.' },
+       { t: 'Blokların kütlelerini.', g: 'Kütle verilmemiş. Kütle ve öz ısı ayrı ayrı bulunamaz, gerekmiyor da.' }],
+      [{ t: 'Her bloğun sıcaklığının kaç derece değiştiğini bulurum.', d: 1, g: 'Doğru. X 80’den 40’a inmiş, 40 °C azalmış. Y 20’den 40’a çıkmış, 20 °C artmış.' },
+       { t: 'Yalnızca iki çizginin buluştuğu denge sıcaklığını okurum: 40 °C.', g: 'Tek bir sıcaklık yetmez. Kimin ne kadar değiştiğini görmelisin.' },
+       { t: 'Eğrilerin altındaki alanı bulurum.', g: 'Sıcaklık–zaman grafiğinde alanın burada işe yarar bir anlamı yok.' }],
+      [{ t: 'Sıcaklığı çok değişenin çok ısı alıp verdiğini sanmak.', d: 1, g: 'Evet. Yalıtılmış kapta verilen ısı alınan ısıya eşittir. X’in sıcaklığı daha çok değişti, çünkü ısı sığası daha küçük.' },
+       { t: 'Dakikayı saniyeye çevirmemek.', g: 'Süre, ısı sığalarını karşılaştırırken kullanılmıyor.' },
+       { t: 'Kabın aldığı ısıyı unutmak.', g: 'Metin, ısı alışverişinin yalnızca iki blok arasında olduğunu söylüyor.' }]
+    ],
+    cozum: ['Kap yalıtılmış, bu yüzden X’in verdiği ısı Y’nin aldığı ısıya eşittir: C<sub>X</sub> · 40 = C<sub>Y</sub> · 20.', 'Buradan C<sub>Y</sub> = 2 C<sub>X</sub> bulunur: <b>Y’nin ısı sığası X’inkinin iki katıdır</b>.', '6. dakikadan sonra sıcaklıklar eşit kaldığı için bloklar arasında net ısı alışverişi olmaz.'],
+    olculen: 'Grafikten sıcaklık değişimlerini okuyup enerjinin korunumuyla birleştirmek.'
+  },
+  {
+    id: 'duvar', sinif: 9, unite: 'Enerji', kod: 'FİZ.9.4.6', konu: '9.4.6', baslik: 'Duvardan kaçan ısı', beceri: 'tablo',
+    klasik: { s: 'Bir duvarın kalınlığı iki katına çıkarılırsa ısı iletim hızı nasıl değişir?', c: 'Yarıya iner' },
+    metin: ['Bir mimar, duvar malzemelerini aynı sıcaklık farkında deniyor. Her denemede levhanın bir yüzünden öbür yüzüne bir saniyede geçen ısıyı ölçüyor.'],
+    tablo: { bas: ['Deneme', 'Malzeme', 'Kalınlık (cm)', 'Yüzey alanı (m²)', 'Bir saniyede geçen ısı (J)'], satir: [['1', 'ahşap', '2', '1', '120'], ['2', 'ahşap', '4', '1', '60'], ['3', 'ahşap', '2', '2', '240'], ['4', 'köpük', '2', '1', '30']] },
+    kok: 'Aynı sıcaklık farkında, kalınlığı 4 cm ve yüzey alanı 2 m² olan köpük levhadan bir saniyede kaç joule ısı geçer?',
+    sec: ['15', '30', '60', '120', '240'], dogru: 1,
+    adimlar: [
+      [{ t: 'Tabloda olmayan bir levha için geçen ısıyı öngörmemi.', d: 1, g: 'Evet. Tablodan kuralları çıkarıp yeni levhaya uygulayacaksın.' },
+       { t: 'Tablodaki malzemelerden hangisinin en iyi yalıtkan olduğunu.', g: 'Bunu 1. ve 4. denemeden görebilirsin ama sorulan bir sayı.' },
+       { t: 'Levhalar arasındaki sıcaklık farkını.', g: 'Fark bütün denemelerde aynı; değeri gerekmiyor.' }],
+      [{ t: '1–2’den kalınlığın, 1–3’ten alanın etkisini bulurum.', d: 1, g: 'Doğru. Her karşılaştırmada yalnızca bir şey değişiyor: kalınlık iki katına çıkınca ısı yarıya iniyor, alan iki katına çıkınca ısı iki katına çıkıyor.' },
+       { t: '2. ve 3. denemeyi karşılaştırırım; ikisinde de sayılar farklı.', g: 'Bu ikisinde hem kalınlık hem alan değişmiş. Etkileri ayıramazsın.' },
+       { t: '4. denemedeki 30 J’yi yeterli bulurum, köpük köpüktür.', g: 'Yeni levhanın kalınlığı ve alanı farklı. İkisinin etkisini de hesaplamalısın.' }],
+      [{ t: 'İki değişiklikten yalnızca birini hesaba katmak.', d: 1, g: 'Evet. Yalnız kalınlığı alan 15, yalnız alanı alan 60 bulur. İkisi birlikte birbirini götürüyor.' },
+       { t: 'Santimetreyi metreye çevirmemek.', g: 'Oranla çalışıyorsun, birim çevirmek gerekmiyor.' },
+       { t: 'Köpük sorulduğu hâlde ahşap denemelerinin değerlerini kullanmak.', g: 'Ahşap denemeleri işe yarıyor: kalınlık ve alanın etkisini onlardan öğreniyorsun.' }]
+    ],
+    cozum: ['1 ve 2: kalınlık iki katına çıkınca geçen ısı yarıya iniyor (120 → 60).', '1 ve 3: alan iki katına çıkınca geçen ısı iki katına çıkıyor (120 → 240).', '4. denemeden başla: köpük, 2 cm, 1 m² → 30 J. Kalınlık iki katı: 15 J. Alan iki katı: <b>30 J</b>.'],
+    olculen: 'Kontrollü denemelerden orantıları çıkarıp yeni duruma uygulamak.'
+  },
+  {
+    id: 'ivme', sinif: 10, unite: 'Kuvvet ve Hareket', kod: 'FİZ.10.1.2', konu: '10.1.2', baslik: 'En büyük ivme kimde?', beceri: 'tablo',
+    klasik: { s: 'Durgun hâlden harekete geçen araç 4 s’de 20 m/s hıza ulaşıyor. İvmesi kaç m/s²’dir?', c: '5 m/s²' },
+    metin: ['Bir test pistinde beş aracın düz yoldaki hızı ölçülüyor. Her araç, ölçüm süresince sabit ivmeyle hareket ediyor.'],
+    tablo: { bas: ['Araç', 'İlk hız (m/s)', 'Son hız (m/s)', 'Süre (s)'], satir: [['Elektrikli otomobil', '0', '20', '4'], ['Motosiklet', '10', '30', '5'], ['Otobüs', '0', '15', '5'], ['Kamyon', '20', '8', '2'], ['Tren', '40', '50', '10']] },
+    kok: 'İvmesinin büyüklüğü en fazla olan araç hangisidir?',
+    sec: ['Elektrikli otomobil', 'Motosiklet', 'Otobüs', 'Kamyon', 'Tren'], dogru: 3,
+    adimlar: [
+      [{ t: 'Hızı bir saniyede en çok değişen aracı.', d: 1, g: 'Evet. İvme hızın kendisi değil, hızın ne kadar çabuk değiştiğidir.' },
+       { t: 'En hızlı giden aracı.', g: 'En hızlısı tren ama hızı 10 saniyede yalnızca 10 m/s değişmiş.' },
+       { t: 'Ölçüm süresince hızı en çok artan aracı.', g: 'Soru ivmenin büyüklüğünü istiyor. Hızı azalan aracın da ivmesi vardır.' }],
+      [{ t: 'Son hızdan ilk hızı çıkarır, süreye bölerim.', d: 1, g: 'Doğru. Üç sütunun üçü de gerekli.' },
+       { t: 'Son hız sütununu süreye böler, en büyüğünü seçerim.', g: 'İlk hızı sıfır olmayan araçlarda bu yanlış sonuç verir.' },
+       { t: 'Süresi en kısa olanı seçerim.', g: 'Kısa süre tek başına yetmez; hızın ne kadar değiştiğine de bakmalısın.' }],
+      [{ t: 'Yavaşlayan aracı ivmesi yok ya da küçük sayıp elemek.', d: 1, g: 'Evet. Kamyon 2 saniyede 12 m/s yavaşlıyor. Eksi işaret yalnızca yönü gösterir, büyüklük 6 m/s².' },
+       { t: 'Hızları km/sa’e çevirmemek.', g: 'Hepsi m/s, süreler saniye. Çevirmeye gerek yok.' },
+       { t: 'Araçların kütlelerini hesaba katmamak.', g: 'İvmeyi hız ve süreden buluyorsun; kütle gerekmiyor.' }]
+    ],
+    cozum: ['Elektrikli otomobil 20 / 4 = 5, motosiklet 20 / 5 = 4, otobüs 15 / 5 = 3, tren 10 / 10 = 1 m/s².', 'Kamyon (8 − 20) / 2 = −6 m/s². Büyüklüğü 6 m/s², yani en fazla olan <b>kamyon</b>.'],
+    olculen: 'Tablodaki üç sütunu birlikte kullanıp ivmeyi hızdan ayırt etmek.'
+  },
+  {
+    id: 'kizak', sinif: 10, unite: 'Enerji', kod: 'FİZ.10.2.1', konu: '10.2.1', baslik: 'Buzda kayan kızak', beceri: 'grafik',
+    klasik: { s: 'Bir cisme 30 N’luk sabit kuvvet, kuvvet yönünde 4 m yer değiştirme yaptırıyor. Yapılan iş kaç J’dür?', c: '120 J' },
+    metin: ['Durgun bir kızak, buz üzerinde düz bir çizgide harekete geçiyor. Kızağa hareket doğrultusunda etki eden net kuvvetin yer değiştirmeye göre grafiği şekildeki gibidir. Hareket yönü pozitif seçilmiştir.'],
+    ciz: 'kizak',
+    kok: 'Kızağın 6 metre sonundaki kinetik enerjisi kaç joule’dür?',
+    sec: ['20', '100', '120', '140', '600'], dogru: 1,
+    adimlar: [
+      [{ t: 'Net kuvvetin 6 metre boyunca yaptığı toplam işi.', d: 1, g: 'Evet. Kızak durgun başladı; net iş, kazandığı kinetik enerjiye eşittir.' },
+       { t: 'Kızağın önce kütlesini, sonra 6 metre sonundaki hızını.', g: 'İkisi de verilmemiş. Net iş kinetik enerjiyi doğrudan veriyor.' },
+       { t: 'Kuvvetin en büyük değerini.', g: 'Grafikte yazıyor: 30 N. Soru enerji istiyor.' }],
+      [{ t: 'Grafik ile yatay eksen arasındaki alanlardan.', d: 1, g: 'Doğru. İlk parça 30 × 4 = 120, ikinci parça 10 × 2 = 20 birim.' },
+       { t: 'Grafiğin eğiminden.', g: 'Yatay parçaların eğimi sıfır. Kuvvet–yer değiştirme grafiğinde işi alan verir.' },
+       { t: 'Son kuvvet değerini toplam yol olan 6 metre ile çarparak.', g: 'Kuvvet yol boyunca aynı değil. Her parçayı ayrı hesaplamalısın.' }],
+      [{ t: 'Eksenin altındaki alanı da toplamak.', d: 1, g: 'Evet. 4 metreden sonra net kuvvet harekete ters yönde. O bölümde iş negatif: 120 − 20 = 100 J. Toplayan 140 bulur.' },
+       { t: 'Kızağın ağırlığının yaptığı işi hesaba katmamak.', g: 'Ağırlık harekete dik, iş yapmaz.' },
+       { t: 'Metreyi santimetreye çevirmemek.', g: 'Newton ile metrenin çarpımı zaten joule verir.' }]
+    ],
+    cozum: ['0–4 m arasında iş: 30 × 4 = 120 J.', '4–6 m arasında net kuvvet harekete ters: −10 × 2 = −20 J.', 'Net iş 120 − 20 = 100 J. Kızak durgun başladığı için kinetik enerjisi <b>100 J</b> olur.'],
+    olculen: 'Kuvvet–yer değiştirme grafiğinde alanı ve işaretini yorumlamak.'
+  },
+  {
+    id: 'pist', sinif: 10, unite: 'Enerji', kod: 'FİZ.10.2.4', konu: '10.2.4', baslik: 'Kaykay pistinde sürtünme', beceri: 'tablo',
+    klasik: { s: 'Sürtünmesiz bir rampada 5 m yükseklikten bırakılan cismin en alttaki sürati kaç m/s’dir? (g = 10 m/s²)', c: '10 m/s' },
+    metin: ['Bir kaykaycı pistin K noktasından kendini bırakıyor ve ayağını yere değdirmeden P noktasına kadar kayıyor. Pistin bir bölümü pürüzlü, öbür bölümlerinde sürtünme yok. Noktaların yüksekliği ve kaykaycının oradaki sürati ölçülüyor. (g = 10 m/s²)'],
+    ciz: 'pist',
+    tablo: { bas: ['Nokta', 'K', 'L', 'M', 'N', 'P'], satir: [['Yükseklik (m)', '5', '0', '3,2', '0', '1,4'], ['Sürat (m/s)', '0', '10', '6', '8', '6']] },
+    kok: 'Pistin pürüzlü bölümü hangi iki nokta arasındadır?',
+    sec: ['K–L', 'L–M', 'M–N', 'N–P', 'L–M ve N–P'], dogru: 2,
+    adimlar: [
+      [{ t: 'Mekanik enerjinin hangi aralıkta azaldığını.', d: 1, g: 'Evet. Sürtünme varsa mekanik enerjinin bir bölümü ısıya dönüşür.' },
+       { t: 'Kaykaycının süratinin hangi aralıkta azaldığını.', g: 'Sürat yokuş çıkarken de azalır. Bu tek başına sürtünmeyi göstermez.' },
+       { t: 'Kaykaycının kütlesini.', g: 'Kütle bütün noktalarda aynı; karşılaştırırken sadeleşiyor.' }],
+      [{ t: 'Her noktada g·h + v²/2 toplamını hesaplarım.', d: 1, g: 'Doğru. Bu toplam, kütle başına mekanik enerjidir. K’de 50, L’de 50, M’de 32 + 18 = 50.' },
+       { t: 'Yalnızca yükseklikleri karşılaştırırım, enerjiyi onlar belirler.', g: 'Yükseklik sadece potansiyel enerjiyi verir. Kinetik enerji için sürat de gerekli.' },
+       { t: 'Yükseklik ile sürati çarparım.', g: 'Bu çarpımın fizikte burada bir karşılığı yok.' }],
+      [{ t: 'Süratin düştüğü her yerde sürtünme aramak.', d: 1, g: 'Evet. L–M’de ve N–P’de sürat düşüyor, çünkü kaykaycı yükseliyor. Enerji oralarda korunuyor.' },
+       { t: 'P noktasının M’den neden daha alçakta kaldığını sorgulamamak.', g: 'Noktaların sırası ve yüksekliği serbest. Önemli olan toplam enerji.' },
+       { t: 'Pistin uzunluğunu hesaba katmamak.', g: 'Hangi aralıkta kayıp olduğunu bulmak için uzunluk gerekmiyor.' }]
+    ],
+    cozum: ['Kütle başına mekanik enerji (g·h + v²/2): K = 50 + 0 = 50, L = 0 + 50 = 50, M = 32 + 18 = 50, N = 0 + 32 = 32, P = 14 + 18 = 32 J/kg.', 'Azalma yalnızca M ile N arasında. Pürüzlü bölüm <b>M–N</b>’dir.'],
+    olculen: 'İki satırlı veriden enerjinin korunduğu ve korunmadığı bölümleri ayırt etmek.'
+  },
+  {
+    id: 'fener', sinif: 10, unite: 'Elektrik', kod: 'FİZ.10.3.5', konu: '10.3.5', baslik: 'Fenere kaç pil?', beceri: 'tuzak',
+    klasik: { s: '1,5 V’luk iki özdeş pil seri bağlanırsa toplam potansiyel fark kaç volt olur?', c: '3 V' },
+    metin: ['Kerem, özdeş lambalar ve özdeş pillerle üç el feneri devresi kuruyor. Pillerin iç direnci önemsenmiyor, lambaların direnci sabit kabul ediliyor.'],
+    ciz: 'fener',
+    kok: 'Lambalar yanarken aşağıdakilerden hangileri doğrudur?',
+    oncul: ['L devresindeki lamba, K devresindekinden daha parlaktır.', 'M devresindeki lamba, K devresindekinden daha parlaktır.', 'M devresindeki piller, K devresindeki pilden daha uzun süre dayanır.'],
+    sec: ['Yalnız I', 'Yalnız II', 'I ve II', 'I ve III', 'I, II ve III'], dogru: 3,
+    adimlar: [
+      [{ t: 'Pillerin bağlanma biçiminin parlaklığı ve pil ömrünü nasıl değiştirdiğini.', d: 1, g: 'Evet. İki ayrı şey soruluyor: parlaklık ve dayanma süresi.' },
+       { t: 'Lambanın direncinin kaç ohm olduğunu.', g: 'Verilmemiş. Lambalar özdeş, bu yeterli.' },
+       { t: 'Hangi devrede daha çok pil olduğunu.', g: 'Pil sayısını şekilden görüyorsun ama cevap o değil.' }],
+      [{ t: 'Pillerin art arda mı, yan yana mı bağlandığına bakarım.', d: 1, g: 'Doğru. L’de piller seri: lambanın uçlarında 3 V. M’de paralel: 1,5 V, K ile aynı.' },
+       { t: 'Pilleri sayarım; iki pil varsa gerilim her zaman 3 V demektir.', g: 'Yalnızca seri bağlanınca toplanır. Paralel bağlı özdeş pillerde gerilim tek pilinki kadardır.' },
+       { t: 'Lambaların şekildeki yerine bakarım.', g: 'Lambanın çizimdeki yeri parlaklığı değiştirmez.' }],
+      [{ t: 'Pil sayısı arttıkça lambanın hep daha parlak yanacağını sanmak.', d: 1, g: 'Evet. M’de iki pil var ama gerilim aynı, parlaklık da aynı. Kazanç, akımı paylaştıkları için uzun ömür.' },
+       { t: 'Pillerin iç direncini hesaba katmamak.', g: 'Metin önemsenmediğini söylüyor.' },
+       { t: 'Akımın yönünü yanlış çizmek.', g: 'Lambanın parlaklığı akımın yönüne bağlı değil.' }]
+    ],
+    cozum: ['<b>I doğru.</b> Seri bağlı iki pil 3 V sağlar, lambadan daha büyük akım geçer.', '<b>II yanlış.</b> Paralel bağlı özdeş piller 1,5 V sağlar. Parlaklık K ile aynıdır.', '<b>III doğru.</b> M’de lambanın akımını iki pil paylaşır. Her pilden K’dekinin yarısı kadar akım çekilir.'],
+    olculen: 'Bağlanma biçiminin hangi niceliği değiştirdiğini, hangisini değiştirmediğini ayırt etmek.'
+  },
+  {
+    id: 'sigorta', sinif: 10, unite: 'Elektrik', kod: 'FİZ.10.3.6', konu: '10.3.6', baslik: 'Çoklu priz ne kadar taşır?', beceri: 'tuzak',
+    klasik: { s: 'Paralel bağlı üç dirençten 2 A, 3 A ve 4 A akım geçiyor. Ana koldan geçen akım kaç amperdir?', c: '9 A' },
+    metin: ['Bir çoklu prizin üzerinde “en fazla 15 A” yazıyor. Takılan aletler birbirine paralel bağlanmış oluyor. Aletlerin çalışırken çektiği akımlar tablodadır.'],
+    tablo: { bas: ['Alet', 'Akım (A)'], satir: [['Ütü', '11'], ['Su ısıtıcı', '9'], ['Tost makinesi', '8'], ['Süpürge', '4'], ['Bilgisayar', '3'], ['Televizyon', '1']] },
+    kok: 'Aşağıdaki aletlerden hangileri bu prizde aynı anda güvenle çalıştırılabilir?',
+    sec: ['Ütü ve tost makinesi', 'Su ısıtıcı ve tost makinesi', 'Ütü, süpürge ve televizyon', 'Su ısıtıcı, süpürge ve televizyon', 'Tost makinesi, süpürge, bilgisayar ve televizyon'], dogru: 3,
+    adimlar: [
+      [{ t: 'Toplam akımı 15 A’i aşmayan grubu.', d: 1, g: 'Evet. Sınır prizin ana kablosu için; oradan bütün aletlerin akımı birlikte geçer.' },
+       { t: 'Her bir aleti tek başına 15 A’den az akım çeken grubu.', g: 'Bu aletlerin hepsi tek tek 15 A’in altında. Önemli olan toplam.' },
+       { t: 'En az sayıda alet içeren grubu.', g: 'Alet sayısı değil, çektikleri akım belirleyici.' }],
+      [{ t: 'Gruptaki aletlerin akımlarını tablodan alıp toplarım.', d: 1, g: 'Doğru. Paralel bağlı kolların akımları ana kolda toplanır.' },
+       { t: 'Gruptaki en büyük akıma bakarım; 15 A’i aşmıyorsa güvenlidir.', g: 'Öbür aletlerin akımı da aynı kablodan geçiyor.' },
+       { t: 'Akımların ortalamasını alırım.', g: 'Kabloyu ısıtan, ortalama değil toplam akım.' }],
+      [{ t: 'Çok alet varsa tehlikeli, az alet varsa güvenli sanmak.', d: 1, g: 'Evet. İki aletli gruplar 19 A ve 17 A çekiyor. Üç aletli bir grup ise yalnızca 14 A.' },
+       { t: 'Şehir geriliminin değerini bilmemek.', g: 'Akımlar zaten verilmiş; gerilime gerek yok.' },
+       { t: 'Aletlerin kaç dakika çalıştığını sormamak.', g: 'Süre tüketilen enerjiyi değiştirir, prizden geçen akımı değiştirmez.' }]
+    ],
+    cozum: ['Paralel bağlı aletlerin akımları toplanır.', 'Ütü + tost 19 A, su ısıtıcı + tost 17 A, ütü + süpürge + televizyon 16 A, tost + süpürge + bilgisayar + televizyon 16 A: hepsi sınırın üstünde.', '<b>Su ısıtıcı + süpürge + televizyon</b> 9 + 4 + 1 = 14 A: sınırın altında.'],
+    olculen: 'Paralel devre bilgisini evdeki güvenlik kararına uygulamak.'
+  },
+  {
+    id: 'legen', sinif: 10, unite: 'Dalgalar', kod: 'FİZ.10.4.5', konu: '10.4.5', baslik: 'Dalga leğeninde sığ su', beceri: 'deney',
+    klasik: { s: 'Frekansı 5 Hz, dalga boyu 2 cm olan su dalgasının sürati kaç cm/s’dir?', c: '10 cm/s' },
+    metin: ['Dalga leğeninin bir bölümü derin, bir bölümü sığ. Kaynak saniyede 5 dalga üretiyor. Leğenin üstten çekilen fotoğrafında dalga tepeleri çizgi olarak görünüyor. Fotoğrafın altına santimetre bölmeli bir cetvel konmuş.'],
+    ciz: 'legen',
+    kok: 'Dalgaların sığ bölgedeki sürati kaç cm/s’dir?',
+    sec: ['2,5', '5', '10', '20', '40'], dogru: 2,
+    adimlar: [
+      [{ t: 'Sığ bölgede dalganın bir saniyede aldığı yolu.', d: 1, g: 'Evet. Sürat, frekans ile dalga boyunun çarpımıdır.' },
+       { t: 'Fotoğrafta sığ bölgede kaç dalga tepesi göründüğünü.', g: 'Tepe sayısı fotoğrafın boyuna bağlı. Sana iki tepe arasındaki uzaklık gerekli.' },
+       { t: 'Dalgaların derin bölgedeki süratini.', g: 'Soru özellikle sığ bölgeyi istiyor.' }],
+      [{ t: 'Sığ bölgede iki tepe arasını okur, frekansı metinden alırım.', d: 1, g: 'Doğru. Sığ bölgede tepeler 2 cm arayla. Frekans 5 Hz.' },
+       { t: 'Cetvelden derin bölgede art arda iki tepe arasını okurum.', g: 'Orada 4 cm. Sığ bölgede tepeler birbirine daha yakın.' },
+       { t: 'Cetvelin toplam uzunluğunu tepe sayısına bölerim.', g: 'İki bölgede dalga boyu farklı. Ortalama hiçbirini vermez.' }],
+      [{ t: 'Dalga boyu yarıya inince frekansın da değiştiğini sanmak.', d: 1, g: 'Evet. Frekansı kaynak belirler, sığ bölgede de 5 Hz’dir. Değişen, dalga boyu ve sürat.' },
+       { t: 'Santimetreyi metreye çevirmemek.', g: 'Seçenekler cm/s cinsinden.' },
+       { t: 'Dalgaların genliğini hesaba katmamak.', g: 'Genlik dalganın süratini değiştirmez.' }]
+    ],
+    cozum: ['Sığ bölgede art arda iki tepe arası 2 cm, yani dalga boyu 2 cm.', 'Frekans kaynağa bağlıdır, sığ bölgede de 5 Hz kalır.', 'v = 5 × 2 = <b>10 cm/s</b>. Derin bölgede 5 × 4 = 20 cm/s idi: sığ suda dalga yavaşlar.'],
+    olculen: 'Deney fotoğrafından ölçüm yapıp değişen ve değişmeyen niceliği ayırmak.'
+  },
+  {
+    id: 'gezegen', sinif: 11, unite: 'Kuvvet ve Hareket', kod: 'FİZ.11.1.1', konu: '11.1.1', baslik: 'Uzak gezegende düşüş', beceri: 'tablo',
+    klasik: { s: 'Yer çekimi ivmesinin 10 m/s² olduğu yerde serbest bırakılan cisim 2 s’de kaç metre düşer?', c: '20 m' },
+    metin: ['Atmosferi olmayan bir gezegene inen uzay aracı, bir taşı serbest bırakıp düşüşünü kamerayla kaydediyor. Taşın bırakıldığı andan başlayarak aldığı toplam yol tabloda veriliyor.'],
+    tablo: { bas: ['Süre (s)', '1', '2', '3'], satir: [['Toplam yol (m)', '2', '8', '18']] },
+    kok: 'Aynı gezegende 50 m yükseklikten serbest bırakılan bir taş kaç saniyede yere ulaşır?',
+    sec: ['5', '6', '8', '10', '12'], dogru: 0,
+    adimlar: [
+      [{ t: 'Bu gezegende 50 m düşmenin ne kadar süreceğini.', d: 1, g: 'Evet. Önce tablodan bu gezegendeki kuralı çıkaracaksın.' },
+       { t: 'Aynı taşın Dünya’da 50 m’den kaç saniyede düşeceğini.', g: 'Çekim ivmesi burada farklı. Tablo bunun için verilmiş.' },
+       { t: 'Taşın kütlesini.', g: 'Serbest düşmede süre kütleye bağlı değildir.' }],
+      [{ t: 'Yolun, sürenin karesiyle nasıl arttığına bakarım.', d: 1, g: 'Doğru. 2 = 2 × 1², 8 = 2 × 2², 18 = 2 × 3². Yol 2 ile sürenin karesinin çarpımı.' },
+       { t: 'Yolun, süreyle aynı oranda arttığını kabul ederim.', g: 'Süre iki katına çıkınca yol 2’den 8’e, dört katına çıkmış.' },
+       { t: 'g = 10 m/s² alırım.', g: 'Öyle olsaydı 1 saniyede 5 m düşerdi. Tabloda 2 m yazıyor.' }],
+      [{ t: 'Son satırdan 18 / 3 = 6 m/s bulup düşüşü sabit süratli saymak.', d: 1, g: 'Evet. Taş hızlanarak düşüyor. Ortalama sürat ilk 3 saniye için geçerli, sonrası için değil.' },
+       { t: 'Hava direncini unutmak.', g: 'Gezegenin atmosferi yok, hava direnci de yok.' },
+       { t: 'Taşın ilk hızını sormamak.', g: '“Serbest bırakıyor” demek, ilk hız sıfır demek.' }]
+    ],
+    cozum: ['Tabloda yol, sürenin karesiyle orantılı: h = 2t². (Yani ½·g = 2, g = 4 m/s².)', '50 = 2t², t² = 25, t = <b>5 s</b>.'],
+    olculen: 'Veriden matematiksel modeli çıkarıp tabloda olmayan bir değeri öngörmek.'
+  },
+  {
+    id: 'sandik', sinif: 11, unite: 'Kuvvet ve Hareket', kod: 'FİZ.11.1.6 · FİZ.11.1.7', konu: '11.1.4', baslik: 'Sandığı yerinden oynatmak', beceri: 'grafik',
+    klasik: { s: '4 kg kütleli cisme 20 N çekme, 8 N sürtünme kuvveti etki ediyor. Cismin ivmesi kaç m/s²’dir?', c: '3 m/s²' },
+    metin: ['Yatay zeminde duran 4 kg kütleli sandık, yatay bir iple giderek artan kuvvetle çekiliyor. Sandığa etki eden sürtünme kuvvetinin çekme kuvvetine göre grafiği şekildeki gibidir.'],
+    ciz: 'sandik',
+    kok: 'Çekme kuvveti 20 N olduğunda sandığın ivmesi kaç m/s²’dir?',
+    sec: ['2', '3', '4', '5', '8'], dogru: 1,
+    adimlar: [
+      [{ t: 'Kayan sandığın o andaki ivmesini.', d: 1, g: 'Evet. Çekme kuvveti 20 N iken sandık çoktan harekete geçmiş.' },
+       { t: 'Sandığı harekete geçirmek için gereken en küçük kuvveti.', g: 'Grafikte 12 N. Ama soru 20 N’daki ivmeyi istiyor.' },
+       { t: 'Sandık ile zemin arasındaki sürtünme katsayısını.', g: 'Bulunabilir ama gerekmiyor. Grafik sürtünme kuvvetini doğrudan veriyor.' }],
+      [{ t: 'Yatay eksende 20 N’u bulup sürtünmeyi okurum.', d: 1, g: 'Doğru. Sürtünme kuvveti 8 N. 12 N’dan sonra sandık kayıyor.' },
+       { t: 'Grafiğin en yüksek noktasını, yani en büyük sürtünmeyi okurum.', g: '12 N, sandık tam harekete geçecekken geçerli. Kayarken sürtünme daha küçük.' },
+       { t: 'Doğrunun eğimini bulurum.', g: 'Eğik bölüm, sandığın henüz hareket etmediği yer. Orada sürtünme çekmeye eşit.' }],
+      [{ t: 'Kayan sandıkta sürtünmeyi 12 N almak.', d: 1, g: 'Evet. (20 − 12) / 4 = 2 seçeneklerde var. Harekete başladıktan sonra kinetik sürtünme geçerli: 8 N.' },
+       { t: 'Sandığın ağırlığını net kuvvete eklemek gerektiğini unutmak.', g: 'Ağırlık düşey ve zeminin tepkisiyle dengeleniyor. Yatay ivmeye katılmaz.' },
+       { t: 'İpin kütlesini hesaba katmamak.', g: 'İpin kütlesi verilmemiş, önemsenmiyor.' }]
+    ],
+    cozum: ['Çekme kuvveti 12 N’u aşınca sandık kaymaya başlar; sürtünme 8 N’a iner ve sabit kalır.', 'Net kuvvet 20 − 8 = 12 N.', 'a = 12 / 4 = <b>3 m/s²</b>.'],
+    olculen: 'Grafiğin iki bölümünü durma ve kayma durumlarıyla eşleştirmek.'
+  },
+  {
+    id: 'kek', sinif: 11, unite: 'Kuvvet ve Hareket', kod: 'FİZ.11.1.8', konu: '11.1.5', baslik: 'Kâğıt kalıplarla limit hız', beceri: 'deney',
+    klasik: { s: 'Limit hızla düşen 2 N ağırlığındaki cisme etki eden hava direnci kaç N’dur?', c: '2 N' },
+    metin: ['Aslı, özdeş kâğıt kek kalıplarını iç içe geçirip yüksekten bırakıyor. İç içe geçen kalıpların biçimi ve havaya bakan yüzeyi değişmiyor, yalnızca kütlesi artıyor. Aslı her denemede ulaşılan limit hızı ölçüyor.'],
+    tablo: { bas: ['Kalıp sayısı', '1', '4', '9'], satir: [['Limit hız (m/s)', '1', '2', '3']] },
+    kok: '4 kalıp limit hızla düşerken etki eden hava direnci kuvveti, 1 kalıp limit hızla düşerken etki edenin kaç katıdır?',
+    sec: ['1/4', '1/2', '1', '2', '4'], dogru: 4,
+    adimlar: [
+      [{ t: 'İki denemedeki hava direnci kuvvetlerinin oranını.', d: 1, g: 'Evet. Hızların oranını değil, kuvvetlerin oranını istiyor.' },
+       { t: 'İki denemedeki limit hızların oranını.', g: 'O oran tabloda: 2. Soru kuvveti soruyor.' },
+       { t: 'Kalıpların bırakıldıkları yükseklikten yere kaç saniyede ulaştığını.', g: 'Süre verilmemiş ve sorulmuyor.' }],
+      [{ t: 'Hava direnci ağırlığa eşittir; kalıp sayısına bakarım.', d: 1, g: 'Doğru. 4 kalıbın ağırlığı 1 kalıbınkinin 4 katı.' },
+       { t: 'Limit hız iki katına çıktığı için kuvvet de iki katıdır.', g: 'Hava direnci hızla aynı oranda artmak zorunda değil. Tablodaki ölçümler de bunu gösteriyor.' },
+       { t: 'Hava direnci yüzeye bağlıdır; yüzey aynı, kuvvet de aynıdır.', g: 'Yüzey aynı ama hızlar farklı. Hız artınca hava direnci artar.' }],
+      [{ t: 'Hız oranını kuvvet oranı yerine koymak.', d: 1, g: 'Evet. Limit hızda net kuvvet sıfırdır. Hız oranı 2’yi işaretlemek en sık yapılan hata.' },
+       { t: 'Kalıbın kütlesini kilograma çevirmemek.', g: 'Oran arıyorsun, kütlenin değeri gerekmiyor.' },
+       { t: '9 kalıplı denemeyi kullanmamak.', g: 'Soru onu istemiyor. Kontrol için kullanabilirsin: kuvvet 9 katına, hız 3 katına çıkıyor.' }]
+    ],
+    cozum: ['Limit hızla düşen cismin ivmesi sıfırdır, hava direnci ağırlığına eşittir.', '4 kalıbın ağırlığı 1 kalıbınkinin 4 katı olduğu için hava direnci de <b>4 katıdır</b>.', 'Deneyin gösterdiği ek sonuç: hız 2 katına çıkınca hava direnci 4 katına çıkmış.'],
+    olculen: 'Ölçülen niceliği (hız) sorulan nicelikten (kuvvet) ayırıp denge koşulunu kullanmak.'
+  },
+  {
+    id: 'donme', sinif: 11, unite: 'Kuvvet ve Hareket', kod: 'FİZ.11.1.9 · FİZ.11.1.10', konu: '11.1.6', baslik: 'Dönen platformda iki çocuk', beceri: 'tuzak',
+    klasik: { s: 'Yarıçapı 2 m olan çemberde 4 m/s süratle dolanan cismin merkezcil ivmesi kaç m/s²’dir?', c: '8 m/s²' },
+    metin: ['Parktaki dönen platform sabit süratle dönüyor. Ali merkeze 1 m, Zehra 2 m uzakta, platforma göre hareketsiz duruyor. Platformun üstten görünüşü şekildeki gibidir.'],
+    ciz: 'donme',
+    kok: 'Buna göre aşağıdakilerden hangileri doğrudur?',
+    oncul: ['Ali ile Zehra bir turu eşit sürede tamamlar.', 'Zehra’nın çizgisel sürati Ali’ninkinin iki katıdır.', 'Ali ile Zehra’nın merkezcil ivmelerinin büyüklükleri eşittir.'],
+    sec: ['Yalnız I', 'Yalnız II', 'I ve II', 'II ve III', 'I, II ve III'], dogru: 2,
+    adimlar: [
+      [{ t: 'Aynı platformda dönen iki çocuk için nelerin eşit, nelerin farklı olduğunu.', d: 1, g: 'Evet. Üç nicelik karşılaştırılıyor: periyot, sürat, ivme.' },
+       { t: 'Platformun bir turunun kaç saniye sürdüğünü.', g: 'Verilmemiş. Karşılaştırmak için değeri gerekmiyor.' },
+       { t: 'Çocukların platformdan kayıp kaymayacağını.', g: 'Sürtünmeyle ilgili bilgi yok, ifadelerde de sorulmuyor.' }],
+      [{ t: 'Yarıçapları şekilden alırım; ikisi aynı platformda, periyotları ortak.', d: 1, g: 'Doğru. v = 2πr / T olduğundan T aynıyken sürat yarıçapla orantılı.' },
+       { t: 'Yarıçapları şekilden alırım; platform sabit süratli, süratleri ortak.', g: 'Platformun her noktası aynı süratte değil. Ortak olan, bir turun süresi.' },
+       { t: 'Çocukların kütlelerini tahmin ederim.', g: 'Kütle bu üç niceliğin hiçbirine girmiyor.' }],
+      [{ t: 'Birlikte döndükleri için her şeylerinin eşit olduğunu düşünmek.', d: 1, g: 'Evet. Eşit olan yalnızca periyot. Zehra aynı sürede iki kat uzun çember çiziyor; ivmesi de 4 / 2 = 2 kat.' },
+       { t: 'Merkezcil ivmenin yönünü yazmamak.', g: 'III. ifade yalnızca büyüklüğü soruyor.' },
+       { t: 'Platformun kendi kütlesini unutmak.', g: 'Platformun kütlesi çocukların süratini ve ivmesini belirlemiyor.' }]
+    ],
+    cozum: ['<b>I doğru.</b> İkisi de platformla birlikte döner, periyotları aynıdır.', '<b>II doğru.</b> v = 2πr / T. Zehra’nın yarıçapı iki kat, sürati de iki kat.', '<b>III yanlış.</b> a = v² / r. Zehra için sürat 2 kat, yarıçap 2 kat: ivme 2² / 2 = 2 kat.'],
+    olculen: 'Ortak olan niceliği bulup öbürlerini ona göre karşılaştırmak.'
+  },
+  {
+    id: 'yuk', sinif: 11, unite: 'Elektrik ve Manyetizma', kod: 'FİZ.11.2.1', konu: '11.2.1', baslik: 'Yüklü küreler uzaklaşınca', beceri: 'deney',
+    klasik: { s: 'İki yük arasındaki uzaklık iki katına çıkarılırsa aralarındaki elektriksel kuvvet nasıl değişir?', c: 'Dörtte birine iner' },
+    metin: ['Bir araştırma grubu, yüklü iki küçük küreyi hassas bir kuvvet ölçere bağlıyor. Kürelerin yüklerini değiştirmeden merkezleri arasındaki uzaklığı artırıyor ve birbirlerine uyguladıkları elektriksel kuvveti ölçüyor.'],
+    tablo: { bas: ['Uzaklık (cm)', '10', '20', '30', '60'], satir: [['Kuvvet (mN)', '36', '9', '4', '?']] },
+    kok: 'Uzaklık 60 cm olduğunda kuvvetin kaç mN ölçülmesi beklenir?',
+    sec: ['1', '2', '4', '6', '9'], dogru: 0,
+    adimlar: [
+      [{ t: 'Ölçümlerdeki kuralı bulup 60 cm için uygulamamı.', d: 1, g: 'Evet. Grup bu uzaklıkta ölçmemiş; sen öngöreceksin.' },
+       { t: 'Kürelerin her birindeki yükün kaç coulomb olduğunu bulmamı.', g: 'Yükler değişmiyor. Kuralı bulmak için değerleri gerekmiyor.' },
+       { t: 'Kürelerin birbirini itip itmediğini.', g: 'Yüklerin işareti verilmemiş ve kuvvetin büyüklüğünü değiştirmiyor.' }],
+      [{ t: 'Uzaklık katlanınca kuvvetin kaçta kaça indiğine bakarım.', d: 1, g: 'Doğru. 2 kat uzaklıkta 36 / 4 = 9, 3 kat uzaklıkta 36 / 9 = 4. Uzaklığın karesiyle azalıyor.' },
+       { t: 'Kuvvetin her 10 cm’de ne kadar azaldığına bakarım.', g: 'Önce 27, sonra 5 azalıyor. Sabit bir azalma yok, bu yol kural vermez.' },
+       { t: 'Son ölçümü esas alırım; uzaklık iki kat, kuvvet yarı olur.', g: '10’dan 20 cm’ye geçerken uzaklık iki kat olmuş ama kuvvet yarıya değil dörtte bire inmiş.' }],
+      [{ t: 'Kuvveti uzaklıkla ters orantılı saymak.', d: 1, g: 'Evet. O zaman 36 / 6 = 6 ya da 4 / 2 = 2 bulursun. Ölçümler karesiyle ters orantı gösteriyor.' },
+       { t: 'Santimetreyi metreye çevirmemek.', g: 'Oranla çalışırken birim sadeleşir.' },
+       { t: 'Kürelerin yarıçaplarını ayrıca hesaba katmamak.', g: 'Uzaklık zaten merkezler arasında verilmiş.' }]
+    ],
+    cozum: ['Kuvvet, uzaklığın karesiyle ters orantılı: 10 → 20 cm’de 36 → 9, 10 → 30 cm’de 36 → 4.', '60 cm, 10 cm’nin 6 katı: 36 / 6² = 36 / 36 = <b>1 mN</b>.', 'Kontrol: 30 cm’den 60 cm’ye uzaklık 2 kat, kuvvet 4 / 4 = 1 mN.'],
+    olculen: 'Deney verisinden orantının türünü bulup öngörüde bulunmak.'
+  },
+  {
+    id: 'miknatis', sinif: 11, unite: 'Elektrik ve Manyetizma', kod: 'FİZ.11.2.11', konu: '11.2.3', baslik: 'Mıknatıs ve bobin', beceri: 'deney',
+    klasik: { s: 'Bobinin içinde hareketsiz duran bir mıknatıs indüksiyon akımı oluşturur mu?', c: 'Oluşturmaz' },
+    metin: ['Bir öğrenci, uçlarına ampermetre bağlı bir bobine mıknatısı farklı biçimlerde yaklaştırıp uzaklaştırıyor. Bütün denemelerde aynı mıknatısı ve aynı bobini kullanıyor. İbrenin sağa sapması “+”, sola sapması “−” ile gösteriliyor.'],
+    tablo: { bas: ['Deneme', 'Mıknatısın hareketi', 'İbrenin gösterdiği'], satir: [['1', 'bobine yavaşça giriyor', '+2'], ['2', 'bobine hızla giriyor', '+5'], ['3', 'bobinin içinde duruyor', '0'], ['4', 'bobinden yavaşça çıkıyor', '−2']] },
+    kok: 'Yalnızca bu ölçümlere dayanarak hangisi <u>söylenemez</u>?',
+    sec: ['Mıknatıs hızlı hareket edince oluşan akım büyür.', 'Mıknatıs bobinin içinde dururken akım oluşmaz.', 'Mıknatısın giriş ve çıkışında akım zıt yönlüdür.', 'Akım oluşması için mıknatısın bobinin içinde bulunması yetmez.', 'Bobinin sarım sayısı artırılırsa oluşan akım büyür.'], dogru: 4,
+    adimlar: [
+      [{ t: 'Bu denemelerin göstermediği ifadeyi bulmamı.', d: 1, g: 'Evet. “Söylenemez” kelimesi altı çizili. Doğru bilgi bile olsa bu deneyden çıkmıyorsa cevap odur.' },
+       { t: 'Fizik açısından yanlış olan ifadeyi bulmamı.', g: 'Soru “yanlış” demiyor, “bu ölçümlere dayanarak söylenemez” diyor.' },
+       { t: 'En büyük akımın hangi denemede oluştuğunu bulmamı.', g: 'Tabloda görünüyor: 2. deneme. Soru sonuçları sınamanı istiyor.' }],
+      [{ t: 'Denemelerde neyin değişip neyin aynı kaldığına bakarım.', d: 1, g: 'Doğru. Değişen: hız, hareketin yönü, hareketin olup olmaması. Aynı kalan: mıknatıs ve bobin.' },
+       { t: 'İbrenin gösterdiği değerleri toplarım.', g: 'Toplamın burada bir anlamı yok.' },
+       { t: 'Yalnızca 3. denemeye bakarım, çünkü ötekiler birbirine benziyor.', g: 'Her ifade farklı denemelerin karşılaştırılmasıyla sınanıyor.' }],
+      [{ t: 'Dersten bildiğin doğru bir bilgiyi deneyin sonucu sanmak.', d: 1, g: 'Evet. Sarım sayısının etkisini kitaptan biliyorsun ama bu deneyde bobin hiç değiştirilmedi.' },
+       { t: 'Eksi işaretini akımın küçük olduğu biçiminde okumak yerine yok saymak.', g: 'Eksi yalnızca yönü gösteriyor. Bu bilgi ifadelerden birini doğruluyor, ama asıl tuzak başka.' },
+       { t: 'Ampermetrenin birimini sormamak.', g: 'Karşılaştırmak için birim gerekmiyor.' }]
+    ],
+    cozum: ['1 ve 2: yalnızca hız değişmiş, akım büyümüş. 3: mıknatıs duruyor, akım yok; demek ki içeride bulunması yetmiyor. 1 ve 4: hareket yönü ters, akım ters.', 'Sarım sayısı hiçbir denemede değiştirilmemiş. <b>“Sarım sayısı artırılırsa akım büyür”</b> sonucu bu ölçümlerden çıkarılamaz.'],
+    olculen: 'Bilinen bir doğru ile deneyin kanıtladığı sonucu birbirinden ayırmak.'
+  },
+  {
+    id: 'mum', sinif: 11, unite: 'Optik', kod: 'FİZ.11.3.10', konu: '11.3.8', baslik: 'Perdede kaybolan görüntü', beceri: 'deney',
+    klasik: { s: 'Odak uzaklığı 20 cm olan ince kenarlı mercekten 30 cm uzağa konan cismin görüntüsü mercekten kaç cm uzakta oluşur?', c: '60 cm' },
+    metin: ['Ömer, optik rayda bir mumu ince kenarlı merceğin önüne koyuyor, net görüntü oluşana kadar perdeyi kaydırıyor. Mumun yerini değiştirip ölçümü yineliyor. Şekilde 1. ölçüm görülüyor.'],
+    ciz: 'mum',
+    tablo: { bas: ['Ölçüm', 'Mum–mercek (cm)', 'Mercek–perde (cm)'], satir: [['1', '60', '30'], ['2', '40', '40'], ['3', '30', '60']] },
+    kok: 'Ömer mumu mercekten 10 cm uzağa getirirse ne olur?',
+    sec: ['Net görüntü, perde 120 cm uzaktayken oluşur.', 'Net görüntü, perde 20 cm uzaktayken oluşur.', 'Net görüntü, perde 10 cm uzaktayken oluşur.', 'Perdede görüntü oluşmaz, merceğin arkasından bakınca mum küçük ve ters görünür.', 'Perdede görüntü oluşmaz, merceğin arkasından bakınca mum büyük ve düz görünür.'], dogru: 4,
+    adimlar: [
+      [{ t: 'Görüntünün nerede ve nasıl oluşacağını.', d: 1, g: 'Evet. Bunun için önce merceğin odak uzaklığını bilmelisin.' },
+       { t: 'Mum yaklaştıkça perdenin kaç cm kaydırıldığını.', g: 'Tabloda görünüyor. Ama bu düzen her uzaklıkta sürmez.' },
+       { t: 'Merceğin çapını.', g: 'Çap görüntünün yerini değiştirmez, yalnızca parlaklığını etkiler.' }],
+      [{ t: '2. ölçümden: iki uzaklık eşitse her biri odak uzaklığının iki katıdır.', d: 1, g: 'Doğru. 2f = 40 cm, f = 20 cm. Öbür ölçümler de bunu doğruluyor: 1/60 + 1/30 = 1/20.' },
+       { t: '3. ölçümden: mum 20 cm yaklaşınca perde 60 cm’ye gitti, aynı biçimde sürdürürüm.', g: 'Uzaklıklar eşit adımlarla değişmiyor. Sayıları uzatarak ilerlersen odağı atlarsın.' },
+       { t: '1. ölçümden: iki uzaklığın toplamı 90 cm, hep böyle kalır.', g: '2. ölçümde toplam 80 cm. Toplam sabit değil.' }],
+      [{ t: 'Her durumda perdede bir görüntü bulunacağını varsaymak.', d: 1, g: 'Evet. Mum odağın içine girince (10 cm < 20 cm) ışınlar mercekten sonra birbirinden uzaklaşır. Perdeye düşecek görüntü yoktur.' },
+       { t: 'Mumun boyunu hesaba katmamak.', g: 'Boy, görüntünün yerini değiştirmez.' },
+       { t: 'Santimetreyi metreye çevirmemek.', g: 'Bütün uzaklıklar santimetre, çevirmeye gerek yok.' }]
+    ],
+    cozum: ['2. ölçümde mum ve perde mercekten eşit uzaklıkta: 2f = 40 cm, f = 20 cm.', '10 cm, odak uzaklığından küçüktür. Mum odak ile mercek arasındadır.', 'Bu durumda görüntü sanaldır, perdede oluşmaz. Mercekten bakınca mum <b>düz ve büyük</b> görünür. Büyüteç böyle çalışır.'],
+    olculen: 'Ölçümlerden merceğin özelliğini bulup tablonun dışındaki bir durumu yorumlamak.'
+  }
+];
