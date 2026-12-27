@@ -29,7 +29,7 @@
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const stars = n => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 5))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(n) || 5)));
 
-  // Doğrulanmış alıcı mührü: tırtıklı mühür + beyaz tik (yazı karakteri değil, çizim; her cihazda aynı görünür).
+  // Doğrulanmış kullanıcı mührü: tırtıklı mühür + beyaz tik (yazı karakteri değil, çizim; her cihazda aynı görünür).
   const MUHUR = '<svg class="bfy-muhur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.88 2.39A3.55 3.55 0 0 1 15.12 2.39A3.55 3.55 0 0 1 20.17 6.06A3.55 3.55 0 0 1 22.1 12A3.55 3.55 0 0 1 20.17 17.94A3.55 3.55 0 0 1 15.12 21.61A3.55 3.55 0 0 1 8.88 21.61A3.55 3.55 0 0 1 3.83 17.94A3.55 3.55 0 0 1 1.9 12A3.55 3.55 0 0 1 3.83 6.06A3.55 3.55 0 0 1 8.88 2.39z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.2 12.4l3.3 3.3 6.3-6.9"/></svg>';
 
   // Sitede soyadın yalnızca baş harfi görünür: "Elif Kaya" -> "Elif K."
@@ -122,10 +122,10 @@
           </div>
           <div class="bfy-rev-dg" id="bfy-r-dg">
             <div class="bfy-rev-dg-var" id="bfy-r-dg-var" hidden>
-              <b>${MUHUR} Satın aldığın doğrulandı</b>
+              <b>${MUHUR} Ürünün doğrulandı</b>
               <label for="bfy-r-lisans" class="bfy-rev-dg-et">Yorum yazdığın ürün</label>
               <select id="bfy-r-lisans"></select>
-              <small>Yorumun sitede “Doğrulanmış alıcı” rozetiyle görünür.</small>
+              <small>Yorumun sitede “Doğrulanmış kullanıcı” rozetiyle görünür.</small>
             </div>
             <div class="bfy-rev-dg-yok" id="bfy-r-dg-yok">
               <b>Yorumu yalnızca ürünü satın alanlar yazabilir</b>
@@ -398,7 +398,7 @@
             <div>
               <p class="overline">GERÇEK KULLANICI YORUMLARI</p>
               <h2>Kullananlar ne diyor?</h2>
-              <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden gelen, onaylanarak yayımlanan yorumlar.${list.some(r => r.dogrulanmis) ? ' “Doğrulanmış alıcı” rozeti, yorumu yazanın ürünü satın aldığının doğrulandığını gösterir.' : ''}</p>
+              <p class="bfy-rev-sub">Öğrencilerden, velilerden ve fizik öğretmenlerinden gelen, onaylanarak yayımlanan yorumlar.${list.some(r => r.dogrulanmis) ? ' “Doğrulanmış kullanıcı” rozeti, yorumu yazanın ürünü kullandığının doğrulandığını gösterir.' : ''}</p>
             </div>
             <div class="bfy-rev-actions">
               <span class="bfy-rev-avg"><b>★ ${avg}</b> / 5 · ${list.length} yorum</span>
@@ -423,7 +423,7 @@
                     <strong>${esc(maskAd(r.ad))}${r.dogrulanmis ? MUHUR : ''}</strong>
                     <small>${esc(r.etiket || '')}</small>
                   </div>
-                  ${r.dogrulanmis ? '<span class="bfy-rev-dogru" title="Bu yorumu yazanın ürünü satın aldığı doğrulandı.">Doğrulanmış alıcı</span>' : ''}
+                  ${r.dogrulanmis ? '<span class="bfy-rev-dogru" title="Bu yorumu yazanın ürünü kullandığı doğrulandı.">Doğrulanmış kullanıcı</span>' : ''}
                 </div>
               </article>`).join('')}
           </div>
@@ -454,7 +454,7 @@
       <a class="bfy-rev-ozet" href="#${esc(hedef.id)}">
         <span class="bfy-rev-ozet-ust"><span class="bfy-rev-stars" aria-hidden="true">${stars(Math.round(avg))}</span><b>${avg}</b><span>${list.length} yorum</span><span class="bfy-rev-ozet-oku">Yorumları oku ↓</span></span>
         <span class="bfy-rev-ozet-soz">“${esc(kisalt(r.metin, 120))}”</span>
-        <span class="bfy-rev-ozet-kim">${esc(maskAd(r.ad))} · ${esc(ROL_AD[r.rol] || 'Kullanıcı')}${r.dogrulanmis ? ` <span class="bfy-rev-ozet-dogru">${MUHUR}Doğrulanmış alıcı</span>` : ''}</span>
+        <span class="bfy-rev-ozet-kim">${esc(maskAd(r.ad))} · ${esc(ROL_AD[r.rol] || 'Kullanıcı')}${r.dogrulanmis ? ` <span class="bfy-rev-ozet-dogru">${MUHUR}Doğrulanmış kullanıcı</span>` : ''}</span>
       </a>`;
     el.hidden = false;
   }
@@ -475,7 +475,7 @@
     const hepsi = list.every(r => r.dogrulanmis);
     el.setAttribute('aria-label', 'Kullananların yorumları');
     el.innerHTML = `
-      <div class="bfy-serit-ust"><h2>Kullananlar ne diyor?</h2><p><span class="bfy-rev-stars" aria-hidden="true">★</span> <b>${avg}</b> / 5 · ${list.length} yorum${hepsi ? ` <span class="bfy-serit-dogru">${MUHUR}Hepsi doğrulanmış alıcı</span>` : ''}</p><a href="${location.pathname}#${esc(hedef.id)}">Yorumların tamamını oku ↓</a></div>
+      <div class="bfy-serit-ust"><h2>Kullananlar ne diyor?</h2><p><span class="bfy-rev-stars" aria-hidden="true">★</span> <b>${avg}</b> / 5 · ${list.length} yorum${hepsi ? ` <span class="bfy-serit-dogru">${MUHUR}Hepsi doğrulanmış kullanıcı</span>` : ''}</p><a href="${location.pathname}#${esc(hedef.id)}">Yorumların tamamını oku ↓</a></div>
       <ul class="bfy-serit-liste">${secili.map(r => `<li><blockquote>“${esc(alinti(r))}”</blockquote><p><strong>${esc(maskAd(r.ad))}${r.dogrulanmis ? MUHUR : ''}</strong> ${esc(ROL_AD[r.rol] || 'Kullanıcı')} · ${esc(r.etiket || '')}</p></li>`).join('')}</ul>`;
     el.hidden = false;
   }
