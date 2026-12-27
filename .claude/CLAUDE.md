@@ -378,5 +378,6 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Doğrulanmış alıcı mührü (27 Aralık 2026)
 
-- Yorumlardaki "✓" yerine çizim mühür: `bfy-yorumlar.js` içindeki `MUHUR`, stil `.bfy-muhur`. Timur "yayınla" deyince canlıya alınır.
+- Yorumlardaki "✓" yerine çizim mühür: `bfy-yorumlar.js` içindeki `MUHUR`, stil `.bfy-muhur`. 27 Aralık'ta canlıya alındı.
 - Yorum istekleri: alıcı e-postayı yanıtlayarak da yorum yazabilir (alıcının kendi adresi satın almayı doğrular). Yanıt gelince Timur'un onayıyla `bfy-yorumlar.json` dosyasına eklenir. Hoca Kiti'nin 8 haneli kodu yorum formunda doğrudan geçmez; kit o cihazda bir kez açılmış olmalı. Kime yazıldığı Gmail'de "gönderilenler"de durur, kişi listesi repoya yazılmaz.
+- Timur'un kuralı: sitede yorumun yanına "hediye" yazılmaz. Yorum isteyen e-posta kısa olur, yalnızca ürün hakkında yorum rica eder; hediyeden söz edilmez.
