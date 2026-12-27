@@ -30,7 +30,7 @@ sayfa = open(os.path.join(kok, 'yks-2028-takip.html'), encoding='utf-8').read()
 js = buradan('takip.js').replace('/*KATALOG*/[]', json.dumps(kat, ensure_ascii=False, separators=(',', ':')))
 assert '/*KATALOG*/' not in js
 # 2028 Soru Koçu soruları: konu kimliği -> [soru kimliği, başlık] (koça soru eklenince takip bağlantıları kendiliğinden güncellenir)
-kocsrc = open(os.path.join(kok, 'araclar', 'koc', 'sorular.js'), encoding='utf-8').read()
+kocsrc = ''.join(open(os.path.join(kok, 'araclar', 'koc', ad), encoding='utf-8').read() for ad in ('sorular.js', 'sorular2.js'))
 koc = [[m.group(2), m.group(1), m.group(3).replace("\\'", '’')] for m in re.finditer(r"id: '([a-z]+)', sinif: \d+, unite: '[^']*', kod: '[^']*', konu: '([^']+)', baslik: '((?:[^'\\]|\\.)+)'", kocsrc)]
 assert len(koc) >= 6, ('koç soruları okunamadı', len(koc))
 js = js.replace('/*KOC*/[]', json.dumps(koc, ensure_ascii=False, separators=(',', ':'))); assert '/*KOC*/' not in js
