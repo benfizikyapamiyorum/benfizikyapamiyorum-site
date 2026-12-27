@@ -378,8 +378,9 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## YKS 2028 sayfaları: canlıda (27 Aralık 2026)
 
-- Timur'un onayladığı plan: 1) `2028-yks-fizik.html` yeni düzen (açılış sorusu, "Doğru mu, söylenti mi?" kartları), 2) `2028e-hazir-misin.html` 8 soruluk beceri testi, 3) Soru Koçu 10'dan 30 soruya, 4) Takip sadeleşmesi (üniteler kapalı, yol haritası, haftalık seri). 1, 2 ve 3 canlıda; sırada 4.
+- Timur'un onayladığı plan: 1) `2028-yks-fizik.html` yeni düzen (açılış sorusu, "Doğru mu, söylenti mi?" kartları), 2) `2028e-hazir-misin.html` 8 soruluk beceri testi, 3) Soru Koçu 10'dan 30 soruya, 4) Takip sadeleşmesi (üniteler kapalı, yol haritası, haftalık seri). Dördü de canlıda.
 - **Soru Koçu 30 soru: canlıda (27 Aralık).** Sınıf ve beceri seçimi, haftanın sorusu (pazartesi değişir). Yeni 20 soru `araclar/koc/sorular2.js`, şekilleri `araclar/koc/sekil.js` (çizim araçları `araclar/2028/sekil.js`'ten gelir). Sorunun ilk satırındaki alan sırası değişmez (Takip üreticisi okur). Koç adımında doğru seçenek en uzun seçenek olmasın. Soru eklenince `koc` ve `takip` üreticileri çalışır; soru sayısı `araclar/2028/giris.html`, `test.js` ve `koc/uret.py` içinde yazılı.
+- **Takip sadeleşmesi: canlıda (27 Aralık).** Plan kurulunca en üstte "Bu haftanın işi"; üniteler yol haritasında kapalı duraklar; zorlandıkların, netler ve "2028 için ne belli" kapalı kutularda. Haftalık seri: `st.s` (hafta numarası -> biten iş sayısı, pazartesi başlar). Yedek kodunda seri varsa sürüm 5/6 (= sürüm 1/2 + sonda seri); eski kodlar okunur. Yayınlarken `python3 araclar/takip/uret.py`, sonra `koc` ve `2028` üreticileri (kabuğu takip sayfasından alırlar).
 - Kaynak `araclar/2028/`, `python3 araclar/2028/uret.py [--onizleme]`. `2028-yks-fizik.html` elle düzenlenmez.
 - Sayaçlar: `hazir_basla`, `hazir_bitir`, `hazir_paylas`, `hazir_calis`, `y28_soru`, `y28_kart`, `y28_test`; istatistik sayfasında. Teste ana sayfanın YKS paneli, Takip ve Soru Koçu bağlı.
 - Resmî bilgiler 28 Kasım'da kontrol edildi; MEB sitesine bu ortamdan erişilemiyor.
