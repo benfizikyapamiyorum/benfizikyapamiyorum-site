@@ -43,6 +43,7 @@ def uret(ad, baslik, kisa, aciklama, govde, css, js, ld=None, tur='website'):
     s = re.sub(r'<script defer src="bfy-yorumlar\.js[^"]*"></script>\n?|<link rel="stylesheet" href="bfy-yorumlar\.css[^"]*">\n?', '', s)
     s = s.replace(' aria-current="page"', '')
     for x in ld or []: s = s.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(x, ensure_ascii=False, indent=1) + '\n</script>\n</head>', 1)
+    s = re.sub(r'analytics\.js\?v=[^"]*', 'analytics.js?v=20261227y', s)
     if onizleme:
         s = re.sub(r'<meta name="robots"[^>]*>\n?|<link rel="canonical"[^>]*>\n?|<script[^>]*src="[^"]*analytics\.js[^"]*"[^>]*></script>\n?', '', s)
         s = s.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex,nofollow">', 1)

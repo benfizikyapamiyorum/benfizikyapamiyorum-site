@@ -376,11 +376,11 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 - Kaynak `araclar/reels/tanitim/`: `ekran*.js` sitenin telefon ekranlarını, `oyun.js` oyun sahnelerini çeker (`$S/t/e`, `$S/t/g`), `film.html` sahneleri çizer (`D` = sahne süreleri), `film.js 0/4`…`3/4` kareleri yazar, `muzik.py` müziği üretir (`ses.json` varsa seslendirmeyi karıştırır), `olc.py` donan kare arar. Seslendirme Timur'dan wav olarak gelir. Kodla üretilen müziği Timur amatör buldu: reels `MUZIK=0 python3 muzik.py` ile müziksiz (konuşma + efekt) verilir, müziği o ekler.
 
-## YKS 2028 sayfaları: önizlemede (27 Aralık 2026)
+## YKS 2028 sayfaları: canlıda (27 Aralık 2026)
 
-- Timur'un onayladığı plan: 1) `2028-yks-fizik.html` yeni düzen (açılış sorusu, "Doğru mu, söylenti mi?" kartları), 2) `2028e-hazir-misin.html` 8 soruluk beceri testi, 3) Soru Koçu 10'dan 30 soruya, 4) Takip sadeleşmesi (üniteler kapalı, yol haritası, haftalık seri). 1 ve 2 önizlemede, "yayınla" bekliyor.
-- Kaynak `araclar/2028/`, `python3 araclar/2028/uret.py [--onizleme]`. Yayından sonra `2028-yks-fizik.html` elle düzenlenmez.
-- Yayına alırken: `analytics.js` izin listesi ve istatistik sayfasına `hazir_basla`, `hazir_bitir`, `hazir_paylas`, `hazir_calis`, `y28_soru`, `y28_kart`, `y28_test`; `sitemap.xml`; arama dizini; ana sayfa, Takip ve Soru Koçu'ndan teste bağlantı.
+- Timur'un onayladığı plan: 1) `2028-yks-fizik.html` yeni düzen (açılış sorusu, "Doğru mu, söylenti mi?" kartları), 2) `2028e-hazir-misin.html` 8 soruluk beceri testi, 3) Soru Koçu 10'dan 30 soruya, 4) Takip sadeleşmesi (üniteler kapalı, yol haritası, haftalık seri). 1 ve 2 canlıda; sırada 3 ve 4.
+- Kaynak `araclar/2028/`, `python3 araclar/2028/uret.py [--onizleme]`. `2028-yks-fizik.html` elle düzenlenmez.
+- Sayaçlar: `hazir_basla`, `hazir_bitir`, `hazir_paylas`, `hazir_calis`, `y28_soru`, `y28_kart`, `y28_test`; istatistik sayfasında. Teste ana sayfanın YKS paneli, Takip ve Soru Koçu bağlı.
 - Resmî bilgiler 28 Kasım'da kontrol edildi; MEB sitesine bu ortamdan erişilemiyor.
 
 ## Doğrulanmış kullanıcı mührü (27 Aralık 2026)
