@@ -370,3 +370,13 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Üçüncü Şahin oyunu: `sahin-gorevi.html`, doğrudan kökte düzenlenir; JS/CSS değişince sayfadaki `?v=` artırılır. `sahin-yaris.html` (serbest yarış) ve `sahin-ivme-yarisi.html` (deney) ayrı sayfalar olarak kalır.
 - Dosyalar: `oyun3d/sahin-fizik.js` (12 görev, günün sürüşü), `sahin-oyun.js`, `sahin-sorular.js`, `sahin3d.js`, `sahin-ses.mjs`, `sahin.css` (`oyun.css` + `devre.css` + `grafik.css` + `deniz.css` + `dusus.css` + `mercek.css` üstüne). Görev değişirse `node araclar/oyun/sahin-dene.js`.
 - Skor tablosu yok (Firestore'da koleksiyonu yok); yalnız kişisel rekor, rozet ve paylaşım kartı.
+- **Reels (26 Aralık):** kaynak `araclar/reels/sahin/`: `reel.js` oyunun 3B sahnesini kare kare çeker (`plan.js` kameralar), `ui.js` oyun ekranını, `ov.js` yazıları, `kurgu.py` filmi birleştirir, `dinle.py` konuşmayı yazıya döküp denetler. Google Çeviri sesi KULLANILMAZ (Timur beğenmedi): pro Türkçe sesi Timur animasyon sohbetinden wav olarak getirir, cümleler `vo/pro-1..8.wav` diye bölünür. Görüntü gerçek hızda, hareket bulanıklığıyla çekilir; son kare bekletilmez. `S` ortam değişkeni çalışma klasörüdür. Lastik sesi CC BY 3.0: paylaşım açıklamasında kaynak yazılır (Tom Haigh, qubodup).
+
+## Site tanıtım reels'i (26 Aralık 2026)
+
+- Kaynak `araclar/reels/tanitim/`: `ekran*.js` sitenin telefon ekranlarını, `oyun.js` oyun sahnelerini çeker (`$S/t/e`, `$S/t/g`), `film.html` sahneleri çizer (`D` = sahne süreleri), `film.js 0/4`…`3/4` kareleri yazar, `muzik.py` müziği üretir (`ses.json` varsa seslendirmeyi karıştırır), `olc.py` donan kare arar. Seslendirme Timur'dan wav olarak gelir. Kodla üretilen müziği Timur amatör buldu: reels `MUZIK=0 python3 muzik.py` ile müziksiz (konuşma + efekt) verilir, müziği o ekler.
+
+## Doğrulanmış alıcı mührü (27 Aralık 2026)
+
+- Yorumlardaki "✓" yerine çizim mühür: `bfy-yorumlar.js` içindeki `MUHUR`, stil `.bfy-muhur`. Timur "yayınla" deyince canlıya alınır.
+- Yorum istekleri: alıcı e-postayı yanıtlayarak da yorum yazabilir (alıcının kendi adresi satın almayı doğrular). Yanıt gelince Timur'un onayıyla `bfy-yorumlar.json` dosyasına eklenir. Hoca Kiti'nin 8 haneli kodu yorum formunda doğrudan geçmez; kit o cihazda bir kez açılmış olmalı. Kime yazıldığı Gmail'de "gönderilenler"de durur, kişi listesi repoya yazılmaz.
