@@ -492,8 +492,8 @@
   }
 
   const jsonUrl = document.currentScript && document.currentScript.src
-    ? new URL('bfy-yorumlar.json?v=20261228b', document.currentScript.src).href
-    : 'bfy-yorumlar.json?v=20261228b';
+    ? new URL('bfy-yorumlar.json?v=20261228c', document.currentScript.src).href
+    : 'bfy-yorumlar.json?v=20261228c';
   const kendiligindenAc = () => {
     const ister = location.hash === '#yorum-yaz' || /[?&]yorum=1\b/.test(location.search) || document.body.hasAttribute('data-yorum-ac');
     const btn = ister && document.querySelector('[data-bfy-yorumlar] [data-open-rev]');
