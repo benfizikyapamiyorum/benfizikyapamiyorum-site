@@ -419,7 +419,7 @@
                   ${Number(r.puan) ? `<span class="bfy-rev-stars" aria-label="5 üzerinden ${Number(r.puan)} yıldız">${stars(r.puan)}</span>` : '<span></span>'}
                   <span class="bfy-rev-role is-${esc(r.rol)}">${esc(ROL_AD[r.rol] || 'Kullanıcı')}</span>
                 </div>
-                <p class="bfy-rev-text">“${esc(r.metin)}”</p>
+                ${uzunMetin(r.metin)}
                 <div class="bfy-rev-foot">
                   <div>
                     <strong>${esc(maskAd(r.ad))}${r.dogrulanmis ? MUHUR : ''}</strong>
@@ -462,6 +462,15 @@
   }
 
   // Öne çıkan yorum şeridi: <section data-bfy-yorum-serit data-sayfa="ana" hidden></section>
+  // Uzun yorum kartı şişirmesin: ilk cümleler görünür, gerisi "Devamını oku" ile açılır.
+  function uzunMetin(m) {
+    m = String(m);
+    if (m.length <= 400) return `<p class="bfy-rev-text">“${esc(m)}”</p>`;
+    let k = m.slice(0, 330).search(/[.!?][^.!?]*$/) + 1;
+    if (k < 150) k = m.lastIndexOf(' ', 330);
+    return `<div class="bfy-rev-text bfy-rev-uzun">“${esc(m.slice(0, k))}<details><summary><span>Devamını oku</span></summary>${esc(m.slice(k).trim())}”</details></div>`;
+  }
+
   // "one" alanı yorumun içinden aynen alınır; metinde geçmiyorsa gösterilmez.
   const seritler = [...document.querySelectorAll('[data-bfy-yorum-serit]')];
   function renderSerit(el, allReviews) {
@@ -483,8 +492,8 @@
   }
 
   const jsonUrl = document.currentScript && document.currentScript.src
-    ? new URL('bfy-yorumlar.json?v=20261228a', document.currentScript.src).href
-    : 'bfy-yorumlar.json?v=20261228a';
+    ? new URL('bfy-yorumlar.json?v=20261228b', document.currentScript.src).href
+    : 'bfy-yorumlar.json?v=20261228b';
   const kendiligindenAc = () => {
     const ister = location.hash === '#yorum-yaz' || /[?&]yorum=1\b/.test(location.search) || document.body.hasAttribute('data-yorum-ac');
     const btn = ister && document.querySelector('[data-bfy-yorumlar] [data-open-rev]');
