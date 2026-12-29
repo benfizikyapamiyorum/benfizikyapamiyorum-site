@@ -2,15 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vektör Toplama Simülasyonu: Bileşenler ve Bileşke | Ben Fizik Yapamıyorum</title>
 <meta name="description" content="Vektörleri sürükle, açı ve büyüklüklerini değiştir. Uç uca ekleme, dik bileşenler ve sıfır bileşkeyi ücretsiz vektör laboratuvarında dene.">
-<meta name="keywords" content="vektör simülasyonu, vektör toplama, vektörlerin bileşenlerine ayrılması, paralelkenar yöntemi, uç uca ekleme, bileşke vektör, 9. sınıf fizik vektörler, TYT vektör, skaler vektörel nicelik, fizik simülasyonu">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="canonical" href="https://benfizikyapamiyorum.com/vektor-laboratuvari.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -22,6 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vektör Toplama Simülasyonu: Bileşenler ve Bileşke">
 <meta name="twitter:image" content="https://benfizikyapamiyorum.com/og-image.png">
+<meta name="twitter:description" content="Vektörleri sürükle, açı ve büyüklüklerini değiştir. Uç uca ekleme, dik bileşenler ve sıfır bileşkeyi ücretsiz vektör laboratuvarında dene.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="canonical" href="https://benfizikyapamiyorum.com/vektor-laboratuvari.html">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Vektör nedir, skaler nicelikten farkı nedir?","acceptedAnswer":{"@type":"Answer","text":"Vektör hem büyüklüğü hem de yönü olan niceliktir (kuvvet, hız, yer değiştirme). Skaler nicelik ise yalnızca büyüklükten oluşur (kütle, sıcaklık, zaman)."}},
@@ -29,86 +29,14 @@
 {"@type":"Question","name":"Vektör bileşenlerine nasıl ayrılır?","acceptedAnswer":{"@type":"Answer","text":"Yatay ve düşey bileşenlere ayrılır: Vx = V·cosθ, Vy = V·sinθ. Bileşke için Rx = ΣVx, Ry = ΣVy."}},
 {"@type":"Question","name":"Bileşke vektörün büyüklüğü ve açısı nasıl bulunur?","acceptedAnswer":{"@type":"Answer","text":"Büyüklük |R| = √(Rx² + Ry²), yön θ = atan2(Ry, Rx) ile bulunur."}}]}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261224">
-<style>
-  :root{ --i:#1c2336; --mut:#697089; --line:#e7e9f1; --surf:#fff; --bg:#eef1f8;
-         --A:#e8623f; --B:#2d7dd2; --R:#1c2336; --gold:#c98a12; --ok:#2fa96b; }
-  .vl-head h1{margin:.15em 0 .12em;font-size:1.7rem;}
-  .vl-head .sub{color:var(--mut);font-size:1.02rem;line-height:1.6;max-width:760px;}
-  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0;}
-  .tags span{background:#eef1f8;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.77rem;font-weight:700;color:#4d5680;}
-
-  .help{display:flex;align-items:center;gap:12px;background:#fff7ec;border:1px solid #f0dcae;border-radius:14px;
-    padding:12px 16px;margin-top:16px;color:#7a5a10;font-size:.95rem;line-height:1.5;}
-  .help .ic{font-size:1.3rem;}
-
-  .lab{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:18px;margin-top:16px;align-items:start;}
-  @media(max-width:960px){.lab{grid-template-columns:1fr;}}
-  .lab.maximized{position:fixed;inset:0;z-index:99990;margin:0;max-width:none;width:100vw;height:100vh;
-    background:var(--bg);padding:14px 18px 18px;overflow:auto;box-sizing:border-box;}
-  .lab.maximized .stage{aspect-ratio:auto;height:min(66vh,56vw);}
-  @media(max-width:960px){.lab.maximized{grid-template-columns:1fr;} .lab.maximized .stage{height:48vh;}}
-
-  .stage{position:relative;width:100%;aspect-ratio:16/10;background:#fbfcfe;border:1px solid var(--line);
-    border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(28,35,54,.10);touch-action:none;}
-  .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;}
-
-  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;}
-  .seg{display:inline-flex;background:#eef1f8;border:1px solid var(--line);border-radius:12px;padding:3px;}
-  .seg button{border:none;background:transparent;padding:9px 15px;font-weight:700;font-size:.86rem;cursor:pointer;
-    font-family:inherit;color:var(--mut);border-radius:9px;transition:.14s;}
-  .seg button.on{background:var(--i);color:#fff;box-shadow:0 2px 6px rgba(28,35,54,.25);}
-  .btn2{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 15px;font-weight:700;font-size:.86rem;
-    cursor:pointer;font-family:inherit;color:var(--i);display:inline-flex;align-items:center;gap:6px;transition:.14s;}
-  .btn2:hover{background:#f6f8fc;border-color:#d3d8e6;}
-  .spacer{flex:1;}
-
-  .viewbar{margin-top:12px;}
-  .viewbar .lbl{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:7px;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font-size:.82rem;font-weight:700;
-    cursor:pointer;font-family:inherit;color:var(--mut);display:inline-flex;align-items:center;gap:6px;transition:.14s;}
-  .chip .sw{width:9px;height:9px;border-radius:50%;background:#c7ccdb;}
-  .chip.on{background:var(--i);color:#fff;border-color:var(--i);} .chip.on .sw{background:#fff;}
-
-  .card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(28,35,54,.05);}
-  .card + .card{margin-top:14px;}
-  .card h3{margin:0 0 3px;font-size:.98rem;}
-  .card .sub2{font-size:.78rem;color:var(--mut);margin:0 0 12px;}
-  .vg{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;}
-  .vg:first-of-type{border-top:none;padding-top:0;margin-top:4px;}
-  .vg .vh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;margin-bottom:8px;}
-  .vg .vh .sw{width:13px;height:13px;border-radius:4px;}
-  .vg .vh .comp{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;background:#f2f4fa;border-radius:6px;padding:2px 7px;}
-  .row{margin-bottom:9px;}
-  .row label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:4px;color:#3c445f;}
-  .row label b{color:var(--gold);font-variant-numeric:tabular-nums;}
-  .row input[type=range]{width:100%;accent-color:var(--A);height:22px;}
-
-  .rcard{background:linear-gradient(160deg,#1c2336,#28304b);border-radius:16px;padding:17px 18px;color:#eaedf6;margin-top:14px;box-shadow:0 10px 26px rgba(28,35,54,.22);}
-  .rcard h3{color:#fff;margin:0 0 10px;font-size:1rem;display:flex;align-items:center;gap:8px;}
-  .rrow{display:flex;justify-content:space-between;align-items:baseline;font-size:.94rem;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.10);}
-  .rrow:last-of-type{border-bottom:none;}
-  .rrow b{font-variant-numeric:tabular-nums;color:#ffd98a;font-size:1.05rem;}
-  .rform{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;color:#b9c2dc;margin-top:10px;line-height:1.7;background:rgba(255,255,255,.05);border-radius:9px;padding:9px 11px;}
-
-  .discover{background:#fff;border:1px solid var(--line);border-left:5px solid var(--A);border-radius:14px;padding:16px 20px;margin-top:16px;box-shadow:0 4px 14px rgba(28,35,54,.05);}
-  .discover .t{font-weight:800;color:var(--i);margin-bottom:8px;font-size:1.05rem;}
-  .discover ul{margin:0;padding-left:20px;color:#54607a;line-height:1.7;} .discover .tip{margin:10px 0 0;font-size:.9rem;color:#8b93a8;}
-
-  .example{background:#f5f7fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.94rem;line-height:1.6;color:#3c445f;} .example b{color:var(--gold);}
-  .note{margin-top:22px;background:#1c2336;color:#e9edf6;border-radius:16px;padding:22px 24px;}
-  .note p{margin:0 0 12px;color:#cdd6ea;line-height:1.6;} .note a.btn{margin-right:8px;}
-  .fizo{display:inline-flex;align-items:center;gap:8px;background:var(--A);color:#fff;font-weight:800;padding:11px 20px;border-radius:12px;text-decoration:none;}
-  .faq{max-width:820px;margin-top:26px;} .faq h2{font-size:1.3rem;}
-  .faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#fff;}
-  .faq summary{font-weight:700;cursor:pointer;} .faq p{color:var(--mut);line-height:1.6;margin:8px 0 0;}
-</style>
-<link rel="stylesheet" href="bfy-lab-studio.css?v=20260926">
-<script src="bfy-lab-physics.js?v=20260926"></script>
-<script src="bfy-lab-studio.js?v=20260926"></script>
-<link rel="stylesheet" href="bfy-legacy-3d.css?v=20260927a">
-<link rel="stylesheet" href="bfy-growth.css?v=20261015-growth1"><script type="module" src="bfy-growth.mjs?v=20261015-growth1"></script><meta name="twitter:description" content="Vektörleri sürükle, açı ve büyüklüklerini değiştir. Uç uca ekleme, dik bileşenler ve sıfır bileşkeyi ücretsiz vektör laboratuvarında dene.">
+<link rel="stylesheet" href="sim3d/panel.css?v=3">
+<script defer src="analytics.js?v=20261223d"></script>
+<link rel="stylesheet" href="bfy-growth.css?v=20261015-growth1">
+<script type="module" src="bfy-growth.mjs?v=20261015-growth1"></script>
 <link rel="stylesheet" href="bfy-lab-discovery.css?v=20261016-sim1">
 <link rel="stylesheet" href="bfy-board.css?v=20261120-class1">
 <script defer src="bfy-board.js?v=20261120-class1"></script>
@@ -120,275 +48,58 @@
 
 <header class="clarity-header"><div class="clarity-wrap header-row"><a class="clarity-brand" href="index.html" aria-label="Ben Fizik Yapamıyorum — Ana sayfa"><img src="bfy-logo-3d.webp" width="42" height="42" alt=""><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><button type="button" class="clarity-menu-button" aria-controls="clarity-nav" aria-expanded="false">Menü <span aria-hidden="true">☰</span></button><nav id="clarity-nav" aria-label="Ana menü"><span class="bfy-menu-sinif"><b>Sınıfını seç</b><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></span><a href="index.html#ucretsiz-kaynaklar">Ücretsiz çalış</a><a href="index.html#konular">Konular</a><a href="index.html#simulasyon-vitrini">Simülasyonlar</a><a href="kaynak-magazasi.html">Kitaplar ve paketler</a><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler</a><a href="kod/">Lisansım</a><a class="nav-help" href="index.html#yardim">Yardım <span aria-hidden="true">↗</span></a></nav></div><div class="bfy-sinif"><nav class="clarity-wrap" aria-label="Sınıfa göre içerikler"><span>Sınıfını seç</span><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></nav></div></header>
 
-<main class="container">
-  <div class="page-head vl-head">
-    <div class="crumbs"><a href="index.html">Ana Sayfa</a> / <a href="simulasyonlar.html">Simülasyonlar</a> / Vektör Laboratuvarı</div>
-    <a href="vektor-3d.html" style="display:inline-flex;gap:8px;align-items:center;margin:10px 0 2px;background:#0e0c08;color:#f2c230;font-weight:800;font-size:.84rem;padding:8px 14px;border-radius:12px;text-decoration:none;">Diğer deney: Nehirde kayık →</a>
-    <h1>➶ Vektör Laboratuvarı</h1>
-    <p class="sub">İki vektörü topla, bileşenlerine ayır ve bileşke vektörü canlı gör.</p>
-    <div class="tags"><span>9. Sınıf</span><span>TYT</span><span>Kuvvet ve Hareket · FİZ.9.2</span><span>Maarif</span></div>
-  </div>
+<main class="container" id="main">
+  <div class="lab-bas"><div class="crumbs"><a href="index.html">Ana Sayfa</a> / <a href="simulasyonlar.html">Simülasyonlar</a> / Vektör Toplama</div>
+    <h1>Vektör Toplama</h1><p>Okları uçlarından tut, sürükle. Bileşke anında değişir.</p></div>
 
-  <div class="help">
-    <span class="ic">👉</span>
-    <span><b>Nasıl kullanılır:</b> Grafikteki renkli <b>ok uçlarını sürükle</b> (ya da sağdaki kaydırıcıları kullan). Aşağıdan toplama yöntemini seç: <b>Ortak başlangıç</b> (paralelkenar) veya <b>Uç uca</b>. <b>R</b> oku bileşkedir; 3B sahnede altın renklidir.</span>
-  </div>
-
-  <p class="l3d-help-note">3B sahnede kamerayı döndürebilirsin. Cetvel, açıölçer ve ayrıntılı grafikler için Ölçüm görünümünü seç.</p><div class="lab" id="lab">
-    <!-- SOL: SAHNE + KONTROL ÇUBUĞU -->
-    <div>
-      <div class="stage" id="stage"><canvas id="scene"></canvas></div>
-
-      <div class="bar">
-        <div class="seg" id="modeSeg">
-          <button data-mode="common" class="on">Ortak başlangıç</button>
-          <button data-mode="tiptotail">Uç uca</button>
+  <div class="a3-grid lab" id="a3-wrap" data-sekme="kesfet">
+    <div class="lab-sol">
+      <dl class="veri" id="veri" hidden></dl><div class="stage iki" id="stage">
+        <canvas id="c2d" aria-label="Kareli düzlemde iki vektör ve bileşkeleri"></canvas>
+        <div class="ov">
+          
+          
+          
+          <div class="aimhint" id="aimhint">Bir okun ucunu tutup sürükle.</div>
+          <div class="toast" id="toast" role="status"></div>
         </div>
-        <button class="btn2" id="btnRandom">🎲 Rastgele</button>
-        <button class="btn2" id="btnReset">↺ Sıfırla</button>
-        <span class="spacer"></span>
-        <button class="btn2" id="btnFs">⛶ Tam ekran</button>
-      </div>
 
-      <div class="viewbar">
-        <div class="lbl">Görünüm</div>
-        <div class="chips">
-          <button class="chip on" id="tgPara"><span class="sw"></span>Paralelkenar</button>
-          <button class="chip on" id="tgComp"><span class="sw"></span>Bileşenler</button>
-          <button class="chip on" id="tgAngle"><span class="sw"></span>Açılar</button>
-          <button class="chip on" id="tgGrid"><span class="sw"></span>Izgara</button>
-          <button class="chip on" id="tgSnap"><span class="sw"></span>Izgaraya yapış</button>
-          <button class="chip" id="tgC"><span class="sw"></span>3. vektör</button>
-          <button class="chip" id="tgRuler"><span class="sw"></span>Cetvel</button>
-          <button class="chip" id="tgProt"><span class="sw"></span>Açıölçer</button>
-        </div>
       </div>
-
-      <div class="example">
-        <b>Örnek:</b> A = (4, 0) ve B = (0, 3) ise bileşke R = (4, 3) olur. |R| = √(4²+3²) = <b>5</b>, açı ≈ <b>36,9°</b> — klasik 3-4-5.
+      <div class="cubuk">
+        <div class="takim" id="sec-yon" role="group" aria-label="Toplama yöntemi"><button type="button" data-v="uc" class="on">Uç uca</button><button type="button" data-v="par">Paralelkenar</button></div><button type="button" class="dg" id="btn-ters">B’yi ters çevir</button>
+        <span class="bos"></span>
+        <span class="yan"><button type="button" class="dg" id="btn-tam" title="Tam ekran" aria-label="Tam ekran"><i data-ik="tam"></i></button>
+        <button type="button" class="dg" id="btn-bastan" title="Baştan başla" aria-label="Baştan başla"><i data-ik="bastan"></i></button></span>
       </div>
+      <div class="kayit tek" data-yer="olc"><section><header><h3>Ölçüm defteri</h3><span style="display:flex;gap:6px"><button type="button" class="dg" id="btn-kaydet">Kaydet</button><button type="button" class="dg" id="btn-defter-sil" title="Defteri sil" aria-label="Defteri sil"><i data-ik="sil"></i></button></span></header><div id="kayitlar"></div></section></div>
     </div>
 
-    <!-- SAĞ: DEĞERLER -->
-    <aside>
-      <div class="card">
-        <h3>Vektörler</h3>
-        <div class="sub2">Ok uçlarını sürükle ya da kaydırıcıları kullan.</div>
-
-        <div class="vg">
-          <div class="vh"><span class="sw" style="background:#e8623f"></span> Vektör A <span class="comp" id="cA">(4, 0)</span></div>
-          <div class="row"><label>Büyüklük |A| <b><span id="mA">4.0</span></b></label><input id="magA" type="range" min="0" max="10" step="0.1" value="4"></div>
-          <div class="row"><label>Açı θ <b><span id="aA">0</span>°</b></label><input id="angA" type="range" min="0" max="359" step="1" value="0"></div>
-        </div>
-        <div class="vg">
-          <div class="vh"><span class="sw" style="background:#2d7dd2"></span> Vektör B <span class="comp" id="cB">(0, 3)</span></div>
-          <div class="row"><label>Büyüklük |B| <b><span id="mB">3.0</span></b></label><input id="magB" type="range" min="0" max="10" step="0.1" value="3"></div>
-          <div class="row"><label>Açı θ <b><span id="aB">90</span>°</b></label><input id="angB" type="range" min="0" max="359" step="1" value="90"></div>
-        </div>
-        <div class="vg" id="rowC" style="display:none;">
-          <div class="vh"><span class="sw" style="background:#d4a017"></span> Vektör C <span class="comp" id="cC">(2, 2)</span></div>
-          <div class="row"><label>Büyüklük |C| <b><span id="mC">2.8</span></b></label><input id="magC" type="range" min="0" max="10" step="0.1" value="2.83"></div>
-          <div class="row"><label>Açı θ <b><span id="aC">45</span>°</b></label><input id="angC" type="range" min="0" max="359" step="1" value="45"></div>
-        </div>
-      </div>
-
-      <div class="rcard">
-        <h3>◆ Bileşke vektör (R)</h3>
-        <div class="rrow"><span>Büyüklük |R|</span><b><span id="oRmag">5.0</span> br</b></div>
-        <div class="rrow"><span>Açı θ</span><b><span id="oRang">36.9</span>°</b></div>
-        <div class="rrow"><span>Bileşenler</span><b>(<span id="oRx">4.0</span>, <span id="oRy">3.0</span>)</b></div>
-        <div class="rform" id="rFormula">Rx = 4.0 + 0.0 = 4.0<br>Ry = 0.0 + 3.0 = 3.0<br>|R| = √(Rx²+Ry²) = 5.0</div>
-      </div>
+    <aside class="panel" aria-label="Deney ayarları">
+      <div class="sekmeler" role="tablist"><button type="button" role="tab" data-sekme="kesfet" aria-selected="true">Keşfet</button><button type="button" role="tab" data-sekme="olc" aria-selected="false">Ölç</button><button type="button" role="tab" data-sekme="gorev" aria-selected="false">Görev</button></div>
+      <div class="grup" data-yer="gorev"><p class="soru" id="m-text" style="margin-top:2px"></p><div class="sonuc" id="m-sonuc" role="status" hidden></div></div><div class="grup" data-yer="kesfet olc gorev"><h3>Vektörler</h3><div style="--rb:#d9452f" class="altgrup"><div class="ctrl" data-sayi="ma" data-ad="A boyu" data-simge="" data-birim="br" data-min="0" data-max="10" data-adim="0.1" data-deger="4"></div><div class="ctrl" data-sayi="ta" data-ad="A açısı" data-simge="" data-birim="°" data-min="0" data-max="359" data-adim="1" data-deger="0"></div></div><div style="height:12px"></div><div style="--rb:#2d6fd2" class="altgrup"><div class="ctrl" data-sayi="mb" data-ad="B boyu" data-simge="" data-birim="br" data-min="0" data-max="10" data-adim="0.1" data-deger="3"></div><div class="ctrl" data-sayi="tb" data-ad="B açısı" data-simge="" data-birim="°" data-min="0" data-max="359" data-adim="1" data-deger="90"></div></div></div><div class="grup" data-yer="kesfet olc gorev"><label class="isaret"><input type="checkbox" id="i-c">Üçüncü vektör</label><div id="g-c" class="gizli" style="margin-top:8px"><div style="--rb:#d99a16" class="altgrup"><div class="ctrl" data-sayi="mc" data-ad="C boyu" data-simge="" data-birim="br" data-min="0" data-max="10" data-adim="0.1" data-deger="2.8"></div><div class="ctrl" data-sayi="tc" data-ad="C açısı" data-simge="" data-birim="°" data-min="0" data-max="359" data-adim="1" data-deger="135"></div></div></div></div><div class="grup" data-yer="kesfet olc gorev"><h3>Göster</h3><label class="isaret"><input type="checkbox" id="i-bil">Bileşenler</label><label class="isaret"><input type="checkbox" id="i-aci" checked>Açılar</label><label class="isaret"><input type="checkbox" id="i-yap" checked>Izgaraya yapış</label></div><div class="grup" data-yer="olc"><h3>Hesap</h3><table class="hesap" id="vals"></table></div><div class="grup" data-yer="gorev"><button type="button" class="dg kontrol" id="btn-kontrol">Kontrol et</button><div class="gorev-alt"><span id="m-sira"></span><span class="dizi" id="m-dizi"></span><button type="button" class="dg" id="btn-sonraki">Sonraki görev</button></div></div>
     </aside>
   </div>
 
-  <div class="discover">
-    <div class="t">🔍 Bu labda ne keşfedeceksin?</div>
-    <ul>
-      <li>İki vektörü <b>uç uca</b> ya da <b>paralelkenar</b> yöntemiyle toplamanın aynı sonucu verdiğini görürsün.</li>
-      <li>Açı ve büyüklük değişince bileşke vektörün nasıl değiştiğini canlı izlersin.</li>
-      <li>Bir vektörün yatay (x) ve düşey (y) bileşenlerine nasıl ayrıldığını keşfedersin.</li>
-      <li>Aynı, zıt ve dik yönlü vektörlerde bileşkenin ne olacağını sezgiyle kavrarsın.</li>
-    </ul>
-    <div class="tip">💡 Tek bir işlem yapmadan, <b>görerek</b> anlarsın — formüller sonra kendiliğinden oturur.</div>
-  </div>
+  <section class="lab-yazi" id="deney-adimlari"><h2>Önce tahmin et, sonra dene</h2>
+    <ol class="lab-soru">
+      <li class="bfy-experiment"><h4 class="lab-h">3 ile 4’ün toplamı 5 olur mu?</h4><p>Boyları 3 ve 4 olan iki okun bileşkesi 7’den küçük olabilir mi? En az kaç olur?</p><button type="button" class="kur" data-kur='{"ayar": {"v": [[4, 0], [0, 3]]}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Aynı yönde 7, dik durumda 5, zıt yönde 1 olur. Bileşke 1 ile 7 arasındaki her değeri alabilir.</p></details></li>
+      <li class="bfy-experiment"><h4 class="lab-h">Sıra değişirse ne olur?</h4><p>A’nın ucuna B’yi değil de B’nin ucuna A’yı eklersen bileşke değişir mi?</p><button type="button" class="kur" data-kur='{"ayar": {"yon": "par", "v": [[4, 1], [1, 4]]}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Değişmez. Paralelkenarın iki kenarından da aynı köşeye varırsın.</p></details></li>
+      <li class="bfy-experiment"><h4 class="lab-h">Kapanan üçgen</h4><p>Uç uca eklenen üç ok başladığı yere dönerse bileşke ne olur?</p><button type="button" class="kur" data-kur='{"ayar": {"c": true, "v": [[5, 0], [-2, 4], [-3, -4]]}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Sıfır. Başlangıç ile bitiş aynı noktadadır. Dengede duran bir cisme etki eden kuvvetler de böyledir.</p></details></li>
+      <li class="bfy-experiment"><h4 class="lab-h">Bileşen boydan büyük olur mu?</h4><p>Bileşenleri aç, A’yı çevir. x bileşeni ne zaman en büyük, ne zaman sıfır olur?</p><button type="button" class="kur" data-kur='{"ayar": {"bil": true, "v": [[4, 3], [0, 0]]}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Ok yatayken bileşen okun boyuna eşittir, dikeyken sıfırdır. Boydan büyük olamaz.</p></details></li>
+    </ol></section>
 
-  <div class="note">
-    <a href="asistan.html" class="fizo">🤖 Bu konuyu Fizo'ya sor</a>
-    <div style="margin-top:14px;"><a href="9-sinif-fizik-konulari.html" class="btn btn-ghost">9. sınıf konuları</a><a href="simulasyonlar.html" class="btn btn-ghost">Tüm simülasyonlar</a></div>
-  </div>
+  <section class="lab-yazi"><h2>Vektörler ve bileşke</h2><div class="lab-iki"><div><p>Vektörün büyüklüğü ve yönü vardır; ikisi değişmedikçe onu istediğin yere taşıyabilirsin. Kuvvet, hız ve yer değiştirme vektördür.</p><p>Bileşkeyi hesaplarken x bileşenlerini kendi arasında, y bileşenlerini kendi arasında toplarsın. Okların boylarını doğrudan toplamak yalnız aynı yöndeki oklar için doğrudur.</p><p>Vektörler 9. sınıfta başlar; kuvvet, hareket ve elektrik alan konularında sürekli karşına çıkar.</p></div>
+    <ul class="lab-bag"><li><span>Yatay bileşen</span><b>A<sub>x</sub> = A · cos θ</b></li><li><span>Düşey bileşen</span><b>A<sub>y</sub> = A · sin θ</b></li><li><span>Bileşke</span><b>R = √(R<sub>x</sub>² + R<sub>y</sub>²)</b></li><li><span>Dik iki vektör</span><b>R² = A² + B²</b></li><li><span>Sınırlar</span><b>|A − B| ≤ R ≤ A + B</b></li></ul></div></section>
 
-  <section class="faq">
-    <h2>Sıkça Sorulan Sorular</h2>
-    <details open><summary>Vektör nedir, skaler nicelikten farkı nedir?</summary><p>Vektör hem büyüklüğü hem de yönü olan niceliktir (kuvvet, hız, yer değiştirme). Skaler nicelik ise yalnızca büyüklükten oluşur (kütle, sıcaklık, zaman).</p></details>
-    <details><summary>Vektörler nasıl toplanır?</summary><p><b>Uç uca ekleme</b> (birinci vektörün ucuna ikincinin kuyruğu eklenir) ve <b>paralelkenar yöntemi</b> (ortak başlangıçtan çizilir, bileşke köşegendir). Sonuç ikisinde de aynıdır.</p></details>
-    <details><summary>Bir vektör bileşenlerine nasıl ayrılır?</summary><p>Yatay ve düşey bileşenlere ayrılır: Vx = V·cosθ, Vy = V·sinθ. Bileşke için Rx = ΣVx, Ry = ΣVy.</p></details>
-    <details><summary>Bileşkenin büyüklüğü ve açısı nasıl bulunur?</summary><p>|R| = √(Rx² + Ry²), yön θ = atan2(Ry, Rx).</p></details>
-  </section>
-<section class="bfy-growth" id="kesfet" aria-labelledby="bfy-topic-title" data-bfy-lab="vektor-laboratuvari"><p class="bfy-eyebrow">DENE · ANLA · PEKİŞTİR</p><h2 id="bfy-topic-title">Okları değiştir, bileşkeyi kendin kur</h2><div class="bfy-grid"><div><p>Bu laboratuvarda vektörlerin büyüklük ve açılarını ayrı ayrı ayarlayabilirsin. Ortak başlangıç ve uç uca gösterimleri karşılaştır; bileşenleri açarak geometrik toplamı sayısal olarak kontrol et. Üçüncü vektör, kapalı bir vektör çokgeni kurmanı sağlar.</p><p class="bfy-mistake"><strong>Sık karıştırılan:</strong> Bir vektörü yönünü ve büyüklüğünü koruyarak taşımak, vektörü değiştirmez. Yalnızca okların boylarını toplamak ise genel bir toplama yöntemi değildir.</p></div><div class="bfy-example"><h3>Bir örnekle kontrol et</h3><p>A = 4 birim ve 0°, B = 3 birim ve 90° seçilirse bileşke (4, 3) olur. Büyüklüğü 5 birim, pozitif yatayla yaptığı açı yaklaşık 36,9°’dir.</p><p class="bfy-note">Önce tahmin et, sonra aşağıdaki uygulamaları yukarıdaki deney alanında dene.</p></div></div><div class="bfy-experiments" id="deney-adimlari"><h3>Bu simülasyonda üç küçük deney</h3><p>Her uygulamadan önce sonucunu tahmin et. Ayarları deney alanında değiştir, gözlemini yap; ardından açıklamayı aç.</p><ol class="bfy-experiment-grid"><li class="bfy-experiment"><span class="bfy-experiment-number" aria-hidden="true">01</span><h4>3–4–5 üçgenini kur</h4><p>Üçüncü vektörü kapat. A’yı 4 birim ve 0°, B’yi 3 birim ve 90° yap; bileşenleri ve bileşke değerini oku.</p><details><summary>Açıklamayı gör</summary><p>Dik bileşenler için √(4² + 3²) = 5 olur. Sonuç 7 değildir.</p></details></li><li class="bfy-experiment"><span class="bfy-experiment-number" aria-hidden="true">02</span><h4>Bileşkeyi sıfırla</h4><p>A ve B’nin büyüklüklerini eşitle, yönlerini birbirine zıt yap. Uç uca gösterime geç.</p><details><summary>Açıklamayı gör</summary><p>İkinci okun ucu ilk okun başlangıcına döner. Bileşke sıfır vektörüdür; belirli bir yönü yoktur.</p></details></li><li class="bfy-experiment"><span class="bfy-experiment-number" aria-hidden="true">03</span><h4>Üçüncü okla çokgeni kapat</h4><p>A ve B’yi farklı yönlerde seç. C’yi aç ve uç uca gösterimde son noktayı ilk başlangıca getirecek şekilde ayarla.</p><details><summary>Açıklamayı gör</summary><p>C, A + B bileşkesinin zıddı olduğunda A + B + C = 0 olur.</p></details></li></ol></div><details class="bfy-mini"><summary>Üç soruyla kendini dene · ücretsiz</summary><form class="bfy-quiz"><fieldset><legend>1. Doğuya 3 N ve kuzeye 4 N kuvvetin bileşke büyüklüğü kaçtır?</legend><label><input type="radio" name="q0" value="0" required> 1 N</label><label><input type="radio" name="q0" value="1" required> 5 N</label><label><input type="radio" name="q0" value="2" required> 7 N</label></fieldset><fieldset><legend>2. Aynı büyüklükte, zıt yönlü iki vektörün toplamı nedir?</legend><label><input type="radio" name="q1" value="0" required> Sıfır vektörü</label><label><input type="radio" name="q1" value="1" required> İki kat büyüklük</label><label><input type="radio" name="q1" value="2" required> Yönü belirsiz bir kuvvet</label></fieldset><fieldset><legend>3. Kayığın suya göre hızı sabitken akıntı değişirse ne değişebilir?</legend><label><input type="radio" name="q2" value="0" required> Yalnızca kayığın kütlesi</label><label><input type="radio" name="q2" value="1" required> Yere göre bileşke hızı</label><label><input type="radio" name="q2" value="2" required> Suyun çekim ivmesi</label></fieldset><button class="bfy-btn" type="submit">Cevaplarımı kontrol et</button><div class="bfy-result" role="status" aria-live="polite"></div></form><script type="application/json" class="bfy-quiz-data">[{"answer": 1, "explanation": "Dik vektörler: √(3²+4²) = 5 N."}, {"answer": 0, "explanation": "Zıt bileşenler birbirini götürür."}, {"answer": 1, "explanation": "Yere göre hız, suya göre hız ile akıntı hızının toplamıdır."}]</script></details><nav class="bfy-lab-links" aria-label="İlgili fizik deneyleri"><h3>Keşfetmeye devam et</h3><ul class="bfy-discovery-links"><li><a href="vektor-3d.html">3B vektör: nehirde kayık <span aria-hidden="true">↗</span></a></li><li><a href="hareket-grafikleri-3d.html">3B hareket: araç ve sensör <span aria-hidden="true">↗</span></a></li></ul><a class="bfy-directory-return" href="simulasyonlar.html#deney-rehberi">Tüm fizik simülasyonlarına dön →</a></nav><div class="bfy-grid bfy-offers"><article class="bfy-offer"><p class="bfy-eyebrow">ÖĞRENCİLER İÇİN</p><h3>Konuyu sorularla tamamla</h3><p>Yapabilirim 9 ile konu notlarını ve adım adım çözümleri incele. Ücretsiz örneği ürün sayfasından açabilirsin.</p><a class="bfy-btn" href="9-sinif-fizik-paketi.html" data-bfy-event="lab_product" data-bfy-lab="vektor-laboratuvari">Yapabilirim 9 paketini incele ↗</a></article><article class="bfy-offer"><p class="bfy-eyebrow">ÖĞRETMENLER İÇİN</p><h3>Deneyi dersine taşı</h3><p>Haftalık ders hazırlığı, etkinlikler ve sınavlar için Hoca Kitlerini incele. Her sınıftan iki haftalık örneği ücretsiz dene.</p><div class="bfy-actions"><a class="bfy-btn secondary" href="materyaller.html#onizleme" data-bfy-event="lab_teacher" data-bfy-lab="vektor-laboratuvari">İki haftalık örneği aç ↗</a></div></article></div><div class="bfy-actions"><a href="haftanin-fizik-gorevi.html">Haftanın fizik görevine katıl →</a><button class="bfy-btn secondary" type="button" data-bfy-share-lab>Deney bağlantısını kopyala</button></div><p class="bfy-note" data-bfy-share-status role="status"></p></section></main>
+  <section class="lab-yazi sss"><h2>Sık sorulanlar</h2><details><summary>Vektör nedir, skaler nicelikten farkı nedir?</summary><p>Vektör hem büyüklüğü hem de yönü olan niceliktir (kuvvet, hız, yer değiştirme). Skaler nicelik ise yalnızca büyüklükten oluşur (kütle, sıcaklık, zaman).</p></details><details><summary>Vektörler nasıl toplanır?</summary><p><b>Uç uca ekleme</b> (birinci vektörün ucuna ikincinin kuyruğu eklenir) ve <b>paralelkenar yöntemi</b> (ortak başlangıçtan çizilir, bileşke köşegendir). Sonuç ikisinde de aynıdır.</p></details><details><summary>Bir vektör bileşenlerine nasıl ayrılır?</summary><p>Yatay ve düşey bileşenlere ayrılır: Vx = V·cosθ, Vy = V·sinθ. Bileşke için Rx = ΣVx, Ry = ΣVy.</p></details><details><summary>Bileşkenin büyüklüğü ve açısı nasıl bulunur?</summary><p>|R| = √(Rx² + Ry²), yön θ = atan2(Ry, Rx).</p></details></section>
+
+  <section class="bfy-growth lab-yazi" id="kesfet" data-bfy-lab="vektor-laboratuvari"><details class="bfy-mini"><summary>Üç soruda kendini dene</summary><form class="bfy-quiz"><fieldset><legend>1. Doğuya 3 N ve kuzeye 4 N kuvvetin bileşke büyüklüğü kaçtır?</legend><label><input type="radio" name="q0" value="0" required> 1 N</label><label><input type="radio" name="q0" value="1" required> 5 N</label><label><input type="radio" name="q0" value="2" required> 7 N</label></fieldset><fieldset><legend>2. Aynı büyüklükte, zıt yönlü iki vektörün toplamı nedir?</legend><label><input type="radio" name="q1" value="0" required> Sıfır vektörü</label><label><input type="radio" name="q1" value="1" required> İki kat büyüklük</label><label><input type="radio" name="q1" value="2" required> Yönü belirsiz bir kuvvet</label></fieldset><fieldset><legend>3. Kayığın suya göre hızı sabitken akıntı değişirse ne değişebilir?</legend><label><input type="radio" name="q2" value="0" required> Yalnızca kayığın kütlesi</label><label><input type="radio" name="q2" value="1" required> Yere göre bileşke hızı</label><label><input type="radio" name="q2" value="2" required> Suyun çekim ivmesi</label></fieldset><button class="bfy-btn" type="submit">Cevaplarımı kontrol et</button><div class="bfy-result" role="status" aria-live="polite"></div></form><script type="application/json" class="bfy-quiz-data">[{"answer": 1, "explanation": "Dik vektörler: √(3²+4²) = 5 N."}, {"answer": 0, "explanation": "Zıt bileşenler birbirini götürür."}, {"answer": 1, "explanation": "Yere göre hız, suya göre hız ile akıntı hızının toplamıdır."}]</script></details></section>
+
+  <p class="lab-not">Devamı: <a href="vektor-3d.html">Nehirde kayık (3B)</a>, <a href="hareket-grafikleri-laboratuvari.html">Hareket grafikleri</a>, <a href="testler-9.html">9. sınıf testleri</a>, <a href="9-sinif-fizik-paketi.html" data-bfy-event="lab_product" data-bfy-lab="vektor-laboratuvari">Yapabilirim 9</a>.</p>
+</main>
 
 <footer class="bfy-alt"><div class="bfy-alt-ic"><div class="bfy-alt-grid"><div><a class="bfy-alt-marka" href="index.html"><img src="bfy-logo-3d.webp" alt="" width="42" height="42" loading="lazy"><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><p>Timur YILDIRIM · Fizik öğretmeni<br>Merakla başlar. Anlayarak ilerler.</p></div><div><h2>Sınıfına göre</h2><ul><li><a href="9-sinif-fizik-konulari.html">9. sınıf fizik</a></li><li><a href="10-sinif-fizik-konulari.html">10. sınıf fizik</a></li><li><a href="11-sinif-fizik-konulari.html">11. sınıf fizik</a></li><li><a href="12-sinif-fizik-konulari.html">12. sınıf fizik</a></li><li><a href="yks-fizik.html">YKS hazırlık</a></li></ul></div><div><h2>Ücretsiz çalış</h2><ul><li><a href="ucretsiz/">Fizik notları</a></li><li><a href="testler.html">Online testler</a></li><li><a href="simulasyonlar.html">Simülasyonlar</a></li><li><a href="prova/">Yazılı provası</a></li><li><a href="fizik-yazili-sorulari.html">Yazılı soruları</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="oyunlar.html">Oyunlar</a></li></ul></div><div><h2>Kitaplar ve paketler</h2><ul><li><a href="kaynak-magazasi.html?kime=ogrenci">Öğrenciler için</a></li><li><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler için</a></li><li><a href="dijital-kitap-nedir.html">Dijital kitap rehberi</a></li><li><a href="kod/">Kodunla kitabını aç</a></li><li><a href="igcse-fizik.html">IGCSE fizik (İngilizce)</a></li><li><a href="https://lofux.com/benfizikyapamiyorum" target="_blank" rel="noopener">BFY Koleksiyon</a></li><li><a href="fizo.html">Fizo uygulaması</a></li><li><a href="hocameet.html">HocaMeet uygulaması</a></li></ul></div><div><h2>Yardım</h2><ul><li><a href="https://wa.me/905425549386" target="_blank" rel="noopener noreferrer">WhatsApp’tan sor</a></li><li><a href="https://instagram.com/benfizikyapamiyorum" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="yorum/">Yorum yaz</a></li><li><a href="index.html#yardim">Sık sorulanlar</a></li><li><a href="hakkimda.html">Hakkında</a></li><li><a href="2028-yks-fizik.html">2028 YKS fizik</a></li><li><a href="maarif-modeli-fizik-degisiklikleri.html">Maarif Modeli fizik</a></li><li><a href="maarif.html">Maarif Modeli nedir?</a></li></ul></div></div><div class="bfy-alt-son"><span>© 2026 Ben Fizik Yapamıyorum</span><a href="/gizlilik.html">Gizlilik ve çerezler</a><a href="#top" onclick="window.scrollTo(0,0);return false">Yukarı dön ↑</a></div></div></footer>
 
-<script defer src="analytics.js?v=20261223d"></script>
-<script src="lab-tools.js"></script>
-<script>
-(() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const COL = ['#e8623f','#2d7dd2','#d4a017'];   // A, B, C
-  const RCOL = '#1c2336';
-  const NAMES = ['A','B','C'];
-
-  const scene=$('scene'), sx=scene.getContext('2d');
-  const MAXU = 10;
-  let mode='common', showC=false;
-  const tog = { para:true, comp:true, angle:true, grid:true, snap:true };
-  let V = [ {x:4,y:0}, {x:0,y:3}, {x:2,y:2} ];
-  let drag = { kind:null, idx:-1 };
-  let hinted=false;
-
-  function fit(){ const r=window.devicePixelRatio||1, w=scene.clientWidth, h=scene.clientHeight;
-    if(scene.width!==Math.round(w*r)||scene.height!==Math.round(h*r)){ scene.width=Math.round(w*r); scene.height=Math.round(h*r); sx.setTransform(r,0,0,r,0,0);} }
-
-  let O={x:0,y:0}, pxU=20, W=0, H=0;
-  function computeView(){ fit(); W=scene.clientWidth; H=scene.clientHeight;if(drag.kind==='vec')return;const R=resultant(),points=[{x:0,y:0},R];for(const i of active()){const b=baseWorld(i);points.push(b,{x:b.x+V[i].x,y:b.y+V[i].y});}const loX=Math.min(-6,...points.map(p=>p.x))-1,hiX=Math.max(6,...points.map(p=>p.x))+1,loY=Math.min(-6,...points.map(p=>p.y))-1,hiY=Math.max(6,...points.map(p=>p.y))+1;pxU=Math.min((W-70)/(hiX-loX),(H-60)/(hiY-loY));O.x=W/2-(loX+hiX)/2*pxU;O.y=H/2+(loY+hiY)/2*pxU;}
-  const w2sx=x=>O.x+x*pxU, w2sy=y=>O.y-y*pxU, s2wx=px=>(px-O.x)/pxU, s2wy=py=>(O.y-py)/pxU;
-  const MT = makeMeasureTools({ ctx:sx, w2s:p=>({x:w2sx(p.x),y:w2sy(p.y)}), s2w:(px,py)=>({x:s2wx(px),y:s2wy(py)}), pxPerMeter:()=>pxU });
-
-  const mag=v=>Math.hypot(v.x,v.y);
-  const angOf=v=>{ let a=Math.atan2(v.y,v.x)*180/Math.PI; return (a+360)%360; };
-  const active=()=> showC?[0,1,2]:[0,1];
-  function resultant(){ let x=0,y=0; for(const i of active()){ x+=V[i].x; y+=V[i].y; } return {x,y}; }
-  function niceStep(span){ const raw=span/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p; return (n<1.5?1:n<3.5?2:n<7.5?5:10)*p; }
-
-  function arrow(x1,y1,x2,y2,color,w){
-    sx.strokeStyle=color; sx.fillStyle=color; sx.lineWidth=w; sx.lineCap='round'; sx.lineJoin='round';
-    sx.beginPath(); sx.moveTo(x1,y1); sx.lineTo(x2,y2); sx.stroke();
-    if(Math.hypot(x2-x1,y2-y1)>6){ const a=Math.atan2(y2-y1,x2-x1), s=9+w;
-      sx.beginPath(); sx.moveTo(x2,y2); sx.lineTo(x2-s*Math.cos(a-.42),y2-s*Math.sin(a-.42)); sx.lineTo(x2-s*Math.cos(a+.42),y2-s*Math.sin(a+.42)); sx.closePath(); sx.fill(); }
-    sx.lineCap='butt';
-  }
-  function handle(x,y,color){
-    sx.save(); sx.shadowColor='rgba(28,35,54,.25)'; sx.shadowBlur=5; sx.shadowOffsetY=1;
-    sx.fillStyle='#fff'; sx.strokeStyle=color; sx.lineWidth=2.5; sx.beginPath(); sx.arc(x,y,8,0,7); sx.fill(); sx.stroke(); sx.restore();
-    sx.fillStyle=color; sx.beginPath(); sx.arc(x,y,3,0,7); sx.fill();
-  }
-  function angleArc(deg,radPx,color,label){
-    sx.strokeStyle=color; sx.lineWidth=1.5; sx.beginPath(); sx.arc(O.x,O.y,radPx,0,-deg*Math.PI/180,true); sx.stroke();
-    const mid=-deg/2*Math.PI/180; sx.fillStyle=color; sx.font='600 11px system-ui, sans-serif';
-    sx.fillText(label, O.x+(radPx+9)*Math.cos(mid)-6, O.y+(radPx+9)*Math.sin(mid)+4);
-  }
-  function baseWorld(i){ if(mode==='common')return{x:0,y:0}; let x=0,y=0; for(const k of active()){ if(k===i)break; x+=V[k].x; y+=V[k].y; } return {x,y}; }
-  function tipScreen(i){ const b=baseWorld(i); return { x:w2sx(b.x+V[i].x), y:w2sy(b.y+V[i].y) }; }
-
-  function draw(){
-    computeView();
-    BFYStudio.background(sx,W,H);
-    if(tog.grid){
-      sx.strokeStyle='rgba(28,35,54,.06)'; sx.lineWidth=1; sx.fillStyle='rgba(28,35,54,.30)'; sx.font='10px ui-monospace, monospace';
-      const maxX=Math.ceil(s2wx(W)),minX=Math.floor(s2wx(0)),maxY=Math.ceil(s2wy(0)),minY=Math.floor(s2wy(H));
-      for(let x=minX;x<=maxX;x++){ const px=w2sx(x); sx.beginPath(); sx.moveTo(px,0); sx.lineTo(px,H); sx.stroke(); }
-      for(let y=minY;y<=maxY;y++){ const py=w2sy(y); sx.beginPath(); sx.moveTo(0,py); sx.lineTo(W,py); sx.stroke(); }
-    }
-    // eksenler
-    sx.strokeStyle='rgba(28,35,54,.45)'; sx.lineWidth=1.6;
-    sx.beginPath(); sx.moveTo(0,O.y); sx.lineTo(W,O.y); sx.moveTo(O.x,0); sx.lineTo(O.x,H); sx.stroke();
-    sx.fillStyle='#697089'; sx.font='600 12px system-ui, sans-serif';
-    sx.fillText('x', W-16, O.y-8); sx.fillText('y', O.x+8, 16);
-    sx.font='10px ui-monospace, monospace'; sx.fillStyle='rgba(28,35,54,.4)';
-    for(let x=Math.floor(s2wx(0)/2)*2;x<=Math.ceil(s2wx(W));x+=2){ if(x!==0&&w2sx(x)>10&&w2sx(x)<W-10) sx.fillText(x,w2sx(x)-4,O.y+13); }
-    for(let y=Math.floor(s2wy(H)/2)*2;y<=Math.ceil(s2wy(0));y+=2){ if(y!==0&&w2sy(y)>10&&w2sy(y)<H-10) sx.fillText(y,O.x+5,w2sy(y)+3); }
-
-    const R=resultant();
-    if(tog.para && mode==='common' && !showC){
-      const tA=tipScreen(0),tB=tipScreen(1),tR={x:w2sx(R.x),y:w2sy(R.y)};
-      sx.fillStyle='rgba(50,130,170,.08)';sx.beginPath();sx.moveTo(O.x,O.y);sx.lineTo(tA.x,tA.y);sx.lineTo(tR.x,tR.y);sx.lineTo(tB.x,tB.y);sx.closePath();sx.fill();
-      sx.strokeStyle='rgba(28,35,54,.22)'; sx.lineWidth=1.5; sx.setLineDash([6,5]);
-      sx.beginPath(); sx.moveTo(tA.x,tA.y); sx.lineTo(tR.x,tR.y); sx.moveTo(tB.x,tB.y); sx.lineTo(tR.x,tR.y); sx.stroke(); sx.setLineDash([]);
-    }
-    if(tog.comp){
-      const tR={x:w2sx(R.x),y:w2sy(R.y)};
-      sx.setLineDash([5,4]); sx.lineWidth=2;
-      sx.strokeStyle='rgba(45,125,210,.65)'; sx.beginPath(); sx.moveTo(O.x,O.y); sx.lineTo(w2sx(R.x),O.y); sx.stroke();
-      sx.strokeStyle='rgba(232,98,63,.65)'; sx.beginPath(); sx.moveTo(w2sx(R.x),O.y); sx.lineTo(tR.x,tR.y); sx.stroke();
-      sx.setLineDash([]);
-      sx.font='700 11px system-ui, sans-serif';
-      sx.fillStyle='#2d7dd2'; sx.fillText('Rx',(O.x+w2sx(R.x))/2-8,O.y+(R.y>=0?15:-7));
-      sx.fillStyle='#e8623f'; sx.fillText('Ry',w2sx(R.x)+(R.x>=0?5:-20),(O.y+tR.y)/2);
-    }
-    for(const i of active()){ const b=baseWorld(i),bx=w2sx(b.x),by=w2sy(b.y),t=tipScreen(i);
-      BFYStudio.arrow(sx,bx,by,t.x,t.y,COL[i],4);
-      sx.fillStyle=COL[i]; sx.font='800 14px system-ui, sans-serif'; sx.fillText(NAMES[i],(bx+t.x)/2+7,(by+t.y)/2-5);
-    }
-    const tR={x:w2sx(R.x),y:w2sy(R.y)};
-    BFYStudio.arrow(sx,O.x,O.y,tR.x,tR.y,RCOL,6);
-    sx.fillStyle=RCOL; sx.font='800 15px system-ui, sans-serif'; sx.fillText('R',tR.x+9,tR.y-6);
-    if(tog.angle){ let rad=32; for(const i of active()){ if(mag(V[i])>0.2){ angleArc(angOf(V[i]),rad,COL[i],Math.round(angOf(V[i]))+'°'); rad+=15; } } if(mag(R)>0.2) angleArc(angOf(R),rad,RCOL,Math.round(angOf(R))+'°'); }
-    for(const i of active()){ const t=tipScreen(i); handle(t.x,t.y,COL[i]); }
-
-    // ilk açılış ipucu
-    if(!hinted){ const t=tipScreen(0);
-      sx.fillStyle='rgba(232,98,63,.95)'; sx.font='700 12px system-ui, sans-serif';
-      sx.fillText('👆 sürükle', t.x+12, t.y-10);
-    }
-    // lejant
-    sx.font='700 11px system-ui, sans-serif';
-    const items=[['A',COL[0]],['B',COL[1]],['R',RCOL]]; let lx=12,ly=16;
-    items.forEach(([n,c],k)=>{ sx.fillStyle=c; sx.fillRect(lx+k*40,ly-9,11,11); sx.fillStyle='#3c445f'; sx.fillText(n,lx+k*40+15,ly); });
-    MT.draw();
-  }
-
-  function fmt(n){ return (Math.abs(n)<0.05?0:n).toFixed(1); }
-  function updateReadout(){
-    const map=[['mA','aA','cA','magA','angA'],['mB','aB','cB','magB','angB'],['mC','aC','cC','magC','angC']];
-    for(const i of [0,1,2]){ const [m,a,c,ms,as]=map[i];
-      $(m).textContent=mag(V[i]).toFixed(1); $(a).textContent=Math.round(angOf(V[i])); $(c).textContent='('+fmt(V[i].x)+', '+fmt(V[i].y)+')';
-      if(drag.kind!=='slider'){ $(ms).value=mag(V[i]); $(as).value=Math.round(angOf(V[i])); } }
-    const R=resultant();
-    $('oRmag').textContent=mag(R).toFixed(1); $('oRang').textContent=angOf(R).toFixed(1);
-    $('oRx').textContent=fmt(R.x); $('oRy').textContent=fmt(R.y);
-    const xs=active().map(i=>fmt(V[i].x)).join(' + '), ys=active().map(i=>fmt(V[i].y)).join(' + ');
-    $('rFormula').innerHTML='Rx = '+xs+' = '+fmt(R.x)+'<br>Ry = '+ys+' = '+fmt(R.y)+'<br>|R| = √(Rx²+Ry²) = '+mag(R).toFixed(1);
-  }
-  function render(){ draw(); updateReadout(); }
-
-  document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.mode; document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b)); render(); }));
-  function bindTog(id,key){ $(id).addEventListener('click',()=>{ tog[key]=!tog[key]; $(id).classList.toggle('on',tog[key]); render(); }); }
-  bindTog('tgPara','para'); bindTog('tgComp','comp'); bindTog('tgAngle','angle'); bindTog('tgGrid','grid'); bindTog('tgSnap','snap');
-  $('tgC').addEventListener('click',()=>{ showC=!showC; $('tgC').classList.toggle('on',showC); $('rowC').style.display=showC?'':'none'; render(); });
-  $('tgRuler').addEventListener('click',()=>{ const on=MT.toggleTape(); $('tgRuler').classList.toggle('on',on); draw(); });
-  $('tgProt').addEventListener('click',()=>{ const on=MT.toggleProt(); $('tgProt').classList.toggle('on',on); draw(); });
-  $('btnReset').addEventListener('click',()=>{ V=[{x:4,y:0},{x:0,y:3},{x:2,y:2}]; render(); });
-  $('btnRandom').addEventListener('click',()=>{ hinted=true; for(const i of active()){ let x,y; do{ x=Math.round(Math.random()*12-6); y=Math.round(Math.random()*12-6); }while(x===0&&y===0); V[i]={x,y}; } render(); });
-
-  function bindSliders(i,ms,as){ function upd(){ const m=+$(ms).value,a=+$(as).value*Math.PI/180; V[i]={x:m*Math.cos(a),y:m*Math.sin(a)}; hinted=true; drag.kind='slider'; render(); drag.kind=null; } $(ms).addEventListener('input',upd); $(as).addEventListener('input',upd); }
-  bindSliders(0,'magA','angA'); bindSliders(1,'magB','angB'); bindSliders(2,'magC','angC');
-
-  // tam ekran (tüm labı kaplar) + ESC
-  $('btnFs').addEventListener('click',()=>{ const lg=$('lab'); const on=lg.classList.toggle('maximized'); document.body.style.overflow=on?'hidden':''; $('btnFs').textContent=on?'✕ Kapat':'⛶ Tam ekran'; window.dispatchEvent(new Event('resize')); });
-  window.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const lg=$('lab'); if(lg.classList.contains('maximized')){ lg.classList.remove('maximized'); document.body.style.overflow=''; $('btnFs').textContent='⛶ Tam ekran'; window.dispatchEvent(new Event('resize')); } } });
-
-  function evtPos(e){ const r=scene.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {px:t.clientX-r.left, py:t.clientY-r.top}; }
-  function down(e){ const {px,py}=evtPos(e);
-    if(MT.onDown(px,py)){ drag.kind='tool'; draw(); e.preventDefault(); return; }
-    let best=-1,bd=20; for(const i of active()){ const t=tipScreen(i); const d=Math.hypot(px-t.x,py-t.y); if(d<bd){ bd=d; best=i; } }
-    if(best>=0){ hinted=true; drag.kind='vec'; drag.idx=best; setVec(best,px,py); e.preventDefault(); } }
-  function moveE(e){ if(!drag.kind)return; const {px,py}=evtPos(e);
-    if(drag.kind==='tool'){ MT.onMove(px,py); draw(); } else if(drag.kind==='vec'){ setVec(drag.idx,px,py); } e.preventDefault(); }
-  function up(){if(!drag.kind)return;if(drag.kind==='tool')MT.onUp();drag.kind=null;drag.idx=-1;render();}
-  function setVec(i,px,py){ const b=baseWorld(i); let x=s2wx(px)-b.x, y=s2wy(py)-b.y;
-    if(tog.snap){ x=Math.round(x); y=Math.round(y); } const m=Math.hypot(x,y); if(m>MAXU){ x=x/m*MAXU; y=y/m*MAXU;  } V[i]={x,y}; render(); }
-  scene.addEventListener('mousedown',down); window.addEventListener('mousemove',moveE); window.addEventListener('mouseup',up);
-  scene.addEventListener('touchstart',down,{passive:false}); scene.addEventListener('touchmove',moveE,{passive:false}); window.addEventListener('touchend',up);
-
-  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(render,100); });
-  requestAnimationFrame(render);
-
-  window.BFYLegacyState = () => ({kind:'vektor',V:V.map(v=>({...v})),mode,showC,tog:{...tog},R:resultant()});
-  window.BFYLegacyMove = (i,x,y) => { if(i<0||i>2)return; V[i]={x:Math.max(-MAXU,Math.min(MAXU,tog.snap?Math.round(x):x)),y:Math.max(-MAXU,Math.min(MAXU,tog.snap?Math.round(y):y))};hinted=true;render(); };
-})();
-</script>
-
-<script type="module" src="bfy-legacy-3d.mjs?v=20261120-class1"></script>
+<script type="module" src="sim3d/iki-vektor.js?v=1"></script>
 </body>
 </html>
