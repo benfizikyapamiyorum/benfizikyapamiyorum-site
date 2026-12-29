@@ -1,4 +1,5 @@
 // BFY · 3B Kaldırma Kuvveti Laboratuvarı
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, Arrow, worldUVMaterial, canvasTex, $, clamp, lerp, smooth, fmt, DEG, rng, Noise, isMobile, reduceMotion } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur, ikon } from './lab-ortak.js?v=1';
 
@@ -128,7 +129,7 @@ const causticMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: fal
 const caustics = new THREE.Mesh(new THREE.PlaneGeometry(IN.w, IN.d).rotateX(-Math.PI / 2), causticMat); caustics.position.set(TANK.x, FLOOR + .0015, TANK.z); caustics.renderOrder = 1; scene.add(caustics);
 
 /* ---------- Işıklar ---------- */
-const lamp = new THREE.SpotLight('#fff4e2', 7, 3.5, .5, .6, 1.4); lamp.position.set(.05, TY + 1.4, .35); lamp.target.position.set(0, TY, 0); lamp.castShadow = true;
+const lamp = new THREE.SpotLight('#ffdfb8', 15, 3.5, .5, .6, 1.4); lamp.position.set(.05, TY + 1.4, .35); lamp.target.position.set(0, TY, 0); lamp.castShadow = true;
 lamp.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048); lamp.shadow.bias = -.0003; lamp.shadow.normalBias = .01; scene.add(lamp, lamp.target);
 
 /* ---------- Süsler: kimya takımı ---------- */
@@ -457,6 +458,8 @@ const prewarmLin = async objs => { W.renderer.setRenderTarget(W.composer.readBuf
 // oklar ve halka da açılışta derlensin: ilk bırakmada takılma olmasın
 async function warm() { const objs = [arW, arF, arT, arN, ...pArrows].map(a => a.g), vis = objs.map(o => o.visible); objs.forEach(o => o.visible = true); const r = newRing(); r.visible = true; r.material.opacity = .01;
   await prewarmLin(); objs.forEach((o, i) => o.visible = vis[i]); r.visible = false; ringPool.push(r); }
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const FL = createSinema(W); FL.sakin(() => { FL.isikHavuzu(.62, .72); return { hava: 'lab', odak: [1, 1e4, 0] }; });
 W.loadEnv('lab').then(warm).then(() => { W.start(); }).catch(W.showLoadError);
 window.__bfyLab = { W, S, items, P, OBJS, vsub, setMode, select, dropSelected, get waterY() { return waterY; }, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); } };
 

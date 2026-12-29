@@ -1,6 +1,6 @@
 from __main__ import *
 AD = 'vektor-3d'
-L = dict(js='sim3d/lab-vektor-v2.js?v=1', ad='Vektörler: Nehirde Kayık', giris='Kayığın burnu bir yöne bakıyor, akıntı onu başka yöne itiyor. Kayık gerçekte nereye gider?',
+L = dict(js='sim3d/lab-vektor-v2.js?v=2', ad='Vektörler: Nehirde Kayık', giris='Kayığın burnu bir yöne bakıyor, akıntı onu başka yöne itiyor. Kayık gerçekte nereye gider?',
   sahne='İki kıyısında iskele olan nehirde kayık, hız okları ve tahmini rota', kamera=[('drone', 'Yukarıdan'), ('bank', 'Kıyıdan'), ('boat', 'Kayıktan')], ipucu='Burnu çevir, sonra yola çık. Sahneyi sürükleyerek döndürebilirsin.',
   etiketler=etiket('tag-vk', '#2ea84a') + etiket('tag-va', '#2f6fe0') + etiket('tag-vr', '#e0a912') + etiket('tag-land') + etiket('tag-pier'),
   cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("oynat")}<span>Yola çık</span></button>' + takim('hiz', 'Zaman hızı', [('1', 'Normal'), ('2', 'Hızlı')]),

@@ -1,6 +1,6 @@
 from __main__ import *
 AD = 'basinc-kaldirma-3d'
-L = dict(js='sim3d/lab-basinc-v2.js?v=1', ad='Kaldırma Kuvveti ve Sıvı Basıncı', giris='Cisimleri küvete bırak. Hangisi yüzer, hangisi batar? Bırakmadan önce tahmin et.',
+L = dict(js='sim3d/lab-basinc-v2.js?v=2', ad='Kaldırma Kuvveti ve Sıvı Basıncı', giris='Cisimleri küvete bırak. Hangisi yüzer, hangisi batar? Bırakmadan önce tahmin et.',
   sahne='İçi sıvı dolu cam küvet ve masada yedi cisim', kamera=[('orbit', 'Serbest'), ('side', 'Su hizası'), ('top', 'Üstten')], ipucu='Bir cismi tutup küvete bırak.',
   etiketler=etiket('tag-w', '#e0402f') + etiket('tag-f', '#2f6fe0') + etiket('tag-t', '#e0a912') + etiket('tag-p'),
   cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("birak")}<span>Suya bırak</span></button><button type="button" class="dg" id="btn-all">Hepsini bırak</button><button type="button" class="dg" id="btn-temiz">Boşalt</button>',

@@ -1,4 +1,5 @@
 // BFY · 3B Vektör Laboratuvarı — akıntılı nehirde motorlu kayık, bileşke hız
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, worldUVMaterial, canvasTex, Arrow, $, clamp, lerp, fmt, DEG, rng, isMobile } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur } from './lab-ortak.js?v=1';
 
@@ -257,5 +258,7 @@ kurAyar({ sc: 'straight' }); W.orbit.target.set(0, 0, 0); W.orbit.r = 60; W.orbi
 const prewarmLin = async objs => { W.renderer.setRenderTarget(W.composer.readBuffer); try { await W.prewarm(objs); } finally { W.renderer.setRenderTarget(null); } };
 // oklar ve köpük de açılışta derlensin: ilk tıklamada takılma olmasın
 async function warm() { const f = foams[0].m, objs = [arK, arA, arR, arCx, arCz].map(a => a.g).concat(f), vis = objs.map(o => o.visible); objs.forEach(o => o.visible = true); f.material.opacity = .01; await prewarmLin(); objs.forEach((o, i) => o.visible = vis[i]); f.material.opacity = 0; }
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const FL = createSinema(W); FL.sakin(() => { const d = W.camera.position.distanceTo(W.orbit.look); return { hava: 'labdis', gunes: W.sunDir, odak: [d * .3, d * 2 + 30, .0045] }; });
 W.loadEnv('lake').then(warm).then(() => W.start()).catch(W.showLoadError);
 window.__bfyLab = { W, S, landX, crossT, resetAll, go, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); } };

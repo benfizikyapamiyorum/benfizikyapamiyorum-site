@@ -1,6 +1,6 @@
 // BFY · Sinema katmanı: havadaki sis ve güneş ışığı, odak (alan derinliği), hıza bağlı bulanıklık, film rengi, ıslak zemin.
 // Bütün 3B oyunlar için ortak: const F = createSinema(W); F.hava('aksam'); her karede F.kare(dt, {...})
-import { THREE } from './bfy3d-core.js?v=7';
+import * as THREE from 'three';
 import { Pass, FullScreenQuad } from './lib/postprocessing/Pass.js';
 const C = c => new THREE.Color(c), VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
@@ -18,6 +18,10 @@ export const HAVA = {
   // ışığını oyunun kendisi yöneten yerler
   sicak: { koru: 1, par: C('#ffd2a0').multiplyScalar(1.0), golge: [.97, 1.0, 1.04], isik: [1.03, 1.0, .96], kont: 1.06, doy: 1.05, vin: .28, gren: .018, bloom: [.36, .5, 1.12] },
   deniz: { koru: 1, su: 1, golge: [.93, 1.0, 1.05], isik: [1.04, 1.0, .94], kont: 1.08, doy: 1.08, vin: .40, gren: .020, bloom: [.42, .55, .95] },
+  // simülasyonlar: motorun kendi ışığı ve parlaması kalır; yalnız ton, derinlik ve kenar kararması. Kum ve hareket bulanıklığı yok
+  lab: { koru: 1, golge: [.95, 1.0, 1.06], isik: [1.02, 1.0, .975], kont: 1.05, doy: 1.10, vin: .32, gren: 0 },
+  labnotr: { koru: 1, golge: [1, 1, 1], isik: [1, 1, 1], kont: 1.0, doy: 1.0, vin: .12, gren: 0 },
+  labdis: { koru: 1, par: C('#ffc890').multiplyScalar(1.1), sis: C('#dfe6ec').multiplyScalar(.9), sisD: 0, sisH: .03, pus: 0, pan: C('#fff1de').multiplyScalar(1.08), golge: [.96, 1.0, 1.05], isik: [1.04, 1.0, .95], kont: 1.05, doy: 1.15, vin: .22, gren: 0 },
   atolye: { koru: 1, golge: [.96, 1.0, 1.06], isik: [1.05, 1.0, .93], kont: 1.07, doy: 1.05, vin: .38, gren: .016, bloom: [.42, .55, 1.0] },
 };
 const GOK = `vec3 gokRenk(vec3 d){ float y = max(d.y, 0.); vec3 c = mix(uUfuk, uUst, 1. - exp(-y * 4.2)); float s = max(dot(d, uSun), 0.); return c + uPar * (pow(s, 7.) * .30 + pow(s, 60.) * .7 + smoothstep(.9994, .9998, s) * 9.); }`;
@@ -135,7 +139,7 @@ export function createSinema(W, { kutu = [2.4, 1.6, 1, .035] } = {}) {
     u.uUst.value.copy(H.ust || SIYAH); u.uUfuk.value.copy(H.ufuk || SIYAH); u.uPar.value.copy(H.par || SIYAH); u.uSis.value.copy(H.sis || SIYAH); u.uPan.value.copy(H.pan || BEYAZ); u.uSisD.value = H.sisD || 0; u.uSisH.value = H.sisH || .02; u.uPus.value = H.pus || 0; u.uGok.value = H.gok || 0; u.uSu.value = H.su || 0;
     if (!H.koru) { sun.color.set(H.sunC); sun.intensity = H.sunI; hemi.color.set(H.hemiS); hemi.groundColor.set(H.hemiG); hemi.intensity = H.hemiI; scene.environmentIntensity = H.env; renderer.toneMappingExposure = H.exp; isikli = true; }
     else if (degisti && isikli) { hemi.color.copy(ilk.s); hemi.groundColor.copy(ilk.g); }
-    if (W.bloomPass) { W.bloomPass.strength = H.bloom[0]; W.bloomPass.radius = H.bloom[1]; W.bloomPass.threshold = H.bloom[2]; }
+    if (W.bloomPass && H.bloom) { W.bloomPass.strength = H.bloom[0]; W.bloomPass.radius = H.bloom[1]; W.bloomPass.threshold = H.bloom[2]; }
     renk.u.uG.value.set(...H.golge); renk.u.uI.value.set(...H.isik); renk.u.uK.value.set(H.kont, H.doy, H.vin, H.gren);
     if (H.gok) { oM.uniforms.uYer.value.set(H.hemiG).multiplyScalar(yeni === 'yagmur' ? .25 : .55); if (!K[yeni]) K[yeni] = W.pmrem.fromScene(oS, 0, .1, 100).texture; scene.environment = K[yeni]; scene.environmentRotation.set(0, 0, 0); }
     yag.visible = yeni === 'yagmur'; };
@@ -149,5 +153,8 @@ export function createSinema(W, { kutu = [2.4, 1.6, 1, .035] } = {}) {
     sVP.copy(VP); if (cisim) icS.copy(cisim.matrixWorld); cp.copy(camera.position); };
   // oyunun kendi W.frame çağrısına takılır: sec(dt) → { hava, cisim, odak, hiz, kay }
   let zam = 0; F.bagla = sec => { const eski = W.frame; W.frame = dt => { zam = (zam + dt) % 600; const o = sec(dt) || {}; if (o.hava) F.hava(o.hava, F.eskidi()); F.kalite(2 - W.Q.level); F.kare(dt, { zaman: zam, ...o }); eski(dt); }; };
+  // simülasyonlar yalnız değişen kareyi çizer: katman çizim anına takılır, durağan sahne yine çizilmez
+  let sonE = null; F.isikHavuzu = (arka, ortam) => { if (!scene.environment || scene.environment === sonE) return; sonE = scene.environment; scene.backgroundIntensity *= arka; scene.environmentIntensity *= ortam; hemi.intensity *= ortam; };
+  F.sakin = sec => { const eski = composer.render.bind(composer); composer.render = dt => { const o = sec() || {}; if (o.gunes) film.u.uSun.value.copy(o.gunes); if (o.hava) F.hava(o.hava); F.kalite(2 - W.Q.level); F.kare(0, { hiz: 0, ...o }); eski(dt); }; };
   W.resize(); return F;
 }

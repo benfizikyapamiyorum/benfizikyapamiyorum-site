@@ -1,6 +1,6 @@
 from __main__ import *
 AD = 'manyetik-alan-3d'
-L = dict(js='sim3d/lab-manyetik-v2.js?v=1', ad='Manyetik Alan', giris='Telin çevresine demir tozu serp, akımı aç. Tozlar bir desen çizer, pusulalar alanın yönünü gösterir.',
+L = dict(js='sim3d/lab-manyetik-v2.js?v=2', ad='Manyetik Alan', giris='Telin çevresine demir tozu serp, akımı aç. Tozlar bir desen çizer, pusulalar alanın yönünü gösterir.',
   sahne='Üzerinde demir tozu ve pusulalar olan plaka, akım geçen tel', kamera=[('orbit', 'Serbest'), ('top', 'Üstten')], ipucu='Büyük pusulayı tutup gezdir.',
   etiketler=etiket('tag-c') + etiket('tag-n') + etiket('tag-s') + etiket('tag-i', '#e0a912'),
   cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("guc")}<span>Akımı kes</span></button><button type="button" class="dg" id="btn-ters">{ik("cevir")}<span>Yönü çevir</span></button><button type="button" class="dg" id="btn-serp" title="Tozları yeniden serp" aria-label="Tozları yeniden serp">{ik("serp")}</button>',

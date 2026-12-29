@@ -1,4 +1,5 @@
 // BFY · 3B Optik Laboratuvarı — renk karışımı + optik ray (mercek ve ayna)
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, worldUVMaterial, canvasTex, $, clamp, lerp, smooth, fmt, DEG, isMobile } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur, ikon } from './lab-ortak.js?v=1';
 
@@ -344,5 +345,7 @@ async function warm() {
   await prewarmLin();
   objs.forEach((o, i) => o.visible = vis[i]);
 }
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const FL = createSinema(W); FL.sakin(() => { return { hava: 'labnotr', odak: [1, 1e4, 0] }; });
 W.loadEnv('lab').then(warm).then(() => { setMode('color'); W.orbit.th = 1.3; W.orbit.r = 2.2; camera.position.copy(W.orbitPos()); W.orbit.look.copy(W.orbit.target); setTimeout(() => { setCam(); W.orbit.auto = 0; }, 200); W.start(); }).catch(W.showLoadError);
 window.__bfyLab = { W, S, optics, setMode, setObj, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); } };

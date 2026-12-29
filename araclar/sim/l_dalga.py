@@ -1,6 +1,6 @@
 from __main__ import *
 AD = 'dalga-3d'
-L = dict(js='sim3d/lab-dalga-v2.js?v=1', ad='Dalga Leğeni', giris='Suya vuran uç dalga üretir, üstteki lamba dalgaların gölgesini kâğıda düşürür. Frekansı ve engelleri değiştir, desene bak.',
+L = dict(js='sim3d/lab-dalga-v2.js?v=2', ad='Dalga Leğeni', giris='Suya vuran uç dalga üretir, üstteki lamba dalgaların gölgesini kâğıda düşürür. Frekansı ve engelleri değiştir, desene bak.',
   sahne='Cam tabanlı su kabı, titreşen kaynak ve altındaki kâğıda düşen dalga deseni', kamera=[('orbit', 'Serbest'), ('paper', 'Kâğıt'), ('low', 'Su hizası')], ipucu='Kaynağı ve engeli sağdan seç.',
   etiketler=etiket('tag-l'),
   cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("dur")}<span>Durdur</span></button><button type="button" class="dg" id="btn-adim" title="0,01 s ilerlet" aria-label="0,01 saniye ilerlet">{ik("adim")}</button>' + takim('hiz', 'Zaman hızı', [('1', 'Normal'), ('0.3', 'Yavaş')]) + '<button type="button" class="dg" id="btn-sil">Suyu durult</button>',

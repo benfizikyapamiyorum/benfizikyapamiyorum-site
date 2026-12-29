@@ -22,25 +22,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261224">
-<link rel="stylesheet" href="sim3d/lab3d.css?v=4">
+<link rel="stylesheet" href="sim3d/panel.css?v=3">
 <script type="importmap">{"imports":{"three":"./bfy-three.module.min.js"}}</script>
 <link rel="modulepreload" href="bfy-three.module.min.js">
 <link rel="modulepreload" href="bfy-three.core.min.js">
-<style>
-  .vals{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;margin-top:4px;}
-  .vals th{font-size:.72rem;text-align:right;color:#8a8375;font-weight:700;padding:2px 0;} .vals th:first-child{text-align:left}
-  .vals td{padding:5px 0;border-bottom:1px dashed #eadfc8;} .vals td+td{text-align:right;font-weight:800;}
-  .vals .cA{color:#d2412f} .vals .cB{color:#2d6fd2}
-  .tag3d.A{background:#d2412f;color:#fff;} .tag3d.B{background:#2d6fd2;color:#fff;} .tag3d.meet{background:#f2c230;color:#1c1403;transform:translate(0,10px);border-top-left-radius:0} .tag3d.meet::after{left:-4px;top:-4px;bottom:auto;transform:rotate(45deg)}
-  .tag3d.A{transform:translate(-50%,10px)} .tag3d.A::after{top:-4px;bottom:auto} .tag3d.B{transform:translate(0,-100%);border-bottom-left-radius:0} .tag3d.B::after{left:-4px;transform:rotate(45deg)}
-  #graph{height:430px;} @media(max-width:600px){#graph{height:400px;}}
-  .carbox{border:1px solid #eadfc8;border-radius:14px;padding:10px 12px 2px;margin-top:10px;}
-  .carbox h4{margin:0 0 6px;font-size:.9rem;display:flex;align-items:center;gap:8px;} .carbox h4 i{width:12px;height:12px;border-radius:50%;display:inline-block}
-  .carbox.off .ctrl{display:none}
-  .tiltnote{font-size:.74rem;color:#8a8375;margin:-4px 0 8px;}
-  .clock{position:absolute;right:12px;bottom:12px;background:rgba(14,12,8,.86);color:#fff;border-radius:14px;padding:8px 14px;font-variant-numeric:tabular-nums;}
-  .clock b{font-size:1.35rem;color:#f2c230;display:block;line-height:1.1;} .clock small{font-size:.66rem;opacity:.75;letter-spacing:.06em;text-transform:uppercase;}
-</style>
 <script defer src="analytics.js?v=20261223d"></script>
 <link rel="stylesheet" href="bfy-growth.css?v=20261015-growth1"><script type="module" src="bfy-growth.mjs?v=20261015-growth1"></script><meta name="twitter:title" content="3B Hareket Grafikleri Simülasyonu: Araç ve Sensör">
 <meta name="twitter:description" content="Oyuncak aracın hareketini konum, hız ve ivme grafikleriyle eşleştir. Sabit hız, hızlanma ve yön değiştirmeyi üç uygulamayla keşfet.">
@@ -55,83 +40,56 @@
 
 <header class="clarity-header"><div class="clarity-wrap header-row"><a class="clarity-brand" href="index.html" aria-label="Ben Fizik Yapamıyorum — Ana sayfa"><img src="bfy-logo-3d.webp" width="42" height="42" alt=""><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><button type="button" class="clarity-menu-button" aria-controls="clarity-nav" aria-expanded="false">Menü <span aria-hidden="true">☰</span></button><nav id="clarity-nav" aria-label="Ana menü"><span class="bfy-menu-sinif"><b>Sınıfını seç</b><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></span><a href="index.html#ucretsiz-kaynaklar">Ücretsiz çalış</a><a href="index.html#konular">Konular</a><a href="index.html#simulasyon-vitrini">Simülasyonlar</a><a href="kaynak-magazasi.html">Kitaplar ve paketler</a><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler</a><a href="kod/">Lisansım</a><a class="nav-help" href="index.html#yardim">Yardım <span aria-hidden="true">↗</span></a></nav></div><div class="bfy-sinif"><nav class="clarity-wrap" aria-label="Sınıfa göre içerikler"><span>Sınıfını seç</span><a href="9-sinif-fizik-konulari.html">9. sınıf</a><a href="10-sinif-fizik-konulari.html">10. sınıf</a><a href="11-sinif-fizik-konulari.html">11. sınıf</a><a href="12-sinif-fizik-konulari.html">12. sınıf</a><a href="kaynak-magazasi.html?sinif=yks">TYT–AYT</a></nav></div></header>
 
-<main class="container">
-  <div class="page-head a3-head">
-    <div class="crumbs"><a href="index.html">Ana Sayfa</a> / <a href="simulasyonlar.html">Simülasyonlar</a> / 3B Hareket Grafikleri</div>
-    <h1>3B Hareket Grafikleri Laboratuvarı</h1>
-    <p class="sub">Oyuncak arabayı alüminyum rayda fırlat. Hareket sensörü arabanın yerini ölçsün, <b>x-t</b>, <b>v-t</b> ve <b>a-t</b> grafikleri aynı anda çizilsin. Rampayı eğ, arabayı hızlandır ya da geri döndür. İki arabayı yarıştır: nerede yan yana gelecekler?</p>
-    <div class="a3-tags"><span class="new">YENİ · 3B</span><span>9. Sınıf · Kuvvet ve Hareket</span><span>TYT</span><span>Maarif (TYMM)</span><span>Ücretsiz</span></div>
-  </div>
-  <div class="a3-grid">
-    <div>
+<main class="container" id="main">
+  <div class="lab-bas"><div class="crumbs"><a href="index.html">Ana Sayfa</a> / <a href="simulasyonlar.html">Simülasyonlar</a> / Hareket Grafikleri</div>
+    <h1>Hareket Grafikleri</h1><p>Oyuncak arabayı raya koy, bırak. Sensör konumu ölçerken grafikler aynı anda çizilsin.</p></div>
+
+  <div class="a3-grid lab" id="a3-wrap" data-sekme="kesfet">
+    <div class="lab-sol">
       <div class="stage" id="stage">
-        <canvas id="c3d" aria-label="3B hareket grafikleri laboratuvarı"></canvas>
-        <div class="ov" id="ov">
-          <div class="hud" id="hud"></div>
-          <div class="planet-chip" id="h-mode">Sabit hız<small>Düz ray, a = 0</small></div>
-          <div class="tag3d A" id="tag-a"></div><div class="tag3d B" id="tag-b"></div><div class="tag3d meet" id="tag-m"></div>
-          <div class="aimhint" id="aimhint">İpucu: Hazır bir senaryo seç, sonra ▶ Başlat</div>
-          <div class="clock"><small>Süre</small><b id="h-t">0,00 s</b></div>
-          <div class="toast" id="toast"></div>
+        <canvas id="c3d" aria-label="Eğimi ayarlanan rayda oyuncak araba ve hareket sensörü"></canvas>
+        <div class="ov">
+          <dl class="veri" id="veri" hidden></dl>
+          <div class="kamera"><div class="takim" id="sec-kamera" role="group" aria-label="Kamera"><button type="button" data-v="side" class="on">Yandan</button><button type="button" data-v="chase">Arkadan</button><button type="button" data-v="orbit">Serbest</button></div></div>
+          <div class="tag3d" id="tag-a" style="--r:#d2412f"></div><div class="tag3d" id="tag-b" style="--r:#2d6fd2"></div><div class="tag3d" id="tag-m" style="--r:#e0a912"></div>
+          <div class="aimhint" id="aimhint">Bir hareket seç ve başlat.</div>
+          <div class="toast" id="toast" role="status"></div>
         </div>
-        <div class="loading" id="loading"><div style="text-align:center"><div class="spin"></div>Laboratuvar hazırlanıyor… <span id="load-pct">0%</span></div></div>
+        <div class="loading" id="loading"><div>Deney hazırlanıyor<div class="yuk"><i id="load-pct"></i></div></div></div>
       </div>
-      <div class="bar">
-        <button class="b fire" id="btn-go">▶ Başlat</button>
-        <button class="b" id="btn-step" title="0,25 s ilerlet">⏭ Adım</button>
-        <button class="b" id="btn-reset">↺ Sıfırla</button>
-        <div class="seg" id="seg-cam"><button data-cam="side" class="on">Yandan izle</button><button data-cam="chase">Arabadan</button><button data-cam="orbit">Serbest</button></div>
-        <div class="seg" id="seg-speed"><button data-s="0.25">¼×</button><button data-s="0.5">½×</button><button data-s="1" class="on">1×</button></div>
-        <span class="sp"></span>
-        <button class="b" id="btn-full" title="Tam ekran">⛶</button>
+      <div class="cubuk">
+        <button type="button" class="dg ana" id="btn-go"><i data-ik="oynat"></i><span>Başlat</span></button><button type="button" class="dg" id="btn-adim" title="0,25 s ilerlet" aria-label="0,25 saniye ilerlet"><i data-ik="adim"></i></button><div class="takim" id="sec-hiz" role="group" aria-label="Zaman hızı"><button type="button" data-v="1" class="on">Normal</button><button type="button" data-v="0.25">Yavaş</button></div>
+        <span class="bos"></span>
+        <span class="yan"><button type="button" class="dg" id="btn-tam" title="Tam ekran" aria-label="Tam ekran"><i data-ik="tam"></i></button>
+        <button type="button" class="dg" id="btn-bastan" title="Baştan başla" aria-label="Baştan başla"><i data-ik="bastan"></i></button></span>
       </div>
-      <div class="toggles">
-        <button class="tg on" id="tg-v"><i style="background:#3fbf5f"></i>Hız vektörü</button>
-        <button class="tg on" id="tg-a"><i style="background:#ff9a3d"></i>İvme vektörü</button>
-        <button class="tg" id="tg-strobe"><i style="background:#b9c3cf"></i>Eşit zaman fotoğrafları</button>
-        <button class="tg" id="tg-area"><i style="background:#f2c230"></i>Grafik altındaki alan</button>
-        <button class="tg on" id="tg-sonar"><i style="background:#58a6ff"></i>Sensör dalgaları</button>
-      </div>
-      <div class="graphbox">
-        <div class="top"><h3>Hareket sensöründen canlı grafik</h3><span style="font-size:.78rem;color:#8a8375">Kırmızı çizgi: A · Mavi çizgi: B · Dikey çizgi: şu an</span></div>
-        <canvas id="graph"></canvas>
-      </div>
-      <div class="learn">
-        <div><h4>📈 Eğim ne anlatır?</h4><p>x-t grafiğinin eğimi hızı verir. v-t grafiğinin eğimi ivmeyi verir. Eğim ne kadar dikse değişim o kadar hızlıdır.</p></div>
-        <div><h4>▨ Alan ne anlatır?</h4><p>v-t grafiğinin altındaki alan yer değiştirmedir. a-t grafiğinin altındaki alan hız değişimidir. Eksenin altında kalan alan negatif sayılır.</p></div>
-        <div><h4>⛰ İvme nereden geliyor?</h4><p>Sürtünmesiz rampada ivme a = g·sinθ olur. Ray düzken ivme sıfırdır ve araba sabit hızla gider. Ray ne kadar eğikse ivme o kadar büyüktür.</p></div>
-      </div>
-      <p style="font-size:.8rem;color:#8a8375;margin:14px 0 30px">Klasik 2B sürüm: <a href="hareket-grafikleri-laboratuvari.html">Hareket ve Grafikler Laboratuvarı</a>. Sürtünme ve hava direnci ihmal edilmiştir. Araba modeli: Khronos glTF örnekleri (CC0). Ortam: Poly Haven (CC0).</p>
+      <div class="kayit tek" data-yer="kesfet olc gorev"><section><header><h3>Hareketin grafikleri</h3></header><canvas id="graph" class="uclu" aria-label="Konum, hız ve ivmenin zamana bağlı grafikleri"></canvas></section></div><div class="kayit tek" data-yer="olc"><section><header><h3>Ölçüm defteri</h3><span style="display:flex;gap:6px"><button type="button" class="dg" id="btn-kaydet">Kaydet</button><button type="button" class="dg" id="btn-defter-sil" title="Defteri sil" aria-label="Defteri sil"><i data-ik="sil"></i></button></span></header><div id="kayitlar"></div></section></div>
     </div>
-    <aside class="panel">
-      <h3>Hazır senaryolar</h3>
-      <div class="a3cards four" id="cards-sc">
-        <button class="a3c on" data-sc="const"><span class="ic" style="background:linear-gradient(135deg,#8fd0a0,#2f8a4c)"></span>Sabit hız<small>a = 0</small></button>
-        <button class="a3c" data-sc="acc"><span class="ic" style="background:linear-gradient(135deg,#ffd08a,#e07a1f)"></span>Hızlanan<small>a &gt; 0</small></button>
-        <button class="a3c" data-sc="back"><span class="ic" style="background:linear-gradient(135deg,#ffb0a0,#c8412f)"></span>Geri dönen<small>a &lt; 0</small></button>
-        <button class="a3c" data-sc="race"><span class="ic" style="background:linear-gradient(90deg,#d2412f 50%,#2d6fd2 50%)"></span>Yarış<small>A ile B</small></button>
-      </div>
-      <div class="carbox" id="box-a">
-        <h4><i style="background:#d2412f"></i>A arabası (öndeki ray)</h4>
-        <div class="ctrl"><label>Başlangıç konumu x₀ <b id="o-xa">0,30 m</b></label><input type="range" id="i-xa" min="0.3" max="1.8" step="0.05" value="0.3"></div>
-        <div class="ctrl"><label>Başlangıç hızı v₀ <b id="o-va">0,35 m/s</b></label><input type="range" id="i-va" min="-1" max="1.5" step="0.05" value="0.35"></div>
-        <div class="ctrl"><label>İvme a <b id="o-aa">0,00 m/s²</b></label><input type="range" id="i-aa" min="-0.8" max="0.8" step="0.05" value="0"></div>
-        <p class="tiltnote" id="n-a">Ray düz.</p>
-      </div>
-      <div class="carbox off" id="box-b">
-        <h4><i style="background:#2d6fd2"></i>B arabası (arkadaki ray) <button class="tg" id="tg-b" style="margin-left:auto;padding:4px 10px">Kapalı</button></h4>
-        <div class="ctrl"><label>Başlangıç konumu x₀ <b id="o-xb">0,30 m</b></label><input type="range" id="i-xb" min="0.3" max="1.8" step="0.05" value="0.3"></div>
-        <div class="ctrl"><label>Başlangıç hızı v₀ <b id="o-vb">0,00 m/s</b></label><input type="range" id="i-vb" min="-1" max="1.5" step="0.05" value="0"></div>
-        <div class="ctrl"><label>İvme a <b id="o-ab">0,20 m/s²</b></label><input type="range" id="i-ab" min="-0.8" max="0.8" step="0.05" value="0.2"></div>
-        <p class="tiltnote" id="n-b"></p>
-      </div>
-      <h3 style="margin-top:14px">Anlık değerler</h3>
-      <table class="vals" id="vals"></table>
+
+    <aside class="panel" aria-label="Deney ayarları">
+      <div class="sekmeler" role="tablist"><button type="button" role="tab" data-sekme="kesfet" aria-selected="true">Keşfet</button><button type="button" role="tab" data-sekme="olc" aria-selected="false">Ölç</button><button type="button" role="tab" data-sekme="gorev" aria-selected="false">Görev</button></div>
+      <div class="grup" data-yer="gorev"><p class="soru" id="m-text" style="margin-top:2px"></p><div class="sonuc" id="m-sonuc" role="status" hidden></div></div><div class="grup" data-yer="kesfet olc"><h3>Hareket</h3><div class="secenek iki" id="sec-sc" role="group" aria-label="Hareket"><button type="button" data-v="const" class="on"><span>Sabit hızlı</span></button><button type="button" data-v="acc"><span>Hızlanan</span></button><button type="button" data-v="back"><span>Yavaşlayıp dönen</span></button><button type="button" data-v="race"><span>İki araba</span></button></div></div><div class="grup" data-yer="kesfet olc gorev"><h3>Kırmızı araba (A)</h3><div class="ctrl" data-sayi="xa" data-ad="Başlangıç yeri" data-simge="x₀" data-birim="m" data-min="0.3" data-max="1.8" data-adim="0.05" data-deger="0.3"></div><div class="ctrl" data-sayi="va" data-ad="İlk hız" data-simge="v₀" data-birim="m/s" data-min="-1" data-max="1.5" data-adim="0.05" data-deger="0.35"></div><div class="ctrl" data-sayi="aa" data-ad="İvme" data-simge="a" data-birim="m/s²" data-min="-0.8" data-max="0.8" data-adim="0.05" data-deger="0"></div><p class="ipucu" id="n-a" style="margin:-4px 0 4px"></p></div><div class="grup" data-yer="kesfet olc gorev"><label class="isaret"><input type="checkbox" id="i-ikinci">Mavi araba (B)</label><div id="box-b" class="gizli" style="margin-top:8px"><div class="ctrl" data-sayi="xb" data-ad="Başlangıç yeri" data-simge="x₀" data-birim="m" data-min="0.3" data-max="1.8" data-adim="0.05" data-deger="0.3"></div><div class="ctrl" data-sayi="vb" data-ad="İlk hız" data-simge="v₀" data-birim="m/s" data-min="-1" data-max="1.5" data-adim="0.05" data-deger="0"></div><div class="ctrl" data-sayi="ab" data-ad="İvme" data-simge="a" data-birim="m/s²" data-min="-0.8" data-max="0.8" data-adim="0.05" data-deger="0.2"></div><p class="ipucu" id="n-b" style="margin:-4px 0 4px"></p></div></div><div class="grup" data-yer="kesfet olc gorev"><h3>Göster</h3><label class="isaret"><input type="checkbox" id="i-vec" checked>Hız<svg class="ok-renk" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h17" stroke="#e0a912" stroke-width="3" stroke-linecap="round"/><path d="M16 .8 25 5l-9 4.200z" fill="#e0a912"/></svg></label><label class="isaret"><input type="checkbox" id="i-acc" checked>İvme<svg class="ok-renk" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h17" stroke="#9b4be0" stroke-width="3" stroke-linecap="round"/><path d="M16 .8 25 5l-9 4.200z" fill="#9b4be0"/></svg></label><label class="isaret"><input type="checkbox" id="i-strobe">Yarım saniyede bir iz</label><label class="isaret"><input type="checkbox" id="i-area">Grafiğin altındaki alan</label><label class="isaret"><input type="checkbox" id="i-sonar" checked>Sensörün ses dalgaları</label></div><div class="grup" data-yer="olc"><h3>Araçlar</h3><label class="isaret"><input type="checkbox" id="i-serit">Şerit metre<i data-ik="serit"></i></label><label class="isaret"><input type="checkbox" id="i-saat">Kronometre<i data-ik="saat"></i></label></div><div class="grup" data-yer="olc"><h3>Hesap</h3><table class="hesap" id="vals"></table></div><div class="grup" data-yer="gorev"><button type="button" class="dg kontrol" id="btn-kontrol">Kontrol et</button><div class="gorev-alt"><span id="m-sira"></span><span class="dizi" id="m-dizi"></span><button type="button" class="dg" id="btn-sonraki">Sonraki görev</button></div></div>
     </aside>
   </div>
-<section class="bfy-growth" id="kesfet" aria-labelledby="bfy-topic-title" data-bfy-lab="hareket-grafikleri-3d"><p class="bfy-eyebrow">DENE · ANLA · PEKİŞTİR</p><h2 id="bfy-topic-title">Aracın hareketini grafikten okuyabilir misin?</h2><div class="bfy-grid"><div><p>Raydaki araç, sensör ve eşit zamanlı izler aynı hareketin farklı gösterimleridir. Önce aracın nasıl ilerleyeceğini tahmin et, sonra konum–zaman ve hız–zaman grafiklerini izle. İkinci aracı açarak sabit hızlı hareketle ivmeli hareketi aynı sahnede karşılaştırabilirsin.</p><p class="bfy-mistake"><strong>Sık karıştırılan:</strong> Hızın negatif olması her zaman yavaşlama değildir. Sürat, hızın mutlak değeridir; hız ve ivme aynı işaretliyse sürat artar.</p></div><div class="bfy-example"><h3>Bir örnekle kontrol et</h3><p>Başlangıç hızı +0,20 m/s, sabit ivmesi +0,10 m/s² olan bir araç 2 saniye sonra +0,40 m/s hıza ulaşır. Bu sürede yer değiştirmesi 0,60 m’dir.</p><p class="bfy-note">Önce tahmin et, sonra aşağıdaki uygulamaları yukarıdaki deney alanında dene.</p></div></div><div class="bfy-experiments" id="deney-adimlari"><h3>Bu simülasyonda üç küçük deney</h3><p>Her uygulamadan önce sonucunu tahmin et. Ayarları deney alanında değiştir, gözlemini yap; ardından açıklamayı aç.</p><ol class="bfy-experiment-grid"><li class="bfy-experiment"><span class="bfy-experiment-number" aria-hidden="true">01</span><h4>Eşit zamanda eşit yol</h4><p>“Sabit hız” örneğini aç. Aracın eşit zamanlı izlerini ve konum grafiğini birlikte incele.</p><details><summary>Açıklamayı gör</summary><p>İz aralıkları eşit, konum–zaman grafiğinin eğimi sabittir. İvme sıfırken hareket devam edebilir.</p></details></li><li class="bfy-experiment"><span class="bfy-experiment-number" aria-hidden="true">02</span><h4>Dönüş anını bul</h4><p>“Geri dönen” örneğini başlat. Araç yön değiştirdiğinde hız ve konum grafiklerinde olanı karşılaştır.</p><details><summary>Açıklamayı gör</summary><p>Hız sıfırdan geçer ve işaret değiştirir. Konum grafiğinin eğimi o anda sıfırdır; ivmenin de sıfır olması gerekmez.</p></details></li><li class="bfy-experiment"><span class="bfy-experiment-number" aria-hidden="true">03</span><h4>İki aracı yarıştır</h4><p>“Yarış” örneğinde araçların hızlarını ve aralarındaki mesafeyi izle. Başta önde olan aracın yarışı mutlaka kazanıp kazanmayacağını düşün.</p><details><summary>Açıklamayı gör</summary><p>Başlangıç hızı tek başına sonucu belirlemez. İvme, zaman içinde hızı ve konum grafiğinin eğimini değiştirir.</p></details></li></ol></div><details class="bfy-mini"><summary>Üç soruyla kendini dene · ücretsiz</summary><form class="bfy-quiz"><fieldset><legend>1. Konum–zaman grafiğinin eğimi neyi verir?</legend><label><input type="radio" name="q0" value="0" required> İvmeyi</label><label><input type="radio" name="q0" value="1" required> Hızı</label><label><input type="radio" name="q0" value="2" required> Yolu</label></fieldset><fieldset><legend>2. 3 s boyunca +4 m/s hızla giden aracın yer değiştirmesi?</legend><label><input type="radio" name="q1" value="0" required> +12 m</label><label><input type="radio" name="q1" value="1" required> +7 m</label><label><input type="radio" name="q1" value="2" required> −12 m</label></fieldset><fieldset><legend>3. Hız −3 m/s, ivme −2 m/s² ise sürat nasıl değişir?</legend><label><input type="radio" name="q2" value="0" required> Azalır</label><label><input type="radio" name="q2" value="1" required> Sabit kalır</label><label><input type="radio" name="q2" value="2" required> Artar</label></fieldset><button class="bfy-btn" type="submit">Cevaplarımı kontrol et</button><div class="bfy-result" role="status" aria-live="polite"></div></form><script type="application/json" class="bfy-quiz-data">[{"answer": 1, "explanation": "Konumdaki değişimin geçen zamana oranı hızdır."}, {"answer": 0, "explanation": "Δx = v·t = +12 m."}, {"answer": 2, "explanation": "Hız ve ivme aynı yönlüdür; hızın büyüklüğü artar."}]</script></details><nav class="bfy-lab-links" aria-label="İlgili fizik deneyleri"><h3>Keşfetmeye devam et</h3><ul class="bfy-discovery-links"><li><a href="hareket-grafikleri-laboratuvari.html">Konum, hız ve ivme grafikleri <span aria-hidden="true">↗</span></a></li><li><a href="egik-atis-3d.html">3B eğik atış ve hedef <span aria-hidden="true">↗</span></a></li></ul><a class="bfy-directory-return" href="simulasyonlar.html#deney-rehberi">Tüm fizik simülasyonlarına dön →</a></nav><div class="bfy-grid bfy-offers"><article class="bfy-offer"><p class="bfy-eyebrow">ÖĞRENCİLER İÇİN</p><h3>Konuyu sorularla tamamla</h3><p>Yapabilirim 10 ile konu notlarını ve adım adım çözümleri incele. Ücretsiz örneği ürün sayfasından açabilirsin.</p><a class="bfy-btn" href="10-sinif-fizik-paketi.html" data-bfy-event="lab_product" data-bfy-lab="hareket-grafikleri-3d">Yapabilirim 10 paketini incele ↗</a></article><article class="bfy-offer"><p class="bfy-eyebrow">ÖĞRETMENLER İÇİN</p><h3>Deneyi dersine taşı</h3><p>Haftalık ders hazırlığı, etkinlikler ve sınavlar için Hoca Kitlerini incele. Her sınıftan iki haftalık örneği ücretsiz dene.</p><div class="bfy-actions"><a class="bfy-btn secondary" href="materyaller.html#onizleme" data-bfy-event="lab_teacher" data-bfy-lab="hareket-grafikleri-3d">İki haftalık örneği aç ↗</a></div></article></div><div class="bfy-actions"><a href="haftanin-fizik-gorevi.html">Haftanın fizik görevine katıl →</a><button class="bfy-btn secondary" type="button" data-bfy-share-lab>Deney bağlantısını kopyala</button></div><p class="bfy-note" data-bfy-share-status role="status"></p></section></main>
+
+  <section class="lab-yazi" id="deney-adimlari"><h2>Önce tahmin et, sonra dene</h2>
+    <ol class="lab-soru">
+      <li class="bfy-experiment"><h4 class="lab-h">İzlerin arası neden açılıyor?</h4><p>Arabanın yarım saniyede bir izini bırak. Sabit hızda izler nasıl dizilir, hızlanırken nasıl?</p><button type="button" class="kur" data-kur='{"ayar": {"sc": "acc", "strobe": true}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Sabit hızda aralıklar eşittir. Hızlanırken her yarım saniyede daha çok yol aldığı için aralıklar açılır.</p></details></li>
+      <li class="bfy-experiment"><h4 class="lab-h">Dönüş anında ivme sıfır mı?</h4><p>Yokuş yukarı fırlatılan araba yavaşlar, bir an durur, geri döner. Durduğu anda ivmesi kaçtır?</p><button type="button" class="kur" data-kur='{"ayar": {"sc": "back"}}'>Deneyi kur</button><details><summary>Cevap</summary><p>İvme sıfır değildir, bütün hareket boyunca aynıdır. O anda sıfır olan hızdır; hız grafiği zaman eksenini keser.</p></details></li>
+      <li class="bfy-experiment"><h4 class="lab-h">Kim önde bitirir?</h4><p>Kırmızı araba sabit hızla gidiyor, mavi duruştan hızlanıyor. Mavi yetişebilir mi? Yetiştiği an hangisi daha hızlıdır?</p><button type="button" class="kur" data-kur='{"ayar": {"sc": "race"}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Yetişir ve o anda daha hızlıdır. Konum grafikleri kesişir, hız grafikleri ise daha önce kesişmiştir.</p></details></li>
+      <li class="bfy-experiment"><h4 class="lab-h">Eksi hız ne demek?</h4><p>Hız eksi olunca araba yavaşlıyor mu demektir? Grafiğe bak ve karar ver.</p><button type="button" class="kur" data-kur='{"ayar": {"sc": null, "xa": 1.8, "va": -0.4, "aa": 0}}'>Deneyi kur</button><details><summary>Cevap</summary><p>Hayır. Eksi işareti yönü gösterir; araba başlangıca doğru gidiyor. Hız sabit kaldığı için yavaşlama yoktur.</p></details></li>
+    </ol></section>
+
+  <section class="lab-yazi"><h2>Konum, hız ve ivme grafikleri</h2><div class="lab-iki"><div><p>Konum-zaman grafiğinin eğimi hızı, hız-zaman grafiğinin eğimi ivmeyi verir. Hız grafiği ile zaman ekseni arasında kalan alan yer değiştirmedir.</p><p>Hız ve ivme aynı işaretliyse araba hızlanır, zıt işaretliyse yavaşlar. Tek başına ivmenin eksi olması yavaşlama anlamına gelmez.</p><p>Hareket grafikleri Maarif Modeli’nde lise boyunca karşına çıkar; TYT ve AYT’nin de sık sorulan konularındandır.</p></div>
+    <ul class="lab-bag"><li><span>Hız</span><b>v = v₀ + a · t</b></li><li><span>Konum</span><b>x = x₀ + v₀ · t + ½ · a · t²</b></li><li><span>Ortalama hız</span><b>v<sub>ort</sub> = Δx / Δt</b></li><li><span>Zamansız bağıntı</span><b>v² = v₀² + 2 · a · Δx</b></li><li><span>Eğik rayda ivme</span><b>a = g · sinθ</b></li></ul></div></section>
+
+  <section class="bfy-growth lab-yazi" id="kesfet" data-bfy-lab="hareket-grafikleri-3d"><details class="bfy-mini"><summary>Üç soruda kendini dene</summary><form class="bfy-quiz"><fieldset><legend>1. Konum–zaman grafiğinin eğimi neyi verir?</legend><label><input type="radio" name="q0" value="0" required> İvmeyi</label><label><input type="radio" name="q0" value="1" required> Hızı</label><label><input type="radio" name="q0" value="2" required> Yolu</label></fieldset><fieldset><legend>2. 3 s boyunca +4 m/s hızla giden aracın yer değiştirmesi?</legend><label><input type="radio" name="q1" value="0" required> +12 m</label><label><input type="radio" name="q1" value="1" required> +7 m</label><label><input type="radio" name="q1" value="2" required> −12 m</label></fieldset><fieldset><legend>3. Hız −3 m/s, ivme −2 m/s² ise sürat nasıl değişir?</legend><label><input type="radio" name="q2" value="0" required> Azalır</label><label><input type="radio" name="q2" value="1" required> Sabit kalır</label><label><input type="radio" name="q2" value="2" required> Artar</label></fieldset><button class="bfy-btn" type="submit">Cevaplarımı kontrol et</button><div class="bfy-result" role="status" aria-live="polite"></div></form><script type="application/json" class="bfy-quiz-data">[{"answer": 1, "explanation": "Konumdaki değişimin geçen zamana oranı hızdır."}, {"answer": 0, "explanation": "Δx = v·t = +12 m."}, {"answer": 2, "explanation": "Hız ve ivme aynı yönlüdür; hızın büyüklüğü artar."}]</script></details></section>
+
+  <p class="lab-not">Devamı: <a href="vektor-3d.html">Vektörler</a>, <a href="egik-atis-3d.html">Eğik Atış</a>, <a href="grafik-yarisi.html">Grafik Yarışı oyunu</a>, <a href="testler-10.html">10. sınıf testleri</a>, <a href="10-sinif-fizik-paketi.html" data-bfy-event="lab_product" data-bfy-lab="hareket-grafikleri-3d">Yapabilirim 10</a>. İki boyutlu sürüm: <a href="hareket-grafikleri-laboratuvari.html">Hareket Grafikleri Laboratuvarı</a>.<br>Ortam Poly Haven (CC0). Oyuncak araba modeli Khronos ToyCar (CC0).</p>
+</main>
 
 <footer class="bfy-alt"><div class="bfy-alt-ic"><div class="bfy-alt-grid"><div><a class="bfy-alt-marka" href="index.html"><img src="bfy-logo-3d.webp" alt="" width="42" height="42" loading="lazy"><span>Ben Fizik<br><strong>Yapamıyorum.</strong></span></a><p>Timur YILDIRIM · Fizik öğretmeni<br>Merakla başlar. Anlayarak ilerler.</p></div><div><h2>Sınıfına göre</h2><ul><li><a href="9-sinif-fizik-konulari.html">9. sınıf fizik</a></li><li><a href="10-sinif-fizik-konulari.html">10. sınıf fizik</a></li><li><a href="11-sinif-fizik-konulari.html">11. sınıf fizik</a></li><li><a href="12-sinif-fizik-konulari.html">12. sınıf fizik</a></li><li><a href="yks-fizik.html">YKS hazırlık</a></li></ul></div><div><h2>Ücretsiz çalış</h2><ul><li><a href="ucretsiz/">Fizik notları</a></li><li><a href="testler.html">Online testler</a></li><li><a href="simulasyonlar.html">Simülasyonlar</a></li><li><a href="prova/">Yazılı provası</a></li><li><a href="fizik-yazili-sorulari.html">Yazılı soruları</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="oyunlar.html">Oyunlar</a></li></ul></div><div><h2>Kitaplar ve paketler</h2><ul><li><a href="kaynak-magazasi.html?kime=ogrenci">Öğrenciler için</a></li><li><a href="kaynak-magazasi.html?kime=ogretmen">Öğretmenler için</a></li><li><a href="dijital-kitap-nedir.html">Dijital kitap rehberi</a></li><li><a href="kod/">Kodunla kitabını aç</a></li><li><a href="igcse-fizik.html">IGCSE fizik (İngilizce)</a></li><li><a href="https://lofux.com/benfizikyapamiyorum" target="_blank" rel="noopener">BFY Koleksiyon</a></li><li><a href="fizo.html">Fizo uygulaması</a></li><li><a href="hocameet.html">HocaMeet uygulaması</a></li></ul></div><div><h2>Yardım</h2><ul><li><a href="https://wa.me/905425549386" target="_blank" rel="noopener noreferrer">WhatsApp’tan sor</a></li><li><a href="https://instagram.com/benfizikyapamiyorum" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="yorum/">Yorum yaz</a></li><li><a href="index.html#yardim">Sık sorulanlar</a></li><li><a href="hakkimda.html">Hakkında</a></li><li><a href="2028-yks-fizik.html">2028 YKS fizik</a></li><li><a href="maarif-modeli-fizik-degisiklikleri.html">Maarif Modeli fizik</a></li><li><a href="maarif.html">Maarif Modeli nedir?</a></li></ul></div></div><div class="bfy-alt-son"><span>© 2026 Ben Fizik Yapamıyorum</span><a href="/gizlilik.html">Gizlilik ve çerezler</a><a href="#top" onclick="window.scrollTo(0,0);return false">Yukarı dön ↑</a></div></div></footer>
-<script type="module" src="sim3d/lab-hareket.js?v=20261120-class1"></script>
+
+<script type="module" src="sim3d/lab-hareket-v2.js?v=2"></script>
 </body>
 </html>

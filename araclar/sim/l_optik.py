@@ -1,7 +1,7 @@
 from __main__ import *
 AD = 'optik-3d'
 def gm(m, s): return s.replace('<div class="grup"', f'<div class="grup" data-mod="{m}"', 1)
-L = dict(js='sim3d/lab-optik-v2.js?v=1', ad='Optik: Renkler, Mercekler ve Aynalar', giris='Üç renkli ışığı perdede birleştir ya da mumun görüntüsünü mercekle ekrana düşür.',
+L = dict(js='sim3d/lab-optik-v2.js?v=2', ad='Optik: Renkler, Mercekler ve Aynalar', giris='Üç renkli ışığı perdede birleştir ya da mumun görüntüsünü mercekle ekrana düşür.',
   sahne='Karanlık laboratuvarda üç renkli projektör ve mercekli optik ray', kamera=[('orbit', 'Serbest'), ('front', 'Önden'), ('side', 'Yandan')], ipucu='Projektörleri, mumu ve ekranı tutup sürükleyebilirsin.',
   etiketler=''.join(etiket(f'tag-{i}') for i in range(1, 8)),
   cubuk=takim('mod', 'Deney', [('color', 'Renkler'), ('bench', 'Mercek ve ayna')]),

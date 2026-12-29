@@ -1,4 +1,5 @@
 // BFY · 3B Enerji ve Sarkaç Laboratuvarı
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, Arrow, worldUVMaterial, canvasTex, $, clamp, lerp, fmt, DEG, isMobile } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur } from './lab-ortak.js?v=1';
 
@@ -22,7 +23,7 @@ floorMat.transparent = true;
 const floor = new THREE.Mesh(new THREE.CircleGeometry(4.5, 96).rotateX(-Math.PI / 2), floorMat); floor.receiveShadow = true; scene.add(floor);
 W.optionalModel('models/WoodenTable_01/WoodenTable_01_w.gltf').then(o => { if(!o)return; o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); o.scale.set(1, TY / .549, 1.15); o.position.set(.1, 0, 0); scene.add(o); });
 W.optionalModel('models/chemistry_set/chemistry_set_w.gltf').then(o => { if(!o)return; o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); o.scale.setScalar(.65); o.position.set(-.62, TY, -.16); o.rotation.y = .25; scene.add(o); });
-const lamp = new THREE.SpotLight('#fff4e2', 9, 4.5, .55, .6, 1.3); lamp.position.set(.3, TY + 2.1, .9); lamp.target.position.set(0, TY + .4, 0); lamp.castShadow = true;
+const lamp = new THREE.SpotLight('#ffdfb8', 20, 4.5, .55, .6, 1.3); lamp.position.set(.3, TY + 2.1, .9); lamp.target.position.set(0, TY + .4, 0); lamp.castShadow = true;
 lamp.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048); lamp.shadow.bias = -.0003; scene.add(lamp, lamp.target);
 
 /* ---------- askı düzeneği ---------- */
@@ -227,5 +228,7 @@ setTimeout(() => { setCam(); W.orbit.auto = 0; }, 200);
 const prewarmLin = async objs => { W.renderer.setRenderTarget(W.composer.readBuffer); try { await W.prewarm(objs); } finally { W.renderer.setRenderTarget(null); } };
 // sonradan görünen oklar, 2. sarkaç ve izi de açılışta derlensin: ilk tıklamada takılma olmasın
 async function warm() { const objs = [arV.g, arG.g, arT.g, arTan.g, P2.g, trails[1]], vis = objs.map(o => o.visible); objs.forEach(o => o.visible = true); await prewarmLin(); objs.forEach((o, i) => o.visible = vis[i]); }
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const FL = createSinema(W); FL.sakin(() => { FL.isikHavuzu(.62, .72); return { hava: 'lab', odak: [1, 1e4, 0] }; });
 W.loadEnv('lab').then(warm).then(() => W.start()).catch(W.showLoadError);
 window.__bfyLab = { W, S, P1, P2, go, resetAll, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); } };

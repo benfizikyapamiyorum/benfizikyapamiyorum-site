@@ -1,6 +1,6 @@
 from __main__ import *
 AD = 'enerji-sarkac-3d'
-L = dict(js='sim3d/lab-sarkac-v2.js?v=1', ad='Enerji ve Sarkaç', giris='Gülleyi yana çek ve bırak. Yükseklik hıza, hız yeniden yüksekliğe dönüşürken enerjiye ne oluyor?',
+L = dict(js='sim3d/lab-sarkac-v2.js?v=2', ad='Enerji ve Sarkaç', giris='Gülleyi yana çek ve bırak. Yükseklik hıza, hız yeniden yüksekliğe dönüşürken enerjiye ne oluyor?',
   sahne='Masada duran üç boyutlu sarkaç, açıölçer ve enerji tüpleri', kamera=[('orbit', 'Serbest'), ('front', 'Önden'), ('follow', 'Yakın')], ipucu='Gülleyi tutup yana çek, sonra bırak.',
   etiketler=etiket('tag-ke', '#ff7a3d') + etiket('tag-pe', '#3d8bff') + etiket('tag-q', '#9a9a9a') + etiket('tag-v', '#e0a912'),
   cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("oynat")}<span>Bırak</span></button><button type="button" class="dg" id="btn-adim" title="Bir adım ilerlet" aria-label="Bir adım ilerlet">{ik("adim")}</button>' + takim('hiz', 'Zaman hızı', [('1', 'Normal'), ('0.25', 'Yavaş')]),

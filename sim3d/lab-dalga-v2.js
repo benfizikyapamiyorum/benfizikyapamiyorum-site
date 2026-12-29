@@ -1,4 +1,5 @@
 // BFY · 3B Dalga Leğeni — 2B dalga denkleminin GPU'da sayısal çözümü (FDTD)
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, worldUVMaterial, canvasTex, $, clamp, lerp, fmt, DEG, isMobile } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur, ikon } from './lab-ortak.js?v=1';
 
@@ -23,7 +24,7 @@ floorMat.transparent = true;
 const floor = new THREE.Mesh(new THREE.CircleGeometry(4.5, 96).rotateX(-Math.PI / 2), floorMat); floor.receiveShadow = true; scene.add(floor);
 W.optionalModel('models/WoodenTable_01/WoodenTable_01_w.gltf').then(o => { if(!o)return; o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); o.scale.set(1, TY / .549, 1.15); o.position.set(.15, 0, 0); scene.add(o); });
 W.optionalModel('models/chemistry_set/chemistry_set_w.gltf').then(o => { if(!o)return; o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); o.scale.setScalar(.6); o.position.set(.72, TY, -.12); o.rotation.y = -.3; scene.add(o); });
-const lamp = new THREE.SpotLight('#fffaf0', 11, 3, .5, .5, 1.2); lamp.position.set(0, TY + 1.25, .05); lamp.target.position.set(0, TY, 0); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.0004; scene.add(lamp, lamp.target);
+const lamp = new THREE.SpotLight('#fff0dc', 15, 3, .5, .5, 1.2); lamp.position.set(0, TY + 1.25, .05); lamp.target.position.set(0, TY, 0); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.0004; scene.add(lamp, lamp.target);
 const bulb = new THREE.Mesh(new THREE.SphereGeometry(.018, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff4d8').multiplyScalar(4), toneMapped: false })); bulb.position.copy(lamp.position); scene.add(bulb);
 const shade = new THREE.Mesh(new THREE.ConeGeometry(.07, .08, 32, 1, true), new THREE.MeshStandardMaterial({ color: '#2a2d30', metalness: .6, roughness: .4, side: THREE.DoubleSide })); shade.position.copy(lamp.position).add(new THREE.Vector3(0, .02, 0)); scene.add(shade);
 const cordM = new THREE.Mesh(new THREE.CylinderGeometry(.003, .003, 1.2, 8), new THREE.MeshStandardMaterial({ color: '#111' })); cordM.position.copy(lamp.position).add(new THREE.Vector3(0, .65, 0)); scene.add(cordM);
@@ -251,5 +252,7 @@ setTimeout(() => { setCam(); W.orbit.auto = 0; }, 200);
 // derleme son işleme hedefinin varyantıyla yapılsın (doğrusal renk, ton eşlemesiz): ekran varyantı burada hiç kullanılmıyor
 const prewarmLin = async objs => { W.renderer.setRenderTarget(W.composer.readBuffer); try { await W.prewarm(objs); } finally { W.renderer.setRenderTarget(null); } };
 // sığ cam ve engel malzemeleri ilk tıklamadan önce derlensin
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const FL = createSinema(W); FL.sakin(() => { FL.isikHavuzu(.62, .72); return { hava: 'lab', odak: [1, 1e4, 0] }; });
 W.loadEnv('lab').then(() => { clearSim(); return prewarmLin([new THREE.Mesh(unitBox, shallowMat), new THREE.Mesh(unitBox, barMat)]); }).then(() => W.start()).catch(W.showLoadError);
 window.__bfyLab = { W, S, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); }, simAdvance(sec) { const n = Math.round(sec / DT); for (let i = 0; i < n; i++) simStep(); } };

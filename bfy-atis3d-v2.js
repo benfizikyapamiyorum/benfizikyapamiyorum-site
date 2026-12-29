@@ -10,6 +10,7 @@ import { OutputPass } from './sim3d/lib/postprocessing/OutputPass.js';
 import { ShaderPass } from './sim3d/lib/postprocessing/ShaderPass.js';
 import { SanitizeShader } from './sim3d/lib/shaders/SanitizeShader.js';
 import { createSky } from './sim3d/bfy-sky.js?v=1';
+import { createSinema } from './sim3d/sinema.js?v=2';
 import { sakinCizim, kaliteOku, kaliteYaz } from './sim3d/sakin.js?v=1';
 import { ikonlar, ikon, sayi, secim, sekmeler, araclar } from './sim3d/panel.js?v=1';
 
@@ -1228,6 +1229,9 @@ function tick() {
   step(clock.getDelta());
 }
 window.__frame = rawDt => step(rawDt);
+/* film görüntüsü: ton, derinlik, kenar kararması (gezegene göre) */
+const FL = createSinema({ renderer, scene, camera, composer, sun, hemi, sunDir: SUN_DIR, pmrem, Q, resize });
+FL.sakin(() => { const d = camera.position.distanceTo(BALLPOS); return { hava: S.planet === 'earth' ? 'labdis' : 'lab', gunes: SUN_DIR, odak: [d * .3, d * 2 + 40, .004] }; });
 const ciz = sakinCizim({ renderer, scene, camera, composer }); let oncekiKare = false;
 function step(rawDt) {
   const dt = Math.min(rawDt, 1 / 20);

@@ -2,7 +2,7 @@ from __main__ import *
 AD = 'hareket-grafikleri-3d'
 def araba(k, ad): l = k.lower(); return sayi('x' + l, 'Başlangıç yeri', 'x₀', 'm', '0.3', '1.8', '0.05', '0.3') + sayi('v' + l, 'İlk hız', 'v₀', 'm/s', -1, '1.5', '0.05', '0.35' if k == 'A' else 0) + sayi('a' + l, 'İvme', 'a', 'm/s²', '-0.8', '0.8', '0.05', 0 if k == 'A' else '0.2') + f'<p class="ipucu" id="n-{l}" style="margin:-4px 0 4px"></p>'
 G = '<div class="kayit tek" data-yer="kesfet olc gorev"><section><header><h3>Hareketin grafikleri</h3></header><canvas id="graph" class="uclu" aria-label="Konum, hız ve ivmenin zamana bağlı grafikleri"></canvas></section></div><div class="kayit tek" data-yer="olc">' + DEFTER + '</div>'
-L = dict(js='sim3d/lab-hareket-v2.js?v=1', ad='Hareket Grafikleri', giris='Oyuncak arabayı raya koy, bırak. Sensör konumu ölçerken grafikler aynı anda çizilsin.',
+L = dict(js='sim3d/lab-hareket-v2.js?v=2', ad='Hareket Grafikleri', giris='Oyuncak arabayı raya koy, bırak. Sensör konumu ölçerken grafikler aynı anda çizilsin.',
   sahne='Eğimi ayarlanan rayda oyuncak araba ve hareket sensörü', kamera=[('side', 'Yandan'), ('chase', 'Arkadan'), ('orbit', 'Serbest')], ipucu='Bir hareket seç ve başlat.',
   etiketler=etiket('tag-a', '#d2412f') + etiket('tag-b', '#2d6fd2') + etiket('tag-m', '#e0a912'),
   cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("oynat")}<span>Başlat</span></button><button type="button" class="dg" id="btn-adim" title="0,25 s ilerlet" aria-label="0,25 saniye ilerlet">{ik("adim")}</button>' + takim('hiz', 'Zaman hızı', [('1', 'Normal'), ('0.25', 'Yavaş')]),

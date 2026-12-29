@@ -1,4 +1,5 @@
 // BFY · 3B Manyetik Alan Laboratuvarı — Biot–Savart ile alan, demir tozu, pusulalar
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, worldUVMaterial, canvasTex, $, clamp, lerp, smooth, fmt, DEG, rng, isMobile } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur } from './lab-ortak.js?v=1';
 
@@ -19,7 +20,7 @@ floorMat.transparent = true;
 { const ob = floorMat.onBeforeCompile; floorMat.onBeforeCompile = sh => { ob(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a *= 1.0 - smoothstep(1.8, 4.2, length(vWPos.xz));'); }; }
 const floor = new THREE.Mesh(new THREE.CircleGeometry(4.5, 96).rotateX(-Math.PI / 2), floorMat); floor.receiveShadow = true; scene.add(floor);
 W.optionalModel('models/WoodenTable_01/WoodenTable_01_w.gltf').then(o => { if(!o)return; o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); o.scale.set(1, TY / .549, 1.15); o.position.set(.1, 0, 0); scene.add(o); });
-const lamp = new THREE.SpotLight('#fff6e8', 4, 3, .5, .6, 1.3); lamp.position.set(.2, TY + 1.2, .5); lamp.target.position.set(0, PY, 0); lamp.castShadow = true; lamp.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048); lamp.shadow.bias = -.0003; scene.add(lamp, lamp.target);
+const lamp = new THREE.SpotLight('#ffe6c6', 7, 3, .5, .6, 1.3); lamp.position.set(.2, TY + 1.2, .5); lamp.target.position.set(0, PY, 0); lamp.castShadow = true; lamp.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048); lamp.shadow.bias = -.0003; scene.add(lamp, lamp.target);
 const black = new THREE.MeshStandardMaterial({ color: '#17181a', metalness: .5, roughness: .45 });
 const chrome = new THREE.MeshStandardMaterial({ color: '#e6e9ec', metalness: 1, roughness: .12 });
 const copper = new THREE.MeshStandardMaterial({ color: '#e7925a', metalness: 1, roughness: .2 });
@@ -311,5 +312,7 @@ setTimeout(() => { setCam(); W.orbit.auto = 0; }, 200);
 const prewarmLin = async objs => { W.renderer.setRenderTarget(W.composer.readBuffer); try { await W.prewarm(objs); } finally { W.renderer.setRenderTarget(null); } };
 // gizli kaynaklar, sağ el oku ve alan çizgisi malzemesi de açılışta derlensin: ilk tıklamada takılma olmasın
 async function warm() { const objs = [...Object.values(srcG), hand], vis = objs.map(o => o.visible); objs.forEach(o => o.visible = true); await prewarmLin([new THREE.Mesh(new THREE.ConeGeometry(.0035, .01, 12), lineMat)]); objs.forEach((o, i) => o.visible = vis[i]); }
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const FL = createSinema(W); FL.sakin(() => { FL.isikHavuzu(.62, .72); return { hava: 'lab', odak: [1, 1e4, 0] }; });
 W.loadEnv('lab').then(warm).then(() => W.start()).catch(W.showLoadError);
 window.__bfyLab = { W, S, big, rebuild, fieldAt, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); } };

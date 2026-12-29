@@ -1,4 +1,5 @@
 // BFY · 3B Hareket Grafikleri — rampada oyuncak araba, hareket sensörü, canlı x-t / v-t / a-t
+import { createSinema } from './sinema.js?v=2';
 import { THREE, createWorld, worldUVMaterial, canvasTex, Arrow, $, clamp, lerp, fmt, DEG, isMobile } from './bfy3d-core.js?v=20261229';
 import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur } from './lab-ortak.js?v=1';
 
@@ -351,5 +352,8 @@ const prewarmLin = async objs => { W.renderer.setRenderTarget(W.composer.readBuf
 async function warm() { const objs = ['A', 'B'].flatMap(k => [lanes[k].arV.g, lanes[k].arA.g]), vis = objs.map(o => o.visible); objs.forEach(o => o.visible = true);
   const smp = [new THREE.Mesh(ringGeo, ringMat), new THREE.Mesh(blockGeo, new THREE.MeshStandardMaterial({ color: '#ff8a78', transparent: true, opacity: .26, roughness: .4, depthWrite: false }))];
   await prewarmLin(smp); objs.forEach((o, i) => o.visible = vis[i]); smp[1].material.dispose(); }
+/* film görüntüsü: ton, derinlik, kenar kararması */
+const lamba = new THREE.SpotLight('#ffdfb8', 16, 7, .62, .85, 1.4); lamba.position.set(-.5, TY + 1.9, .9); lamba.target.position.set(0, TY, 0); W.scene.add(lamba, lamba.target);
+const FL = createSinema(W); FL.sakin(() => { FL.isikHavuzu(.62, .72); return { hava: 'lab', odak: [1, 1e4, 0] }; });
 W.loadEnv('lab').then(warm).then(() => W.start()).catch(W.showLoadError);
 window.__bfyLab = { W, S, CAR, lanes, resetAll, go, advance(sec) { for (let t = 0; t < sec; t += 1 / 60) W.update(1 / 60); } };
