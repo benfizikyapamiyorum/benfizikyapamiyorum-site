@@ -17,9 +17,9 @@ export function adim(c, G, dt, mu, engel, sinir) {
   const cx = Math.cos(c.yon), cz = Math.sin(c.yon); let ileri = c.vx * cx + c.vz * cz, yan = -c.vx * cz + c.vz * cx; const once = ileri, lim = mu * g;
   let gaz = G.gaz, fren = G.fren; if (c.geri) [gaz, fren] = [fren, gaz];
   if (Math.abs(ileri) < .25) { if (!c.geri && G.fren > .1 && !G.gaz && c.bekle > .25) c.geri = true; else if (c.geri && G.gaz > .1 && !G.fren) c.geri = false; c.bekle = (c.bekle || 0) + dt; } else c.bekle = 0;
-  const y = c.geri ? -1 : 1, h = Math.abs(ileri); let a = 0;
+  const y = c.geri ? -1 : 1, h = Math.abs(ileri); let a = 0, sab = !c.geri && gaz > .3 && G.enHiz && h > G.enHiz - .12; if (sab) { gaz = 0; a = clamp((G.enHiz - h) * 3, -2.5, 1); } /* hız sınırlayıcı */
   if (gaz) a += y * gaz * Math.min(lim * .62, GUC / KUTLE / Math.max(4, h)) * (h > (c.geri ? 8 : EN_HIZ) ? 0 : 1);
-  if (!(fren > .5)) a -= Math.sign(ileri) * (.12 + .00055 * h * h + (gaz ? 0 : .25)) * Math.min(1, h * 4);
+  if (!(fren > .5) && !sab) a -= Math.sign(ileri) * (.12 + .00055 * h * h + (gaz ? 0 : .25)) * Math.min(1, h * 4);
   const f = Math.max(fren, G.elfreni ? .55 : 0); if (f) { const d = f * lim; if (d * dt >= h) { ileri = 0; a = 0; } else a -= Math.sign(ileri) * d; }
   /* fren ölçümü: tam frenle, düz giderken */
   if (fren > .5 && !c.fren && h > 5) c.fren = { v: h, x: c.x, z: c.z, d: 0, mu, tam: true };
