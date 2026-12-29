@@ -1,0 +1,22 @@
+from __main__ import *
+AD = 'hareket-grafikleri-3d'
+def araba(k, ad): l = k.lower(); return sayi('x' + l, 'Başlangıç yeri', 'x₀', 'm', '0.3', '1.8', '0.05', '0.3') + sayi('v' + l, 'İlk hız', 'v₀', 'm/s', -1, '1.5', '0.05', '0.35' if k == 'A' else 0) + sayi('a' + l, 'İvme', 'a', 'm/s²', '-0.8', '0.8', '0.05', 0 if k == 'A' else '0.2') + f'<p class="ipucu" id="n-{l}" style="margin:-4px 0 4px"></p>'
+G = '<div class="kayit tek" data-yer="kesfet olc gorev"><section><header><h3>Hareketin grafikleri</h3></header><canvas id="graph" class="uclu" aria-label="Konum, hız ve ivmenin zamana bağlı grafikleri"></canvas></section></div><div class="kayit tek" data-yer="olc">' + DEFTER + '</div>'
+L = dict(js='sim3d/lab-hareket-v2.js?v=1', ad='Hareket Grafikleri', giris='Oyuncak arabayı raya koy, bırak. Sensör konumu ölçerken grafikler aynı anda çizilsin.',
+  sahne='Eğimi ayarlanan rayda oyuncak araba ve hareket sensörü', kamera=[('side', 'Yandan'), ('chase', 'Arkadan'), ('orbit', 'Serbest')], ipucu='Bir hareket seç ve başlat.',
+  etiketler=etiket('tag-a', '#d2412f') + etiket('tag-b', '#2d6fd2') + etiket('tag-m', '#e0a912'),
+  cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("oynat")}<span>Başlat</span></button><button type="button" class="dg" id="btn-adim" title="0,25 s ilerlet" aria-label="0,25 saniye ilerlet">{ik("adim")}</button>' + takim('hiz', 'Zaman hızı', [('1', 'Normal'), ('0.25', 'Yavaş')]),
+  olc_alt=G,
+  panel=grup('kesfet olc', secenek('sc', 'Hareket', [('const', 'Sabit hızlı'), ('acc', 'Hızlanan'), ('back', 'Yavaşlayıp dönen'), ('race', 'İki araba')], sinif='iki'), baslik='Hareket')
+    + grup('kesfet olc gorev', araba('A', 'Kırmızı'), baslik='Kırmızı araba (A)')
+    + grup('kesfet olc gorev', kutu('ikinci', 'Mavi araba (B)'), '<div id="box-b" class="gizli" style="margin-top:8px">' + araba('B', 'Mavi') + '</div>')
+    + grup('kesfet olc gorev', kutu('vec', 'Hız', True, '#e0a912'), kutu('acc', 'İvme', True, '#9b4be0'), kutu('strobe', 'Yarım saniyede bir iz'), kutu('area', 'Grafiğin altındaki alan'), kutu('sonar', 'Sensörün ses dalgaları', True), baslik='Göster')
+    + araclar() + grup('olc', '<table class="hesap" id="vals"></table>', baslik='Hesap'),
+  sorular=[
+    ('İzlerin arası neden açılıyor?', 'Arabanın yarım saniyede bir izini bırak. Sabit hızda izler nasıl dizilir, hızlanırken nasıl?', dict(ayar=dict(sc='acc', strobe=True)), 'Sabit hızda aralıklar eşittir. Hızlanırken her yarım saniyede daha çok yol aldığı için aralıklar açılır.'),
+    ('Dönüş anında ivme sıfır mı?', 'Yokuş yukarı fırlatılan araba yavaşlar, bir an durur, geri döner. Durduğu anda ivmesi kaçtır?', dict(ayar=dict(sc='back')), 'İvme sıfır değildir, bütün hareket boyunca aynıdır. O anda sıfır olan hızdır; hız grafiği zaman eksenini keser.'),
+    ('Kim önde bitirir?', 'Kırmızı araba sabit hızla gidiyor, mavi duruştan hızlanıyor. Mavi yetişebilir mi? Yetiştiği an hangisi daha hızlıdır?', dict(ayar=dict(sc='race')), 'Yetişir ve o anda daha hızlıdır. Konum grafikleri kesişir, hız grafikleri ise daha önce kesişmiştir.'),
+    ('Eksi hız ne demek?', 'Hız eksi olunca araba yavaşlıyor mu demektir? Grafiğe bak ve karar ver.', dict(ayar=dict(sc=None, xa=1.8, va=-.4, aa=0)), 'Hayır. Eksi işareti yönü gösterir; araba başlangıca doğru gidiyor. Hız sabit kaldığı için yavaşlama yoktur.')],
+  konu='Konum, hız ve ivme grafikleri', metin=['Konum-zaman grafiğinin eğimi hızı, hız-zaman grafiğinin eğimi ivmeyi verir. Hız grafiği ile zaman ekseni arasında kalan alan yer değiştirmedir.', 'Hız ve ivme aynı işaretliyse araba hızlanır, zıt işaretliyse yavaşlar. Tek başına ivmenin eksi olması yavaşlama anlamına gelmez.', 'Hareket grafikleri Maarif Modeli’nde lise boyunca karşına çıkar; TYT ve AYT’nin de sık sorulan konularındandır.'],
+  bag=[('Hız', 'v = v₀ + a · t'), ('Konum', 'x = x₀ + v₀ · t + ½ · a · t²'), ('Ortalama hız', 'v<sub>ort</sub> = Δx / Δt'), ('Zamansız bağıntı', 'v² = v₀² + 2 · a · Δx'), ('Eğik rayda ivme', 'a = g · sinθ')],
+  devam='Devamı: <a href="vektor-3d.html">Vektörler</a>, <a href="egik-atis-3d.html">Eğik Atış</a>, <a href="grafik-yarisi.html">Grafik Yarışı oyunu</a>, <a href="testler-10.html">10. sınıf testleri</a>, <a href="10-sinif-fizik-paketi.html" data-bfy-event="lab_product" data-bfy-lab="hareket-grafikleri-3d">Yapabilirim 10</a>. İki boyutlu sürüm: <a href="hareket-grafikleri-laboratuvari.html">Hareket Grafikleri Laboratuvarı</a>.<br>Ortam Poly Haven (CC0). Oyuncak araba modeli Khronos ToyCar (CC0).')

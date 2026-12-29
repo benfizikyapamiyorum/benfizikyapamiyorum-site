@@ -12,6 +12,7 @@ import { OutputPass } from './lib/postprocessing/OutputPass.js';
 import { ShaderPass } from './lib/postprocessing/ShaderPass.js';
 import { SanitizeShader } from './lib/shaders/SanitizeShader.js';
 import { createSky } from './bfy-sky.js?v=1';
+import { sakinCizim, kaliteOku, kaliteYaz } from './sakin.js?v=2';
 export { THREE };
 
 /* ---------- küçük yardımcılar ---------- */
@@ -52,12 +53,12 @@ const BASE = new URL('./', import.meta.url).href;
 export const ENVS = {
   alps: { bg: 'env/earth_bg.jpg', hdr: 'env/earth_1k.hdr', sunUV: [.5967, .2598], rot: 2.45, exposure: .95, sunI: 3.4, sunC: '#fff2dc', hemi: .5 },
   lake: { bg: 'env/lake_bg.jpg', hdr: 'env/lake_1k.hdr', sunUV: [.5947, .2539], rot: 2.83, exposure: .95, sunI: 3.2, sunC: '#fff2dc', hemi: .45 },
-  lab:  { bg: 'env/lab_bg.jpg', hdr: 'env/lab_1k.hdr', sunUV: [.54, .28], rot: 0, exposure: 1.0, sunI: 1.6, sunC: '#fff6ea', hemi: .25, blur: .035 },
+  lab:  { bg: 'env/lab_bg_2k.webp', hdr: 'env/lab_1k.hdr', sunUV: [.54, .28], rot: 0, exposure: 1.0, sunI: 1.6, sunC: '#fff6ea', hemi: .25, tek: true },
 };
 const uvToDir = (u, vTop) => { const phi = (u - .5) * Math.PI * 2, th = (.5 - vTop) * Math.PI; return new THREE.Vector3(Math.cos(th) * Math.cos(phi), Math.sin(th), Math.cos(th) * Math.sin(phi)); };
 
 /* ---------- dünya ---------- */
-export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, bloom = [.25, .5, .96], shadowBox = 4, shadowFar = 60, antialiasSamples, crispSky = true } = {}) {
+export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, bloom = [.25, .5, .96], shadowBox = 4, shadowFar = 60, antialiasSamples, crispSky = true, sakin = false } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); }
   catch (e) { const L = $('loading'); if (L) L.innerHTML = '<div style="max-width:420px;text-align:center;padding:20px">Tarayıcın 3B grafiği (WebGL) desteklemiyor. Chrome, Edge ya da Safari\'nin güncel sürümünü dene.</div>'; throw e; }
@@ -102,7 +103,7 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
   }
   manager.addHandler(/\.(?:png|jpe?g|webp)(?:\?.*)?$/i,new RecoveringTextureLoader(manager));
   window.addEventListener('bfy:capture',()=>composer.render(0));
-  manager.onProgress = (u, l, t) => { const el = $('load-pct'); if (el) el.textContent = Math.round(l / t * 100) + '%'; };
+  manager.onProgress = (u, l, t) => { const el = $('load-pct'); if (el && el.tagName === 'I') el.style.width = l / t * 100 + '%'; else if (el) el.textContent = Math.round(l / t * 100) + '%'; };
   const texL = new RecoveringTextureLoader(manager), hdrL = new HDRLoader(manager), gltfL = new GLTFLoader(manager);
   const aniso = renderer.capabilities.getMaxAnisotropy();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -120,7 +121,7 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
   // Masaüstünde, bulanık olmayan ortamlarda 8K sürüm yüklenip yerine geçer (telefon 4K'da kalır)
   const hiBgOK = !isMobile && renderer.capabilities.maxTextureSize >= 8192 && (navigator.deviceMemory || 8) >= 4 && new URLSearchParams(location.search).get('bg') !== '4k';
   function loadHiBg(E, lo) {
-    if (!hiBgOK || E.blur || W.Q.level < 2) return;
+    if (!hiBgOK || E.blur || E.tek || W.Q.level < 2) return;
     new THREE.TextureLoader().load(BASE + E.bg.replace('_bg.jpg', '_bg_8k.jpg'), t => {
       if (W.sky.texture !== lo) { t.dispose(); return; } // bu arada başka ortama geçildiyse
       t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; W.sky.set(t, { mips: false }); lo.dispose();
@@ -130,7 +131,7 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
     const E = ENVS[key]; let pend = 2; const done = () => { if (--pend === 0) res(); };
     texL.load(BASE + E.bg, t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
       if (W.sky) { W.sky.set(t); loadHiBg(E, t); } else scene.background = t; done(); }, undefined, reject);
-    retryLoad(()=>new Promise((resolve,reject)=>hdrL.load(BASE + E.hdr,resolve,undefined,reject))).then(t => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = pmrem.fromEquirectangular(t).texture; t.dispose(); done(); }, reject);
+    retryLoad(()=>new Promise((resolve,reject)=>hdrL.load(BASE + (isMobile ? E.hdr.replace('_1k', '_512') : E.hdr),resolve,undefined,reject))).then(t => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = pmrem.fromEquirectangular(t).texture; t.dispose(); done(); }, reject);
     scene.backgroundRotation.set(0, E.rot, 0); scene.environmentRotation.set(0, E.rot, 0);
     scene.backgroundBlurriness = E.blur || 0; scene.backgroundIntensity = 1; scene.environmentIntensity = 1;
     sunDir.copy(uvToDir(E.sunUV[0], E.sunUV[1]).applyAxisAngle(new THREE.Vector3(0, 1, 0), -E.rot));
@@ -156,7 +157,7 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
 
   /* uyarlanır kalite */
   const qp = new URLSearchParams(location.search).get('q');
-  const Q = W.Q = { level: qp === 'low' ? 0 : qp === 'med' ? 1 : qp === 'high' ? 2 : (isMobile ? 1 : 2), locked: !!qp, dpr: DPR, frames: 0, acc: 0, warm: 0 };
+  const Q = W.Q = { level: qp === 'low' ? 0 : qp === 'med' ? 1 : qp === 'high' ? 2 : ((sakin ? kaliteOku() : null) ?? (isMobile ? 1 : 2)), locked: !!qp, dpr: DPR, frames: 0, acc: 0, warm: 0 };
   let RW = 1, RH = 1;
   function resize() {
     const r = stage.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height); RW = w; RH = h;
@@ -174,14 +175,15 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
     if (!Q.shadowSet) { renderer.shadowMap.type = Q.level === 0 ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; Q.shadowSet = true; } resize();
   }
   W.resize = resize; applyQuality();
-  // Sürekli ölçüm: gerçekten yavaşsa bir kademe düş (2 → 1 → 0)
+  // Sürekli ölçüm: gerçekten yavaşsa bir kademe düş (2 → 1 → 0). Simülasyonlarda (sakin) daha erken karar verilir ve hatırlanır
+  const ISIN = sakin ? 3 : 6, PENCERE = sakin ? 2.5 : 4;
   function qualityTick(raw) {
     // art arda iki 4 sn'lik pencerede gerçekten yavaşsa bir kademe düşer; kısa yük anları görüntüyü bozmaz
     if (Q.locked || Q.level === 0 || document.hidden) return;
-    Q.warm += raw; if (Q.warm < 6 || raw > .5) return;
+    Q.warm += raw; if (Q.warm < ISIN || raw > .5) return;
     Q.frames++; Q.acc += raw;
-    if (Q.acc >= 4) { const fps = Q.frames / Q.acc; Q.frames = 0; Q.acc = 0; Q.bad = (Q.level === 2 ? fps < 26 : fps < 20) ? (Q.bad || 0) + 1 : 0;
-      if (Q.bad >= 2) { Q.level--; Q.bad = 0; applyQuality(); Q.warm = 0; } }
+    if (Q.acc >= PENCERE) { const fps = Q.frames / Q.acc; Q.frames = 0; Q.acc = 0; Q.bad = (Q.level === 2 ? fps < 26 : fps < 20) ? (Q.bad || 0) + 1 : 0;
+      if (Q.bad >= 2) { Q.level = sakin && fps < 13 ? 0 : Q.level - 1; Q.bad = 0; if (sakin) kaliteYaz(Q.level); applyQuality(); Q.warm = 0; } }
   }
   // WebGL bağlamı kaybolursa ekran kararıp donmasın: daha hafif ayarla yeniden aç
   canvas.addEventListener('webglcontextlost', e => {
@@ -252,7 +254,8 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
   }
 
   /* döngü */
-  const clock = new THREE.Clock(); let visible = true, first = true;
+  const clock = new THREE.Clock(); let visible = true, first = true, cizdi = false;
+  const ciz = sakin ? sakinCizim({ renderer, scene, camera, composer }) : null; // simülasyonlar: değişmeyen kare çizilmez
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   W.update = null;
   function tick() {
@@ -262,9 +265,9 @@ export function createWorld({ stage, canvas, fov = 36, near = .02, far = 20000, 
     if (!W.shown()) return;
     try { W.update && W.update(dt); } catch (e) { console.error(e); } // tek bir hata döngüyü dondurmasın
     stepParts(dt);
-    composer.render(dt);
+    const c = ciz ? ciz(dt, W.canli) : (composer.render(dt), true);
     if (first) { first = false; const L = $('loading'); if (L) L.classList.add('off'); }
-    qualityTick(raw);
+    if (c && (cizdi || !ciz)) qualityTick(raw); cizdi = c;
   }
   W.shown = () => !document.hidden && (visible || !!document.fullscreenElement || stage.classList.contains('pseudo-full') || !!stage.closest('.pseudo-full') || !!window.__rec);
   let lastFrame = 0;
