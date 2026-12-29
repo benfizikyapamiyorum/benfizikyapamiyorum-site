@@ -391,3 +391,10 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Yorum istekleri: alıcı e-postayı yanıtlayarak da yorum yazabilir (alıcının kendi adresi satın almayı doğrular). Yanıt gelince Timur'un onayıyla `bfy-yorumlar.json` dosyasına eklenir. Hoca Kiti'nin 8 haneli kodu yorum formunda doğrudan geçmez; kit o cihazda bir kez açılmış olmalı. Kime yazıldığı Gmail'de "gönderilenler"de durur, kişi listesi repoya yazılmaz.
 - Rozet yazısı herkeste "Doğrulanmış kullanıcı" (27 Aralık).
 - Timur'un kuralı: sitede yorumun yanına "hediye" yazılmaz. Yorum isteyen e-posta kısa olur, yalnızca ürün hakkında yorum rica eder; hediyeden söz edilmez.
+
+## Şahin sayfaları: performans düzenlemesi (29 Aralık 2026)
+
+- Üç sayfa: `sahin-yaris.html` (`sahin/`), `sahin-gorevi.html` (`oyun3d/sahin3d.js`), `sahin-ivme-yarisi.html` (`bfy-sahin-race.mjs`). Görüntü değişmedi.
+- Pist yarışının dokuları artık `sahin/*.webp`, `sahin/gok.hdr` (yansıma, 1024×512) ve `sahin/gok.jpg` (görünen gökyüzü; ton eğrisi dosyanın içinde, three.js sRGB gökyüzüne ton uygulamaz). Kökteki eski `bfy-asphalt-*`, `bfy-evening-sky.hdr` başka sayfalarda kullanılıyor, silme.
+- Takılma tuzağı: ışık sayısı değişince (far, ikinci araba görünür olunca) bütün malzemeler yeniden derlenir. Yanmayan farlar sahnede tutulmaz; ikinci araba gizlenmez, uzağa park edilir.
+- Yavaş cihazda çözünürlük kendiliğinden düşer, seçilen kademe bir hafta hatırlanır (`bfy-sahin-kalite`, `bfy_sahin_kalite`). `sahin3d.js` değişmeyen kareyi yeniden çizmez; `frame(.001)` her zaman çizer (paylaşım kartı).
