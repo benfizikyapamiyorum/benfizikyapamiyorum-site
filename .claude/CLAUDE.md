@@ -413,3 +413,9 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - `oyun3d/sehir-fizik.js` (sürüş; değişirse `node araclar/oyun/sehir-dene.mjs`), `sehir3d.js` (dünya), `sehir-film.js` (mercek, hareket, renk), `sehir-oyun.js`, `sehir.css`. Altı gerçekçilik özelliği "Görüntü" panelinde tek tek kapanır. Araba maskesi alfa kanalındadır: saydam malzemelere `TOPLA` ya da `SAYDAM` verilir.
 - Sırada: Timur'un fotoğraflarıyla cepheler, altı fizik görevi, telefon denemesi. Gerçek telefonda akıcılık ölçülmedi.
 - Reels Tarz 1 ("Bu sahneyi fizik yaptı"): Blender sahnesi `araclar/reels/sokak/` (bpy ile `sahne.py`, renk `post.py`, yazılar `yazi.py`). Dört örnek kare gönderildi; video, sokak oyunda oturunca orada çekilecek.
+
+## Oyunlarda film görüntüsü canlıda (29 Aralık 2026)
+
+- Sekiz oyunun 3B dosyası artık `oyun3d/<oyun>3d-v3.js` (roket, deniz, dusus, grafik, nisan, devre, mercek, sahin). Fizik, akış ve soru dosyaları değişmedi. Eski `-v2.js` dosyaları ve `sahin3d.js` geri dönüş için duruyor: geri almak için sayfadaki tek script satırı eski dosyaya çevrilir.
+- Ortak katman `sim3d/sinema.js`: `createSinema(W)` hava (ışık, pus, renk), odak bulanıklığı, hareket bulanıklığı ve su altı ışığını ekler; `F.bagla(...)` oyunun kendi `W.frame` çağrısına takılır. Ağaç ve ot: `oyun3d/cevre.js`. Değişince çağıran dosyalardaki `?v=` artırılır.
+- Timur yeni oyun ve simülasyonların da bu görünümde olmasını istiyor. Simülasyonlara (`*-3d.html`) henüz uygulanmadı. Gerçek telefonda denenmedi.
