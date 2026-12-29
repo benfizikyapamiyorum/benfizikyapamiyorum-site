@@ -398,3 +398,9 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - Pist yarışının dokuları artık `sahin/*.webp`, `sahin/gok.hdr` (yansıma, 1024×512) ve `sahin/gok.jpg` (görünen gökyüzü; ton eğrisi dosyanın içinde, three.js sRGB gökyüzüne ton uygulamaz). Kökteki eski `bfy-asphalt-*`, `bfy-evening-sky.hdr` başka sayfalarda kullanılıyor, silme.
 - Takılma tuzağı: ışık sayısı değişince (far, ikinci araba görünür olunca) bütün malzemeler yeniden derlenir. Yanmayan farlar sahnede tutulmaz; ikinci araba gizlenmez, uzağa park edilir.
 - Yavaş cihazda çözünürlük kendiliğinden düşer, seçilen kademe bir hafta hatırlanır (`bfy-sahin-kalite`, `bfy_sahin_kalite`). `sahin3d.js` değişmeyen kareyi yeniden çizmez; `frame(.001)` her zaman çizer (paylaşım kartı).
+
+## Simülasyon paneli yenilemesi (29 Aralık 2026)
+
+- Timur simülasyonların "PhET gibi", yapay zekâ yapımı olduğu belli olmayan panellere kavuşmasını istedi. Örnek: `onizleme/egik-atis-3d.html` (önizlemede; onaylanınca diğerlerine yayılacak).
+- Ortak panel: `sim3d/panel.css` ve `sim3d/panel.js` (simgeler, sayı ayarı, sekmeler, şerit metre, ölçüm noktası, kronometre). Eğik Atış motoru `bfy-atis3d-v2.js`; yayındaki sayfa eski `bfy-atis3d.js` ile çalışır.
+- Kurallar: emoji yok, süslü slogan yok, sekmeler Keşfet / Ölç / Görev, ayar solda değil sağda, oynatma hep altta. `.a3-grid` ve `#stage` kalmalı (akıllı tahta modu bunları kullanır), `BFYGrowthLab` kalmalı (haftalık görev). Küçük resimler `img/sim/`.
