@@ -14,6 +14,7 @@ def secenek(ad, etiket, L, sec=None, sinif=''): return f'<div class="secenek {si
 def resimli(ad, etiket, L, sec=None, sinif=''):  # (değer, resim, ad, alt yazı)
     return f'<div class="resimli {sinif}" id="sec-{ad}" role="group" aria-label="{etiket}">' + _d([(v, f'<img src="img/sim/{r}.webp" width="34" height="34" alt="">{y}' + (f'<small>{a}</small>' if a else '')) for v, r, y, a in L], sec) + '</div>'
 def ok(renk): return f'<svg class="ok-renk" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h17" stroke="{renk}" stroke-width="3" stroke-linecap="round"/><path d="M16 .8 25 5l-9 4.200z" fill="{renk}"/></svg>'
+def kare(renk): return f'<i class="renk" style="background:{renk}"></i>'
 def kutu(ad, yazi, acik=False, renk=None, simge=None, yer=None): return f'<label class="isaret"{f" data-yer=\"{yer}\"" if yer else ""}><input type="checkbox" id="i-{ad}"{" checked" if acik else ""}>{yazi}{ok(renk) if renk else ""}{ik(simge) if simge else ""}</label>'
 def grup(yer, *ic, baslik=None, id=None): return f'<div class="grup"{f" id=\"{id}\"" if id else ""} data-yer="{yer}">' + (f'<h3>{baslik}</h3>' if baslik else '') + ''.join(ic) + '</div>'
 def araclar(serit=True, nokta=False, saat=True): return grup('olc', *[kutu(a, y, simge=a) for a, y, v in (('serit', 'Şerit metre', serit), ('nokta', 'Ölçüm noktası', nokta), ('saat', 'Kronometre', saat)) if v], baslik='Araçlar')

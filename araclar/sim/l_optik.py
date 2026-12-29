@@ -6,7 +6,7 @@ L = dict(js='sim3d/lab-optik-v2.js?v=1', ad='Optik: Renkler, Mercekler ve Aynala
   etiketler=''.join(etiket(f'tag-{i}') for i in range(1, 8)),
   cubuk=takim('mod', 'Deney', [('color', 'Renkler'), ('bench', 'Mercek ve ayna')]),
   olc_alt='<div class="kayit tek" data-yer="olc" data-mod="bench">' + DEFTER + '</div>',
-  panel=gm('color', grup('kesfet olc gorev', kutu('r', 'Kırmızı', True, '#e0332a'), kutu('g', 'Yeşil', True, '#2ea84a'), kutu('b', 'Mavi', True, '#2f5fd8'), baslik='Işıklar'))
+  panel=gm('color', grup('kesfet olc gorev', kutu('r', 'Kırmızı' + kare('#e0332a'), True), kutu('g', 'Yeşil' + kare('#2ea84a'), True), kutu('b', 'Mavi' + kare('#2f5fd8'), True), baslik='Işıklar'))
     + gm('color', grup('olc', sayi('kr', 'Kırmızının şiddeti', '', '%', 0, 100, 5, 100), sayi('kg', 'Yeşilin şiddeti', '', '%', 0, 100, 5, 100), sayi('kb', 'Mavinin şiddeti', '', '%', 0, 100, 5, 100)))
     + gm('color', grup('kesfet olc gorev', resimli('obj', 'Cisim', [('post', 'cubuk', 'Çubuk', ''), ('apple', 'elma', 'Elma', ''), ('duck', 'ordek', 'Ördek', ''), ('cubes', 'kupler', 'Küpler', '')], sinif='dort'), baslik='Işığın önündeki cisim'))
     + gm('color', grup('kesfet olc', kutu('beam', 'Işık demetleri', True), kutu('labels', 'Renk adları', True), baslik='Göster'))

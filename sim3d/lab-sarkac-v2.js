@@ -1,6 +1,6 @@
 // BFY · 3B Enerji ve Sarkaç Laboratuvarı
 import { THREE, createWorld, Arrow, worldUVMaterial, canvasTex, $, clamp, lerp, fmt, DEG, isMobile } from './bfy3d-core.js?v=20261229';
-import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, araclar } from './lab-ortak.js?v=1';
+import { denetimler, bildir, dugme, veri, tablo, defter, gorevler, kabuk, aracKur } from './lab-ortak.js?v=1';
 
 const TY = .76, TOPY = TY + 1.16, PIV = new THREE.Vector3(0, TOPY - .03, 0);
 const BRASS_RHO = 8500;
@@ -158,11 +158,7 @@ D.secim('hiz', v => { S.speed = +v; });
 D.secim('grafik', v => { S.gk = v; });
 for (const k of ['tubes', 'vec', 'force', 'trail']) D.kutu(k, v => { S[k] = v; lastUI = -1; });
 D.secim('kamera', v => { S.cam = v; setCam(); });
-const arac = araclar(stage, { birim: 'cm', kat: 100, taban: TY, ilk: { serit: [{ x: PIV.x, y: PIV.y }, { x: PIV.x, y: PIV.y - .8 }] },
-  ekran: (x, y) => W.toScreen(_t.set(x, y, 0)), dunya: duzlem, noktalar: () => [{ x: PIV.x, y: PIV.y }, { x: P1.bob.position.x, y: P1.bob.position.y }], yol: () => [] });
-const _t = new THREE.Vector3(), _rc = new THREE.Raycaster(), _v2 = new THREE.Vector2();
-function duzlem(px, py) { const w = stage.clientWidth, h = stage.clientHeight; _rc.setFromCamera(_v2.set(px / w * 2 - 1, 1 - py / h * 2), camera); return _rc.ray.intersectPlane(plane, _t) ? { x: _t.x, y: _t.y } : null; }
-for (const k of ['serit', 'saat']) D.kutu(k, v => arac.ac(k, v));
+const arac = aracKur(W, THREE, D, { eksen: 'z', konum: 0, birim: 'cm', kat: 100, taban: TY, ilk: { serit: [{ x: PIV.x, y: PIV.y }, { x: PIV.x, y: PIV.y - .8 }] }, noktalar: () => [{ x: PIV.x, y: PIV.y }, { x: P1.bob.position.x, y: P1.bob.position.y }] });
 const T0f = () => 2 * Math.PI * Math.sqrt(S.L / S.g), vAlt = () => Math.sqrt(2 * S.g * S.L * (1 - Math.cos(S.th0)));
 const yerAd = { 9.8: 'Dünya', 1.62: 'Ay', 3.71: 'Mars', 24.8: 'Jüpiter' };
 defter(['L (cm)', 'θ₀', 'm (kg)', 'Yer', 'T (s)'], () => { if (!P1.T) { bildir('Periyot için sarkaç en az bir kez gidip gelmeli.'); return null; } return [fmt(S.L * 100, 0), fmt(Math.abs(S.th0) / DEG, 0) + '°', fmt(S.m, 1), yerAd[S.g], fmt(P1.T, 2)]; });
@@ -174,7 +170,7 @@ const G = gorevler([
   { m: 'Aynı 4,9 J’lik enerjiyi bu kez açıyı değiştirmeden, <b>kütleyle</b> ikiye katla.', kur: { L: 100, th: 60, m: 1 }, bak: () => { if (S.L !== 1 || Math.round(Math.abs(S.th0) / DEG) !== 60) return 'Yalnız kütleyi değiştir; ip 100 cm, açı 60° kalsın.'; return S.m === 2 || `Şu an ${fmt(S.m * S.g * .5, 1)} J. Enerji kütleyle doğru orantılıdır.`; }, neden: 'Kütle 2 kg olunca enerji 9,8 J oldu. En alttaki hız ise değişmedi; sarkacı bırakıp bak.' },
   { m: 'Kütle 1 kg, ip 80 cm. Gülle en alttan <b>2 m/s</b> hızla geçsin. Hangi açıdan bırakmalısın?', kur: { L: 80, th: 20, m: 1 }, bak: () => { if (S.L !== .8 || S.g !== 9.8) return 'İp 80 cm ve yer Dünya kalmalı.'; const v = vAlt(); return Math.abs(v - 2) < .06 ? true : `Bu açıdan en alta ${fmt(v, 1)} m/s ile iner. ${v < 2 ? 'Daha yüksekten' : 'Daha alçaktan'} bırak.`; }, neden: 'v² = 2gh’den h yaklaşık 20 cm çıkar; bu da 42°’lik açıya karşılık gelir.' },
 ].map(g => ({ ...g, sonra: birak })), a => D.bastan(a));
-const K = kabuk(W, { kur: a => { D.bastan(a); }, degis: ad => { if (ad === 'gorev') G.ac(); else if (ad === 'kesfet') { arac.kapat(); D.goster('serit', false); D.goster('saat', false); if (S.b || S.cmp !== 'none') D.ayarla({ b: 0, cmp: 'none' }); } lastG = -1; } });
+const K = kabuk(W, { kur: a => { D.bastan(a); }, degis: ad => { if (ad === 'gorev') G.ac(); else if (ad === 'kesfet') { arac.kapat(); if (S.b || S.cmp !== 'none') D.ayarla({ b: 0, cmp: 'none' }); } lastG = -1; } });
 $('btn-bastan').onclick = () => { if (K.simdi === 'gorev') G.ac(); else { D.bastan(); arac.kapat(); } };
 function setCam() { const o = W.orbit; o.auto = 0; const dar = camera.aspect < 1.25 ? 1.22 : 1;
   if (S.cam === 'front') { o.target.set(.16, TY + .6, 0); o.r = 2.6 * dar; o.th = 0; o.ph = 1.53; }
