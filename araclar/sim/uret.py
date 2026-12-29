@@ -4,8 +4,9 @@ Varsayılan: onizleme/<ad>.html. --yayinla: kökteki <ad>.html. Baş, üst menü
 import re, sys, html, json, importlib
 from pathlib import Path
 KOK = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(Path(__file__).parent))
-CORE = 'sim3d/panel.css?v=2'
+CORE = 'sim3d/panel.css?v=3'
 
+VERI = '<dl class="veri" id="veri" hidden></dl>'
 def ik(a): return f'<i data-ik="{a}"></i>'
 def sayi(ad, isim, simge, birim, mn, mx, adim, deger): return f'<div class="ctrl" data-sayi="{ad}" data-ad="{isim}" data-simge="{simge}" data-birim="{birim}" data-min="{mn}" data-max="{mx}" data-adim="{adim}" data-deger="{deger}"></div>'
 def _d(L, sec): return ''.join(f'<button type="button" data-v="{v}"{" class=\"on\"" if (sec or L[0][0]) == v else ""}>{y}</button>' for v, y in L)
@@ -24,14 +25,43 @@ GOREV = '<div class="grup" data-yer="gorev"><p class="soru" id="m-text" style="m
 GOREV_ALT = '<div class="grup" data-yer="gorev"><button type="button" class="dg kontrol" id="btn-kontrol">Kontrol et</button><div class="gorev-alt"><span id="m-sira"></span><span class="dizi" id="m-dizi"></span><button type="button" class="dg" id="btn-sonraki">Sonraki görev</button></div></div>'
 DEFTER = '<section><header><h3>Ölçüm defteri</h3><span style="display:flex;gap:6px"><button type="button" class="dg" id="btn-kaydet">Kaydet</button><button type="button" class="dg" id="btn-defter-sil" title="Defteri sil" aria-label="Defteri sil">' + ik('sil') + '</button></span></header><div id="kayitlar"></div></section>'
 
+SABIT = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="%s">
+<script defer src="analytics.js?v=20261223d"></script>
+<link rel="stylesheet" href="bfy-growth.css?v=20261015-growth1">
+<script type="module" src="bfy-growth.mjs?v=20261015-growth1"></script>
+<link rel="stylesheet" href="bfy-lab-discovery.css?v=20261016-sim1">
+<link rel="stylesheet" href="bfy-board.css?v=20261120-class1">
+<script defer src="bfy-board.js?v=20261120-class1"></script>
+<link rel="stylesheet" href="bfy-header.css?v=20261225m">
+<script defer src="bfy-header.js?v=20261117b"></script>
+<link rel="stylesheet" href="bfy-skin.css?v=20261116">
+'''
+def bas_iki(s, L, yayin):  # 2B sayfanın <head>'i: başlık, açıklama ve arama etiketleri kökteki sayfadan gelir
+    h = re.sub(r'<style>.*?</style>', '', s[:s.index('</head>')], flags=re.S); et = []
+    et += re.findall(r'<title>.*?</title>', h) + re.findall(r'<meta (?:name="(?:description|robots|twitter:[a-z]+)"|property="og:[a-z_]+")[^>]*>', h) + re.findall(r'<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>', h)
+    ld = re.findall(r'<script type="application/ld\+json">.*?</script>', h, re.S)
+    out = '<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n' + '\n'.join(et + ld) + '\n' + SABIT % CORE
+    if not any('og:locale' in e for e in et): out += '<meta property="og:locale" content="tr_TR">\n'
+    if L.get('klasik'): out += '<script src="bfy-lab-physics.js?v=20260926"></script>\n'
+    if not yayin: out = out.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1); out = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,nofollow">', out)
+    return out
+
 def sayfa(ad, L, yayin):
-    s = (KOK / f'{ad}.html').read_text(encoding='utf8')
-    bas = s[:s.index('</head>')]
-    bas = re.sub(r'<style>.*?</style>\n?', '', bas, flags=re.S); bas = re.sub(r'<link rel="stylesheet" href="sim3d/(lab3d|panel)\.css[^>]*>\n?', '', bas); bas = re.sub(r'<base [^>]*>\n?', '', bas)
-    bas = bas.replace('<script type="importmap">', f'<link rel="stylesheet" href="{CORE}">\n<script type="importmap">', 1)
-    if not yayin:
-        bas = bas.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1); bas = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,nofollow">', bas)
-    ust = s[s.index('<body'):re.search(r'<main', s).start()]; alt = s[s.index('<footer class="bfy-alt"'):s.index('</footer>') + 9]
+    s = (KOK / f'{ad}.html').read_text(encoding='utf8'); iki = L.get('iki')
+    if iki: bas = bas_iki(s, L, yayin)
+    else:
+        bas = s[:s.index('</head>')]
+        bas = re.sub(r'<style>.*?</style>\n?', '', bas, flags=re.S); bas = re.sub(r'<link rel="stylesheet" href="sim3d/(lab3d|panel)\.css[^>]*>\n?', '', bas); bas = re.sub(r'<base [^>]*>\n?', '', bas)
+        bas = bas.replace('<script type="importmap">', f'<link rel="stylesheet" href="{CORE}">\n<script type="importmap">', 1)
+        if not yayin:
+            bas = bas.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1); bas = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,nofollow">', bas)
+    k = s if '<footer class="bfy-alt"' in s and 'bfy-header' in s else (KOK / 'vektor-3d.html').read_text(encoding='utf8')
+    ust = k[k.index('<body'):re.search(r'<main', k).start()]; alt = k[k.index('<footer class="bfy-alt"'):k.index('</footer>') + 9]
+    sss = re.search(r'<section class="(?:faq|lab-yazi sss)">.*?</section>', s, re.S); sss = '\n  <section class="lab-yazi sss"><h2>Sık sorulanlar</h2>' + ''.join(re.findall(r'<details.*?</details>', sss.group(0), re.S)).replace('<details open>', '<details>') + '</section>\n' if sss else ''
     quiz = re.search(r'<form class="bfy-quiz">.*?</form>\s*<script type="application/json" class="bfy-quiz-data">.*?</script>', s, re.S).group(0)
     gorev = re.search(r'data-bfy-mission="([^"]+)"', s)
     haftalik = f'\n    <details class="bfy-growth bfy-mission" id="haftalik-gorev" data-bfy-mission="{gorev.group(1)}"><summary>Haftanın görevi</summary><div class="bfy-mission-content"><p>Görev hazırlanıyor.</p></div></details>' if gorev else ''
@@ -46,16 +76,16 @@ def sayfa(ad, L, yayin):
 
   <div class="a3-grid lab" id="a3-wrap" data-sekme="kesfet">
     <div class="lab-sol">
-      <div class="stage" id="stage"{L.get("sahne_ek", "")}>
-        <canvas id="c3d" aria-label="{L["sahne"]}"></canvas>
+      {VERI if iki else ""}<div class="stage{" iki" if iki else ""}{" kisa" if L.get("kisa") else ""}" id="stage"{L.get("sahne_ek", "")}>
+        <canvas id="{"c2d" if iki else "c3d"}" aria-label="{L["sahne"]}"></canvas>
         <div class="ov">
-          <dl class="veri" id="veri" hidden></dl>
-          <div class="kamera">{takim("kamera", "Kamera", L["kamera"])}</div>
-          {L["etiketler"]}
+          {"" if iki else VERI}
+          {f'<div class="kamera">{takim("kamera", "Kamera", L["kamera"])}</div>' if L.get("kamera") else ""}
+          {L.get("etiketler", "")}
           <div class="aimhint" id="aimhint">{L["ipucu"]}</div>
           <div class="toast" id="toast" role="status"></div>
         </div>
-        <div class="loading" id="loading"><div>Deney hazırlanıyor<div class="yuk"><i id="load-pct"></i></div></div></div>
+{"" if iki else '        <div class="loading" id="loading"><div>Deney hazırlanıyor<div class="yuk"><i id="load-pct"></i></div></div></div>'}
       </div>
       <div class="cubuk">
         {L["cubuk"]}
@@ -78,7 +108,7 @@ def sayfa(ad, L, yayin):
 
   <section class="lab-yazi"><h2>{L["konu"]}</h2><div class="lab-iki"><div>{"".join(f"<p>{p}</p>" for p in L["metin"])}</div>
     <ul class="lab-bag">{bag}</ul></div></section>
-
+{sss}
   <section class="bfy-growth lab-yazi" id="kesfet" data-bfy-lab="{ad}"><details class="bfy-mini"><summary>Üç soruda kendini dene</summary>{quiz}</details>{haftalik}</section>
 
   <p class="lab-not">{L["devam"]}</p>

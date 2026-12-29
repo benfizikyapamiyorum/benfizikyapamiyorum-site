@@ -401,6 +401,7 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 
 ## Simülasyon paneli yenilemesi (29 Aralık 2026)
 
-- Timur simülasyonların "PhET gibi", yapay zekâ yapımı olduğu belli olmayan panellere kavuşmasını istedi. Örnek: `onizleme/egik-atis-3d.html` (önizlemede; onaylanınca diğerlerine yayılacak).
-- Ortak panel: `sim3d/panel.css` ve `sim3d/panel.js` (simgeler, sayı ayarı, sekmeler, şerit metre, ölçüm noktası, kronometre). Eğik Atış motoru `bfy-atis3d-v2.js`; yayındaki sayfa eski `bfy-atis3d.js` ile çalışır.
-- Kurallar: emoji yok, süslü slogan yok, sekmeler Keşfet / Ölç / Görev, ayar solda değil sağda, oynatma hep altta. `.a3-grid` ve `#stage` kalmalı (akıllı tahta modu bunları kullanır), `BFYGrowthLab` kalmalı (haftalık görev). Küçük resimler `img/sim/`.
+- Timur simülasyonların "PhET gibi", yapay zekâ yapımı olduğu belli olmayan panellere kavuşmasını istedi. `egik-atis-3d.html` canlıda (motor `bfy-atis3d-v2.js`; eski `bfy-atis3d.js` kullanılmıyor). Yedi 3B (`optik-3d`, `sarkac` vb.) ve on 2B (`*-laboratuvari.html`) sayfa `onizleme/` altında hazır; kökteki eski hâlleri yayında, Timur "yayınla" deyince `python3 araclar/sim/uret.py --yayinla`.
+- **Bu 17 sayfa elle düzenlenmez:** `python3 araclar/sim/uret.py [ad ...]` önizleme, `--yayinla` kök. Kabuk `uret.py`, içerikler `l_*.py` (2B: `l_2b_a.py`, `l_2b_b.py`), liste `icerik.py`, simgeler `simge.js`. Yayınlayınca kökteki sayfadan başlık, JSON-LD ve test okunur; sayfa adı değişmez.
+- 3B motorlar `sim3d/lab-*-v2.js`, 2B motorlar `sim3d/iki-*.js`; ortak: `lab-ortak.js` (denetim, defter, görev), `panel.js/css`, `iki.js` (2B çizim, yalnız gerektiğinde çizer), `sakin.js` (3B'de boş kareyi çizmez). Ortak dosya değişince `?v=` onu çağıran yerlerde artırılır (`panel.css` için `uret.py` içindeki `CORE`).
+- Kurallar: emoji yok, süslü slogan yok, sekmeler Keşfet / Ölç / Görev, ayar sağda, oynatma altta. `.a3-grid` ve `#stage` kalmalı (akıllı tahta), `BFYGrowthLab` kalmalı (haftalık görev: basinc-kaldirma-3d, carpisma, egik-atis-3d, devre). Küçük resimler `img/sim/`. Metinde sınıf yazmadan önce `olustur/index.html` kataloğuna bak.
