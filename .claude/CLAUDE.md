@@ -405,3 +405,9 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - **Bu 17 sayfa elle düzenlenmez:** `python3 araclar/sim/uret.py [ad ...]` önizleme, `--yayinla` kök. Kabuk `uret.py`, içerikler `l_*.py` (2B: `l_2b_a.py`, `l_2b_b.py`), liste `icerik.py`, simgeler `simge.js`. Yayınlayınca kökteki sayfadan başlık, JSON-LD ve test okunur; sayfa adı değişmez.
 - 3B motorlar `sim3d/lab-*-v2.js`, 2B motorlar `sim3d/iki-*.js`; ortak: `lab-ortak.js` (denetim, defter, görev), `panel.js/css`, `iki.js` (2B çizim, yalnız gerektiğinde çizer), `sakin.js` (3B'de boş kareyi çizmez). Ortak dosya değişince `?v=` onu çağıran yerlerde artırılır (`panel.css` için `uret.py` içindeki `CORE`).
 - Kurallar: emoji yok, süslü slogan yok, sekmeler Keşfet / Ölç / Görev, ayar sağda, oynatma altta. `.a3-grid` ve `#stage` kalmalı (akıllı tahta), `BFYGrowthLab` kalmalı (haftalık görev: basinc-kaldirma-3d, carpisma, egik-atis-3d, devre). Küçük resimler `img/sim/`. Metinde sınıf yazmadan önce `olustur/index.html` kataloğuna bak.
+
+## Oyunlarda film görüntüsü canlıda (29 Aralık 2026)
+
+- Sekiz oyunun 3B dosyası artık `oyun3d/<oyun>3d-v3.js` (roket, deniz, dusus, grafik, nisan, devre, mercek, sahin). Fizik, akış ve soru dosyaları değişmedi. Eski `-v2.js` dosyaları ve `sahin3d.js` geri dönüş için duruyor: geri almak için sayfadaki tek script satırı eski dosyaya çevrilir.
+- Ortak katman `sim3d/sinema.js`: `createSinema(W)` hava (ışık, pus, renk), odak bulanıklığı, hareket bulanıklığı ve su altı ışığını ekler; `F.bagla(...)` oyunun kendi `W.frame` çağrısına takılır. Ağaç ve ot: `oyun3d/cevre.js`. Değişince çağıran dosyalardaki `?v=` artırılır.
+- Timur yeni oyun ve simülasyonların da bu görünümde olmasını istiyor. Simülasyonlara (`*-3d.html`) henüz uygulanmadı. Gerçek telefonda denenmedi.
