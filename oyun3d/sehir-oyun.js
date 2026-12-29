@@ -1,7 +1,7 @@
 // BFY · Şahin şehirde — sürüş, kamera, göstergeler, fren ölçer
-import { sehirKur } from './sehir3d.js?v=2';
-import { arac, adim, engeller, isin, durma, MU } from './sehir-fizik.js?v=2';
-import { GOREV, kur, gorevAdim } from './sehir-gorev.js?v=1';
+import { sehirKur } from './sehir3d.js?v=3';
+import { arac, adim, engeller, isin, durma, MU } from './sehir-fizik.js?v=3';
+import { GOREV, kur, gorevAdim } from './sehir-gorev.js?v=2';
 const $ = i => document.getElementById(i), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), nf = (v, n = 0) => v.toLocaleString('tr-TR', { minimumFractionDigits: n, maximumFractionDigits: n });
 const oyun = $('oyun'), C = await (await fetch(new URL('../sehir/serdivan.json?v=1', import.meta.url))).json(), S = await sehirKur($('sahne'), C, o => { $('yuk').style.transform = `scaleX(${o})`; });
 const engel = engeller(C), dokun = matchMedia('(pointer:coarse)').matches, G = { gaz: 0, fren: 0, don: 0, elfreni: false }; let c, d = null, durum = 'bekle', kip = 0, son = 0, tx = 0, ses = null, sesli = true;

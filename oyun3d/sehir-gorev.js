@@ -1,5 +1,5 @@
 // BFY · Şahin'le Serdivan — altı görev. Çizim yok: konum, ölçüm ve değerlendirme burada.
-import { g, MU, durma } from './sehir-fizik.js?v=2';
+import { g, MU, durma } from './sehir-fizik.js?v=3';
 const { hypot, PI, abs, cos, sin, min, max } = Math, nf = (v, n = 0) => v.toLocaleString('tr-TR', { minimumFractionDigits: n, maximumFractionDigits: n }), km = v => v * 3.6;
 export const ON = 2.05; /* arabanın ortasından ön tamponuna */
 /* --- yol ağı: tek yönlere uyan en kısa rota --- */
