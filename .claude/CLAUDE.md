@@ -406,16 +406,11 @@ Timur ücretsiz notların MEB senaryolarına göre zenginleştirilmesini istedi;
 - 3B motorlar `sim3d/lab-*-v2.js`, 2B motorlar `sim3d/iki-*.js`; ortak: `lab-ortak.js` (denetim, defter, görev), `panel.js/css`, `iki.js` (2B çizim, yalnız gerektiğinde çizer), `sakin.js` (3B'de boş kareyi çizmez). Ortak dosya değişince `?v=` onu çağıran yerlerde artırılır (`panel.css` için `uret.py` içindeki `CORE`).
 - Kurallar: emoji yok, süslü slogan yok, sekmeler Keşfet / Ölç / Görev, ayar sağda, oynatma altta. `.a3-grid` ve `#stage` kalmalı (akıllı tahta), `BFYGrowthLab` kalmalı (haftalık görev: basinc-kaldirma-3d, carpisma, egik-atis-3d, devre). Küçük resimler `img/sim/`. Metinde sınıf yazmadan önce `olustur/index.html` kataloğuna bak.
 
-## Şahin'le Serdivan: İPTAL (29 Aralık 2026)
+## Şahin'le Serdivan: İPTAL, silindi (29 Aralık 2026)
 
-- **Timur görüntüyü beğenmedi ("yanlar belli olmuyor, önde parlak bir şeyler çıkıyor") ve işi iptal etti. Devam ettirme, yayınlama.** Başka şehirler ve bu sokakta çekilecek reels de iptal. Dosyalar yalnız `onizleme/` için duruyor; aşağısı kayıt içindir.
-
-- Timur'un isteği: "Şahin'le Sakarya'da fizik keyfi", sonra diğer şehirler. İlk bölge Serdivan (Mehmet Akif Ersoy Caddesi, Cadde 54). `onizleme/sahin-serdivan.html`, doğrudan düzenlenir; JS/CSS değişince `?v=` artırılır (motorun içe aktardığı dosyalar dahil).
-- Harita: Overture Maps / OpenStreetMap. `araclar/sehir/indir.py` veriyi indirir, `veri.py <klasör>` `sehir/serdivan.json` üretir (yeni şehir için merkez ve sınırlar orada), `doku.py` zemin dokusu. Açılış ekranındaki "© OpenStreetMap" satırı silinmez (lisans şartı). Yollar, bina yerleri, yaya geçitleri gerçek; kat sayısı, yol genişliği, cephe ve dükkân adları tahmin. Gerçek işletme adı ve logosu kullanılmaz; Google görüntüsünden model çıkarılmaz.
-- `oyun3d/sehir-fizik.js` (sürüş; değişirse `node araclar/oyun/sehir-dene.mjs`), `sehir3d.js` (dünya), `sehir-film.js` (mercek, hareket, renk), `sehir-oyun.js`, `sehir.css`. Altı gerçekçilik özelliği "Görüntü" panelinde tek tek kapanır. Araba maskesi alfa kanalındadır: saydam malzemelere `TOPLA` ya da `SAYDAM` verilir.
-- **Altı görev** `oyun3d/sehir-gorev.js` içinde (ortalama hız, yer değiştirme, durma mesafesi, ıslak yol, kavşakta merkezcil kuvvet, tepki süresi): önce hesap sorusu (doğru şık ilk sırada), sonra sürüş, sonra ölçüm ve neden. Görev ya da harita değişirse `node araclar/oyun/sehir-gorev-dene.mjs` (otomatik sürücü). Puan 600 üzerinden, yalnız cihazda (`bfy_serdivan_v1`); skor tablosu yok. g = 9,8.
-- Sırada: Timur'un fotoğraflarıyla cepheler, telefon denemesi, sonra yayın. Gerçek telefonda akıcılık ölçülmedi.
-- Reels Tarz 1 ("Bu sahneyi fizik yaptı"): Blender sahnesi `araclar/reels/sokak/` (bpy ile `sahne.py`, renk `post.py`, yazılar `yazi.py`). Dört örnek kare gönderildi; video, sokak oyunda oturunca orada çekilecek.
+- Gerçek harita üstünde sürüş oyunu denendi; Timur görüntüyü beğenmedi ("yanlar belli olmuyor, önde parlak bir şeyler çıkıyor") ve iptal etti. **Yeniden başlatma.** Başka şehirler ve bu sokakta çekilecek reels de iptal.
+- Önizleme sayfası ve oyun dosyaları silindi; gerekirse git geçmişinde (PR 101). Harita araçları `araclar/sehir/`, reels Tarz 1 deneme sahnesi `araclar/reels/sokak/` içinde duruyor.
+- Ders: "şu videodaki gibi olsun" denen işte videoyu ya da ekran görüntülerini görmeden başlama.
 
 ## Oyunlarda film görüntüsü canlıda (29 Aralık 2026)
 

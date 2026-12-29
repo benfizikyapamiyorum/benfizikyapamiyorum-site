@@ -1,9 +1,0 @@
-// Sürüş fiziği denemesi: durma mesafesi formülle, hızlanma ve viraj sınırı beklenenle karşılaştırılır.
-import { arac, adim, durma, MU, g, engeller, isin } from '../../oyun3d/sehir-fizik.js'; import fs from 'fs';
-const C = JSON.parse(fs.readFileSync(new URL('../../sehir/serdivan.json', import.meta.url))), bos = () => null, S = [-1e5, -1e5, 1e5, 1e5]; let hata = 0; const bak = (ad, a, b, t) => { const ok = Math.abs(a - b) <= t; if (!ok) hata++; console.log(ok ? 'tamam' : 'HATA ', ad, a.toFixed(2), 'beklenen', b.toFixed(2)); };
-for (const [k, mu] of Object.entries(MU)) for (const dt of [1 / 30, 1 / 60, 1 / 120]) { const c = arac(0, 0, 0); c.vx = 15; let n = 0; while (!c.sonFren && n++ < 9999) adim(c, { gaz: 0, fren: 1, don: 0 }, dt, mu, bos, S); bak(`54 km/sa ${k} dt=1/${Math.round(1 / dt)}`, c.sonFren.d, durma(15, mu), durma(15, mu) * .06); }
-{ const c = arac(0, 0, 0); let t = 0; while (c.v < 100 / 3.6 && t < 60) { adim(c, { gaz: 1, fren: 0, don: 0 }, 1 / 60, .8, bos, S); t += 1 / 60; } bak('0-100 süresi (s)', t, 12, 5); }
-{ const c = arac(0, 0, 0); c.vx = 15; let en = 0; for (let i = 0; i < 240; i++) { adim(c, { gaz: .3, fren: 0, don: 1 }, 1 / 60, .8, bos, S); en = Math.max(en, Math.abs(c.v * c.donus)); } bak('viraj ivmesi sınırı', en, .8 * g, 1.2); }
-{ const e = engeller(C); let gec = 0; for (let k = 0; k < 40; k++) { const y = C.yol.filter(y => y.s > 0 && y.p.length > 3)[k * 5], c = arac(y.p[0], y.p[1], k); for (let i = 0; i < 1800; i++) { adim(c, { gaz: 1, fren: 0, don: Math.sin(i / 40 + k) }, 1 / 60, .8, e, C.sinir); if (!Number.isFinite(c.x)) { gec++; break; } }
-    for (const b of C.bina) { let ic = false; const q = b.k; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) if ((q[i + 1] > c.z) !== (q[j + 1] > c.z) && c.x < (q[j] - q[i]) * (c.z - q[i + 1]) / (q[j + 1] - q[i + 1]) + q[i]) ic = !ic; if (ic) { gec++; } } } bak('duvarın içinde kalan araba', gec, 0, 0); }
-process.exit(hata ? 1 : 0);
