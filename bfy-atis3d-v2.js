@@ -10,6 +10,7 @@ import { OutputPass } from './sim3d/lib/postprocessing/OutputPass.js';
 import { ShaderPass } from './sim3d/lib/postprocessing/ShaderPass.js';
 import { SanitizeShader } from './sim3d/lib/shaders/SanitizeShader.js';
 import { createSky } from './sim3d/bfy-sky.js?v=1';
+import { sakinCizim, kaliteOku, kaliteYaz } from './sim3d/sakin.js?v=1';
 import { ikonlar, ikon, sayi, secim, sekmeler, araclar } from './sim3d/panel.js?v=1';
 
 /* =====================================================================
@@ -1173,7 +1174,7 @@ canvas.addEventListener('wheel', e => { if (S.cam !== 'free') return; e.preventD
    ===================================================================== */
 // Uyarlanır kalite: yavaş cihazda (akıllı tahta, eski telefon) çözünürlük, parıltı ve gölge kendiliğinden düşer
 const qParam = new URLSearchParams(location.search).get('q');
-const Q = { level: qParam === 'low' ? 0 : qParam === 'med' ? 1 : qParam === 'high' ? 2 : (isMobile ? 1 : 2), locked: !!qParam, dpr: DPR, frames: 0, acc: 0 };
+const Q = { level: qParam === 'low' ? 0 : qParam === 'med' ? 1 : qParam === 'high' ? 2 : (kaliteOku() ?? (isMobile ? 1 : 2)), locked: !!qParam, dpr: DPR, frames: 0, acc: 0 };
 function applyQuality() {
   Q.dpr = Q.level === 2 ? DPR : Q.level === 1 ? Math.min(DPR, 1.5) : Math.min(DPR, 1.25);
   renderer.setPixelRatio(Q.dpr); bloom.enabled = Q.level > 0;
@@ -1194,17 +1195,17 @@ function resize() {
 }
 let qWarm = 0;
 function qualityTick(dt) {
-  // Sürekli ölç (atış dahil). Kısa yük anlarında değil, art arda iki 4 sn'lik pencerede gerçekten yavaşsa
+  // Sürekli ölç (atış dahil). Kısa yük anlarında değil, art arda iki 2,5 sn'lik pencerede gerçekten yavaşsa
   // bir kademe düş (2 → 1, çok yavaşsa → 0). Gereksiz düşüş görüntüyü bulanıklaştırıyordu.
   if (Q.locked || Q.level === 0 || intro.on || document.hidden) return;
-  qWarm += dt; if (qWarm < 6) return;
+  qWarm += dt; if (qWarm < 3) return;
   if (dt > .5) return; // sekme değişimi vb. tek seferlik boşluklar ölçümü bozmasın
   Q.frames++; Q.acc += dt;
-  if (Q.acc >= 4) {
+  if (Q.acc >= 2.5) {
     const fps = Q.frames / Q.acc; Q.frames = 0; Q.acc = 0;
     const slow = Q.level === 2 ? fps < 26 : fps < 20;
     Q.bad = slow ? (Q.bad || 0) + 1 : 0;
-    if (Q.bad >= 2) { Q.level--; Q.bad = 0; applyQuality(); qWarm = 0; }
+    if (Q.bad >= 2) { Q.level = fps < 13 ? 0 : Q.level - 1; Q.bad = 0; kaliteYaz(Q.level); applyQuality(); qWarm = 0; }
   }
 }
 // WebGL bağlamı kaybolursa (zayıf GPU, sürücü sıfırlanması) ekran kararıp donmasın: düşük kalitede yeniden aç
@@ -1227,6 +1228,7 @@ function tick() {
   step(clock.getDelta());
 }
 window.__frame = rawDt => step(rawDt);
+const ciz = sakinCizim({ renderer, scene, camera, composer }); let oncekiKare = false;
 function step(rawDt) {
   const dt = Math.min(rawDt, 1 / 20);
   if (!visible && !document.fullscreenElement && !window.__rec) return;
@@ -1302,8 +1304,7 @@ function step(rawDt) {
   if (mission) tag('tag-target', new THREE.Vector3(mission.x, 3.8, -3.4), `${fmt(mission.x, mission.x % 1 ? 1 : 0)} m`); else $('tag-target').style.display = 'none';
   setHUD(q); arac.kare(S.phase === 'flying' || !S.paused ? dtD : 0);
   drawGraph(dt);
-  composer.render(dt);
-  qualityTick(Math.min(rawDt, .5));
+  const cizildi = ciz(dt, !!window.__rec); if (cizildi && oncekiKare) qualityTick(Math.min(rawDt, .5)); oncekiKare = cizildi;
   if (firstFrame) { firstFrame = false; $('loading').classList.add('off'); }
 }
 
@@ -1316,7 +1317,7 @@ applyPlanet('earth').then(() => {
   loadCrates();
   if (!running) { running = true; clock.getDelta(); requestAnimationFrame(tick); }
 });
-window.__bfy3d = { simulate, params, S, fire, Q, renderer, get cur() { return cur; }, camera, scene, intro, THREE, ballMats, ballGeo, get futbol() { return footballObj; }, director, target, get mission() { return mission; }, set speed(v) { S.speed = v; } };
+window.__bfy3d = { composer, simulate, params, S, fire, Q, renderer, get cur() { return cur; }, camera, scene, intro, THREE, ballMats, ballGeo, get futbol() { return footballObj; }, director, target, get mission() { return mission; }, set speed(v) { S.speed = v; } };
 
 // A fixed, reproducible target for the weekly challenge. Free-play missions remain unchanged.
 window.BFYGrowthLab={prepare(){sekme.ac('gorev');S.sekme='gorev';resetShot();clearTrails();S.planet='earth';yerSec.ayarla('earth');S.g10=true;S.drag=false;S.h0=0;S.v0=20;S.ang=45;buildTower(0);mission={type:'angle',x:30,tries:0,last:'',weekly:true};target.position.set(30,0,0);target.visible=true;$('m-text').innerHTML='Haftanın görevi: hedef <b>30 m</b> ileride, hız <b>20 m/s</b>, g = 10 m/s². En çok üç atışta vur.';$('m-sonuc').hidden=true;applyPlanet('earth').catch(()=>toast('Görsel yüklenemedi, deney çalışıyor.'));intro.on=false;syncUI();computeFrame();updateScore();},read(){const p=cur?.params;return {weekly:!!mission?.weekly,landed:S.phase==='landed',tries:mission?.tries||0,range:cur?.R,v0:p?.v0,g:p?.g,h0:p?.h0,planet:p?.planet,drag:p?.drag};}};
