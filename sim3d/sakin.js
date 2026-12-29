@@ -10,7 +10,8 @@ export function sakinCizim({ renderer, scene, camera, composer }) {
   let gSon = NaN, sSon = NaN, son = -1e9, uyanik = 0, h = 0, g = 0, ilk = true;
   const kat = v => { h = Math.imul(h ^ Math.round(v * 8192), 16777619); }, gkat = v => { g = Math.imul(g ^ Math.round(v * 8192), 16777619); };
   const mat = m => {
-    kat(m.id); kat(m.version); kat(m.opacity);
+    kat(m.id); if (!(m.transparent && m.side === 2)) kat(m.version); // çift yüzlü saydamların sürümünü three.js her çizimde kendisi artırır
+    kat(m.opacity);
     if (m.color) { kat(m.color.r); kat(m.color.g); kat(m.color.b); }
     if (m.emissive) { kat(m.emissive.r * m.emissiveIntensity); kat(m.emissive.g * m.emissiveIntensity); kat(m.emissive.b * m.emissiveIntensity); }
     if (m.rotation) kat(m.rotation);

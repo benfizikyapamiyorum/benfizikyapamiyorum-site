@@ -1,0 +1,19 @@
+from __main__ import *
+AD = 'dalga-3d'
+L = dict(js='sim3d/lab-dalga-v2.js?v=1', ad='Dalga Leğeni', giris='Suya vuran uç dalga üretir, üstteki lamba dalgaların gölgesini kâğıda düşürür. Frekansı ve engelleri değiştir, desene bak.',
+  sahne='Cam tabanlı su kabı, titreşen kaynak ve altındaki kâğıda düşen dalga deseni', kamera=[('orbit', 'Serbest'), ('paper', 'Kâğıt'), ('low', 'Su hizası')], ipucu='Kaynağı ve engeli sağdan seç.',
+  etiketler=etiket('tag-l'),
+  cubuk=f'<button type="button" class="dg ana" id="btn-go">{ik("dur")}<span>Durdur</span></button><button type="button" class="dg" id="btn-adim" title="0,01 s ilerlet" aria-label="0,01 saniye ilerlet">{ik("adim")}</button>' + takim('hiz', 'Zaman hızı', [('1', 'Normal'), ('0.3', 'Yavaş')]) + '<button type="button" class="dg" id="btn-sil">Suyu durult</button>',
+  panel=grup('kesfet olc gorev', takim('src', 'Kaynak', [('point', 'Bir nokta'), ('two', 'İki nokta'), ('line', 'Düz')]), '<div style="height:12px"></div>', sayi('f', 'Frekans', 'f', 'Hz', 4, 20, '0.5', 10), sayi('a', 'Genlik', '', '', '0.3', '1.6', '0.1', 1), '<div id="g-d" class="gizli">' + sayi('d', 'Kaynakların arası', 'd', 'cm', 3, 20, '0.5', 8) + '</div>', baslik='Kaynak')
+    + grup('kesfet olc gorev', secenek('bar', 'Engel', [('none', 'Yok'), ('block', 'Küçük engel'), ('slit', 'Tek yarık'), ('double', 'Çift yarık')], sinif='iki'), '<div id="g-w" class="gizli" style="margin-top:10px">' + sayi('w', 'Yarık genişliği', '', 'cm', 1, 12, '0.5', 3) + '</div>', baslik='Suyun içindeki engel')
+    + grup('kesfet olc gorev', secenek('depth', 'Derinlik', [('deep', 'Her yerde aynı'), ('half', 'Ön taraf sığ'), ('slant', 'Eğik sınırlı sığ bölge')]), baslik='Suyun derinliği')
+    + grup('kesfet olc gorev', kutu('ruler', 'Cetvel'), kutu('nodal', 'Düğüm çizgileri (iki kaynakta)'), kutu('yansi', 'Kenarlardan yansıma'), baslik='Göster')
+    + araclar() + grup('olc', '<table class="hesap" id="vals"></table>', baslik='Hesap'),
+  sorular=[
+    ('Frekans artınca dalga hızlanır mı?', 'Frekansı 10 Hz’den 20 Hz’e çıkar. Dalgalar daha mı hızlı ilerler, yoksa yalnız sıklaşır mı?', dict(ayar=dict(src='line', f=20, ruler=True)), 'Yalnız sıklaşır. Hızı suyun derinliği belirler. Frekans iki katına çıkınca dalga boyu yarıya iner.'),
+    ('Dar yarıktan geçen dalga', 'Düz dalga dar bir yarıktan geçerse öbür tarafta düz mü devam eder?', dict(ayar=dict(src='line', bar='slit', w=2)), 'Hayır, yarıktan çember biçiminde yayılır. Yarık dalga boyuna göre genişledikçe dalga düz kalmaya başlar.'),
+    ('Sığ suya giren dalga', 'Dalga sığ bölgeye eğik girince ne olur? Frekansı mı, dalga boyu mu, yönü mü değişir?', dict(ayar=dict(src='line', depth='slant')), 'Yavaşlar, dalga boyu kısalır ve yön değiştirir. Frekans aynı kalır, onu kaynak belirler.'),
+    ('Su neden kıpırdamıyor?', 'İki kaynak aynı anda titreşirken bazı çizgiler boyunca su hareketsiz kalıyor. Neden?', dict(ayar=dict(src='two', nodal=True, d=8)), 'O noktalara bir kaynaktan tepe, ötekinden çukur aynı anda ulaşır ve birbirini yok eder.')],
+  konu='Su dalgaları, kırınım ve girişim', metin=['Dalganın hızı ortama, frekansı kaynağa bağlıdır. Dalga boyu ikisinin oranıdır; bu yüzden sığ suda dalga boyu kısalır ama frekans değişmez.', 'Bu modelde derin bölgede hız 30 cm/s, sığ bölgede 18 cm/s alındı.', 'Dalgalar 10. sınıf konusudur. Girişim ve kırınım 12. sınıfta ve AYT’de ayrıntılı işlenir.'],
+  bag=[('Dalga hızı', 'v = λ · f'), ('Periyot', 'T = 1 / f'), ('İki ortam', 'v₁ / v₂ = λ₁ / λ₂'), ('Düğüm çizgisi', 'yol farkı = (n − ½) · λ'), ('Belirgin kırınım', 'yarık ≤ λ')],
+  devam='Devamı: <a href="optik-3d.html">Optik</a>, <a href="testler-10.html">10. sınıf testleri</a>, <a href="10-sinif-fizik-paketi.html" data-bfy-event="lab_product" data-bfy-lab="dalga-3d">Yapabilirim 10</a>. İki boyutlu sürüm: <a href="dalga-laboratuvari.html">Dalga Laboratuvarı</a>.<br>Ortam ve modeller Poly Haven (CC0).')
