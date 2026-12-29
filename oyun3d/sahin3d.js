@@ -48,7 +48,7 @@ let izN = 0, izSon = null;
 
 /* ---------- arabalar ---------- */
 const golgeT = canvasTex(128, 64, g => { const q = g.createRadialGradient(64, 32, 4, 64, 32, 60); q.addColorStop(0, 'rgba(0,0,0,.62)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 64); });
-function araba(renk) { const c = createSahin({ color: renk, plate: '54 BFY 54' }), L = []; c.traverse(o => { if (o.isSpotLight) L.push(o); }); L.forEach(o => o.parent.remove(o)); const s = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: golgeT, transparent: true, depthWrite: false })); s.position.y = .016; s.renderOrder = 3; c.add(s); D_.add(c); const u = c.userData; return { c, u, y0: u.body.position.y, on: u.wheelPivots.filter(p => p.position.x > 0) }; }
+function araba(renk) { const c = createSahin({ color: renk, plate: '54 BFY 54' }), L = []; c.traverse(o => { if (o.isSpotLight) L.push(o); }); L.forEach(o => o.parent.remove(o)); c.traverse(o => { const m = o.material; if (o.isMesh && (m.transparent || m.map || m.metalness > .5 || (m.emissive && m.emissive.getHex()))) o.castShadow = false; }); const s = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: golgeT, transparent: true, depthWrite: false })); s.position.y = .016; s.renderOrder = 3; c.add(s); D_.add(c); const u = c.userData; return { c, u, y0: u.body.position.y, on: u.wheelPivots.filter(p => p.position.x > 0) }; }
 const ben = araba('#f1f0e9'), ceki = araba('#367486'); ceki.c.visible = false; const halat = mesh(new THREE.CylinderGeometry(.022, .022, 1, 10), mat('#e2b64a', .7)); D_.add(halat);
 
 /* ---------- sahne kurulumu ---------- */
@@ -98,8 +98,28 @@ function frame(dt) {
     if (izSon === null || izSon > q.x) izSon = q.x - 3.3; const kil = Math.floor((q.x - 3.3 - izSon) / .46); for (let i = 1; i <= kil && izN < NI - 2; i++) { const x = izSon + i * .46, u = N.yer(S, x, r); for (const z of [-.68, .68]) izKoy(izYeni, izN++, { x: u.X - z * Math.sin(u.yon), z: u.Z + z * Math.cos(u.yon), yon: u.yon }, .02); } if (kil > 0) { izSon += kil * .46; izYeni.count = izN; izYeni.instanceMatrix.needsUpdate = true; }
     if (Math.random() < dt * 34) for (const z of [-.72, .72]) pf(n.X - 1.4 * Math.cos(n.yon) - z * Math.sin(n.yon), .12, n.Z - 1.4 * Math.sin(n.yon) + z * Math.cos(n.yon), q.v * .25, .5, (Math.random() - .5) * .8, { color: S.islak ? '#dfe9ee' : '#c9c8c4', size: S.islak ? .22 : .34, grow: 2.6, life: .9, drag: 1.6, op: S.islak ? .2 : .3 });
   } else if (sur) { izSon = null; if (S.islak && q.v > 4 && Math.random() < dt * 30) for (const z of [-.72, .72]) pf(n.X - 1.7 * Math.cos(n.yon) - z * Math.sin(n.yon), .1, n.Z - 1.7 * Math.sin(n.yon) + z * Math.cos(n.yon), q.v * .55, .9, 0, { color: '#e4edf1', size: .16, grow: 3, life: .55, drag: 1.5, op: .22 }); if (q.a > .5 && q.v < 9 && Math.random() < dt * 13) pf(n.X - 2.2, .3, .5, -.8, .25, 0, { color: '#cfcfcb', size: .14, grow: 3, life: .9, drag: 1.6, op: .2 }); }
-  kamera(dt, S, q, n); _a.set(n.X, 0, n.Z).applyMatrix4(D_.matrixWorld); sun.target.position.copy(_a); sun.position.copy(W.sunDir).multiplyScalar(95).add(_a); W.frame(dt);
+  kamera(dt, S, q, n); _a.set(n.X, 0, n.Z).applyMatrix4(D_.matrixWorld); sun.target.position.copy(_a); sun.position.copy(W.sunDir).multiplyScalar(95).add(_a);
+  if (cizilsin(dt, S, q)) W.frame(dt);
 }
+
+/* ---------- akıcılık: değişmeyen kare yeniden çizilmez, yavaş cihazda çözünürlük erken düşer ---------- */
+const son = { p: new V3(), q: new THREE.Quaternion(), k: '', t: 0, c: 0 }, KAD = 'bfy_sahin_kalite', menuE = document.getElementById('menu'), TAM = W.Q.dpr;
+let kad = 0, olcN = 0, olcT = 0, onceki = 0, olcB = performance.now() + 2500;
+W.onResize = () => { son.c = -1e9; };
+function cizilsin(dt, S, q) {
+  const t = performance.now(), kare = dt === .001;   // .001: paylaşım kartı görüntüyü hemen okur
+  const k = G.durum + G.s.faz + G.s.v + q.x.toFixed(4) + q.faz + (S.yuk || 0);
+  if (k !== son.k || son.p.distanceToSquared(camera.position) > 1e-7 || Math.abs(son.q.dot(camera.quaternion)) < .99999995) { son.k = k; son.t = t; son.p.copy(camera.position); son.q.copy(camera.quaternion); }
+  const menu = !menuE.hidden, ara = kare ? 0 : menu ? innerWidth <= 760 ? 150 : 30 : t - son.t > 1800 ? 500 : 0;
+  if (ara && t - son.c < ara) { onceki = 0; return false; }
+  son.c = t; if (!ara && !kare) olc(t); else onceki = 0; return true;
+}
+function kademe(n) { kad = n; W.Q.dpr = Math.min(TAM, [9, 1.25, 1, .85][n]); W.bloomPass.enabled = n < 2 && W.Q.level > 0; W.renderer.setPixelRatio(W.Q.dpr); W.resize(); }
+function olc(t) {
+  if (onceki && t > olcB && t - onceki < 1000) { olcN++; olcT += t - onceki; } onceki = t; if (olcT < 2000) return;
+  const ort = olcT / olcN; olcN = olcT = 0; if (ort > 24 && kad < 3 && !W.Q.elle) { kademe(kad + 1); olcB = t + 600; try { localStorage.setItem(KAD, JSON.stringify([Math.min(kad, 2), Date.now()])); } catch (e) { } }
+}
+W.Q.elle = W.Q.locked; W.Q.locked = true; if (!W.Q.elle) try { const [n, z] = JSON.parse(localStorage.getItem(KAD) || '[0,0]'); if (n > 0 && Date.now() - z < 6048e5) kademe(Math.min(2, n | 0)); } catch (e) { }
 const _p = new V3(), proj = (x, y, z) => W.toScreen(_p.set(x, y, z));
 const eski = G.on; G.on = (t, a) => { eski && eski(t, a); if (t === 'kalk') { izN = 0; izYeni.count = 0; izSon = null; } if (t === 'sahne') { sonS = null; bakT = 0; bakV = null; } };
 W.loadEnv('alps').then(async () => {

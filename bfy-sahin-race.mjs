@@ -27,7 +27,9 @@ document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{if(b.datase
 document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{setCamera('garage');yaw={front:Math.PI/2,side:0,rear:-Math.PI/2}[b.dataset.angle];pitch=.09;distance=b.dataset.angle==='side'?7.4:6.1;$('stage').scrollIntoView({block:'nearest'});});
 $('zoom-in').onclick=()=>{distance=clamp(distance*.82,3.3,24);setCamera('garage');};$('zoom-out').onclick=()=>{distance=clamp(distance/ .82,3.3,24);setCamera('garage');};
 $('lights').onclick=()=>{lights=!lights;applyLights();};
-function applyLights(){$('lights').setAttribute('aria-pressed',String(lights));carA?.userData.setLights(lights);carB?.userData.setLights(lights);}
+function applyLights(){$('lights').setAttribute('aria-pressed',String(lights));carA?.userData.setLights(lights);carB?.userData.setLights(lights);spots();}
+// Unlit headlamps still cost every pixel, so they only join the scene when switched on.
+function spots(){for(const car of [carA,carB])car?.traverse(o=>{if(o.isSpotLight)o.visible=lights;});}
 function updateEnvironment(){const garage=cameraMode==='garage';trackSet.visible=!garage;studioSet.visible=garage;scene.background.set(night?'#101820':garage?'#c3c9ca':'#becbd0');scene.fog.color.copy(scene.background);scene.environmentIntensity=night?.2:1;key.intensity=night?.3:garage?2.1:2.7;fill.intensity=night?.3:garage?.72:1.05;renderer.toneMappingExposure=night?1.15:1;const extent=garage?4.8:17;Object.assign(key.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent});key.shadow.camera.updateProjectionMatrix();}
 $('night').onclick=()=>{night=!night;$('night').setAttribute('aria-pressed',String(night));if(night)lights=true;applyLights();if(scene)updateEnvironment();};
 $('boot').onclick=()=>{bootOpen=!bootOpen;$('boot').setAttribute('aria-pressed',String(bootOpen));$('boot').textContent=bootOpen?'Bagajı kapat':'Bagajı aç';if(bootOpen){if(phase==='running'||phase==='countdown'){phase='paused';$('countdown').hidden=true;}setCamera('garage');yaw=-.87;pitch=.45;distance=6.2;sync();}};
@@ -83,7 +85,10 @@ function makeScene(){
  const coneMat=mat('#dd7f3d');for(let x=-6;x<115;x+=15)for(const z of [-5.8,5.8]){const cone=new T.Mesh(new T.ConeGeometry(.16,.48,12),coneMat);cone.position.set(x,.24,z);cone.castShadow=true;trackSet.add(cone);addBox(trackSet,x,.025,z,.35,.05,.35,dark);}
  const distant=mat('#718375');for(let i=0;i<25;i++){const h=9+rnd()*20;const hill=new T.Mesh(new T.ConeGeometry(22+rnd()*30,h,7),distant);hill.position.set(-130+i*55,h/2-2,-170-rnd()*70);trackSet.add(hill);}
  const trunkMat=mat('#655c48'),leaf=mat('#687d5d');for(let i=0;i<28;i++){const x=-40+i*14,z=(i%2?-1:1)*(20+rnd()*30),h=2+rnd()*3;addBox(trackSet,x,h/2,z,.17,h,.17,trunkMat);const crown=new T.Mesh(new T.IcosahedronGeometry(h*.65,1),leaf);crown.position.set(x,h+1,z);crown.scale.y=1.3;trackSet.add(crown);}
- carA=createSahin({color:'#f1f0e9',plate:'54 BFY 54'});carB=createSahin({color:'#367486',plate:'54 BFY 54'});scene.add(carA,carB);carA.position.z=2.1;carB.position.z=-2.1;
+ carA=createSahin({color:'#f1f0e9',plate:'54 BFY 54'});carB=createSahin({color:'#367486',plate:'54 BFY 54'});scene.add(carA,carB);
+ // Glass, lamps and trim add nothing to the shadow of the bodywork.
+ for(const car of [carA,carB])car.traverse(o=>{const m=o.material;if(o.isMesh&&(m.transparent||m.map||m.metalness>.5||(m.emissive&&m.emissive.getHex())))o.castShadow=false;});
+ carA.position.z=2.1;carB.position.z=-2.1;
  const resize=()=>{const r=$('stage').getBoundingClientRect();if(r.width<1||r.height<1)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe($('stage'));resize();
  const pointers=new Map();let pinch=0;
  $('scene').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();$('scene').setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});setCamera('garage');if(pointers.size===2){const p=[...pointers.values()];pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}});
@@ -91,12 +96,16 @@ function makeScene(){
  const end=e=>{pointers.delete(e.pointerId);if($('scene').hasPointerCapture(e.pointerId))$('scene').releasePointerCapture(e.pointerId);};for(const name of ['pointerup','pointercancel','lostpointercapture'])$('scene').addEventListener(name,end);
  $('scene').addEventListener('wheel',e=>{e.preventDefault();distance=clamp(distance*Math.exp(e.deltaY*.001),3.3,24);setCamera('garage');},{passive:false});
  $('scene').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-',' '].includes(e.key))e.preventDefault();if(e.key===' ')toggleRace();else{setCamera('garage');if(e.key==='ArrowLeft')yaw-=.12;if(e.key==='ArrowRight')yaw+=.12;if(e.key==='ArrowUp')pitch=clamp(pitch+.1,.09,1.35);if(e.key==='ArrowDown')pitch=clamp(pitch-.1,.09,1.35);if(e.key==='+')distance=clamp(distance*.9,3.3,24);if(e.key==='-')distance=clamp(distance/.9,3.3,24);}});
- updateEnvironment();$('loading').hidden=true;rendering=true;
+ new IntersectionObserver(e=>{onScreen=e[e.length-1].isIntersecting;}).observe($('stage'));
+ spots();updateEnvironment();trackSet.visible=studioSet.visible=true;camera.position.set(8,4.3,12.5);camera.lookAt(0,.7,0);renderer.render(scene,camera);updateEnvironment();$('loading').hidden=true;rendering=true;
 }
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||!rendering)return;
+// Off screen nothing is drawn; a device that stays slow gets a lighter picture instead of a jerky one.
+let onScreen=true,slow=0,frames=0,since=0,ratio=2;
+function watchSpeed(now){if(!slow){slow=1;frames=0;since=now;return;}frames++;if(now-since<2500)return;const cost=(now-since)/frames;frames=0;since=now;const at=renderer.getPixelRatio();if(cost>24&&ratio>0&&at>1){ratio--;renderer.setPixelRatio(Math.max(1,at-.35));const r=$('stage').getBoundingClientRect();renderer.setSize(r.width,r.height,false);}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||!rendering||(!onScreen&&phase!=='running'&&phase!=='countdown')){slow=0;return;}watchSpeed(now);
  if(phase==='countdown'){const elapsed=(now-countStart)/1000;if(elapsed>=3){phase='running';$('countdown').hidden=true;}else $('countdown').textContent=String(3-Math.floor(elapsed));}
  if(phase==='running'){t=Math.min(model.duration,t+dt*+$('race-speed').value);if(t>=model.duration)result();}
- const q=raceSample(model,t);if(now-lastUI>66){sync();lastUI=now;}carA.position.x=q.A.x;carB.position.x=q.B.x;carB.visible=cameraMode!=='garage';for(const [car,d]of[[carA,q.A],[carB,q.B]])car.userData.wheels.forEach(w=>w.rotation.z=-d.x/.303);
+ const q=raceSample(model,t);if(now-lastUI>66){sync();lastUI=now;}carA.position.x=q.A.x;carB.position.x=q.B.x;carB.position.z=cameraMode==='garage'?9000:-2.1;/* parked out of range: hiding it would change the number of lights and recompile every surface */for(const [car,d]of[[carA,q.A],[carB,q.B]])car.userData.wheels.forEach(w=>w.rotation.z=-d.x/.303);
  bootAngle+=(Number(bootOpen)-bootAngle)*(1-Math.exp(-dt*7));carA.userData.setBoot(bootAngle);
  let pulse=0;if(music&&analyser){analyser.getByteFrequencyData(audioBins);pulse=(audioBins[0]+audioBins[1]+audioBins[2]+audioBins[3])/1020;}carA.userData.pulse(pulse);engine.update(q.A.v,phase==='running');
  const cx=q.A.x,focus=new T.Vector3(cx,.65,2.1);
