@@ -65,7 +65,7 @@ module.exports = (k) => {
   const s = sekiller(k);
   const sizden = (n) => k.konu({ etiket: 'SOHBETTEN', baslik: `${n}. sınıf: sizden gelen soru`, maddeler: [] });
   return [
-    k.kapak({ etiket: 'CANLI YAYIN, 9-10-11. SINIF FİZİK', baslik: 'Yarın sınav var.', vurgu: 'Birlikte çözüyoruz.', aciklama: '1. dönem 2. yazılıya son tekrar. Sorunu sohbete yaz, sınıfını da belirt.' }),
+    k.kapak({ etiket: 'CANLI YAYIN, 9-10-11. SINIF FİZİK', baslik: 'Sınav öncesi son tekrar.', vurgu: 'Birlikte çözüyoruz.', aciklama: '1. dönem 2. yazılıya son tekrar. Sorunu sohbete yaz, sınıfını da belirt.' }),
     k.konu({ etiket: 'BU AKŞAM', baslik: 'Hangi sınıf ne zaman?', maddeler: [
       { formul: '21.00 &nbsp; 9. sınıf', aciklama: 'Bileşke kuvvet, temel kuvvetler, yol ve yer değiştirme, hareket türleri' },
       { formul: '21.25 &nbsp; 10. sınıf', aciklama: 'İş, güç, enerji, mekanik enerji' },
@@ -151,6 +151,6 @@ module.exports = (k) => {
       { metin: 'Düz kâğıdın kesit alanı 4 katı ise limit hızları oranı nedir?', adimlar: ['A 4 kat ise ϑ² 4’te 1 olur.'], cevap: 'Düz kâğıdın limit hızı diğerinin yarısıdır.' },
     ] }),
     sizden(11),
-    k.kapanis({ baslik: 'Yarın sınavında başarılar.', vurgu: 'Abone olmayı unutma.', aciklama: 'Yayının kaydı kanalda kalıyor. Takıldığın konu varsa sınıfının sıfırdan anlatım videosuna dön. Kısa notlar: benfizikyapamiyorum.com/ucretsiz/pdf' }),
+    k.kapanis({ baslik: 'Sınavında başarılar.', vurgu: 'Abone olmayı unutma.', aciklama: 'Yayının kaydı kanalda kalıyor. Takıldığın konu varsa sınıfının sıfırdan anlatım videosuna dön. Kısa notlar: benfizikyapamiyorum.com/ucretsiz/pdf' }),
   ];
 };
