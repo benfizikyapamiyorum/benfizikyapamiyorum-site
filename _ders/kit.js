@@ -46,7 +46,7 @@ function soru({ etiket = 'SORU', etiketRenk = 'A', kod = '', baslik, baglam = ''
   let tb = '';
   if (tablo) {
     const son = tablo.basliklar.length - 1;
-    tb = `<table class="bt"><thead><tr>${tablo.basliklar.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+    tb = `<table class="bt${tablo.buyuk ? ' buyuk' : ''}"><thead><tr>${tablo.basliklar.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
       tablo.satirlar.map((r, j) => tablo.doldur !== undefined && j >= (tablo.verilen || 0)
         ? `<tr class="adim satir">${r.map((c, i) => i === son ? `<td class="dolhucre"><span class="dol">${c}</span></td>` : `<td>${c}</td>`).join('')}</tr>`
         : `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + `</tbody></table>`;
