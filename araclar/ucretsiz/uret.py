@@ -44,8 +44,11 @@ for g in (9, 10, 11):
 # Senaryo Dosyası (çıktı notları + iki prova): _haftalik/senaryo.js, araclar/ucretsiz/senaryo-<s>.json dosyasını yazar.
 # "yayinda": true olmadan canlı sayfada gösterilmez (PDF'ler önce onizleme/senaryo/ altında bekler); önizleme bayrağa bakmaz.
 # Önizlemede dosyalar onizleme/senaryo/ altından verilir; yayında aynı adlarla ucretsiz/senaryo/ ve ucretsiz/ altına kopyalanır.
-SEN_KOK = '/onizleme/senaryo/' if ONIZ else '/ucretsiz/senaryo/'
-SG_KOK = '/onizleme/senaryo/' if ONIZ else '/ucretsiz/'
+SEN_KOK = '/onizleme/senaryo/' if ONIZ and os.path.isdir(os.path.join(KOK, 'onizleme', 'senaryo')) else '/ucretsiz/senaryo/'
+# ₺199 teklif kartı: Timur "yayınla" deyince TEKLIF_CANLI = True yapılır
+TEKLIF_CANLI = False
+TEKLIF = '<script defer src="/bfy-y3-teklif.js?v=1"></script>' if ONIZ or TEKLIF_CANLI else ''
+SG_KOK = '/onizleme/senaryo/' if ONIZ and os.path.isdir(os.path.join(KOK, 'onizleme', 'senaryo')) else '/ucretsiz/'
 for g in (9, 10, 11):
     p = os.path.join(BURA, f'senaryo-{g}.json')
     if os.path.exists(p):
@@ -256,6 +259,7 @@ sayfa = f'''<!DOCTYPE html>
 </main>{alt}
 {TKJS}
 <script>{JS}</script>
+{TEKLIF}
 </body></html>'''
 if ONIZ:
     sayfa = sayfa.replace('<link rel="canonical" href="https://benfizikyapamiyorum.com/ucretsiz/pdf">\n', '').replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex,nofollow">')
