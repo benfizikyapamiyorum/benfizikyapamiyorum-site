@@ -22,9 +22,9 @@ assert not re.search(r'/\*(SORULAR|CIKTI|SEN|KITAP)\*/', js)
 m = re.search(r'<style>.*?</style>', s, re.S); s = s[:m.start()] + '<style>' + oku('kac.css') + '</style>' + s[m.end():]
 m = re.search(r'<main id="main">.*?</main>\n?', s, re.S); s = s[:m.start()] + oku('kac.html') + s[m.end():]
 b = list(re.finditer(r'<script>\s*(?:/\*.*?\*/\s*)?\(\(\) => \{.*?</script>', s, re.S)); assert len(b) == 1, len(b)
-# ₺199 teklif kartı: Timur "yayınla" deyince TEKLIF_CANLI = True yapılır (ucretsiz/uret.py ile birlikte)
-TEKLIF_CANLI = False
-teklif = '<script src="/bfy-y3-teklif.js?v=1"></script>\n' if onizleme or TEKLIF_CANLI else ''
+# ₺199 teklif kartı canlıda (30 Aralık 2026); kapatmak için False (ucretsiz/uret.py ile birlikte)
+TEKLIF_CANLI = True
+teklif = '<script src="/bfy-y3-teklif.js?v=2"></script>\n' if onizleme or TEKLIF_CANLI else ''
 s = s[:b[0].start()] + teklif + '<script>\n' + js + '</script>' + s[b[0].end():]
 s = re.sub(r'<title>.*?</title>', '<title>' + BASLIK + '</title>', s, count=1, flags=re.S)
 s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + ACIKLAMA + x.group(2), s, count=1)
@@ -34,7 +34,7 @@ s = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda x: x.group(1) 
 s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)
 s = re.sub(r'<script defer src="bfy-yorumlar\.js[^"]*"></script>\n?|<link rel="stylesheet" href="bfy-yorumlar\.css[^"]*">\n?', '', s)
 s = s.replace(' aria-current="page"', '')
-s = re.sub(r'analytics\.js\?v=[^"]*', 'analytics.js?v=20261225y', s)
+s = re.sub(r'analytics\.js\?v=[^"]*', 'analytics.js?v=20261230y', s)
 if onizleme:
     s = re.sub(r'<meta name="robots"[^>]*>\n?', '', s)
     s = s.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex,nofollow">', 1)

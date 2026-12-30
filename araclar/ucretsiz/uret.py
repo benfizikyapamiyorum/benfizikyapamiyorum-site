@@ -45,9 +45,9 @@ for g in (9, 10, 11):
 # "yayinda": true olmadan canlı sayfada gösterilmez (PDF'ler önce onizleme/senaryo/ altında bekler); önizleme bayrağa bakmaz.
 # Önizlemede dosyalar onizleme/senaryo/ altından verilir; yayında aynı adlarla ucretsiz/senaryo/ ve ucretsiz/ altına kopyalanır.
 SEN_KOK = '/onizleme/senaryo/' if ONIZ and os.path.isdir(os.path.join(KOK, 'onizleme', 'senaryo')) else '/ucretsiz/senaryo/'
-# ₺199 teklif kartı: Timur "yayınla" deyince TEKLIF_CANLI = True yapılır
-TEKLIF_CANLI = False
-TEKLIF = '<script defer src="/bfy-y3-teklif.js?v=1"></script>' if ONIZ or TEKLIF_CANLI else ''
+# ₺199 teklif kartı canlıda (30 Aralık 2026); kapatmak için False
+TEKLIF_CANLI = True
+TEKLIF = '<script defer src="/bfy-y3-teklif.js?v=2"></script>' if ONIZ or TEKLIF_CANLI else ''
 SG_KOK = '/onizleme/senaryo/' if ONIZ and os.path.isdir(os.path.join(KOK, 'onizleme', 'senaryo')) else '/ucretsiz/'
 for g in (9, 10, 11):
     p = os.path.join(BURA, f'senaryo-{g}.json')
@@ -233,7 +233,7 @@ sayfa = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script defer src="/analytics.js?v=20261223d"></script>
+<script defer src="/analytics.js?v=20261230y"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/bfy-studio.css?v=20261224">
 <link rel="stylesheet" href="/bfy-student.css?v=20261003-growth1"><link rel="stylesheet" href="/bfy-navigation.css?v=20261224"><script defer src="/bfy-home-navigation.js?v=20261004-simple1"></script>

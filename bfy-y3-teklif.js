@@ -1,12 +1,12 @@
 /* Yazılıya 3 Gün Kala teklif kartı (₺199, 1. dönem 2. yazılı).
    1) /ucretsiz/pdf: öğrenci bir PDF indirince, indirdiği düğmenin bölümünün hemen altında bir kez açılır.
    2) Yazılıdan Kaç Alırım?: sonuç sayfasındaki 3 günlük planın altında (araclar/kac/kac.js çağırır).
-   Fiyat ya da ürün numarası değişirse URUN; dönem bitince SON tarihi. Sayaçlar: y3t_gor, y3t_al, y3t_veli, y3t_bak. */
+   Fiyat ya da ürün numarası değişirse URUN; dönem bitince SON tarihi. Sayaçlar: y3t_gor|al|veli|bak + _pdf ya da _test. */
 (function () {
   'use strict';
   var URUN = { 9: '52097230', 10: '52097345', 11: '52097395' }, FIYAT = '₺199', SON = new Date(2027, 0, 23);
   var ONIZ = location.pathname.indexOf('/onizleme/') === 0, SITE = 'https://benfizikyapamiyorum.com';
-  function say(ad, et) { if (!ONIZ && window.BFY && window.BFY.track) window.BFY.track(ad, et); }
+  function say(ad, et) { if (!ONIZ && window.BFY && window.BFY.track) window.BFY.track(ad + '_' + et.split('_')[0]); }
   function acik(s) { return !!URUN[s] && new Date() < SON; }
   function stil() {
     if (document.getElementById('y3t-stil')) return;

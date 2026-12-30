@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="bfy-clarity.css?v=20261119">
 <link rel="stylesheet" href="bfy-header.css?v=20261225m">
-<script defer src="analytics.js?v=20261225y"></script>
+<script defer src="analytics.js?v=20261230y"></script>
 <script defer src="bfy-clarity.js?v=20261113"></script>
 <script defer src="bfy-header.js?v=20261117b"></script>
 <style>
@@ -203,6 +203,7 @@
   </div>
 </footer>
 
+<script src="/bfy-y3-teklif.js?v=2"></script>
 <script>
 (() => {
 // "Yazılıdan Kaç Alırım?" soru havuzu. Her satır: [çıktı, zorluk 1-3, soru, [doğru, yanlış1, yanlış2, yanlış3], [yanlış1 neden, yanlış2 neden, yanlış3 neden], çözüm, şekil?]
@@ -439,6 +440,14 @@ const SORULAR = [
       const v = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')).split('|'); return (v[0] === 'B1' ? 11 : +v[1]) === s;
     } catch (e) { return false; }
   };
+  // ₺199 kitapçık kartı (bfy-y3-teklif.js); dosya yüklü değilse ya da kitap bu cihazda açıksa hiçbir şey çıkmaz.
+  const y3HTML = h => {
+    if (!window.BFY_Y3 || kitapVar(st.s)) return '';
+    const c = h.grup.slice(0, 2).map(x => x.ad);
+    return window.BFY_Y3.kart(st.s, { yer: 'test', baslik: 'Bu planı tek kitapçıkla yürütmek ister misin?',
+      metin: `Yazılıya 3 Gün Kala’da konu kartları, 10 çözümlü örnek ve ${st.k ? `Senaryo ${st.k} için` : 'her senaryo için'} 40 dakikalık deneme, gün gün sıralı. Telefonda da açılır.`,
+      veli: c.length ? `Fizik yazılım için test çözdüm. Önce şu konulara çalışmam gerekiyor: ${c.join(', ')}.` : '' });
+  };
   function kitapHTML(h) {
     const x = h.grup[0]; if (!x) return '';
     const s = st.s, t = h.L.find(y => y.c === x.c), top = SORU_SAYI[x.k], D = dagilim(s, st.k)[x.c], kac = SEN[s].filter(y => y[x.c]).length;
@@ -472,13 +481,14 @@ const SORULAR = [
       <section class="ka-kutu"><h2>Konu konu durumun</h2><ul class="ka-konular">${satir}</ul></section>
       <section class="ka-kutu"><h2>${yan && yan.c > 0 ? 'En çok puan kaybettiren hatan' : yan ? 'Önce bunu öğren' : 'Hatasız bitirdin'}</h2>${hata}</section>
       ${kitapHTML(h)}
-      <section class="ka-kutu ka-tam"><h2>${h.grup.length ? 3 : 2} günlük planın</h2><div class="ka-plan">${planHTML(h)}</div>${h.grup.length ? '' : `<p class="ka-kitap">Soruların tamamı Yapabilirim ${st.s} dijital kitabında. <a href="/${st.s}-sinif-fizik-paketi.html" data-ka="kitap">Kitabı incele</a></p>`}</section>
+      <section class="ka-kutu ka-tam"><h2>${h.grup.length ? 3 : 2} günlük planın</h2><div class="ka-plan">${planHTML(h)}</div>${h.grup.length ? '' : `<p class="ka-kitap">Soruların tamamı Yapabilirim ${st.s} dijital kitabında. <a href="/${st.s}-sinif-fizik-paketi.html" data-ka="kitap">Kitabı incele</a></p>`}${y3HTML(h)}</section>
       <section class="ka-kutu ka-tam"><div class="ka-pay"><canvas id="ka-cizim" width="1080" height="1920" role="img" aria-label="Hikâyede paylaşılacak sonuç kartı"></canvas><div><h2>Arkadaşın kaç alır?</h2><p>Kartı Instagram hikâyende paylaş ya da bağlantıyı gönder; aynı senaryoyla o da çözsün.</p>
         <label class="ka-gizle"><input type="checkbox" id="ka-gizle">Kartta notumu gösterme</label>
         <div class="ka-dug"><button type="button" class="ka-btn" id="ka-kart">Hikâye kartını paylaş</button><button type="button" class="ka-btn ikincil" id="ka-bag">Bağlantıyı gönder</button><button type="button" class="ka-btn ikincil" id="ka-veli">Sonucu velime gönder</button></div></div></div></section>
       <section class="ka-kutu ka-tam ka-cvp"><h2>Cevapların ve çözümler</h2>${cvp}</section>
       <div class="ka-tam ka-son"><button type="button" class="ka-btn ikincil" id="ka-yeni">Yeniden çöz</button><button type="button" class="ka-duz" id="ka-bas">Sınıf ya da senaryo değiştir</button></div></div>`;
     KOK.querySelectorAll('[data-ka]').forEach(a => a.addEventListener('click', () => say(/^oneri/.test(a.dataset.ka) ? 'kac_' + a.dataset.ka : /^(soru|kitap)$/.test(a.dataset.ka) ? 'kac_kitap' : 'kac_plan')));
+    if (window.BFY_Y3) window.BFY_Y3.bagla(KOK);
     const cv = document.getElementById('ka-cizim'), gz = document.getElementById('ka-gizle'), ciz = () => kart(cv, h, gz.checked);
     ciz(); if (document.fonts && document.fonts.load) Promise.all([800, 700].map(w => document.fonts.load(w + ' 60px ' + getComputedStyle(KOK).fontFamily, 'ğışŞ–5'))).then(ciz, () => { });
     gz.onchange = ciz;
