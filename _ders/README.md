@@ -41,3 +41,14 @@ Dosya adı: `<sınıf>-hafta-<hafta no>-<konu>.js`. Hafta ve konu: `ucretsiz/pdf
 (takvim-9/10/11). Öğrenme çıktısı ve sınırlamalar: tymm.meb.gov.tr fizik dersi ünite sayfaları.
 Her ders yayından önce: sayıları Python ile doğrula, cevabı görmeyen ayrı bir ajana denetlet, tüm slaytları
 boş ve tamamen açık hâlde ekran görüntüsüyle kontrol et.
+
+## Yeni video standardı (30 Aralık 2026, Timur onayladı)
+
+Sınav haftasından sonraki bütün ders videolarında uygulanır. Dayanak: 10. sınıf videolarında 30. saniyede kalan %56-64, ortalama izlenen %23-27.
+
+- **Kamera:** telefon OBS'e bağlanmaz, tripotta kendi başına kaydeder (yatay, 1080p 30). Göz hizasında, tabletin hemen arkasında. Başta bir el çırpma; montajda ses eşleştirilir. Canlı yayında eski kamera kullanılır.
+- **Ekran:** sağdaki sabit yazı şeridi yok; kamera 2-3 kat büyük. Üç görüntü: girişte tam ekran Timur, çözerken soru + Timur, önemli yerde soruya yakınlaşma. Geçişler montajda yapılır.
+- **Giriş:** introdan önce en çok 10 saniyelik merak sorusu, sonra 3 saniyelik kısa intro. Selamlama uzatılmaz.
+- **Her videoda:** en az bir "Sen çöz" (5 saniyelik geri sayım, ses), bir "tuzak anı" (önce yanlış, ekran kızarır, sonra doğrusu), 20 saniyelik gerçek deney ya da site simülasyonu.
+- **Süre:** tek konu, 7-9 dakika. Efekt abartılmaz.
+- **Ölçüm:** yayından bir hafta sonra 30. saniyede kalan ve ortalama izlenme yüzdesi eskilerle karşılaştırılır.
