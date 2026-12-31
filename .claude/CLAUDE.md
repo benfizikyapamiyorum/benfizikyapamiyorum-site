@@ -40,7 +40,7 @@ Fiyatlar `kaynak-magazasi.html` ve ürün sayfalarından okunmuştur. Shopier ba
 | Konu Soru Paketi (konu başına) | ₺99 | Önce ₺59'du |
 | Basılı 9. sınıf fizik kitabı | ₺399 (kargo dahil) | Maarif dijital kitaplarıyla (9, 10, 11, TYT Maarif) birlikte alınırsa +₺100. YKS 2027 ürünlerinde bu ek yok |
 | Hoca Kitleri (9, 10, 11) | belirsiz: mağazada ₺1.299 "tek öğretmen lisansı" görünüyor | Repodan doğrula |
-| 12. sınıf Hoca Kiti | normal ₺2.999, 2026 sonuna kadar ₺1.499 | Lisans linkiyle, 7 günlük deneme |
+| 12. sınıf Hoca Kiti | ₺2.999 (1 Ocak 2027'de; 2026'da tanışma fiyatı ₺1.499'du) | Lisans linkiyle, 7 günlük deneme |
 | Fizik Atölyesi | ₺459 | 30 Kasım'a kadar ₺249 tanışma fiyatıydı |
 | Diğer mağaza ürünleri | repodan oku | Sohbette ele alınmadı |
 
