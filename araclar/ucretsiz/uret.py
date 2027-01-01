@@ -63,7 +63,21 @@ EK = {
     10: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/10-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('MEBİ 1. yazılı çözüm rehberi', 'MEBİ sorularının adım adım çözümleri.', '/ucretsiz/BFY-10-sinif-MEBI-cozum-rehberi.pdf', '11 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/10-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/10-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
     11: [('MEB senaryoları', 'Konu-soru dağılım tabloları, 1. ve 2. yazılı.', '/ucretsiz/11-Sinif-MEB-Senaryolari.pdf', '10 sayfa'), ('Sınava hazırlık paketi', 'İki yazılı provası, çözümler ve çalışma sayfaları.', '/ucretsiz/11-sinif-fizik-sinava-hazirlik-37-sayfa.pdf', '37 sayfa'), ('Görsel notlar', 'Dönemin ilk konuları: özet, açık uçlu sorular ve çözümler.', '/ucretsiz/11-Sinif-Fizik-Notlari.pdf', '8 sayfa')],
 }
+# İki Sınav (Sıfırdan + Orta), senaryo başına bir PDF. Çözümler ucretsiz/cevap.html sayfasında; o sayfa hiçbir yerden bağlanmaz,
+# Instagram'da CEVAP yazanlara gönderilir. Önizlemede dosyalar onizleme/iki-sinav/ altındadır.
+IS_KOK = '/onizleme/iki-sinav/' if ONIZ and os.path.isdir(os.path.join(KOK, 'onizleme', 'iki-sinav')) else '/ucretsiz/iki-sinav/'
+def is_var(g, k, ne='sinavlar'):
+    return os.path.exists(os.path.join(KOK, IS_KOK.strip('/'), f'{g}-sinif-{k}-senaryo-{ne}.pdf'))
+MEB_ORNEK = ('MEB örnek soruları, çözümlü', 'MEB’in yeni örnek yazılı soruları adım adım çözüldü. Yanında 6 yeni sınav.', '/ucretsiz/meb/MEB-ornek-sorulari-cozumleri-ve-6-yeni-sinav.pdf', '9, 10, 11')
+for g in EK:
+    EK[g].insert(0, MEB_ORNEK)
 e = html.escape
+
+
+def iki(g, z):
+    if not is_var(g, z["k"]):
+        return ''
+    return f'''<a class="un-iki" href="{IS_KOK}{g}-sinif-{z["k"]}-senaryo-sinavlar.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="iki_sinav_{g}_{z["k"]}"><span><b>Yeni: iki deneme sınavı</b><em>Sıfırdan (hatırlatmalı) ve Orta. Senaryo {z["k"]} dağılımıyla, {z["soru"]}’{ {6: "şar", 7: "şer", 8: "er"}[z["soru"]] } soru.</em></span><i>PDF ↓</i></a>'''
 
 
 def sinif(g):
@@ -79,7 +93,7 @@ def sinif(g):
 <p>Bu senaryoda hangi öğrenme çıktısından kaç soru geldiği, her çıktı için kısa not ve mini örnek, kolay ısınma soruları, aynı dağılımda iki ayrı yazılı provası ve adım adım çözümleri.</p>
 <ul class="un-say"><li><b>{z["cikti"]}</b> öğrenme çıktısı notu</li><li><b>2</b> yazılı provası</li><li><b>{2 * z["soru"] + z["cikti"]}</b> soru ve çözümü</li><li><b>{z["sayfa"]}</b> sayfa</li></ul>
 <a class="button un-ana" href="{SEN_KOK}{z["slug"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_dosya_{g}_{z["k"]}">Senaryo {z["k"]} Dosyasını indir (PDF) ↓</a>
-<a class="un-eski" href="/ucretsiz/senaryo/{g}-sinif-fizik-2-yazili-senaryo-{z["k"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{z["k"]}">Yalnızca çalışma soruları kâğıdı ({z["soru"]} soru) ↓</a></div>''' for z in Z)
+<a class="un-eski" href="/ucretsiz/senaryo/{g}-sinif-fizik-2-yazili-senaryo-{z["k"]}.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="senaryo_{g}_{z["k"]}">Yalnızca çalışma soruları kâğıdı ({z["soru"]} soru) ↓</a>{iki(g, z)}</div>''' for z in Z)
         sg = f'''<a class="un-sg" href="{SG_KOK}{g}-sinif-fizik-2-yazili-son-gece.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="songece_{g}"><span><b>Son Gece Kâğıdı</b><em>Bütün formüller, tablolar ve en çok puan kaçıran hatalar tek sayfada. Her senaryo için geçerli.</em></span><i>Tek sayfa · PDF ↓</i></a>''' if SONGECE[g] else ''
         senblok = f'''<div class="un-blok" data-sz><h3>Senaryonu seç, dosyanı al</h3><p>MEB, 2. yazılı için 5 senaryo yayımladı. Okulunun seçtiği senaryoya dokun: çalışma soruları kâğıdının yanında yeni Senaryo Dosyası da var. O senaryoda neyin çıkacağını gör, aynı soru dağılımında iki yazılı provası çöz.</p>
 <div class="un-senler">{dugme}</div><div class="un-szp">{panel}</div>{sg}
@@ -152,6 +166,8 @@ CSS = '''
 .un-szk .un-ana{margin-top:14px}
 .un-eski{display:inline-block;margin:14px 0 0 18px;font-weight:700;font-size:.92rem;color:var(--rk);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.un-eski{display:block;margin:14px 0 0}}
+.un-iki{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;border:1.5px solid var(--rk);background:var(--ra);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.un-iki span{display:flex;flex-direction:column;gap:2px}.un-iki b{font-size:1.05rem}.un-iki em{font-style:normal;font-size:.9rem;color:var(--muted);line-height:1.45}.un-iki i{font-style:normal;font-weight:800;color:var(--rk);white-space:nowrap}
 .un-szk .un-say{max-width:620px;margin:0}.un-szk .un-say li{background:var(--ra);border-color:transparent;color:var(--muted)}.un-szk .un-say b{color:var(--rk)}
 .un-sg{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none}
 .un-sg span{display:flex;flex-direction:column;gap:3px}.un-sg b{font-size:1.1rem}.un-sg em{font-style:normal;font-size:.9rem;color:rgba(255,255,255,.82);line-height:1.45}
@@ -261,6 +277,43 @@ sayfa = f'''<!DOCTYPE html>
 <script>{JS}</script>
 {TEKLIF}
 </body></html>'''
+CCSS = '''
+.cv{max-width:760px;margin:0 auto;padding:44px 0 64px}
+.cv h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.06;margin:0 0 .3em;text-wrap:balance}.cv .lead{color:var(--muted);font-size:1.08rem;line-height:1.6;margin:0 0 28px}
+.cv h2{font-size:1.02rem;margin:22px 0 10px}
+.cv-s,.cv-k{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.cv-k{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cv button{background:var(--white);border:1.5px solid var(--line);border-radius:14px;min-height:56px;font:inherit;font-weight:800;font-size:1.05rem;color:var(--ink);cursor:pointer}
+.cv button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.cv-d{margin-top:24px;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:22px 24px 24px}.cv-d h3{font-size:1.4rem;margin:0 0 6px}.cv-d p{color:var(--muted);margin:0 0 16px;line-height:1.6}
+.cv-d .button{width:100%;min-height:54px}.cv-d .cv-x{display:inline-block;margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cv-v{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.cv-v b{grid-column:1/-1;font-size:1rem}.cv-v a{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;font-size:.95rem;color:var(--ink);text-decoration:none}
+.cv-y{margin-top:16px;background:var(--green);color:#fff;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.cv-y b{display:block;font-size:1.08rem;color:#fff}.cv-y span{font-size:.92rem;color:#d6e5dd}.cv-y a{flex:none;background:var(--gold);color:#203d35;font-weight:800;border-radius:10px;padding:13px 18px;text-decoration:none}
+.cv-n{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);line-height:1.6}.cv-n a{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){.cv{padding:30px 0 48px}.cv-k{gap:7px}}
+'''
+CJS = '''(function(){var d=document,g=null,k=null,q=new URLSearchParams(location.search);
+function ciz(){[].forEach.call(d.querySelectorAll('.cv-s button'),function(b){b.setAttribute('aria-pressed',b.value===g?'true':'false')});[].forEach.call(d.querySelectorAll('.cv-k button'),function(b){b.setAttribute('aria-pressed',b.value===k?'true':'false')});
+[].forEach.call(d.querySelectorAll('.cv-d'),function(p){p.hidden=p.getAttribute('data-p')!==g+'-'+k});d.getElementById('cv-ip').hidden=!!(g&&k)}
+[].forEach.call(d.querySelectorAll('.cv-s button'),function(b){b.addEventListener('click',function(){g=b.value;ciz()})});[].forEach.call(d.querySelectorAll('.cv-k button'),function(b){b.addEventListener('click',function(){k=b.value;ciz()})});
+if(/^(9|10|11)$/.test(q.get('sinif')||''))g=q.get('sinif');if(/^[1-5]$/.test(q.get('senaryo')||''))k=q.get('senaryo');ciz()})();'''
+YT = {9: ('1YBpWvWUC0c', 'Vzau9nOeflA'), 10: ('wgU612I54n4', '2Siu1I4Qbs0'), 11: ('hpy-1KuClns', 'UuFEonOauV0')}  # 2. yazılı: sıfırdan anlatım, sınav öncesi tekrar
+def cevap():
+    kart = ''.join(f'''<div class="cv-d" data-p="{g}-{k}" hidden><h3>{g}. sınıf, {k}. senaryo</h3><p>İki sınavın da adım adım çözümü ve puanlaması. Turuncu kutular, puanın en çok kaybedildiği yerleri gösterir.</p><a class="button" href="{IS_KOK}{g}-sinif-{k}-senaryo-cozumler.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="cevap_{g}_{k}">Çözümleri indir (PDF) ↓</a><a class="cv-x" href="{IS_KOK}{g}-sinif-{k}-senaryo-sinavlar.pdf" download data-bfy-event="free_pdf_download" data-bfy-lab="iki_sinav_{g}_{k}">Sınavları henüz çözmedin mi? Önce onları indir ↓</a><div class="cv-v"><b>Takıldın mı? {g}. sınıf 2. yazılı videoları</b><a href="https://www.youtube.com/watch?v={YT[g][0]}" target="_blank" rel="noopener" data-bfy-event="youtube_video" data-bfy-lab="sifirdan_{g}">Sıfırdan anlatım ↗</a><a href="https://www.youtube.com/watch?v={YT[g][1]}" target="_blank" rel="noopener" data-bfy-event="youtube_video" data-bfy-lab="tekrar_{g}">Sınav öncesi tekrar ↗</a></div></div>''' for g in (9, 10, 11) for k in range(1, 6) if is_var(g, k, 'cozumler'))
+    govde = f'''<main id="main" class="container"><div class="cv"><h1>Çözdün mü? Puanını gör.</h1><p class="lead">Sınıfını ve senaryonu seç. Sıfırdan ve Orta sınavlarının çözümleri tek dosyada.</p>
+<h2>Sınıfın</h2><div class="cv-s">{"".join(f'<button type="button" value="{g}" aria-pressed="false">{g}. sınıf</button>' for g in (9, 10, 11))}</div>
+<h2>Senaryon</h2><div class="cv-k">{"".join(f'<button type="button" value="{k}" aria-pressed="false" aria-label="{k}. senaryo">{k}</button>' for k in range(1, 6))}</div>
+{kart}<p class="un-kucuk" id="cv-ip">Senaryonu bilmiyorsan fizik öğretmenine sor: “2. yazılıda hangi senaryo?”</p>
+<div class="cv-y"><div><b>YouTube kanalına abone ol</b><span>Konu anlatımları ve yazılı tekrarları orada.</span></div><a href="https://www.youtube.com/@Benfizikyapamiyorum?sub_confirmation=1" target="_blank" rel="noopener" data-bfy-event="youtube_abone" data-bfy-lab="cevap">Abone ol ↗</a></div>
+<p class="cv-n">Aynı yerde hep takılıyorsan konuyu baştan kur: <a href="/yapabilirim/" data-bfy-event="ucretsiz_upsell" data-bfy-lab="cevap_kitap">Yapabilirim kitabını incele, ilk sorusunu ücretsiz dene</a>.</p></div></main>'''
+    c = re.sub(r'<main id="main".*?</main>', lambda m: govde, sayfa, flags=re.S)
+    c = re.sub(r'<title>.*?</title>', '<title>Deneme sınavlarının çözümleri | Ben Fizik Yapamıyorum</title>', c)
+    c = re.sub(r'<meta name="description".*?>\n', '', c)
+    c = re.sub(r'<link rel="canonical".*?>\n', '', c)
+    c = re.sub(r'<meta (property="og:|name="twitter:).*?>\n', '', c)
+    c = re.sub(r'<meta name="robots".*?>', '<meta name="robots" content="noindex,nofollow">', c)
+    return c.replace(TKCSS, '').replace(TKJS, '').replace(f'<script>{JS}</script>', f'<script>{CJS}</script>').replace(f'<style>{CSS}</style>', f'<style>{CCSS}</style>').replace(TEKLIF, '')
+if any(is_var(g, 1, 'cozumler') for g in (9, 10, 11)):
+    open(os.path.join(KOK, 'onizleme/ucretsiz-cevap.html' if ONIZ else 'ucretsiz/cevap.html'), 'w', encoding='utf-8').write(cevap())
 if ONIZ:
     sayfa = sayfa.replace('<link rel="canonical" href="https://benfizikyapamiyorum.com/ucretsiz/pdf">\n', '').replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex,nofollow">')
     open(os.path.join(KOK, 'onizleme', 'ucretsiz-pdf.html'), 'w', encoding='utf-8').write(sayfa)
